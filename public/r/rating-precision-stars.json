@@ -1,0 +1,14 @@
+{
+  "name": "rating-precision-stars",
+  "type": "registry:component",
+  "title": "Rating Precision Stars",
+  "description": "Half-star precision rating bar with live hover preview and numeric readout.",
+  "files": [
+    {
+      "path": "components/spectrumui/rating-precision-stars.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/rating-precision-stars.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Star } from \"lucide-react\"\n\nexport interface RatingPrecisionStarsProps {\n  defaultValue?: number\n  max?: number\n  onChange?: (value: number) => void\n  className?: string\n}\n\nexport function RatingPrecisionStars({\n  defaultValue = 3.5,\n  max = 5,\n  onChange,\n  className = \"\",\n}: RatingPrecisionStarsProps) {\n  const [value, setValue] = React.useState(defaultValue)\n  const [hover, setHover] = React.useState<number | null>(null)\n  const display = hover ?? value\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-2.5 shadow-sm ${className}`}>\n      <div className=\"flex items-center gap-1\" onMouseLeave={() => setHover(null)}>\n        {Array.from({ length: max }, (_, i) => {\n          const full = i + 1\n          const half = i + 0.5\n          const fill = display >= full ? 100 : display >= half ? 50 : 0\n          return (\n            <div key={i} className=\"relative w-6 h-6 cursor-pointer\">\n              <Star className=\"w-6 h-6 text-zinc-300 dark:text-zinc-700\" />\n              <div className=\"absolute inset-0 overflow-hidden\" style={{ width: `${fill}%` }}>\n                <Star className=\"w-6 h-6 fill-amber-400 text-amber-400\" />\n              </div>\n              <button\n                type=\"button\"\n                aria-label={`Rate ${half} stars`}\n                onMouseEnter={() => setHover(half)}\n                onClick={() => {\n                  setValue(half)\n                  onChange?.(half)\n                }}\n                className=\"absolute inset-y-0 left-0 w-1/2\"\n              />\n              <button\n                type=\"button\"\n                aria-label={`Rate ${full} stars`}\n                onMouseEnter={() => setHover(full)}\n                onClick={() => {\n                  setValue(full)\n                  onChange?.(full)\n                }}\n                className=\"absolute inset-y-0 right-0 w-1/2\"\n              />\n            </div>\n          )\n        })}\n      </div>\n      <span className=\"font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums\">\n        {display.toFixed(1)} / {max}\n      </span>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

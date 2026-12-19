@@ -1,0 +1,14 @@
+{
+  "name": "interview-scorecard",
+  "type": "registry:block",
+  "title": "Interview Scorecard",
+  "description": "Rate competencies to calculate a hiring recommendation.",
+  "files": [
+    {
+      "path": "components/blocks/examples/interview-scorecard.tsx",
+      "target": "components/blocks/examples/interview-scorecard.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [scores, set] = useState([3, 4, 2])\n  const avg = scores.reduce((a, b) => a + b) / 3\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Interview Scorecard\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-rose-700 dark:text-rose-300\">\n          people\n        </span>\n      </header>\n      {scores.map((n, i) => (\n        <div\n          className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n          key={i}\n        >\n          {[\"Communication\", \"Design\", \"Execution\"][i]}\n          <div className=\"flex flex-wrap items-center gap-2\">\n            {[1, 2, 3, 4, 5].map((v) => (\n              <button\n                key={v}\n                className=\"aria-pressed:bg-rose-600 aria-pressed:text-white\"\n                aria-pressed={v <= n}\n                onClick={() => set(scores.map((x, j) => (i === j ? v : x)))}\n              >\n                {v}\n              </button>\n            ))}\n          </div>\n        </div>\n      ))}\n      <div className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n        {avg.toFixed(1)} / 5 · {avg >= 4 ? \"Advance\" : \"Discuss\"}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

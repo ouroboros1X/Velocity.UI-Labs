@@ -1,0 +1,14 @@
+{
+  "name": "glossary-annotation",
+  "type": "registry:block",
+  "title": "Glossary Annotation",
+  "description": "Read a short article with selectable inline definitions.",
+  "files": [
+    {
+      "path": "components/blocks/examples/glossary-annotation.tsx",
+      "target": "components/blocks/examples/glossary-annotation.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(0)\n  const items = [\n    [\"kerning\", \"Space between a specific letter pair.\"],\n    [\"tracking\", \"Spacing adjusted across a run of text.\"],\n    [\"leading\", \"Distance between successive text baselines.\"],\n  ]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Type essentials</p>\n      <p className=\"font-serif text-3xl my-6\">\n        To balance type, consider{\" \"}\n        {items.map(([s], i) => (\n          <span key={s}>\n            {i === 2 ? \" and \" : i === 1 ? \", \" : \"\"}\n            <button\n              className=\"underline decoration-dotted aria-pressed:text-indigo-500\"\n              aria-pressed={i === v}\n              onClick={() => set(i)}\n            >\n              {s}\n            </button>\n          </span>\n        ))}\n        .\n      </p>\n      <aside className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900\">\n        <b>{items[v][0]}</b> — {items[v][1]}\n      </aside>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

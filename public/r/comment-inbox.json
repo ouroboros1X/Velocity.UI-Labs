@@ -1,0 +1,14 @@
+{
+  "name": "comment-inbox",
+  "type": "registry:block",
+  "title": "Comment Inbox",
+  "description": "Resolve and revisit threaded review feedback.",
+  "files": [
+    {
+      "path": "components/blocks/examples/comment-inbox.tsx",
+      "target": "components/blocks/examples/comment-inbox.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [done, set] = useState([false, true, false]),\n    [tab, change] = useState(false)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Comment Inbox</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-300\">\n          collaboration\n        </span>\n      </header>\n      <button className=\"bg-violet-600 text-white\" onClick={() => change(!tab)}>\n        View {tab ? \"open\" : \"resolved\"} threads\n      </button>\n      {[\"Adjust the gutter\", \"Check contrast\", \"Try a shorter title\"].map(\n        (s, i) =>\n          done[i] === tab ? (\n            <div\n              key={i}\n              className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n            >\n              {s}\n              <button\n                onClick={() => set(done.map((v, j) => (i === j ? !v : v)))}\n              >\n                {tab ? \"Reopen\" : \"Resolve\"}\n              </button>\n            </div>\n          ) : null,\n      )}\n      <p>{done.filter((x) => x === tab).length} threads</p>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

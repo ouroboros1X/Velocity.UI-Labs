@@ -1,0 +1,14 @@
+{
+  "name": "aurora-border-card",
+  "type": "registry:component",
+  "title": "Aurora Border Card",
+  "description": "Iridescent gradient-bordered feature card with clean inner surface.",
+  "files": [
+    {
+      "path": "components/spectrumui/aurora-border-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/aurora-border-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Sparkles } from \"lucide-react\"\n\nexport interface AuroraBorderCardProps {\n  title?: string\n  description?: string\n  className?: string\n}\n\nexport function AuroraBorderCard({\n  title = \"Aurora Edge Runtime\",\n  description = \"Deploy interactive React modules globally with zero cold starts.\",\n  className = \"\",\n}: AuroraBorderCardProps) {\n  return (\n    <div className={`relative w-full max-w-xs rounded-2xl p-[1.5px] bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 shadow-lg ${className}`}>\n      <div className=\"rounded-[15px] bg-white dark:bg-zinc-950 p-5 h-full\">\n        <div className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500 mb-3\">\n          <Sparkles className=\"w-4 h-4\" />\n        </div>\n        <h3 className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">{title}</h3>\n        <p className=\"mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400\">{description}</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

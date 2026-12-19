@@ -1,0 +1,14 @@
+{
+  "name": "launch-reveal",
+  "type": "registry:block",
+  "title": "Launch Reveal",
+  "description": "Slide a curtain over an upcoming collection to reveal its identity.",
+  "files": [
+    {
+      "path": "components/blocks/examples/launch-reveal.tsx",
+      "target": "components/blocks/examples/launch-reveal.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [x, set] = useState(26)\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"relative flex h-72 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-tr from-red-600 via-orange-400 to-yellow-200 text-black\">\n        <h2 className=\"text-6xl font-black italic\">OZONE</h2>\n        <div\n          style={{ width: 100 - x + \"%\" }}\n          className=\"absolute inset-y-0 right-0 overflow-hidden bg-zinc-900 text-white\"\n        >\n          <span className=\"absolute right-5 top-6 whitespace-nowrap font-mono\">DROP 08 / 24</span>\n        </div>\n      </div>\n      <label className=\"mt-5 flex flex-wrap items-center justify-between gap-3\">\n        Drag to reveal\n        <input className=\"w-1/2\" type=\"range\" value={x} onChange={(e) => set(+e.target.value)} />\n        {x}%\n      </label>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

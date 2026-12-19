@@ -1,0 +1,14 @@
+{
+  "name": "resizable-split-pane",
+  "type": "registry:component",
+  "title": "Resizable Split Pane",
+  "description": "Draggable split-panel layout container with live percentage readout.",
+  "files": [
+    {
+      "path": "components/spectrumui/resizable-split-pane.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/resizable-split-pane.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { GripVertical } from \"lucide-react\"\n\nexport interface ResizableSplitPaneProps {\n  initialRatio?: number\n  className?: string\n}\n\nexport function ResizableSplitPane({ initialRatio = 45, className = \"\" }: ResizableSplitPaneProps) {\n  const [ratio, setRatio] = React.useState(initialRatio)\n  const containerRef = React.useRef<HTMLDivElement>(null)\n  const dragging = React.useRef(false)\n\n  React.useEffect(() => {\n    const onMove = (e: MouseEvent) => {\n      if (!dragging.current || !containerRef.current) return\n      const rect = containerRef.current.getBoundingClientRect()\n      const pct = ((e.clientX - rect.left) / rect.width) * 100\n      setRatio(Math.min(80, Math.max(20, Math.round(pct))))\n    }\n    const onUp = () => {\n      dragging.current = false\n    }\n    window.addEventListener(\"mousemove\", onMove)\n    window.addEventListener(\"mouseup\", onUp)\n    return () => {\n      window.removeEventListener(\"mousemove\", onMove)\n      window.removeEventListener(\"mouseup\", onUp)\n    }\n  }, [])\n\n  return (\n    <div\n      ref={containerRef}\n      className={`flex h-36 w-full max-w-md overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 select-none shadow-sm ${className}`}\n    >\n      <div\n        className=\"flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-900/60 p-3 text-xs\"\n        style={{ width: `${ratio}%` }}\n      >\n        <span className=\"font-semibold text-zinc-800 dark:text-zinc-200\">Sidebar</span>\n        <span className=\"font-mono text-[11px] text-zinc-500\">{ratio}%</span>\n      </div>\n      <button\n        type=\"button\"\n        aria-label=\"Resize split panels\"\n        onMouseDown={() => {\n          dragging.current = true\n        }}\n        className=\"flex w-3 shrink-0 cursor-col-resize items-center justify-center border-x border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100\"\n      >\n        <GripVertical className=\"w-3 h-3\" />\n      </button>\n      <div className=\"flex flex-1 flex-col items-center justify-center p-3 text-xs\">\n        <span className=\"font-semibold text-zinc-800 dark:text-zinc-200\">Workspace</span>\n        <span className=\"font-mono text-[11px] text-zinc-500\">{100 - ratio}%</span>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

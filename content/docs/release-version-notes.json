@@ -1,0 +1,94 @@
+{
+  "id": "release-version-notes",
+  "name": "Release Notes Composer",
+  "category": "Developer",
+  "block": true,
+  "route": "#block/release-notes-composer",
+  "variants": [
+    {
+      "id": "release-version-notes",
+      "route": "#block/release-notes-composer",
+      "label": "Release Notes Composer",
+      "description": "Group changes under release headings and preview a Markdown changelog.",
+      "source": "components/blocks/examples/release-version-notes.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/release-version-notes.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/release-version-notes.tsx",
+          "url": "/examples/files/components/blocks/examples/release-version-notes.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/release-version-notes.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: {variant?:string} = {})",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Release Notes Composer",
+        "Release",
+        "Section",
+        "Added",
+        "Changed",
+        "Fixed",
+        "Change",
+        "Append",
+        "Undo",
+        "#"
+      ],
+      "attributes": [
+        "input type=\"text\"",
+        "input value={version}",
+        "input onChange={e=>setVersion(e.target.value)}",
+        "select value={kind}",
+        "select onChange={e=>setKind(e.target.value)}",
+        "input type=\"text\"",
+        "input value={note}",
+        "input onChange={e=>setNote(e.target.value)}",
+        "button disabled={!note.trim()}",
+        "button onClick={()=>{setRows([...rows,kind+\":\"+note]);setNote(\"\")}}",
+        "button onClick={()=>setRows(rows.slice(0,-1))}"
+      ],
+      "events": [
+        "input onChange={e=>setVersion(e.target.value)}",
+        "select onChange={e=>setKind(e.target.value)}",
+        "input onChange={e=>setNote(e.target.value)}",
+        "button onClick={()=>{setRows([...rows,kind+\":\"+note]);setNote(\"\")}}",
+        "button onClick={()=>setRows(rows.slice(0,-1))}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/release-version-notes\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

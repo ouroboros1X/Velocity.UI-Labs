@@ -1,0 +1,14 @@
+{
+  "name": "snippet-copy-pill",
+  "type": "registry:component",
+  "title": "Snippet Copy Pill",
+  "description": "Terminal command pill with prefix symbol and instant clipboard copy feedback.",
+  "files": [
+    {
+      "path": "components/spectrumui/snippet-copy-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/snippet-copy-pill.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy } from \"lucide-react\"\n\nexport interface SnippetCopyPillProps {\n  command?: string\n  symbol?: string\n  className?: string\n}\n\nexport function SnippetCopyPill({\n  command = \"npx velocity-ui add button\",\n  symbol = \"$\",\n  className = \"\",\n}: SnippetCopyPillProps) {\n  const [copied, setCopied] = React.useState(false)\n\n  const handleCopy = () => {\n    navigator.clipboard?.writeText(command)\n    setCopied(true)\n    setTimeout(() => setCopied(false), 1600)\n  }\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 px-3.5 py-2 font-mono text-xs shadow-sm ${className}`}>\n      <span className=\"text-emerald-400 select-none\">{symbol}</span>\n      <code className=\"truncate max-w-[260px]\">{command}</code>\n      <button\n        type=\"button\"\n        onClick={handleCopy}\n        aria-label=\"Copy command\"\n        className=\"ml-1 rounded-md p-1.5 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors\"\n      >\n        {copied ? <Check className=\"w-3.5 h-3.5 text-emerald-400\" /> : <Copy className=\"w-3.5 h-3.5\" />}\n      </button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "project-credits",
+  "type": "registry:block",
+  "title": "Project Credits",
+  "description": "Reveal collaborators behind each production discipline.",
+  "files": [
+    {
+      "path": "components/blocks/examples/project-credits.tsx",
+      "target": "components/blocks/examples/project-credits.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(0)\n  const items = [\n    [\"Direction\", \"Maya Ellis\", \"Director\"],\n    [\"Sound\", \"River Snow\", \"Composer\"],\n    [\"Image\", \"Sam Kelly\", \"Cinematographer\"],\n  ]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"grid gap-5 sm:grid-cols-2\">\n        <aside className=\"rounded-xl bg-gradient-to-br from-violet-900 to-red-600 p-6 text-white\">\n          <p>Short film · 12 min</p>\n          <h2 className=\"text-5xl italic font-serif my-8\">After Dark</h2>\n        </aside>\n        <div>\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            {items.map(([s], i) => (\n              <button\n                className=\"text-sm aria-pressed:underline\"\n                key={s}\n                onClick={() => set(i)}\n                aria-pressed={i === v}\n              >\n                {s}\n              </button>\n            ))}\n          </div>\n          <p className=\"mt-10 font-mono text-xs uppercase tracking-widest opacity-70\">{items[v][2]}</p>\n          <p className=\"text-xl font-semibold tracking-tight\">{items[v][1]}</p>\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

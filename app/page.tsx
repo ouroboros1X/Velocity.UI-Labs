@@ -75,6 +75,8 @@ import { Palette, matches } from "./palette"
 import "@/components/velocity/kit/kit.css"
 import "./gallery.css"
 import "./studio.css"
+import "./landing.css"
+import velocityImports from "./docs/velocity-imports.json"
 
 const icons: Record<string, LucideIcon> = {
   Buttons: MousePointer2,
@@ -403,7 +405,9 @@ function InlineDocs({
 }) {
   const [installTab, setInstallTab] = useState<"cli" | "manual">("cli")
   const [activeSection, setActiveSection] = useState("doc-installation")
-  const exportSymbol = family.name.replace(/[^A-Za-z0-9]/g, "")
+  const packed = (velocityImports as Record<string, { path: string; symbol: string }>)[item.slug]
+  const install = packed ? "npx velocity-ui-labs add " + packed.path.slice("velocity-ui-labs/".length) : ""
+  const exportSymbol = packed?.symbol || family.name.replace(/[^A-Za-z0-9]/g, "")
   const activeVariant = item.variants?.[choice]
   const hasVariants = (item.variants && item.variants.length > 0) || family.examples.length > 1
   const usageSnippet = activeVariant
@@ -463,8 +467,8 @@ function InlineDocs({
         <div id="doc-installation" className="v-doc-section">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
             <h2>Installation</h2>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <CopyButton value={`@velocity-ui/${item.slug}`} label={`@velocity-ui/${item.slug}`} />
+            {packed && <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <CopyButton value={packed.path} label={packed.path} />
               <div className="v-doc-tabs" role="group" aria-label="Installation method">
                 <button type="button" aria-pressed={installTab === "cli"} onClick={() => setInstallTab("cli")}>
                   CLI
@@ -473,13 +477,13 @@ function InlineDocs({
                   Manual
                 </button>
               </div>
-            </div>
+            </div>}
           </div>
-          {installTab === "cli" ? (
-            <CodePanel code={`npx shadcn@latest add @velocity-ui/${item.slug}`} language="Shell" />
+          {!packed ? <p>Website example. See the <a href="/docs/guide/installation">source setup guide</a> for manual installation.</p> : installTab === "cli" ? (
+            <CodePanel code={install} language="Shell" />
           ) : (
             <CodePanel
-              code={`npm install velocity-ui-labs\n\nimport { ${exportSymbol} } from "velocity-ui-labs/${item.slug}"`}
+              code={`npm install velocity-ui-labs\n\nimport { ${exportSymbol} } from "${packed.path}"`}
               language="TSX"
             />
           )}
@@ -691,8 +695,7 @@ function InlineDocs({
             <details>
               <summary>How do I install {family.name}?</summary>
               <p>
-                Run <code>npx shadcn@latest add @velocity-ui/{item.slug}</code> or install <code>velocity-ui-labs</code>{" "}
-                and import directly.
+                {packed ? <>Run <code>{install}</code> and import from <code>{packed.path}</code>.</> : "This example is outside the npm package. Follow the manual setup instructions."}
               </p>
             </details>
             <details>

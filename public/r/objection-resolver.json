@@ -1,0 +1,14 @@
+{
+  "name": "objection-resolver",
+  "type": "registry:block",
+  "title": "Buyer Objection Resolver",
+  "description": "Choose a purchasing concern and read the matching assurance.",
+  "files": [
+    {
+      "path": "components/blocks/examples/objection-resolver.tsx",
+      "target": "components/blocks/examples/objection-resolver.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [i, set] = useState(0)\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"grid gap-5 sm:grid-cols-2\">\n        <div>\n          <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Before you switch</p>\n          <h2 className=\"text-3xl font-semibold tracking-tight sm:text-5xl my-4\">\n            What’s holding you back?\n          </h2>\n          {[\"Moving my data\", \"Training the team\", \"Being locked in\"].map((t, n) => (\n            <button\n              key={t}\n              className=\"flex flex-wrap items-center justify-between gap-3 w-full border-b py-3 aria-pressed:text-indigo-500\"\n              aria-pressed={i === n}\n              onClick={() => set(n)}\n            >\n              {t}\n              <span>↗</span>\n            </button>\n          ))}\n        </div>\n        <aside className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900 flex flex-col justify-between\">\n          <span className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Promise 0{i + 1}</span>\n          <h3 className=\"text-xl font-semibold tracking-tight my-6\">\n            {\n              [\"Bring your existing CSV files.\", \"Get an onboarding session.\", \"Export your data anytime.\"][\n                i\n              ]\n            }\n          </h3>\n          <p>\n            {\n              [\n                \"We map fields before you commit changes.\",\n                \"Every seat includes live training.\",\n                \"Download a complete archive before you leave.\",\n              ][i]\n            }\n          </p>\n        </aside>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

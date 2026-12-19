@@ -1,0 +1,14 @@
+{
+  "name": "mix-balance",
+  "type": "registry:block",
+  "title": "Mix Balance",
+  "description": "Adjust a sample mix and view each channel’s relative weight.",
+  "files": [
+    {
+      "path": "components/blocks/examples/mix-balance.tsx",
+      "target": "components/blocks/examples/mix-balance.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState([50, 30, 20])\n  const items = [\"Voice\", \"Music\", \"Ambience\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <h2 className=\"text-xl font-semibold tracking-tight\">Mix ratios</h2>\n      <div className=\"my-6 flex h-10 rounded-lg overflow-hidden bg-zinc-200\">\n        {items.map((s, i) => (\n          <i\n            key={s}\n            style={{\n              width: (100 * v[i]) / (v.reduce((a, b) => a + b) || 1) + \"%\",\n              background: [\"#6366f1\", \"#2dd4bf\", \"#fb923c\"][i],\n            }}\n          />\n        ))}\n      </div>\n      {items.map((s, i) => (\n        <label className=\"flex flex-wrap items-center justify-between gap-3 py-3\" key={s}>\n          {s}\n          <input\n            type=\"range\"\n            value={v[i]}\n            onChange={(e) => set(v.map((x, n) => (i === n ? +e.target.value : x)))}\n          />\n          {v[i]}\n        </label>\n      ))}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

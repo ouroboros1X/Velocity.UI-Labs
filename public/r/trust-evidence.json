@@ -1,0 +1,14 @@
+{
+  "name": "trust-evidence",
+  "type": "registry:block",
+  "title": "Trust Evidence Panel",
+  "description": "Inspect controls and their review dates by security domain.",
+  "files": [
+    {
+      "path": "components/blocks/examples/trust-evidence.tsx",
+      "target": "components/blocks/examples/trust-evidence.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [i, set] = useState(0)\n  const controls = [\n    [\"Encrypted storage\", \"Key rotation\", \"12 May\"],\n    [\"Access policies\", \"Role reviews\", \"21 June\"],\n    [\"Recovery drills\", \"Backup checks\", \"09 July\"],\n  ]\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <h2 className=\"text-xl font-semibold tracking-tight\">Security at Northstar</h2>\n      <div className=\"flex gap-4 overflow-auto my-5\">\n        {[\"Data\", \"Identity\", \"Resilience\"].map((v, n) => (\n          <button\n            className=\"border-b-2 border-transparent py-2 aria-pressed:border-current\"\n            key={v}\n            aria-pressed={n === i}\n            onClick={() => set(n)}\n          >\n            {v}\n          </button>\n        ))}\n      </div>\n      <div className=\"grid gap-5 sm:grid-cols-2\">\n        {controls[i].slice(0, 2).map((v) => (\n          <div key={v} className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900\">\n            <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">✓ Reviewed</p>\n            <p className=\"text-xl font-semibold tracking-tight mt-6\">{v}</p>\n          </div>\n        ))}\n      </div>\n      <small className=\"block mt-4\">Last internal review · {controls[i][2]}</small>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

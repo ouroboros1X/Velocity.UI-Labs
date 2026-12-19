@@ -1,0 +1,14 @@
+{
+  "name": "pair-rotation",
+  "type": "registry:block",
+  "title": "Pair Rotation",
+  "description": "Rotate peer partners for weekly sessions.",
+  "files": [
+    {
+      "path": "components/blocks/examples/pair-rotation.tsx",
+      "target": "components/blocks/examples/pair-rotation.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [week, set] = useState(0)\n  const people = [\"Rob\", \"Tim\", \"Ann\", \"Amy\", \"Kim\"]\n  const row = [\"Joe\", ...people.slice(week), ...people.slice(0, week)]\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Pair Rotation</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300\">\n          collaboration\n        </span>\n      </header>\n      <div className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\">\n        Round {week + 1} of 5\n        <button onClick={() => set((week + 1) % 5)}>Next pairing</button>\n      </div>\n      <div className=\"grid gap-3 sm:grid-cols-3\">\n        {[0, 1, 2].map((i) => (\n          <div key={i} className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n            {row[i]} ↔ {row[5 - i]}\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

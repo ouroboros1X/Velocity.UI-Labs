@@ -1,0 +1,84 @@
+{
+  "id": "referral-share-kit",
+  "name": "Referral Share Kit",
+  "category": "Marketing",
+  "block": true,
+  "route": "#block/referral-share-kit",
+  "variants": [
+    {
+      "id": "referral-share-kit",
+      "route": "#block/referral-share-kit",
+      "label": "Referral Share Kit",
+      "description": "Customize invitation text for a referral and copy the message.",
+      "source": "components/blocks/examples/referral-share-kit.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/referral-share-kit.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/referral-share-kit.tsx",
+          "url": "/examples/files/components/blocks/examples/referral-share-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/referral-share-kit.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Member rewards",
+        "Give 30 days · Get 30 days",
+        "Better together."
+      ],
+      "attributes": [
+        "input aria-label=\"Your first name\"",
+        "input value={name}",
+        "input onChange={(e) => {\n          set(e.target.value)\n          status(\"Copy invite\")\n        }}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n          set(e.target.value)\n          status(\"Copy invite\")\n        }}",
+        "button onClick={async () => {\n          try {\n            await navigator.clipboard.writeText(invite)\n            status(\"Copied\")\n          } catch {\n            status(\"Select text above to copy\")\n          }\n        }}"
+      ],
+      "responsive": [
+        "sm:p-9",
+        "sm:text-5xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/referral-share-kit\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

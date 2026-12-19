@@ -1,0 +1,14 @@
+{
+  "name": "editorial-vote",
+  "type": "registry:block",
+  "title": "Editorial Vote",
+  "description": "Vote on the next story and compare reader preferences.",
+  "files": [
+    {
+      "path": "components/blocks/examples/editorial-vote.tsx",
+      "target": "components/blocks/examples/editorial-vote.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(-1)\n  const items = [\"Local architecture\", \"Wild gardens\", \"Night markets\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Reader poll</p>\n      <h2 className=\"text-xl font-semibold tracking-tight mt-2 mb-5\">What should we cover next?</h2>\n      {items.map((s, i) => (\n        <button\n          key={s}\n          className=\"relative my-2 w-full rounded-xl border p-4 text-left overflow-hidden\"\n          onClick={() => set(i)}\n          aria-pressed={i === v}\n        >\n          <i\n            className=\"absolute inset-y-0 left-0 bg-sky-400/30\"\n            style={{ width: v < 0 ? 0 : [45, 32, 22][i] + Number(i === v) + \"%\" }}\n          />\n          <span className=\"relative flex flex-wrap items-center justify-between gap-3\">\n            {s}\n            <b>{v < 0 ? \"+\" : [45, 32, 22][i] + Number(i === v) + \"%\"}</b>\n          </span>\n        </button>\n      ))}\n      <small>{v < 0 ? \"Choose one\" : \"100 votes · Change your selection anytime\"}</small>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

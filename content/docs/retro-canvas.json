@@ -1,0 +1,84 @@
+{
+  "id": "retro-canvas",
+  "name": "Retro Canvas",
+  "category": "Collaboration",
+  "block": true,
+  "route": "#block/retro-canvas",
+  "variants": [
+    {
+      "id": "retro-canvas",
+      "route": "#block/retro-canvas",
+      "label": "Retro Canvas",
+      "description": "Collect and move retrospective ideas.",
+      "source": "components/blocks/examples/retro-canvas.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/retro-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/retro-canvas.tsx",
+          "url": "/examples/files/components/blocks/examples/retro-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/retro-canvas.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Retro Canvas",
+        "collaboration",
+        "Add"
+      ],
+      "attributes": [
+        "input required=true",
+        "select aria-label=\"Move\"",
+        "select value={k}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          set([\n            ...rows,\n            [\"Start\", String(new FormData(e.currentTarget).get(\"idea\"))],\n          ])\n          e.currentTarget.reset()\n        }}",
+        "select onChange={(e) =>\n                      set(\n                        rows.map((x, j) => (i === j ? [e.target.value, v] : x)),\n                      )\n                    }"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/retro-canvas\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

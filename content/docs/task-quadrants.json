@@ -1,0 +1,85 @@
+{
+  "id": "task-quadrants",
+  "name": "Task Quadrants",
+  "category": "Productivity",
+  "block": true,
+  "route": "#block/task-quadrants",
+  "variants": [
+    {
+      "id": "task-quadrants",
+      "route": "#block/task-quadrants",
+      "label": "Task Quadrants",
+      "description": "Route work by urgency and importance.",
+      "source": "components/blocks/examples/task-quadrants.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/task-quadrants.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/task-quadrants.tsx",
+          "url": "/examples/files/components/blocks/examples/task-quadrants.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/task-quadrants.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Task Quadrants",
+        "productivity",
+        "Urgent",
+        "Important",
+        "Add"
+      ],
+      "attributes": [
+        "input required=true",
+        "input type=\"checkbox\"",
+        "input type=\"checkbox\""
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          const d = new FormData(e.currentTarget)\n          const i = (d.has(\"u\") ? 0 : 1) + (d.has(\"i\") ? 0 : 2)\n          set(a.map((v, j) => (j === i ? [...v, String(d.get(\"task\"))] : v)))\n          e.currentTarget.reset()\n        }}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/task-quadrants\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "risk-matrix",
+  "type": "registry:block",
+  "title": "Risk Matrix",
+  "description": "Inspect risks by impact and likelihood.",
+  "files": [
+    {
+      "path": "components/blocks/examples/risk-matrix.tsx",
+      "target": "components/blocks/examples/risk-matrix.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [k, pick] = useState(8)\n  const risks = [\n    \"Typo\",\n    \"Copy delay\",\n    \"Photo rights\",\n    \"Short staffing\",\n    \"Spec drift\",\n    \"Partner exit\",\n    \"Data loss\",\n    \"Vendor outage\",\n    \"Launch slip\",\n  ]\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Risk Matrix</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-300\">\n          workspace\n        </span>\n      </header>\n      <div className=\"grid gap-3 sm:grid-cols-2\">\n        <div className=\"grid grid-cols-3 gap-2\">\n          {risks.map((r, i) => (\n            <button\n              key={r}\n              title={r}\n              aria-pressed={k === i}\n              className=\"bg-rose-500/20 aria-pressed:ring-2\"\n              onClick={() => pick(i)}\n            >\n              {(1 + (i % 3)) * (1 + Math.floor(i / 3))}\n            </button>\n          ))}\n        </div>\n        <div className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n          <b>{risks[k]}</b>\n          <p>Impact {1 + Math.floor(k / 3)} / 3</p>Likelihood {1 + (k % 3)} / 3\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

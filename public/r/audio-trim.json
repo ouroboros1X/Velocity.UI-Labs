@@ -1,0 +1,14 @@
+{
+  "name": "audio-trim",
+  "type": "registry:block",
+  "title": "Audio Trim",
+  "description": "Select a time range in a simulated waveform and review clip duration.",
+  "files": [
+    {
+      "path": "components/blocks/examples/audio-trim.tsx",
+      "target": "components/blocks/examples/audio-trim.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState([8, 45])\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <header className=\"flex flex-wrap items-center justify-between gap-3\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Trim sample</h2>\n        <output>{v[1] - v[0]} seconds</output>\n      </header>\n      <div className=\"flex gap-1 items-center h-32\">\n        {Array.from({ length: 60 }, (_, i) => (\n          <i\n            key={i}\n            className={\"rounded-full flex-1 \" + (i >= v[0] && i < v[1] ? \"bg-indigo-500\" : \"bg-zinc-400\")}\n            style={{ height: 10 + Math.abs(Math.sin(i * 1.3)) * 70 }}\n          />\n        ))}\n      </div>\n      <div className=\"grid gap-5 sm:grid-cols-2\">\n        {[\"Start\", \"End\"].map((s, i) => (\n          <label key={s}>\n            {s} · {v[i]}s\n            <input\n              type=\"range\"\n              className=\"block w-full\"\n              min={i ? v[0] + 1 : 0}\n              max={i ? 60 : v[1] - 1}\n              value={v[i]}\n              onChange={(e) => set(v.map((x, n) => (n === i ? +e.target.value : x)))}\n            />\n          </label>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

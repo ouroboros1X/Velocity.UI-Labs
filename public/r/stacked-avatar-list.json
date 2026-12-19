@@ -1,0 +1,14 @@
+{
+  "name": "stacked-avatar-list",
+  "type": "registry:component",
+  "title": "Stacked Avatar List",
+  "description": "Divided team member directory list with initials avatars and status pills.",
+  "files": [
+    {
+      "path": "components/spectrumui/stacked-avatar-list.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stacked-avatar-list.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MemberRow {\n  name: string\n  role: string\n  status: \"Active\" | \"Invited\"\n  initials: string\n}\n\nexport interface StackedAvatarListProps {\n  members?: MemberRow[]\n  className?: string\n}\n\nconst DEFAULT_MEMBERS: MemberRow[] = [\n  { name: \"Elena Rostova\", role: \"Principal Engineer\", status: \"Active\", initials: \"ER\" },\n  { name: \"Marcus Vance\", role: \"Product Designer\", status: \"Active\", initials: \"MV\" },\n  { name: \"Sora Takahashi\", role: \"Frontend Architect\", status: \"Invited\", initials: \"ST\" },\n]\n\nexport function StackedAvatarList({\n  members = DEFAULT_MEMBERS,\n  className = \"\",\n}: StackedAvatarListProps) {\n  return (\n    <ul className={`w-full max-w-sm divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-sm ${className}`}>\n      {members.map((m) => (\n        <li key={m.name} className=\"flex items-center justify-between gap-3 px-4 py-3\">\n          <div className=\"flex items-center gap-3 min-w-0\">\n            <span className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200\">\n              {m.initials}\n            </span>\n            <div className=\"min-w-0\">\n              <div className=\"text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate\">{m.name}</div>\n              <div className=\"text-xs text-zinc-500 dark:text-zinc-400 truncate\">{m.role}</div>\n            </div>\n          </div>\n          <span\n            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${\n              m.status === \"Active\"\n                ? \"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400\"\n                : \"bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400\"\n            }`}\n          >\n            {m.status}\n          </span>\n        </li>\n      ))}\n    </ul>\n  )\n}\n"
+    }
+  ]
+}

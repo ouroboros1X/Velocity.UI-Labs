@@ -1,0 +1,83 @@
+{
+  "id": "agenda-timer",
+  "name": "Agenda Timer",
+  "category": "Scheduling",
+  "block": true,
+  "route": "#block/agenda-timer",
+  "variants": [
+    {
+      "id": "agenda-timer",
+      "route": "#block/agenda-timer",
+      "label": "Agenda Timer",
+      "description": "Run a countdown for each discussion item.",
+      "source": "components/blocks/examples/agenda-timer.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/agenda-timer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/agenda-timer.tsx",
+          "url": "/examples/files/components/blocks/examples/agenda-timer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/agenda-timer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Agenda Timer",
+        "scheduling"
+      ],
+      "attributes": [
+        "button disabled={!t}",
+        "button onClick={() => start(!run)}"
+      ],
+      "events": [
+        "button onClick={() => {\n                set(k)\n                time([60, 300, 90][k])\n                start(false)\n              }}",
+        "button onClick={() => start(!run)}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/agenda-timer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

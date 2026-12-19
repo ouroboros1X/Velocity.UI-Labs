@@ -1,0 +1,146 @@
+{
+  "id": "ai-reasoning-steps",
+  "name": "AI Reasoning Steps",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/ai-reasoning-steps",
+  "variants": [
+    {
+      "id": "ai-reasoning-steps",
+      "route": "#ui/ai-reasoning-steps",
+      "label": "AI Reasoning Steps",
+      "description": "Collapsible chain-of-thought reasoning timeline with per-step latency badges.",
+      "source": "app/registry/ai-reasoning-steps/ai-reasoning-steps-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AiReasoningSteps"
+          ],
+          "file": "components/spectrumui/ai-reasoning-steps.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/ai-reasoning-steps.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/ai-reasoning-steps/ai-reasoning-steps-demo.tsx",
+          "url": "/examples/files/app/registry/ai-reasoning-steps/ai-reasoning-steps-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/ai-reasoning-steps.tsx",
+          "url": "/examples/files/components/spectrumui/ai-reasoning-steps.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ai-reasoning-steps/ai-reasoning-steps-demo.tsx",
+          "exports": [
+            {
+              "name": "AiReasoningStepsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/ai-reasoning-steps.tsx",
+          "exports": [
+            {
+              "name": "AiReasoningSteps",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  steps = DEFAULT_STEPS,\n  className = \"\",\n}: AiReasoningStepsProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ReasoningStep[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ReasoningStep",
+              "kind": "type",
+              "signature": "export interface ReasoningStep {\n  title: string\n  duration: string\n  detail: string\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AiReasoningStepsProps",
+              "kind": "type",
+              "signature": "export interface AiReasoningStepsProps {\n  steps?: ReasoningStep[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ReasoningStep[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiReasoningSteps"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setOpen((o) => !o)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ai-reasoning-steps/ai-reasoning-steps-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/ai-reasoning-steps",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "archive-yearbook",
+  "type": "registry:block",
+  "title": "Archive Yearbook",
+  "description": "Filter an article archive by publication year.",
+  "files": [
+    {
+      "path": "components/blocks/examples/archive-yearbook.tsx",
+      "target": "components/blocks/examples/archive-yearbook.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(2025)\n  const items = [\n    [\"2025\", \"Wind instruments\"],\n    [\"2024\", \"In praise of parks\"],\n    [\"2025\", \"Blue hour\"],\n    [\"2023\", \"Old maps\"],\n  ]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"grid gap-5 sm:grid-cols-2\">\n        <nav className=\"grid gap-3\">\n          {[2025, 2024, 2023].map((y) => (\n            <button\n              key={y}\n              onClick={() => set(y)}\n              aria-pressed={v === y}\n              className=\"text-3xl font-semibold tracking-tight sm:text-5xl opacity-40 text-left aria-pressed:opacity-100\"\n            >\n              {y}\n            </button>\n          ))}\n        </nav>\n        <ol className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900\">\n          {items\n            .filter(([y]) => Number(y) === v)\n            .map(([, s], i) => (\n              <li className=\"py-4 border-b\" key={s}>\n                0{i + 1} / {s}\n              </li>\n            ))}\n        </ol>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

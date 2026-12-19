@@ -1,7 +1,7 @@
 import { HoverLetters } from "@/components/velocity/hover-letters"
 import { useState, useRef } from "react"
 import { motion, useInView } from "framer-motion"
-import { ArrowRight, ArrowUpRight, Check, CalendarDays, Minus, Plus } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Check, CalendarDays, Minus, Plus, PanelsTopLeft, ShoppingBag, MessagesSquare, ChartNoAxesCombined, Fingerprint, ChevronRight } from "lucide-react"
 import { AnimatedSwitch } from "@/components/spectrumui/animated-switch"
 import { TiltCard } from "@/components/spectrumui/tilt-card"
 import { TextStates } from "@/components/spectrumui/text-states"
@@ -208,45 +208,41 @@ export function CollectionHero() {
   )
 }
 const picks = [
-  "vx-dashboard",
-  "vx-product-list",
-  "vx-chat",
-  "vx-pricing-comparison",
-  "vx-authentication",
-].map((id) => bySlug.get(id)!)
+  { slug: "bento-analytics-block", icon: PanelsTopLeft },
+  { slug: "vx-authentication", icon: Fingerprint },
+  { slug: "vx-chat", icon: MessagesSquare },
+  { slug: "product-cart-drawer-block", icon: ShoppingBag },
+  { slug: "pricing-tier-comparison-block", icon: ChartNoAxesCombined },
+].map(({ slug, icon }) => ({ item: bySlug.get(slug)!, icon }))
+
 export function BlockShelf() {
   const host = useRef<HTMLElement>(null)
   const visible = useInView(host, { once: true, margin: "300px" })
-  const [index, set] = useState(0)
-  const item = picks[index]
+  const [index, select] = useState(0)
+  const { item } = picks[index]
   return (
-    <section className="edition shelf" ref={host}>
-      <div className="section-top">
-        <h2>Start with a full layout.</h2>
-        <a href="#blocks">
-          All blocks <ArrowRight size={18} />
-        </a>
+    <section className="layout-gallery" ref={host} aria-labelledby="layouts-heading">
+      <div className="show-heading">
+        <h2 id="layouts-heading">Featured blocks</h2>
+        <a href="#blocks">View all <ArrowRight size={16} /></a>
       </div>
-      <div className="block-tabs">
-        {picks.map((x, i) => (
-          <button key={x.slug} aria-pressed={index === i} onClick={() => set(i)}>
-            {x.category}
-            {index === i && <motion.i layoutId="shelf-line" />}
-          </button>
-        ))}
+      <div className="layout-browser">
+        <div className="layout-options" role="group" aria-label="Choose a block preview">
+          {picks.map(({ item: block, icon: Icon }, i) => (
+            <button key={block.slug} aria-pressed={index === i} onClick={() => select(i)}>
+              <Icon size={18} />
+              <span>{block.category}<small>{block.name.replace(/ Block$/, "")}</small></span>
+              <ChevronRight size={16} />
+            </button>
+          ))}
+        </div>
+        <div className="layout-preview">
+          <div className="layout-stage">
+            {visible && <Viewport item={item} key={item.slug} />}
+          </div>
+          <a href={hrefFor(item.slug)}>{item.name.replace(/ Block$/, "")}<ArrowUpRight size={16} /></a>
+        </div>
       </div>
-      <div className="block-canvas">
-        <motion.div
-          key={item.slug}
-          initial={{ opacity: 0.5, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-        >
-          {visible && <Viewport item={item} />}
-        </motion.div>
-      </div>
-      <a className="open-block" href={hrefFor(item.slug)}>
-        {item.name} <ArrowUpRight size={16} />
-      </a>
     </section>
   )
 }

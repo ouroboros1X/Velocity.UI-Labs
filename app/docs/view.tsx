@@ -91,7 +91,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
 
   const cliCommand = v.packageInfo
     ? `npm install velocity-ui-labs`
-    : `npx shadcn@latest add @velocity-ui/${v.id}`
+    : v.install || ""
 
   const technologies = [
     "React",
@@ -104,7 +104,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
   ]
 
   const copyPrompt = () => {
-    const promptText = `Add the Velocity UI ${doc.name} (${v.id}) ${doc.block ? "block" : "component"} using ${cliCommand} and render:\n${usage}`
+    const promptText = `Add the Velocity UI ${doc.name} (${v.id}) ${doc.block ? "block" : "component"} using ${cliCommand || "the documented source files"} and render:\n${usage}`
     navigator.clipboard?.writeText(promptText)
     setCopiedPrompt(true)
     setTimeout(() => setCopiedPrompt(false), 1500)
@@ -138,7 +138,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
               </button>
             </div>
             <div className="docs-pill-row">
-              <CopyButton value={`@velocity-ui/${v.id}`} label={`@velocity-ui/${v.id}`} />
+              <CopyButton value={cliCommand || usage} label={cliCommand ? "Copy install command" : "Copy usage"} />
               <button type="button" className="docs-action" onClick={copyPrompt}>
                 {copiedPrompt ? "Prompt copied" : "Copy Prompt"}
               </button>
@@ -210,7 +210,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
                 Manual
               </button>
             </div>
-            {installTab === "cli" ? (
+            {installTab === "cli" && cliCommand ? (
               <>
                 <CodePanel code={cliCommand} language="Shell" />
                 {v.packageInfo && (

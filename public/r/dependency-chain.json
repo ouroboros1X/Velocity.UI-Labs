@@ -1,0 +1,14 @@
+{
+  "name": "dependency-chain",
+  "type": "registry:block",
+  "title": "Dependency Chain",
+  "description": "Enforce sequential milestones and reopen downstream stages.",
+  "files": [
+    {
+      "path": "components/blocks/examples/dependency-chain.tsx",
+      "target": "components/blocks/examples/dependency-chain.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [stage, set] = useState(1)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Dependency Chain\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-300\">\n          workspace\n        </span>\n      </header>\n      <progress className=\"w-full\" max={4} value={stage} />\n      {[\"Brief signed\", \"Prototype ready\", \"Audit passed\", \"Release\"].map(\n        (s, i) => (\n          <div\n            key={s}\n            className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n          >\n            <b>\n              {i + 1} · {s}\n            </b>\n            <button\n              disabled={stage < i}\n              className=\"disabled:opacity-40\"\n              onClick={() => set(i === stage ? i + 1 : i)}\n            >\n              {i < stage ? \"Reopen\" : i === stage ? \"Complete\" : \"Blocked\"}\n            </button>\n          </div>\n        ),\n      )}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

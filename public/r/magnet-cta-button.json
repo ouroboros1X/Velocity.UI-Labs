@@ -1,0 +1,14 @@
+{
+  "name": "magnet-cta-button",
+  "type": "registry:component",
+  "title": "Magnet CTA Button",
+  "description": "Cursor-attracted magnetic call-to-action pill button with smooth spring return.",
+  "files": [
+    {
+      "path": "components/spectrumui/magnet-cta-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/magnet-cta-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowRight } from \"lucide-react\"\n\nexport interface MagnetCtaButtonProps {\n  label?: string\n  strength?: number\n  onClick?: () => void\n  className?: string\n}\n\nexport function MagnetCtaButton({\n  label = \"Launch Workspace\",\n  strength = 0.28,\n  onClick,\n  className = \"\",\n}: MagnetCtaButtonProps) {\n  const [offset, setOffset] = React.useState({ x: 0, y: 0 })\n  const ref = React.useRef<HTMLButtonElement>(null)\n\n  const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {\n    const el = ref.current\n    if (!el) return\n    const r = el.getBoundingClientRect()\n    setOffset({\n      x: (e.clientX - (r.left + r.width / 2)) * strength,\n      y: (e.clientY - (r.top + r.height / 2)) * strength,\n    })\n  }\n\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      onMouseMove={handleMove}\n      onMouseLeave={() => setOffset({ x: 0, y: 0 })}\n      onClick={onClick}\n      style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}\n      className={`inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 shadow-md transition-transform duration-150 ease-out hover:shadow-lg ${className}`}\n    >\n      <span>{label}</span>\n      <ArrowRight className=\"w-4 h-4\" />\n    </button>\n  )\n}\n"
+    }
+  ]
+}

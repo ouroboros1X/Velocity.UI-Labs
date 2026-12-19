@@ -1,0 +1,81 @@
+{
+  "id": "dependency-chain",
+  "name": "Dependency Chain",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/dependency-chain",
+  "variants": [
+    {
+      "id": "dependency-chain",
+      "route": "#block/dependency-chain",
+      "label": "Dependency Chain",
+      "description": "Enforce sequential milestones and reopen downstream stages.",
+      "source": "components/blocks/examples/dependency-chain.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/dependency-chain.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/dependency-chain.tsx",
+          "url": "/examples/files/components/blocks/examples/dependency-chain.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/dependency-chain.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Dependency Chain",
+        "workspace",
+        "·"
+      ],
+      "attributes": [
+        "progress value={stage}",
+        "button disabled={stage < i}",
+        "button onClick={() => set(i === stage ? i + 1 : i)}"
+      ],
+      "events": [
+        "button onClick={() => set(i === stage ? i + 1 : i)}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/dependency-chain\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

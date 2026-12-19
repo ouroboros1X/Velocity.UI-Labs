@@ -1,0 +1,87 @@
+{
+  "id": "goal-milestones",
+  "name": "Goal Milestones",
+  "category": "Productivity",
+  "block": true,
+  "route": "#block/goal-milestones",
+  "variants": [
+    {
+      "id": "goal-milestones",
+      "route": "#block/goal-milestones",
+      "label": "Goal Milestones",
+      "description": "Record incremental progress toward a writing goal.",
+      "source": "components/blocks/examples/goal-milestones.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/goal-milestones.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/goal-milestones.tsx",
+          "url": "/examples/files/components/blocks/examples/goal-milestones.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/goal-milestones.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Goal Milestones",
+        "productivity",
+        "/ 2000 words",
+        "Log",
+        "Undo"
+      ],
+      "attributes": [
+        "progress value={total}",
+        "input type=\"number\"",
+        "input required=true",
+        "button type=\"button\"",
+        "button onClick={() => set(a.slice(0, -1))}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          set([...a, Number(new FormData(e.currentTarget).get(\"n\"))])\n          e.currentTarget.reset()\n        }}",
+        "button onClick={() => set(a.slice(0, -1))}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/goal-milestones\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

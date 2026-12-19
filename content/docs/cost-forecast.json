@@ -1,0 +1,92 @@
+{
+  "id": "cost-forecast",
+  "name": "Cost Forecast",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/cost-forecast",
+  "variants": [
+    {
+      "id": "cost-forecast",
+      "route": "#block/cost-forecast",
+      "label": "Cost Forecast",
+      "description": "Compare planned spend against project burn.",
+      "source": "components/blocks/examples/cost-forecast.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/cost-forecast.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/cost-forecast.tsx",
+          "url": "/examples/files/components/blocks/examples/cost-forecast.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cost-forecast.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Cost Forecast",
+        "workspace",
+        "Hourly rate $",
+        "Hours",
+        "Projected spend",
+        "$",
+        "$15k cap",
+        "USD"
+      ],
+      "attributes": [
+        "input type=\"number\"",
+        "input value={rate}",
+        "input onChange={(e) => set(Math.max(0, +e.target.value))}",
+        "input type=\"number\"",
+        "input value={hours}",
+        "input onChange={(e) => edit(Math.max(0, +e.target.value))}",
+        "meter value={total}"
+      ],
+      "events": [
+        "input onChange={(e) => set(Math.max(0, +e.target.value))}",
+        "input onChange={(e) => edit(Math.max(0, +e.target.value))}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cost-forecast\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

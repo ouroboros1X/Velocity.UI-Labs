@@ -1,0 +1,14 @@
+{
+  "name": "sound-pad",
+  "type": "registry:block",
+  "title": "Sound Pad",
+  "description": "Play short synthesized notes from an interactive sound palette.",
+  "files": [
+    {
+      "path": "components/blocks/examples/sound-pad.tsx",
+      "target": "components/blocks/examples/sound-pad.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(-1)\n  const items = [\"C\", \"D\", \"E\", \"G\", \"A\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Tonal pad</h2>\n        <span>{v === -1 ? \"Select a key\" : v === -2 ? \"Audio unavailable\" : items[v] + \"4\"}</span>\n      </div>\n      <div className=\"flex mt-6 gap-2\">\n        {items.map((s, i) => (\n          <button\n            key={s}\n            className=\"flex-1 rounded-xl py-14 bg-violet-100 text-violet-900 aria-pressed:bg-violet-700 aria-pressed:text-white\"\n            aria-pressed={v === i}\n            onClick={() => {\n              try {\n                const a = new AudioContext(),\n                  o = a.createOscillator(),\n                  g = a.createGain()\n                o.frequency.value = [262, 294, 330, 392, 440][i]\n                g.gain.value = 0.09\n                g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.5)\n                o.connect(g).connect(a.destination)\n                o.onended = () => void a.close()\n                o.start()\n                o.stop(a.currentTime + 0.55)\n                set(i)\n              } catch {\n                set(-2)\n              }\n            }}\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "playlist-order",
+  "name": "Playlist Order",
+  "category": "Media",
+  "block": true,
+  "route": "#block/playlist-order",
+  "variants": [
+    {
+      "id": "playlist-order",
+      "route": "#block/playlist-order",
+      "label": "Playlist Order",
+      "description": "Move tracks up the running order of a mix.",
+      "source": "components/blocks/examples/playlist-order.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/playlist-order.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/playlist-order.tsx",
+          "url": "/examples/files/components/blocks/examples/playlist-order.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/playlist-order.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "MIX 01",
+        "·",
+        "↑"
+      ],
+      "attributes": [
+        "button aria-label={\"Move \" + s + \" up\"}",
+        "button disabled={!i}"
+      ],
+      "events": [
+        "button onClick={() => {\n                  const next = [...v]\n                  next.splice(i, 1)\n                  next.splice(i - 1, 0, s)\n                  set(next)\n                }}"
+      ],
+      "responsive": [
+        "sm:p-9",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/playlist-order\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

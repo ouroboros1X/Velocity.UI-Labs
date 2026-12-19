@@ -74,6 +74,10 @@ export function buildBlocks(blocks) {
       }
     }
   }
+  for (const { slug } of blocks) {
+    const path = directory + "/" + slug
+    if (!files.has(slug) && existsSync(path + ".tsx")) files.set(slug, path)
+  }
   if (files.size !== blocks.length)
     throw Error("Missing blocks " + blocks.filter((b) => !files.has(b.slug)).map((b) => b.slug))
   write(

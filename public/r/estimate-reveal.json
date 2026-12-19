@@ -1,0 +1,14 @@
+{
+  "name": "estimate-reveal",
+  "type": "registry:block",
+  "title": "Estimate Reveal",
+  "description": "Cast a hidden estimate and compare the team median.",
+  "files": [
+    {
+      "path": "components/blocks/examples/estimate-reveal.tsx",
+      "target": "components/blocks/examples/estimate-reveal.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [n, set] = useState(3),\n    [open, show] = useState(false)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Estimate Reveal\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300\">\n          workspace\n        </span>\n      </header>\n      <div className=\"grid gap-3 sm:grid-cols-3\">\n        {[\"Sam\", \"Bea\", \"You\"].map((s, i) => (\n          <div key={s} className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n            {s}\n            <p className=\"text-3xl font-semibold\">\n              {open ? [5, 8, n][i] : \"?\"}\n            </p>\n          </div>\n        ))}\n      </div>\n      <div className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\">\n        {[1, 2, 3, 5, 8, 13].map((v) => (\n          <button\n            key={v}\n            className=\"aria-pressed:bg-sky-600 aria-pressed:text-white\"\n            aria-pressed={n === v}\n            onClick={() => {\n              set(v)\n              show(false)\n            }}\n          >\n            {v}\n          </button>\n        ))}\n        <button className=\"bg-sky-600 text-white\" onClick={() => show(!open)}>\n          {open ? \"Hide\" : \"Reveal\"}\n        </button>\n      </div>\n      {open && <p>Median {[5, 8, n].sort((a, b) => a - b)[1]} points</p>}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

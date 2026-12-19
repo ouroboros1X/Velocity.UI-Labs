@@ -1,0 +1,92 @@
+{
+  "id": "query-link-studio",
+  "name": "Query Parameter Builder",
+  "category": "Developer",
+  "block": true,
+  "route": "#block/query-parameter-builder",
+  "variants": [
+    {
+      "id": "query-link-studio",
+      "route": "#block/query-parameter-builder",
+      "label": "Query Parameter Builder",
+      "description": "Edit a destination and append encoded campaign parameters with a live URL preview.",
+      "source": "components/blocks/examples/query-link-studio.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/query-link-studio.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/query-link-studio.tsx",
+          "url": "/examples/files/components/blocks/examples/query-link-studio.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/query-link-studio.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: {variant?:string} = {})",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Query Parameter Builder",
+        "Destination",
+        "=",
+        "Remove",
+        "Parameter",
+        "Value",
+        "Add or update"
+      ],
+      "attributes": [
+        "input type=\"url\"",
+        "input value={url}",
+        "input onChange={e=>setUrl(e.target.value)}",
+        "button onClick={()=>setParams(Object.fromEntries(Object.entries(params).filter(([x])=>x!==k)) as typeof params)}",
+        "input type=\"text\"",
+        "input value={key}",
+        "input onChange={e=>setKey(e.target.value)}",
+        "input type=\"text\"",
+        "input value={value}",
+        "input onChange={e=>setValue(e.target.value)}",
+        "button disabled={!key}",
+        "button onClick={()=>setParams({...params,[key]:value})}"
+      ],
+      "events": [
+        "input onChange={e=>setUrl(e.target.value)}",
+        "button onClick={()=>setParams(Object.fromEntries(Object.entries(params).filter(([x])=>x!==k)) as typeof params)}",
+        "input onChange={e=>setKey(e.target.value)}",
+        "input onChange={e=>setValue(e.target.value)}",
+        "button onClick={()=>setParams({...params,[key]:value})}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/query-link-studio\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

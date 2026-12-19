@@ -1,0 +1,14 @@
+{
+  "name": "time-zone-planner",
+  "type": "registry:block",
+  "title": "Time Zone Planner",
+  "description": "Coordinate team calls in fixed UTC offsets.",
+  "files": [
+    {
+      "path": "components/blocks/examples/time-zone-planner.tsx",
+      "target": "components/blocks/examples/time-zone-planner.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [h, set] = useState(14)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Time Zone Planner\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-300\">\n          scheduling\n        </span>\n      </header>\n      <label>\n        UTC {h}:00\n        <input\n          className=\"w-full\"\n          type=\"range\"\n          min={0}\n          max={23}\n          value={h}\n          onChange={(e) => set(+e.target.value)}\n        />\n      </label>\n      <div className=\"grid gap-3 sm:grid-cols-3\">\n        {[-5, 1, 9].map((d) => {\n          const n = (h + d + 24) % 24\n          return (\n            <div\n              className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\"\n              key={d}\n            >\n              UTC {d > 0 ? \"+\" : \"\"}\n              {d}\n              <div className=\"text-3xl font-semibold\">{n}:00</div>\n              {n >= 9 && n < 18 ? \"Office hours\" : \"Away\"}{\" \"}\n              {h + d < 0 ? \"Yesterday\" : h + d >= 24 ? \"Tomorrow\" : \"\"}\n            </div>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

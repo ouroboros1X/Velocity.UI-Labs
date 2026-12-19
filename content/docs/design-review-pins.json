@@ -1,0 +1,84 @@
+{
+  "id": "design-review-pins",
+  "name": "Design Review Pins",
+  "category": "Collaboration",
+  "block": true,
+  "route": "#block/design-review-pins",
+  "variants": [
+    {
+      "id": "design-review-pins",
+      "route": "#block/design-review-pins",
+      "label": "Design Review Pins",
+      "description": "Place and inspect notes directly on a mockup.",
+      "source": "components/blocks/examples/design-review-pins.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/design-review-pins.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/design-review-pins.tsx",
+          "url": "/examples/files/components/blocks/examples/design-review-pins.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/design-review-pins.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Design Review Pins",
+        "collaboration",
+        "Click to pin a revision",
+        "Pin"
+      ],
+      "attributes": [
+        "button onClick={(e) => {\n              e.stopPropagation()\n              pick(i)\n            }}",
+        "input defaultValue={pins[active][2] || \"\"}",
+        "input type=\"text\""
+      ],
+      "events": [
+        "div onClick={(e) => {\n          const r = e.currentTarget.getBoundingClientRect()\n          set([\n            ...pins,\n            [\n              ((e.clientX - r.left) / r.width) * 100,\n              ((e.clientY - r.top) / r.height) * 100,\n              \"\",\n            ],\n          ])\n          pick(pins.length)\n        }}",
+        "button onClick={(e) => {\n              e.stopPropagation()\n              pick(i)\n            }}",
+        "input onChange={(e) =>\n            set(\n              pins.map((p, i) =>\n                active === i ? [p[0], p[1], e.target.value] : p,\n              ),\n            )\n          }"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/design-review-pins\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

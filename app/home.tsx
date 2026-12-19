@@ -1,13 +1,16 @@
 import { useRef, useState, useEffect, type CSSProperties, type ReactNode } from "react"
 import { motion, MotionConfig, useInView, useReducedMotion } from "framer-motion"
-import { Github, Linkedin, ArrowRight, ArrowUpRight, RotateCcw, Pause, Play, Check, ArrowUp, AudioLines } from "lucide-react"
+import { Github, Linkedin, ArrowRight, ArrowUpRight, RotateCcw, Pause, Play, Check, ArrowUp, Cable, Boxes, Terminal, Sparkles } from "lucide-react"
 import { AnimatedSwitch } from "@/components/spectrumui/animated-switch"
 import { AvatarStack } from "@/components/spectrumui/avatar-stack"
 import { TiltCard } from "@/components/spectrumui/tilt-card"
-import { StarRating } from "@/components/spectrumui/star-rating"
+import { MetalButton } from "@/components/spectrumui/metal-button"
+import { SparklineTrend } from "@/components/spectrumui/sparkline-trend"
+import { Ticket } from "@/components/velocity/pass"
+import { Lights } from "@/components/velocity/aurora"
 import { TextStates } from "@/components/spectrumui/text-states"
 import dynamic from "next/dynamic"
-import { QuantityStepper } from "@/components/spectrumui/quantity-stepper"
+import { useTheme } from "next-themes"
 import { Button } from "@/components/shadcn/button"
 import { Card } from "@/components/shadcn/card"
 import { CodePanel } from "./code-panel"
@@ -32,25 +35,17 @@ const people = ["Alex", "Jo", "Ari", "Sam", "Lena"].map((name, i) => ({
   name,
   src: "/avatars/people/0" + (i + 1) + ".jpg",
 }))
-function Explore() {
-  return (
-    <a className="main-action" href="#components">
-      Explore components <ArrowRight size={17} />
-    </a>
-  )
-}
 type Save = (family: Family) => ReactNode
 function Wall({ save, search }: { save: Save; search: (q: string) => void }) {
   const [guest, choose] = useState("Alex")
   const [unread, set] = useState(3)
-  const [copies, adjust] = useState(2)
-  const [word, update] = useState(0)
-  const [rating, rate] = useState(4)
+  const [color, setColor] = useState(0)
+  const [active, activate] = useState(false)
   function exhibit(slug: string, content: ReactNode) {
     const family = familyFor(slug)!
     return (
-      <article className={"exhibit ex-" + slug}>
-        <div>{content}</div>
+      <article className={"show-piece show-" + slug}>
+        <div className="show-surface">{content}</div>
         <footer>
           <a href={hrefFor(slug)}>
             {family.name}
@@ -62,56 +57,31 @@ function Wall({ save, search }: { save: Save; search: (q: string) => void }) {
     )
   }
   return (
-    <section className="wall edition">
-      <div className="section-top">
-        <h2>Crafted for the details.</h2>
-        <a href="#components">
-          All components <ArrowRight size={16} />
-        </a>
+    <section className="showroom">
+      <div className="show-heading">
+        <h2>Featured components</h2>
+        <a href="#components">View all <ArrowRight size={16} /></a>
       </div>
-      <div className="mosaic">
-        {exhibit(
-          "tilt-card",
-          <TiltCard glare={false} className="pass" maxTilt={22}>
-            <div>
-              <b>Backstage</b>
-              <AudioLines size={34} />
-              <small>
-                ARTIST ACCESS
-                <br />
-                NO. 0048
-              </small>
-              <i />
-            </div>
-          </TiltCard>,
-        )}
-        {exhibit(
-          "notification-bell",
-          <div className="notice">
-            <NotificationBell count={unread} size="lg" onClick={() => set(unread ? 0 : 3)} />
-            <TextStates text={unread ? "3 new releases" : "All caught up"} />
-          </div>,
-        )}
-        {exhibit(
-          "text-states",
-          <button onClick={() => update((word + 1) % 3)}>
-            <TextStates text={["Rhythm.", "Tempo.", "Groove."][word]} duration={210} translateY={14} />
-            <RotateCcw size={20} />
+      <div className="show-grid">
+        {exhibit("aurora",
+          <button className="show-lights" aria-label="Change aurora colors" onClick={() => setColor((color + 1) % 3)}>
+            <Lights color={color} />
           </button>,
+        )}
+        {exhibit("metal-button",
+          <MetalButton size="lg" theme="dark" preset={active ? "gold" : "chromatic"} aria-pressed={active} onClick={() => activate(!active)}>
+            {active ? <Check size={19} /> : <Sparkles size={19} />}
+            {active ? "Gold finish" : "Try gold"}
+          </MetalButton>,
+        )}
+        {exhibit("tilt-card",
+          <div className="show-pass"><TiltCard glare={false} maxTilt={22}><Ticket /></TiltCard></div>,
         )}
         {exhibit(
           "avatar-stack",
           <div className="guests">
             <AvatarStack items={people} max={4} onAvatarClick={(p) => choose(p.name)} />
             <TextStates text={guest + " · Studio team"} />
-          </div>,
-        )}
-        {exhibit(
-          "quantity-stepper",
-          <div className="purchase">
-            <span>Vinyl LP · $24</span>
-            <QuantityStepper min={1} max={9} value={copies} onValueChange={adjust} />
-            <b>${copies * 24}</b>
           </div>,
         )}
         {exhibit(
@@ -124,19 +94,17 @@ function Wall({ save, search }: { save: Save; search: (q: string) => void }) {
             trailing={<span aria-hidden>↵</span>}
           />,
         )}
-        {exhibit(
-          "star-rating",
-          <div className="rating">
-            <StarRating size="lg" value={rating} onValueChange={rate} />
-            <TextStates
-              text={["Rate this mix", "Not for me", "Needs work", "Good", "On repeat", "A classic"][rating]}
-            />
+        {exhibit("notification-bell",
+          <div className="notice">
+            <NotificationBell count={unread} size="lg" onClick={() => set(unread ? 0 : 3)} />
+            <TextStates text={unread ? "3 new releases" : "All caught up"} />
           </div>,
         )}
       </div>
     </section>
   )
 }
+
 function Movement() {
   const [run, replay] = useState(0)
   const [paused, pause] = useState(false)
@@ -145,9 +113,9 @@ function Movement() {
   const seen = useInView(ref, { amount: 0.3 })
   const reduced = useReducedMotion()
   return (
-    <section className="edition motion-room">
-      <div className="section-top">
-        <h2>Designed to move.</h2>
+    <section className="motion-room">
+      <div className="motion-toolbar">
+        <span>Choose a motion style</span>
         <div className="motion-actions">
           <button onClick={() => pause(!paused)}>
             {paused ? <Play size={16} /> : <Pause size={16} />}
@@ -195,29 +163,20 @@ function Movement() {
           </motion.button>
         ))}
       </div>
+    </section>
+  )
+}
+
+function Player() {
+  return (
       <div className="music-demo">
         <div>
-          <h3>Try the player.</h3>
+          <h3>Record player</h3>
           <p>Play an original loop. Change the track, tilt the sleeve, or save a favorite.</p>
           <a href={hrefFor("vx-audio-player")}>Audio player ↗</a>
         </div>
         <RecordPlayer />
       </div>
-      <div className="motion-caption">
-        <a href={hrefFor("morph-button")}>
-          Morph button <ArrowUpRight size={16} />
-        </a>
-        <MorphButton
-          successLabel="Link copied"
-          loadingLabel="Copying"
-          onAction={async () => {
-            await navigator.clipboard.writeText(location.origin + location.pathname + hrefFor("morph-button"))
-          }}
-        >
-          Copy component link
-        </MorphButton>
-      </div>
-    </section>
   )
 }
 function Choices({
@@ -246,8 +205,12 @@ function Choices({
 }
 const inks = ["#2758ce", "#067653", "#bf3242", "#49494c"]
 function Studio() {
-  const [mode, set] = useState(0),
-    [accent, paint] = useState(1),
+  const { resolvedTheme } = useTheme()
+  const [override, set] = useState<number>()
+  const [mounted, markMounted] = useState(false)
+  useEffect(() => markMounted(true), [])
+  const mode = override ?? Number(mounted && resolvedTheme === "dark")
+  const [accent, paint] = useState(1),
     [radius, round] = useState(1),
     [density, space] = useState(1),
     [surface, fill] = useState(0)
@@ -255,8 +218,7 @@ function Studio() {
     [host, invite] = useState("Alex"),
     [joined, join] = useState(false)
   return (
-    <section className="edition">
-      <h2>Make every detail yours.</h2>
+    <section aria-label="Customize an invitation">
       <div className="studio">
         <div className="inspector">
           <Choices items={["Light", "Dark"]} index={mode} change={set} label="Theme" />
@@ -334,7 +296,7 @@ function Workflow() {
     return () => ctrl.abort()
   }, [tab, source])
   const sizes = ["sm", "md", "lg"] as const
-  const code = `import { AnimatedSwitch } from "@/components/spectrumui/animated-switch"
+  const code = `import { AnimatedSwitch } from "velocity-ui-labs/animated-switch"
 
 export function Alerts() {
   return (
@@ -346,12 +308,7 @@ export function Alerts() {
   )
 }`
   return (
-    <section className="edition developer">
-      <h2>
-        Designed beautifully.
-        <br />
-        Engineered properly.
-      </h2>
+    <section aria-label="Animated Switch code">
       <div className="work-sample">
         <div>
           <Choices
@@ -383,19 +340,10 @@ export function Alerts() {
           <Choices items={["Usage", "Source", "Install"]} index={tab} change={open} label="Code" />
           {tab === 2 ? (
             <div className="instructions">
-              <p>
-                In a React project with TypeScript, Tailwind CSS and the @/ alias, install the dependencies.
-              </p>
-              <code>npm install framer-motion clsx tailwind-merge</code>
-              <p>
-                Save the Source tab as <code>components/spectrumui/animated-switch.tsx</code>. Add this helper
-                to <code>lib/utils.ts</code> if missing.
-              </p>
-              <CodePanel
-                code={
-                  'import { clsx, type ClassValue } from "clsx"\nimport { twMerge } from "tailwind-merge"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}'
-                }
-              />
+              <p>Install Velocity UI in your React project.</p>
+              <CodePanel code="npm install velocity-ui-labs" language="Shell" />
+              <p>Import the styles after Tailwind CSS and add the velocity-ui-labs class to your document root.</p>
+              <CodePanel code={'@import "tailwindcss";\n@import "velocity-ui-labs/styles.css";'} language="CSS" />
             </div>
           ) : (
             <CodePanel key={tab} code={tab ? source : code} failed={failed} />
@@ -408,25 +356,13 @@ export function Alerts() {
 function Finale() {
   return (
     <>
-      <section className="finale edition">
-        <div className="echo-mark" aria-hidden>
-          {Array.from({ length: 9 }, (_, i) => (
-            <motion.i
-              key={i}
-              initial={{ x: 0 }}
-              whileInView={{ x: i * 13 }}
-              transition={{ duration: 0.9, delay: i * 0.04 }}
-              style={{ opacity: 1 - i * 0.105 }}
-            />
-          ))}
+      <section className="home-close">
+        <h2>Start with a component.</h2>
+        <p>Preview it, make it yours, and take the code.</p>
+        <div className="lead-links">
+          <a href="#components">Explore components <ArrowRight size={17} /></a>
+          <a href="/docs/guide/velocity-mcp"><Cable size={16} /> Set up MCP</a>
         </div>
-        <h2>
-          Good interfaces
-          <br />
-          aren’t accidental.
-        </h2>
-        <p>Build your next one with Velocity UI.</p>
-        <Explore />
       </section>
       <footer className="imprint edition" style={{ borderTop: 0, paddingTop: 48 }}>
         <div className="footer-main">
@@ -478,290 +414,100 @@ function Finale() {
     </>
   )
 }
-function EcosystemPulse() {
-  const [copiedMcp, setCopiedMcp] = useState(false)
-  const ecosystems = ["HeroUI", "shadcn/ui", "Aceternity UI", "Magic UI", "React Bits", "21st.dev", "Material UI", "Ant Design", "Mantine", "Tailwind Plus"]
-  const copyMcp = () => {
-    navigator.clipboard?.writeText("npx -y @velocity-ui-labs/mcp")
-    setCopiedMcp(true)
-    setTimeout(() => setCopiedMcp(false), 1600)
-  }
+function HeroStage() {
   return (
-    <section className="velocity-ultra-strip edition" aria-label="Ecosystem and MCP">
-      <div style={{ display: "grid", gap: 12 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--accent)" }}>
-          Canonical Registry &amp; Velocity MCP
-        </span>
-        <h2 style={{ margin: 0, fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.15 }}>
-          Ten ecosystems, one verified library.
-        </h2>
-        <p style={{ margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.6 }}>
-          Original React + TypeScript implementations across {ecosystems.length} design ecosystems, synced live to the Velocity MCP server with 5 discovery tools.
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
-          {ecosystems.map((name) => (
-            <span
-              key={name}
-              style={{
-                padding: "4px 10px",
-                borderRadius: 999,
-                border: "1px solid var(--line)",
-                fontSize: 12,
-                color: "var(--ink)",
-                background: "var(--paper)",
-              }}
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div style={{ display: "grid", gap: 12, padding: 18, borderRadius: 16, border: "1px solid var(--line)", background: "var(--paper)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)" }}>
-          <span>MCP Server Command</span>
-          <a href="#docs/guide/velocity-mcp" style={{ color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
-            MCP Docs →
+    <section className="home-lead">
+      <div className="lead-inner">
+        <div className="lead-copy">
+          <a className="lead-news" href="/docs/guide/velocity-mcp">
+            <Cable size={15} /> Introducing Velocity MCP <ArrowRight size={14} />
           </a>
+          <h1 aria-label="React components with a human touch.">
+            <HoverLetters>React components</HoverLetters><br />
+            <span><HoverLetters>with a human touch.</HoverLetters></span>
+          </h1>
+          <p>Try live components and complete layouts, customize the details, and copy the code into your project.</p>
+          <div className="lead-links">
+            <a href="#components">Explore components <ArrowRight size={17} /></a>
+            <a href="#blocks"><Boxes size={17} /> Browse blocks</a>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={copyMcp}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 10,
-            padding: "10px 12px",
-            borderRadius: 12,
-            border: "1px solid var(--line)",
-            background: "var(--surface)",
-            color: "var(--ink)",
-            fontFamily: "monospace",
-            fontSize: 12,
-            cursor: "pointer",
-          }}
-        >
-          <span>$ npx -y @velocity-ui-labs/mcp</span>
-          <span style={{ color: "var(--accent)", fontFamily: "sans-serif", fontWeight: 600 }}>
-            {copiedMcp ? "Copied" : "Copy"}
-          </span>
-        </button>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, textAlign: "center" }}>
-          {[
-            { k: "Components", v: "658+" },
-            { k: "Blocks", v: "268+" },
-            { k: "MCP Tools", v: "5" },
-          ].map((stat) => (
-            <div key={stat.k} style={{ padding: "8px 6px", borderRadius: 10, border: "1px solid var(--line)" }}>
-              <div style={{ fontSize: 16, fontWeight: 700, fontFamily: "monospace" }}>{stat.v}</div>
-              <div style={{ fontSize: 11, color: "var(--muted)" }}>{stat.k}</div>
-            </div>
+      </div>
+    </section>
+  )
+}
+
+const prompts = [
+  { label: "Analytics", slug: "sparkline-trend", text: "Show request volume in a compact sparkline with values on hover." },
+  { label: "Actions", slug: "morph-button", text: "Add a copy button that shows progress and confirms when the link is copied." },
+  { label: "Settings", slug: "animated-switch", text: "Add an animated switch to turn weekly reports on and off." },
+]
+
+function EcosystemPulse() {
+  const [index, select] = useState(0)
+  const [reports, toggle] = useState(true)
+  const example = prompts[index]
+  return (
+    <section className="home-section">
+      <div className="show-heading">
+        <h2>Velocity MCP</h2>
+        <a href="/docs/guide/velocity-mcp">Setup guide <ArrowRight size={16} /></a>
+      </div>
+      <div className="prompt-browser">
+        <div className="prompt-copy">
+          <small><Terminal size={16} /> Example prompt</small>
+          <p aria-live="polite">{example.text}</p>
+          <div className="home-tabs" role="group" aria-label="Choose an MCP example">
+            {prompts.map(({label}, i) => (
+              <button key={label} aria-pressed={i === index} onClick={() => select(i)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="prompt-result">
+          <div>
+            {index === 0 && <SparklineTrend label="Requests" />}
+            {index === 1 && (
+              <MorphButton successLabel="Link copied" loadingLabel="Copying"
+                onAction={() => navigator.clipboard.writeText(location.origin + location.pathname + hrefFor(example.slug))}>
+                Copy component link
+              </MorphButton>
+            )}
+            {index === 2 && <label>Weekly reports <AnimatedSwitch label="Weekly reports" checked={reports} onCheckedChange={toggle} /></label>}
+          </div>
+          <a href={hrefFor(example.slug)}>{familyFor(example.slug)!.name} <ArrowUpRight size={16} /></a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const demos = [
+  ["Customize", Studio],
+  ["Code", Workflow],
+  ["Motion", Movement],
+  ["Audio", Player],
+  ["Dashboard", Assembly],
+] as const
+
+function Playground() {
+  const [active, select] = useState(0)
+  const Demo = demos[active][1]
+  return (
+    <section className="home-section playground">
+      <div className="show-heading">
+        <h2>Playground</h2>
+        <div className="home-tabs" role="group" aria-label="Choose a demo">
+          {demos.map(([label], i) => (
+            <button key={label} aria-pressed={active === i} onClick={() => select(i)}>{label}</button>
           ))}
         </div>
       </div>
+      <Demo />
     </section>
   )
 }
-const finishes = ["#10b981", "#3b82f6", "#f97316", "#eab308"]
-const finishNames = ["Emerald", "Cobalt", "Coral", "Amber"]
+
 const categorySlug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-")
-
-function HeroStage({ search }: { search: (q: string) => void }) {
-  const [finish, setFinish] = useState(0)
-  const [motionOn, setMotionOn] = useState(true)
-  const [alerts, setAlerts] = useState(3)
-  const [qty, setQty] = useState(2)
-  const [rating, setRating] = useState(5)
-
-  const componentCount = catalog.filter((x) => !x.block).length
-  const blockCount = catalog.filter((x) => x.block).length
-
-  return (
-    <section className="v-hero" aria-label="Velocity UI Overview">
-      <a className="v-hero-badge" href="/docs/guide/velocity-mcp">
-        <i aria-hidden />
-        <span>
-          {componentCount} Components · {blockCount} Blocks · Velocity MCP Ready
-        </span>
-        <ArrowUpRight size={13} />
-      </a>
-      <h1 aria-label="Ship interfaces at velocity.">
-        <HoverLetters>Ship interfaces</HoverLetters>
-        <br />
-        <HoverLetters>at </HoverLetters>
-        <span className="live-switch">
-          <AnimatedSwitch
-            size="lg"
-            label="Toggle hero motion"
-            checked={motionOn}
-            onCheckedChange={setMotionOn}
-            onIcon={<Check size={14} />}
-          />
-        </span>
-        <HoverLetters> velocity.</HoverLetters>
-      </h1>
-      <p className="v-hero-sub">
-        Original React &amp; TypeScript components, full-page blocks, and design tokens across ten ecosystems — ready for
-        copy-paste, npm packages, and Velocity MCP.
-      </p>
-      <div className="v-hero-actions">
-        <Explore />
-        <a className="v-hero-secondary" href="#blocks">
-          Browse blocks <ArrowUpRight size={16} />
-        </a>
-        <a className="v-hero-secondary" href="/velocity-1/visualizer">
-          Open Velocity-1 <ArrowUpRight size={16} />
-        </a>
-      </div>
-
-      <div className="v-hero-bento">
-        <article className="v-hero-card">
-          <div className="v-hero-card-head">
-            <span>3D Tilt &amp; Surface</span>
-            <a href={hrefFor("tilt-card")}>
-              Tilt Card <ArrowUpRight size={13} />
-            </a>
-          </div>
-          <div className="v-hero-card-stage">
-            <TiltCard glare={motionOn} className="pass" maxTilt={motionOn ? 18 : 0}>
-              <div
-                style={{
-                  borderColor: finishes[finish],
-                  boxShadow: `0 12px 34px -16px ${finishes[finish]}`,
-                }}
-              >
-                <b>Velocity</b>
-                <AudioLines size={30} style={{ color: finishes[finish] }} />
-                <small>
-                  EDITION 2026
-                  <br />
-                  {finishNames[finish].toUpperCase()}
-                </small>
-                <i />
-              </div>
-            </TiltCard>
-          </div>
-          <div className="v-swatches">
-            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>
-              Finish: <strong style={{ color: "var(--ink)" }}>{finishNames[finish]}</strong>
-            </span>
-            <div className="v-swatches-dots" role="group" aria-label="Pass finish">
-              {finishes.map((color, i) => (
-                <button
-                  key={color}
-                  type="button"
-                  aria-label={finishNames[i]}
-                  aria-pressed={finish === i}
-                  style={{ background: color }}
-                  onClick={() => setFinish(i)}
-                />
-              ))}
-            </div>
-          </div>
-        </article>
-
-        <article className="v-hero-card">
-          <div className="v-hero-card-head">
-            <span>Command &amp; Search</span>
-            <a href={hrefFor("beam-search")}>
-              Beam Search <ArrowUpRight size={13} />
-            </a>
-          </div>
-          <div className="v-hero-card-stage" style={{ width: "100%" }}>
-            <div style={{ width: "100%", display: "grid", gap: 14 }}>
-              <BeamSearch
-                theme="dark"
-                colorVariant="mono"
-                onSubmit={(q) => search(q.trim())}
-                placeholder="Search components & blocks..."
-                trailing={<span aria-hidden>↵</span>}
-              />
-              <div className="v-doc-chips">
-                {["Buttons", "Cards", "Navigation", "Data display", "Effects"].map((cat) => (
-                  <a key={cat} className="v-doc-chip" href={"#components/" + categorySlug(cat)}>
-                    {cat}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div style={{ fontSize: 12.5, color: "var(--muted)" }}>
-            Press <code style={{ fontFamily: "var(--mono)" }}>⌘K</code> anywhere to jump straight to a component.
-          </div>
-        </article>
-
-        <article className="v-hero-card">
-          <div className="v-hero-card-head">
-            <span>Interactive Micro-UX</span>
-            <a href={hrefFor("notification-bell")}>
-              Notification Bell <ArrowUpRight size={13} />
-            </a>
-          </div>
-          <div className="v-hero-card-stage">
-            <div style={{ display: "grid", gap: 16, justifyItems: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <NotificationBell count={alerts} size="lg" onClick={() => setAlerts(alerts ? 0 : 3)} />
-                <QuantityStepper value={qty} min={1} max={12} onValueChange={setQty} />
-              </div>
-              <StarRating value={rating} onValueChange={setRating} size="md" />
-            </div>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5, color: "var(--muted)" }}>
-            <span>{alerts ? `${alerts} unread alerts` : "All caught up"}</span>
-            <span>
-              Qty: <strong style={{ color: "var(--ink)" }}>{qty}</strong> · {rating}/5
-            </span>
-          </div>
-        </article>
-      </div>
-    </section>
-  )
-}
-
-function EcosystemBar() {
-  const componentCount = catalog.filter((x) => !x.block).length
-  const blockCount = catalog.filter((x) => x.block).length
-  const categoryCount = new Set(catalog.map((x) => x.category)).size
-  const ecosystems = [
-    "HeroUI",
-    "shadcn/ui",
-    "Aceternity UI",
-    "Magic UI",
-    "React Bits",
-    "21st.dev",
-    "Material UI",
-    "Ant Design",
-    "Mantine",
-    "Tailwind Plus",
-  ]
-  return (
-    <section className="v-eco-bar" aria-label="Library Coverage">
-      <div className="v-eco-stats">
-        <div className="v-eco-stat">
-          <strong>{componentCount}</strong>
-          <span>Verified Components</span>
-        </div>
-        <div className="v-eco-stat">
-          <strong>{blockCount}</strong>
-          <span>Production Blocks</span>
-        </div>
-        <div className="v-eco-stat">
-          <strong>{categoryCount}</strong>
-          <span>Categories</span>
-        </div>
-        <div className="v-eco-stat">
-          <strong>5 Tools</strong>
-          <span>Velocity MCP Server</span>
-        </div>
-      </div>
-      <div className="v-eco-logos" aria-label="Reference ecosystems">
-        {ecosystems.map((name) => (
-          <span key={name}>{name}</span>
-        ))}
-      </div>
-    </section>
-  )
-}
 
 function CategoryExplorer() {
   const [kind, setKind] = useState<"components" | "blocks">("components")
@@ -773,10 +519,10 @@ function CategoryExplorer() {
   const list = Array.from(map.entries()).sort((a, b) => b[1] - a[1])
 
   return (
-    <section className="edition v-catdir" aria-label="Browse by category">
-      <div className="section-top" style={{ marginBottom: 0 }}>
-        <h2>Browse by category.</h2>
-        <div className="v-doc-tabs" role="group" aria-label="Library kind">
+    <section className="home-section category-index" aria-label="Browse by category">
+      <div className="show-heading">
+        <h2>Browse by category</h2>
+        <div className="home-tabs" role="group" aria-label="Library kind">
           <button type="button" aria-pressed={kind === "components"} onClick={() => setKind("components")}>
             Components
           </button>
@@ -801,16 +547,12 @@ export function Home({ save, search }: { save: Save; search: (q: string) => void
   return (
     <MotionConfig reducedMotion="user">
       <div className="landing">
-        <HeroStage search={search} />
-        <EcosystemBar />
+        <HeroStage />
         <Wall save={save} search={search} />
-        <CategoryExplorer />
-        <Assembly />
         <BlockShelf />
-        <Movement />
-        <Studio />
-        <Workflow />
+        <Playground />
         <EcosystemPulse />
+        <CategoryExplorer />
         <Finale />
       </div>
     </MotionConfig>

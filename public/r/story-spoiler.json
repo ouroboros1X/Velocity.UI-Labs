@@ -1,0 +1,14 @@
+{
+  "name": "story-spoiler",
+  "type": "registry:block",
+  "title": "Story Spoiler Guard",
+  "description": "Hide sensitive review excerpts until the reader opts in.",
+  "files": [
+    {
+      "path": "components/blocks/examples/story-spoiler.tsx",
+      "target": "components/blocks/examples/story-spoiler.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(false)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Film review · 4/5</p>\n      <h2 className=\"text-3xl font-semibold tracking-tight sm:text-5xl my-5\">The Last Crossing</h2>\n      <p>A patient study of homecoming and unfinished letters.</p>\n      <details\n        className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900 mt-6\"\n        open={v}\n        onToggle={(e) => set(e.currentTarget.open)}\n      >\n        <summary className=\"cursor-pointer\">{v ? \"Hide ending\" : \"Read ending · Spoiler\"}</summary>\n        <p className=\"mt-3\">\n          The final boat carries no passengers. We learn that the narrator was the island itself.\n        </p>\n      </details>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

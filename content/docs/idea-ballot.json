@@ -1,0 +1,86 @@
+{
+  "id": "idea-ballot",
+  "name": "Idea Ballot",
+  "category": "Collaboration",
+  "block": true,
+  "route": "#block/idea-ballot",
+  "variants": [
+    {
+      "id": "idea-ballot",
+      "route": "#block/idea-ballot",
+      "label": "Idea Ballot",
+      "description": "Distribute five votes among proposals.",
+      "source": "components/blocks/examples/idea-ballot.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/idea-ballot.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/idea-ballot.tsx",
+          "url": "/examples/files/components/blocks/examples/idea-ballot.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/idea-ballot.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Idea Ballot",
+        "collaboration",
+        "votes left",
+        "−",
+        "+"
+      ],
+      "attributes": [
+        "progress value={n}",
+        "button disabled={!n}",
+        "button onClick={() => set(votes.map((v, j) => v - Number(i === j)))}",
+        "button disabled={!left}",
+        "button onClick={() => set(votes.map((v, j) => v + Number(i === j)))}"
+      ],
+      "events": [
+        "button onClick={() => set(votes.map((v, j) => v - Number(i === j)))}",
+        "button onClick={() => set(votes.map((v, j) => v + Number(i === j)))}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/idea-ballot\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

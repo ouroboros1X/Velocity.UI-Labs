@@ -1,0 +1,14 @@
+{
+  "name": "film-rating",
+  "type": "registry:block",
+  "title": "Film Rating",
+  "description": "Rate a film and preview the updated audience average.",
+  "files": [
+    {
+      "path": "components/blocks/examples/film-rating.tsx",
+      "target": "components/blocks/examples/film-rating.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(0)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <b>Wild Current · 94 min</b>\n        <p>★ {v ? ((32 + v) / 9).toFixed(1) : 4} audience average</p>\n      </div>\n      <div className=\"text-center py-9\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          {v ? \"Your rating · \" + v + \"/5\" : \"Rate this film\"}\n        </h2>\n        {[1, 2, 3, 4, 5].map((i) => (\n          <button\n            key={i}\n            aria-label={i + \" stars\"}\n            className=\"text-4xl p-1 text-amber-500\"\n            onClick={() => set(i)}\n          >\n            {i <= v ? \"★\" : \"☆\"}\n          </button>\n        ))}\n      </div>\n      {v > 0 && (\n        <button\n          className=\"rounded-full border px-4 py-2 text-sm aria-pressed:bg-indigo-600 aria-pressed:text-white\"\n          onClick={() => set(0)}\n        >\n          Remove rating\n        </button>\n      )}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

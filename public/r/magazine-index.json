@@ -1,0 +1,14 @@
+{
+  "name": "magazine-index",
+  "type": "registry:block",
+  "title": "Magazine Index",
+  "description": "Jump from a magazine cover to its table of contents.",
+  "files": [
+    {
+      "path": "components/blocks/examples/magazine-index.tsx",
+      "target": "components/blocks/examples/magazine-index.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(false)\n  const items = [\"Cloud studies\", \"Studio visits\", \"Material futures\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"bg-lime-200 text-black p-7\">\n        <header className=\"flex flex-wrap items-center justify-between gap-3\">\n          <b>FIELDWORK</b>\n          <button className=\"underline\" onClick={() => set(!v)}>\n            {v ? \"Cover\" : \"Contents\"}\n          </button>\n        </header>\n        {v ? (\n          items.map((s, i) => (\n            <p\n              key={s}\n              className=\"flex flex-wrap items-center justify-between gap-3 border-b border-black py-5\"\n            >\n              {s}\n              <span>{i * 12 + 4}</span>\n            </p>\n          ))\n        ) : (\n          <h2 className=\"py-12 text-6xl font-bold tracking-tighter\">Issue 14.</h2>\n        )}\n        <p className=\"font-mono text-xs uppercase tracking-widest opacity-70 mt-5\">Summer edition</p>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

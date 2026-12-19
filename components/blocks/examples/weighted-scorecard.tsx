@@ -1,0 +1,14 @@
+"use client"
+import {useState} from "react"
+
+export default function Demo(_props: {variant?:string} = {}) {
+  const [cost,setCost] = useState(30)
+  const [speed,setSpeed] = useState(50)
+  const [quality,setQuality] = useState(20)
+  const total=cost+speed+quality
+  const scores=[{name:"In-house",v:[5,4,9]},{name:"Agency",v:[3,9,8]},{name:"Template",v:[10,8,4]}].map(x=>({...x,score:(cost*x.v[0]+speed*x.v[1]+quality*x.v[2])/Math.max(total,1)})).sort((a,b)=>b.score-a.score)
+  return <section className="w-full max-w-3xl mx-auto rounded-2xl border border-zinc-500/25 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 text-sm p-5 sm:p-7 space-y-5 shadow-sm [overflow-wrap:anywhere] [&_label]:block [&_label]:font-medium [&_input:not([type=checkbox])]:w-full [&_textarea]:w-full [&_select]:w-full [&_input]:accent-emerald-500 [&_input]:rounded-lg [&_select]:rounded-lg [&_textarea]:rounded-lg [&_input]:border [&_select]:border [&_textarea]:border [&_input]:border-zinc-500/30 [&_textarea]:border-zinc-500/30 [&_select]:border-zinc-500/30 [&_input]:p-2 [&_select]:p-2 [&_textarea]:p-3 [&_textarea]:font-mono [&_input]:mt-2 [&_select]:mt-2 [&_textarea]:mt-2 [&_option]:text-black [&_option]:bg-white [&_button]:rounded-lg [&_button]:py-2 [&_button]:px-3 [&_button]:bg-zinc-100 dark:[&_button]:bg-zinc-800 [&_button:hover]:underline [&_button[aria-pressed=true]]:bg-emerald-600 [&_button[aria-pressed=true]]:text-white [&_small]:text-zinc-500 dark:[&_small]:text-zinc-400 [&_pre]:whitespace-pre-wrap [&_pre]:text-xs [&_pre]:leading-6">
+    <header className="flex items-center gap-3"><span className="h-5 w-1 rounded-full bg-emerald-500"/><h2 className="text-xl font-semibold tracking-tight">Weighted Decision Matrix</h2></header>
+    <div className="grid gap-4 sm:grid-cols-2"><div className="min-w-0 rounded-xl border border-zinc-500/25 bg-zinc-500/5 p-4 space-y-3"><label>Affordability · {cost}<input type="range" min="0" max="100" value={cost} onChange={e=>setCost(Number(e.target.value))} /></label><label>Speed · {speed}<input type="range" min="0" max="100" value={speed} onChange={e=>setSpeed(Number(e.target.value))} /></label><label>Quality · {quality}<input type="range" min="0" max="100" value={quality} onChange={e=>setQuality(Number(e.target.value))} /></label></div><div className="min-w-0 rounded-xl border border-zinc-500/25 bg-zinc-500/5 p-4 space-y-3"><small>{total?"Top choice":"Set a priority"}</small><strong className="block text-3xl tracking-tight font-semibold tabular-nums">{total?scores[0].name:"—"}</strong>{scores.map(s=><div key={s.name}><div className="flex flex-wrap gap-3 items-center justify-between">{s.name}<b>{s.score.toFixed(2)}</b></div><progress className="w-full accent-emerald-600" max="10" value={s.score}/></div>)}</div></div><small>Ratings out of 10 for affordability, speed and quality</small>{scores.map(s=><p key={s.name}>{s.name} · {s.v.join(" / ")}</p>)}
+  </section>
+}

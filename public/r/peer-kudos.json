@@ -1,0 +1,14 @@
+{
+  "name": "peer-kudos",
+  "type": "registry:block",
+  "title": "Peer Kudos",
+  "description": "Write a recognition card for a colleague.",
+  "files": [
+    {
+      "path": "components/blocks/examples/peer-kudos.tsx",
+      "target": "components/blocks/examples/peer-kudos.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [n, set] = useState(\"Ali\"),\n    [msg, edit] = useState(\"Thanks for pairing with me!\")\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Peer Kudos</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300\">\n          people\n        </span>\n      </header>\n      <div className=\"grid gap-3 sm:grid-cols-2\">\n        <div className=\"grid gap-2\">\n          <select\n            aria-label=\"Recipient\"\n            value={n}\n            onChange={(e) => set(e.target.value)}\n          >\n            {[\"Ali\", \"Eve\", \"Zed\"].map((x) => (\n              <option key={x}>{x}</option>\n            ))}\n          </select>\n          <textarea\n            aria-label=\"Message\"\n            className=\"rounded-xl border p-3\"\n            maxLength={160}\n            value={msg}\n            onChange={(e) => edit(e.target.value)}\n          />\n          {msg.length}/160\n        </div>\n        <div className=\"rounded-xl bg-indigo-700 p-6 text-white\">\n          <p className=\"text-3xl font-semibold\">★ {n}</p>\n          <p className=\"break-words\">{msg}</p>\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

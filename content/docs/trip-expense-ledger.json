@@ -1,0 +1,84 @@
+{
+  "id": "trip-expense-ledger",
+  "name": "Trip Expense Ledger",
+  "category": "Travel",
+  "block": true,
+  "route": "#block/trip-expense-ledger",
+  "variants": [
+    {
+      "id": "trip-expense-ledger",
+      "route": "#block/trip-expense-ledger",
+      "label": "Trip Expense Ledger",
+      "description": "Record daily spending against a travel budget.",
+      "source": "components/blocks/examples/trip-expense-ledger.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/trip-expense-ledger.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/trip-expense-ledger.tsx",
+          "url": "/examples/files/components/blocks/examples/trip-expense-ledger.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/trip-expense-ledger.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Trip Expense Ledger",
+        "$",
+        "of $350 left",
+        "Log expense",
+        "Expense",
+        "· $",
+        "Delete"
+      ],
+      "attributes": [
+        "form onSubmit={e => { e.preventDefault(); if (+v > 0) {\n        set([...n, +v]);\n        edit(\"\");\n    } }}",
+        "input type=\"number\"",
+        "input aria-label=\"Expense\"",
+        "input value={v}",
+        "input onChange={e => edit(e.target.value)}",
+        "button onClick={() => set(n.filter((_, j) => j !== i))}"
+      ],
+      "events": [
+        "form onSubmit={e => { e.preventDefault(); if (+v > 0) {\n        set([...n, +v]);\n        edit(\"\");\n    } }}",
+        "input onChange={e => edit(e.target.value)}",
+        "button onClick={() => set(n.filter((_, j) => j !== i))}"
+      ],
+      "responsive": [
+        "sm:p-8"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/trip-expense-ledger\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "expense-reimbursement",
+  "name": "Expense Reimbursement",
+  "category": "People",
+  "block": true,
+  "route": "#block/expense-reimbursement",
+  "variants": [
+    {
+      "id": "expense-reimbursement",
+      "route": "#block/expense-reimbursement",
+      "label": "Expense Reimbursement",
+      "description": "Enter receipts and split covered travel costs.",
+      "source": "components/blocks/examples/expense-reimbursement.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/expense-reimbursement.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/expense-reimbursement.tsx",
+          "url": "/examples/files/components/blocks/examples/expense-reimbursement.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/expense-reimbursement.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Expense Reimbursement",
+        "people",
+        "Add receipt",
+        "$",
+        "Remove",
+        "Covered $",
+        "· Out of pocket $"
+      ],
+      "attributes": [
+        "input required=true",
+        "input type=\"number\"",
+        "button onClick={() => set(claims.filter((_, j) => j !== i))}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          set([...claims, Number(new FormData(e.currentTarget).get(\"amount\"))])\n          e.currentTarget.reset()\n        }}",
+        "button onClick={() => set(claims.filter((_, j) => j !== i))}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/expense-reimbursement\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

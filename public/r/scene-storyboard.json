@@ -1,0 +1,14 @@
+{
+  "name": "scene-storyboard",
+  "type": "registry:block",
+  "title": "Scene Storyboard",
+  "description": "Expand a storyboard shot to inspect camera direction and timing.",
+  "files": [
+    {
+      "path": "components/blocks/examples/scene-storyboard.tsx",
+      "target": "components/blocks/examples/scene-storyboard.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(0)\n  const items = [\n    [\"Wide\", \"Static establishing shot\", \"4s\"],\n    [\"Close\", \"Slow dolly in\", \"7s\"],\n    [\"Detail\", \"Rack focus\", \"3s\"],\n  ]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <p className=\"font-mono text-xs uppercase tracking-widest opacity-70\">Shot list / Scene 7</p>\n      <div className=\"flex gap-2 my-4\">\n        {items.map(([s], i) => (\n          <button\n            key={s}\n            onClick={() => set(i)}\n            aria-pressed={v === i}\n            className=\"flex-1 rounded-xl bg-zinc-700 text-white py-16 text-xs aria-pressed:bg-sky-800 aria-pressed:flex-[2]\"\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n      <footer className=\"flex flex-wrap items-center justify-between gap-3\">\n        {items[v][1]}\n        <span>{items[v][2]}</span>\n      </footer>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

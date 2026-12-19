@@ -1,0 +1,14 @@
+{
+  "name": "sprint-capacity",
+  "type": "registry:block",
+  "title": "Sprint Capacity",
+  "description": "Budget engineering points against staffing and days off.",
+  "files": [
+    {
+      "path": "components/blocks/examples/sprint-capacity.tsx",
+      "target": "components/blocks/examples/sprint-capacity.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [days, set] = useState([8, 6, 9])\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Sprint Capacity\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-indigo-700 dark:text-indigo-300\">\n          workspace\n        </span>\n      </header>\n      <div className=\"grid gap-3 sm:grid-cols-2\">\n        <div>\n          {days.map((n, i) => (\n            <label\n              key={i}\n              className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n            >\n              {[\"Inez\", \"Ty\", \"Lee\"][i]}\n              <input\n                type=\"range\"\n                min=\"0\"\n                max=\"10\"\n                value={n}\n                onChange={(e) =>\n                  set(days.map((v, j) => (i === j ? +e.target.value : v)))\n                }\n              />\n              {n} days\n            </label>\n          ))}\n        </div>\n        <div className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n          Available points\n          <p className=\"text-3xl font-semibold\">\n            {days.reduce((a, b) => a + b) * 2}\n          </p>\n          Target 48\n          <progress\n            className=\"w-full\"\n            value={days.reduce((a, b) => a + b) * 2}\n            max={48}\n          />\n        </div>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

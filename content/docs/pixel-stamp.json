@@ -1,0 +1,82 @@
+{
+  "id": "pixel-stamp",
+  "name": "Pixel Stamp Designer",
+  "category": "Design",
+  "block": true,
+  "route": "#block/pixel-stamp-designer",
+  "variants": [
+    {
+      "id": "pixel-stamp",
+      "route": "#block/pixel-stamp-designer",
+      "label": "Pixel Stamp Designer",
+      "description": "Paint an eight by eight icon and export a transparent SVG stamp.",
+      "source": "components/blocks/examples/pixel-stamp.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/pixel-stamp.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/pixel-stamp.tsx",
+          "url": "/examples/files/components/blocks/examples/pixel-stamp.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/pixel-stamp.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: {variant?:string} = {})",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Pixel Stamp Designer",
+        "Fill",
+        "/ 64",
+        "Clear",
+        "Save SVG ↓"
+      ],
+      "attributes": [
+        "button aria-label={\"Pixel \"+(i+1)}",
+        "button onClick={()=>setPoints(points.includes(i)?points.filter(n=>n!==i):[...points,i])}",
+        "input type=\"color\"",
+        "input value={ink}",
+        "input onChange={e=>setInk(e.target.value)}",
+        "button onClick={()=>setPoints([])}"
+      ],
+      "events": [
+        "button onClick={()=>setPoints(points.includes(i)?points.filter(n=>n!==i):[...points,i])}",
+        "input onChange={e=>setInk(e.target.value)}",
+        "button onClick={()=>setPoints([])}"
+      ],
+      "responsive": [
+        "sm:p-7",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/pixel-stamp\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

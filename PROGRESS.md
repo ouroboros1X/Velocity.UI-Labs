@@ -1,5 +1,35 @@
 # Progress Log
 
+## 2026-12-19 — npm release
+
+- Verified npm account vinayak_dhemare and organization ownership. Published @velocity-ui-labs/mcp@0.1.0. Public archive matched the tested bytes. Fresh installation passed five-tool smoke checks and resolved 982 entries across 35 categories.
+- Published velocity-ui-labs@0.1.0, confirmed latest tag and exact archive match. Clean public install passed 609 export checks, Button and AnimatedSwitch SSR, CSS, CLI search/info and direct add. npm 11.19.1 npx add failed EALLOWSCRIPTS. Local velocity.mjs fix passed the same test, still unpublished. npm audit flags Zod 3.25.76 (GHSA-mrhx-c7xc-m3w5). Next investigate compatible dependency remediation and prepare a patch release.
+
+
+## 2026-12-19 — Homepage sections
+
+- Queried local Velocity MCP for six showcase tasks. Featured blocks now opens with Bento Analytics. Added a five-demo playground, three interactive MCP examples, compact category directory and centered closing CTA. Preserved the existing footer.
+- Checked five block previews, five playground tabs, three example routes, mobile dashboard fit and theme switching in Chrome. TypeScript and git diff --check passed. Local preview only.
+
+## 2026-12-19 — Homepage redesign
+
+- Centered the original heading on a subtle grid, removed the sculpture, and added six live demos and Velocity MCP links. Featured blocks opens on Account Access with five selectable layouts. No registry or package changes.
+- npm run typecheck and git diff --check passed. Local Chrome checked overflow at 1440, 810 and 390px and switching from Account Access to Chat Workspace. Local preview only.
+
+## Batch 11 — 15 Genuine Reference Components (Complete, Verified & Pushed)
+
+- **Mantine**: `pin-input-otp-grid`, `ring-progress-segments`
+- **Ant Design**: `descriptions-bordered-grid`, `steps-progress-rail`
+- **MUI**: `speed-dial-radial`, `rating-precision-stars`
+- **HeroUI**: `snippet-copy-pill`, `user-persona-badge`
+- **shadcn/ui**: `resizable-split-pane`
+- **Aceternity UI**: `aurora-border-card`
+- **Magic UI**: `orbit-icon-ring`
+- **React Bits**: `magnet-cta-button`, `spotlight-text-reveal`
+- **Tailwind Plus**: `stacked-avatar-list`
+- **21st.dev**: `ai-reasoning-steps`
+- **Verified Totals**: `673` website components (`516` catalog components), `448` website blocks (`422` catalog blocks), `1096` registry entries, `1165` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed (`1177` entries).
+
 ## Batch 10 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
 - **Mantine**: `year-picker-grid`, `swatch-palette-strip`

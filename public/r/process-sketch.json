@@ -1,0 +1,14 @@
+{
+  "name": "process-sketch",
+  "type": "registry:block",
+  "title": "Process Sketch",
+  "description": "Scrub from wireframe outlines to a finished logo lockup.",
+  "files": [
+    {
+      "path": "components/blocks/examples/process-sketch.tsx",
+      "target": "components/blocks/examples/process-sketch.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(45)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <div className=\"bg-stone-100 flex justify-center gap-2 py-14 rounded-xl\">\n        {[0, 1, 2].map((n) => (\n          <i\n            key={n}\n            className=\"h-32 w-12 border-2 border-black\"\n            style={{\n              background: \"rgba(0,0,0,\" + v / 100 + \")\",\n              borderRadius: v / 2,\n              transform: \"rotate(\" + (n - 1) * v * 0.2 + \"deg)\",\n            }}\n          />\n        ))}\n      </div>\n      <label className=\"flex flex-wrap items-center justify-between gap-3 mt-5\">\n        Wireframe\n        <input type=\"range\" value={v} onChange={(e) => set(+e.target.value)} />\n        Final mark\n      </label>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

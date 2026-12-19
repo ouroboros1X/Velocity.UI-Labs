@@ -1,0 +1,14 @@
+{
+  "name": "reader-quiz",
+  "type": "registry:block",
+  "title": "Reader Quiz",
+  "description": "Check article comprehension with answer-specific explanations.",
+  "files": [
+    {
+      "path": "components/blocks/examples/reader-quiz.tsx",
+      "target": "components/blocks/examples/reader-quiz.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(-1)\n  const items = [\"Aperture\", \"Shutter speed\", \"White balance\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <h2 className=\"font-mono text-xs uppercase tracking-widest opacity-70\">\n        Photography · Knowledge check\n      </h2>\n      <p className=\"text-xl font-semibold tracking-tight my-5\">\n        Which camera setting controls exposure time?\n      </p>\n      <div className=\"flex flex-wrap gap-2\">\n        {items.map((s, i) => (\n          <button\n            key={s}\n            onClick={() => set(i)}\n            aria-pressed={v === i}\n            className=\"rounded-full border px-4 py-2 text-sm aria-pressed:bg-indigo-600 aria-pressed:text-white\"\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n      {v >= 0 && (\n        <p className=\"rounded-2xl bg-zinc-100 p-5 dark:bg-zinc-900 mt-5\">\n          {\n            [\n              \"Aperture controls lens opening.\",\n              \"Correct. The shutter sets exposure duration.\",\n              \"White balance adjusts color temperature.\",\n            ][v]\n          }\n        </p>\n      )}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

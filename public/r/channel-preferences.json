@@ -1,0 +1,14 @@
+{
+  "name": "channel-preferences",
+  "type": "registry:block",
+  "title": "Channel Preferences",
+  "description": "Set delivery rules by channel and mute all.",
+  "files": [
+    {
+      "path": "components/blocks/examples/channel-preferences.tsx",
+      "target": "components/blocks/examples/channel-preferences.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [mute, set] = useState(false)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Channel Preferences\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-violet-700 dark:text-violet-300\">\n          collaboration\n        </span>\n      </header>\n      <button\n        className=\"aria-pressed:bg-violet-600 aria-pressed:text-white\"\n        aria-pressed={mute}\n        onClick={() => set(!mute)}\n      >\n        {mute ? \"Resume\" : \"Mute all\"}\n      </button>\n      {[\"launch\", \"design\", \"random\"].map((s) => (\n        <label\n          key={s}\n          className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n        >\n          #{s}\n          <select disabled={mute} className=\"disabled:opacity-40\">\n            <option>All posts</option>\n            <option>Mentions</option>\n            <option>Off</option>\n          </select>\n        </label>\n      ))}\n      {mute && <p>All deliveries paused</p>}\n    </section>\n  )\n}\n"
+    }
+  ]
+}

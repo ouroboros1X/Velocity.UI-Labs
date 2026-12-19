@@ -1,0 +1,14 @@
+{
+  "name": "ai-reasoning-steps",
+  "type": "registry:component",
+  "title": "AI Reasoning Steps",
+  "description": "Collapsible chain-of-thought reasoning timeline with per-step latency badges.",
+  "files": [
+    {
+      "path": "components/spectrumui/ai-reasoning-steps.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ai-reasoning-steps.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown, Sparkles } from \"lucide-react\"\n\nexport interface ReasoningStep {\n  title: string\n  duration: string\n  detail: string\n}\n\nexport interface AiReasoningStepsProps {\n  steps?: ReasoningStep[]\n  className?: string\n}\n\nconst DEFAULT_STEPS: ReasoningStep[] = [\n  { title: \"Querying canonical registry\", duration: \"12ms\", detail: \"Matched 14 components in Navigation & Cards.\" },\n  { title: \"Resolving peer dependencies\", duration: \"8ms\", detail: \"Verified lucide-react and Tailwind CSS tokens.\" },\n  { title: \"Composing installation plan\", duration: \"15ms\", detail: \"Generated copy-paste TSX and CLI command.\" },\n]\n\nexport function AiReasoningSteps({\n  steps = DEFAULT_STEPS,\n  className = \"\",\n}: AiReasoningStepsProps) {\n  const [open, setOpen] = React.useState(true)\n\n  return (\n    <div className={`w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 shadow-sm ${className}`}>\n      <button\n        type=\"button\"\n        onClick={() => setOpen((o) => !o)}\n        aria-expanded={open}\n        className=\"flex w-full items-center justify-between gap-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200\"\n      >\n        <span className=\"inline-flex items-center gap-1.5\">\n          <Sparkles className=\"w-3.5 h-3.5 text-emerald-500\" />\n          Thought for 35ms ({steps.length} steps)\n        </span>\n        <ChevronDown className={`w-4 h-4 transition-transform ${open ? \"rotate-180\" : \"\"}`} />\n      </button>\n      {open && (\n        <ol className=\"mt-3 space-y-2.5 border-l border-zinc-200 dark:border-zinc-800 pl-3.5\">\n          {steps.map((s) => (\n            <li key={s.title} className=\"text-xs\">\n              <div className=\"flex items-center justify-between gap-2\">\n                <span className=\"font-medium text-zinc-900 dark:text-zinc-100\">{s.title}</span>\n                <span className=\"font-mono text-[11px] text-zinc-500\">{s.duration}</span>\n              </div>\n              <p className=\"mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400\">{s.detail}</p>\n            </li>\n          ))}\n        </ol>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

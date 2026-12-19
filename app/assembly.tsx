@@ -1,5 +1,5 @@
-import { useState, useRef, type ReactNode } from "react"
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { useEffect, useState, type ReactNode } from "react"
+import { animate, useReducedMotion, motion, useMotionValue, useTransform, type MotionValue } from "framer-motion"
 import { AudioLines, Search, Download } from "lucide-react"
 import { Card } from "@/components/shadcn/card"
 
@@ -136,18 +136,15 @@ function Report({ progress }: { progress: MotionValue<number> }) {
   )
 }
 export function Assembly() {
-  const host = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: host, offset: ["start start", "end end"] })
+  const reduced = useReducedMotion()
+  const progress = useMotionValue(reduced ? 1 : 0)
+  useEffect(() => {
+    const controls = animate(progress, 1, { duration: reduced ? 0 : 0.55, ease: "easeOut" })
+    return () => controls.stop()
+  }, [progress, reduced])
   return (
-    <section ref={host} className="assembly">
-      <div className="pinned">
-        <h2>
-          Small components.
-          <br />
-          Extraordinary experiences.
-        </h2>
-        <Report progress={scrollYProgress} />
-      </div>
-    </section>
+    <div className="report-demo">
+      <Report progress={progress} />
+    </div>
   )
 }

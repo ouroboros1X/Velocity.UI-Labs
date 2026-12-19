@@ -1,0 +1,87 @@
+{
+  "id": "experiment-split",
+  "name": "Experiment Split",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/experiment-split",
+  "variants": [
+    {
+      "id": "experiment-split",
+      "route": "#block/experiment-split",
+      "label": "Experiment Split",
+      "description": "Allocate test traffic and inspect sample totals.",
+      "source": "components/blocks/examples/experiment-split.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/experiment-split.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/experiment-split.tsx",
+          "url": "/examples/files/components/blocks/examples/experiment-split.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/experiment-split.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Experiment Split",
+        "workspace",
+        "Variant A ·",
+        "10k visits",
+        "Control ·",
+        "Balance traffic"
+      ],
+      "attributes": [
+        "input aria-label=\"Variant percentage\"",
+        "input type=\"range\"",
+        "input value={split}",
+        "input onChange={(e) => set(+e.target.value)}",
+        "button onClick={() => set(50)}"
+      ],
+      "events": [
+        "input onChange={(e) => set(+e.target.value)}",
+        "button onClick={() => set(50)}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/experiment-split\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

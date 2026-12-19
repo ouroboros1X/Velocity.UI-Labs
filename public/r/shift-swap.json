@@ -1,0 +1,14 @@
+{
+  "name": "shift-swap",
+  "type": "registry:block",
+  "title": "Shift Swap",
+  "description": "Exchange roster assignments between two days.",
+  "files": [
+    {
+      "path": "components/blocks/examples/shift-swap.tsx",
+      "target": "components/blocks/examples/shift-swap.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [names, set] = useState([\"Liv\", \"Ren\", \"Leo\", \"Mia\", \"Seb\"]),\n    [a, pick] = useState(-1)\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Shift Swap</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-rose-700 dark:text-rose-300\">\n          scheduling\n        </span>\n      </header>\n      <p>Select two shifts to exchange owners</p>\n      <div className=\"grid grid-cols-2 gap-2 sm:grid-cols-5\">\n        {names.map((n, i) => (\n          <button\n            key={i}\n            className=\"aria-pressed:bg-rose-600 aria-pressed:text-white\"\n            aria-pressed={a === i}\n            onClick={() => {\n              if (a < 0) return pick(i)\n              set(names.map((s, j) => (j === i ? names[a] : j === a ? n : s)))\n              pick(-1)\n            }}\n          >\n            {[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"][i]}\n            <strong className=\"block\">{n}</strong>\n          </button>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

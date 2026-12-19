@@ -5,14 +5,22 @@ const read = path => readFileSync(path, "utf8")
 const json = path => JSON.parse(read(path))
 const { items } = json("registry.json")
 const names = new Set(items.map(item => item.name))
-assert.equal(names.size, 901)
+const { blocks } = json("content/block-catalog.json")
+const originals = blocks.filter(b => b.velocityOriginal)
+for (const block of originals) {
+  assert(names.has(block.slug), block.slug)
+  const resource = json("public/r/" + block.slug + ".json")
+  assert.equal(resource.type, "registry:block")
+  assert.equal(resource.files[0].content, read("components/blocks/examples/" + block.slug + ".tsx"))
+}
+assert.equal(names.size, 916 + originals.length)
 assert.deepEqual([...names].sort(), json("public/r/registry.json").items.map(x => x.name).sort())
 for (const item of items) {
   assert.equal(json("public/r/" + item.name + ".json").name, item.name)
   for (const file of item.files) assert(statSync(file.path === "app/registry/icon.tsx" ? "components/legacy-icons.tsx" : file.path).size, file.path)
 }
 const resources = readdirSync("public/r").filter(f => f.endsWith(".json") && f !== "registry.json")
-assert.equal(resources.length, 970)
+assert.equal(resources.length, 985 + originals.length)
 for (const name of resources) {
   const { files } = json("public/r/" + name)
   assert(files.length, name)
@@ -22,10 +30,10 @@ for (const name of resources) {
   }
 }
 const components = json("content/component-catalog.json")
-const { blocks } = json("content/block-catalog.json")
-assert.equal(components.length, 501)
-assert.equal(blocks.length, 242)
-assert.equal(new Set([...components, ...blocks].map(x => x.slug)).size, 743)
+
+assert.equal(components.length, 516)
+assert.equal(blocks.length, 242 + originals.length)
+assert.equal(new Set([...components, ...blocks].map(x => x.slug)).size, 758 + originals.length)
 const previews = read("app/previews.ts")
 for (const {slug} of components) assert(previews.includes('"' + slug + '": lazy('), slug)
 for (const block of blocks) assert(block.variants.length, block.slug)
@@ -36,7 +44,7 @@ const ace = json("content/aceternity.json")
 const shadcnMap = read("app/shadcn.ts")
 assert.equal(shadcn.length, 66)
 assert.equal(ace.length, 114)
-assert.equal(new Set([...components,...blocks,...shadcn,...ace].map(x=>x.slug)).size, 923)
+assert.equal(new Set([...components,...blocks,...shadcn,...ace].map(x=>x.slug)).size, 938 + originals.length)
 for (const entry of shadcn) {
   assert(shadcnMap.includes('"'+entry.key+'": lazy('), entry.slug)
   assert.equal(new URL(entry.url).hostname, "ui.shadcn.com")

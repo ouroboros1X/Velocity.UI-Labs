@@ -1,0 +1,14 @@
+{
+  "name": "spotlight-text-reveal",
+  "type": "registry:component",
+  "title": "Spotlight Text Reveal",
+  "description": "Pointer-tracking radial spotlight reveal over bold display typography.",
+  "files": [
+    {
+      "path": "components/spectrumui/spotlight-text-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spotlight-text-reveal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface SpotlightTextRevealProps {\n  text?: string\n  className?: string\n}\n\nexport function SpotlightTextReveal({\n  text = \"VELOCITY UI\",\n  className = \"\",\n}: SpotlightTextRevealProps) {\n  const [pos, setPos] = React.useState({ x: 50, y: 50 })\n\n  return (\n    <div\n      onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPos({\n          x: ((e.clientX - r.left) / r.width) * 100,\n          y: ((e.clientY - r.top) / r.height) * 100,\n        })\n      }}\n      className={`relative flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 px-8 py-6 select-none overflow-hidden ${className}`}\n    >\n      <span\n        className=\"text-2xl sm:text-3xl font-black tracking-tight bg-clip-text text-transparent transition-all duration-75\"\n        style={{\n          backgroundImage: `radial-gradient(circle 90px at ${pos.x}% ${pos.y}%, #34d399 0%, #e4e4e7 45%, #3f3f46 100%)`,\n        }}\n      >\n        {text}\n      </span>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

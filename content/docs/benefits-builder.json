@@ -1,0 +1,82 @@
+{
+  "id": "benefits-builder",
+  "name": "Benefits Builder",
+  "category": "People",
+  "block": true,
+  "route": "#block/benefits-builder",
+  "variants": [
+    {
+      "id": "benefits-builder",
+      "route": "#block/benefits-builder",
+      "label": "Benefits Builder",
+      "description": "Allocate monthly benefits across employee perks.",
+      "source": "components/blocks/examples/benefits-builder.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/benefits-builder.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/benefits-builder.tsx",
+          "url": "/examples/files/components/blocks/examples/benefits-builder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/benefits-builder.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Benefits Builder",
+        "people",
+        "$",
+        "remaining"
+      ],
+      "attributes": [
+        "progress value={total}",
+        "input type=\"range\"",
+        "input value={v}"
+      ],
+      "events": [
+        "input onChange={(e) =>\n              set(\n                a.map((x, j) =>\n                  i === j ? Math.min(+e.target.value, 200 - total + v) : x,\n                ),\n              )\n            }"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/benefits-builder\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

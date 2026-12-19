@@ -1,0 +1,14 @@
+{
+  "name": "pickup-store-locator",
+  "type": "registry:block",
+  "title": "Pickup Store Locator",
+  "description": "Find stores with inventory.",
+  "files": [
+    {
+      "path": "components/blocks/examples/pickup-store-locator.tsx",
+      "target": "components/blocks/examples/pickup-store-locator.tsx",
+      "type": "registry:block",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nexport default function Demo() {\n    const [n, set] = useState(false);\n    const options = [\"Soho\", \"Camden\", \"Shoreditch\"];\n    return (<section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-8 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:px-3 [&_button]:py-2 [&_button]:transition-opacity [&_button:hover]:opacity-80 [&_input]:max-w-full [&_input]:accent-violet-500\">\n      <h2 className=\"mb-5 text-xl font-semibold tracking-tight\">Pickup Store Locator</h2>\n      <label className=\"flex flex-wrap items-center justify-between gap-3 py-3\">In stock only<input type=\"checkbox\" checked={n} onChange={() => set(!n)}/></label>{options.map((x, i) => (!n || i !== 1) && <div key={x} className=\"flex justify-between border-t py-4\"><div><b>{x}</b><p>{i + 1}.2 miles</p></div><span>{i === 1 ? \"Sold out\" : \"Pickup today\"}</span></div>)}\n    </section>);\n}\n"
+    }
+  ]
+}

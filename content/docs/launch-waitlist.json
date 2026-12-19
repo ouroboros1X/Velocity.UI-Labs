@@ -1,0 +1,89 @@
+{
+  "id": "launch-waitlist",
+  "name": "Launch Waitlist",
+  "category": "Marketing",
+  "block": true,
+  "route": "#block/launch-waitlist",
+  "variants": [
+    {
+      "id": "launch-waitlist",
+      "route": "#block/launch-waitlist",
+      "label": "Launch Waitlist",
+      "description": "Preview a waitlist signup with email validation and an editable confirmation.",
+      "source": "components/blocks/examples/launch-waitlist.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/launch-waitlist.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/launch-waitlist.tsx",
+          "url": "/examples/files/components/blocks/examples/launch-waitlist.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/launch-waitlist.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Private beta · Demo",
+        "Edit",
+        "Join waitlist"
+      ],
+      "attributes": [
+        "button onClick={() => join(false)}",
+        "form onSubmit={(e) => {\n              e.preventDefault()\n              join(true)\n            }}",
+        "input aria-label=\"Email address\"",
+        "input required=true",
+        "input type=\"email\"",
+        "input value={mail}",
+        "input onChange={(e) => set(e.target.value)}"
+      ],
+      "events": [
+        "button onClick={() => join(false)}",
+        "form onSubmit={(e) => {\n              e.preventDefault()\n              join(true)\n            }}",
+        "input onChange={(e) => set(e.target.value)}"
+      ],
+      "responsive": [
+        "sm:p-9",
+        "sm:text-5xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/launch-waitlist\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

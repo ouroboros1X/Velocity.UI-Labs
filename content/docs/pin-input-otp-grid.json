@@ -1,0 +1,149 @@
+{
+  "id": "pin-input-otp-grid",
+  "name": "Pin Input OTP Grid",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/pin-input-otp-grid",
+  "variants": [
+    {
+      "id": "pin-input-otp-grid",
+      "route": "#ui/pin-input-otp-grid",
+      "label": "Pin Input OTP Grid",
+      "description": "Segmented PIN and OTP verification input with paste, keyboard navigation, and mask toggle.",
+      "source": "app/registry/pin-input-otp-grid/pin-input-otp-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PinInputOtpGrid"
+          ],
+          "file": "components/spectrumui/pin-input-otp-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/pin-input-otp-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/pin-input-otp-grid/pin-input-otp-grid-demo.tsx",
+          "url": "/examples/files/app/registry/pin-input-otp-grid/pin-input-otp-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/pin-input-otp-grid.tsx",
+          "url": "/examples/files/components/spectrumui/pin-input-otp-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pin-input-otp-grid/pin-input-otp-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "PinInputOtpGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/pin-input-otp-grid.tsx",
+          "exports": [
+            {
+              "name": "PinInputOtpGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  length = 6,\n  masked: initialMasked = false,\n  onComplete,\n  className = \"\",\n}: PinInputOtpGridProps)",
+              "fields": [
+                {
+                  "name": "length",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "masked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "PinInputOtpGridProps",
+              "kind": "type",
+              "signature": "export interface PinInputOtpGridProps {\n  length?: number\n  masked?: boolean\n  onComplete?: (value: string) => void\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "length",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "masked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PinInputOtpGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setMasked((m) => !m)}",
+        "button onClick={() => {\n              setDigits(Array(length).fill(\"\"))\n              inputsRef.current[0]?.focus()\n            }}",
+        "input onChange={(e) => updateAt(i, e.target.value)}",
+        "input onKeyDown={(e) => handleKeyDown(i, e)}",
+        "input onPaste={handlePaste}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pin-input-otp-grid/pin-input-otp-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/pin-input-otp-grid",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

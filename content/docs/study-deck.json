@@ -1,0 +1,85 @@
+{
+  "id": "study-deck",
+  "name": "Study Deck",
+  "category": "Productivity",
+  "block": true,
+  "route": "#block/study-deck",
+  "variants": [
+    {
+      "id": "study-deck",
+      "route": "#block/study-deck",
+      "label": "Study Deck",
+      "description": "Flip flashcards and retire learned cards.",
+      "source": "components/blocks/examples/study-deck.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/study-deck.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/study-deck.tsx",
+          "url": "/examples/files/components/blocks/examples/study-deck.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/study-deck.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Study Deck",
+        "productivity",
+        "Later",
+        "left",
+        "Learned",
+        "Deck complete"
+      ],
+      "attributes": [
+        "button onClick={() => show(!flip)}",
+        "button onClick={() => {\n                set(deck.slice(1))\n                show(false)\n              }}"
+      ],
+      "events": [
+        "button onClick={() => show(!flip)}",
+        "button onClick={() => {\n                set([...deck.slice(1), deck[0]])\n                show(false)\n              }}",
+        "button onClick={() => {\n                set(deck.slice(1))\n                show(false)\n              }}"
+      ],
+      "responsive": [
+        "sm:p-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/study-deck\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

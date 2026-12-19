@@ -97,13 +97,14 @@ for(const e of entries){
   related:entries.filter(x=>x.id!==e.id&&doc.category===index.find(f=>f.id===x.id)?.category).map(x=>x.id),
   provenance:{source:file,notice:e.license==="Apache-2.0"?"licenses/NOTICE.txt":"licenses/shadcn.md",license:e.license??"MIT",status:e.replacement?"Independent replacement":e.original?"Original implementation":e.license==="Apache-2.0"?"Exact upstream blob":"Attributed adaptation"}})
 }
-const registry={schemaVersion:1,package:{name:"velocity-ui-labs",version:manifest.version,status:"local-candidate"},entries:packageEntries}
+const registry={schemaVersion:1,package:{name:"velocity-ui-labs",version:manifest.version,status:"release"},entries:packageEntries}
 if(new Set(packageEntries.map(e=>e.id)).size!==entries.length)throw Error("Duplicate ID")
 for(const e of packageEntries){
  if(!manifest.exports["./"+e.importPath.replace("velocity-ui-labs/","")])throw Error("Missing export "+e.id)
  for(const id of e.related)if(!byId.has(id))throw Error("Invalid relation "+id)
 }
 write(path.join(pkg,"registry.json"),registry)
+write(path.join(root,"app/docs/velocity-imports.json"),Object.fromEntries(packageEntries.map(e=>[e.id,{path:e.importPath,symbol:e.exports[0]}])))
 const imports=entries.map(e=>"import { "+e.exports.filter(n=>new RegExp("\\b"+n+"\\b").test(e.usage)).join(", ")+" } from \"../../packages/velocity-ui-labs/dist/"+e.path+".js\"").join("\n")
 fs.writeFileSync(path.join(root,"app/docs/packed-examples.tsx"),'"use client"\nimport type {ReactNode} from "react"\n'+imports+'\nexport const packedExamples:Record<string,()=>ReactNode>={\n'+entries.map(e=>JSON.stringify(e.id)+':()=>('+e.usage+')').join(",\n")+'\n}\n')
 write(path.join(root,"content/package-migration.json"),{schemaVersion:1,scope:"Current catalog; provenance and branding signals require review",entries:inventory})

@@ -1,0 +1,124 @@
+{
+  "id": "speed-dial-radial",
+  "name": "Speed Dial Radial",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/speed-dial-radial",
+  "variants": [
+    {
+      "id": "speed-dial-radial",
+      "route": "#ui/speed-dial-radial",
+      "label": "Speed Dial Radial",
+      "description": "Floating action button revealing quick menu actions with Escape key support.",
+      "source": "app/registry/speed-dial-radial/speed-dial-radial-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SpeedDialRadial"
+          ],
+          "file": "components/spectrumui/speed-dial-radial.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/speed-dial-radial.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/speed-dial-radial/speed-dial-radial-demo.tsx",
+          "url": "/examples/files/app/registry/speed-dial-radial/speed-dial-radial-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/speed-dial-radial.tsx",
+          "url": "/examples/files/components/spectrumui/speed-dial-radial.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/speed-dial-radial/speed-dial-radial-demo.tsx",
+          "exports": [
+            {
+              "name": "SpeedDialRadialDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/speed-dial-radial.tsx",
+          "exports": [
+            {
+              "name": "SpeedDialRadial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ onAction, className = \"\" }: SpeedDialRadialProps)",
+              "fields": [
+                {
+                  "name": "onAction",
+                  "type": "(action: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SpeedDialRadialProps",
+              "kind": "type",
+              "signature": "export interface SpeedDialRadialProps {\n  onAction?: (action: string) => void\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "onAction",
+                  "type": "(action: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpeedDialRadial"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n                  setLast(a.label)\n                  onAction?.(a.id)\n                  setOpen(false)\n                }}",
+        "button onClick={() => setOpen((o) => !o)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/speed-dial-radial/speed-dial-radial-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/speed-dial-radial",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

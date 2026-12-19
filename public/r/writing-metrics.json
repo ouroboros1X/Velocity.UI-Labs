@@ -1,0 +1,14 @@
+{
+  "name": "writing-metrics",
+  "type": "registry:block",
+  "title": "Writing Metrics",
+  "description": "Count words and calculate reading time.",
+  "files": [
+    {
+      "path": "components/blocks/examples/writing-metrics.tsx",
+      "target": "components/blocks/examples/writing-metrics.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(\"A short draft.\")\n  const words = v.match(/\\S+/g)?.length ?? 0\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">\n          Writing Metrics\n        </h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-rose-700 dark:text-rose-300\">\n          productivity\n        </span>\n      </header>\n      <textarea\n        aria-label=\"Draft\"\n        className=\"h-28 w-full rounded-lg border p-3\"\n        value={v}\n        onChange={(e) => set(e.target.value)}\n      />\n      <div className=\"grid gap-3 sm:grid-cols-3\">\n        {[\n          words + \" words\",\n          v.length + \" chars\",\n          Math.ceil(words / 200) + \" min\",\n        ].map((x) => (\n          <div key={x} className=\"rounded-xl bg-zinc-100 p-4 dark:bg-zinc-900\">\n            {x}\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

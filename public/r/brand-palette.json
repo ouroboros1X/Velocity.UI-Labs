@@ -1,0 +1,14 @@
+{
+  "name": "brand-palette",
+  "type": "registry:block",
+  "title": "Brand Palette",
+  "description": "Choose a color to inspect its hexadecimal and RGB values.",
+  "files": [
+    {
+      "path": "components/blocks/examples/brand-palette.tsx",
+      "target": "components/blocks/examples/brand-palette.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [v, set] = useState(0)\n  const items = [\"#3f21be\", \"#cbf571\", \"#ff7043\", \"#18181b\"]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-950 sm:p-9 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 [&_button]:cursor-pointer [&_button:hover]:opacity-80 [&_input]:accent-indigo-500\"\n    >\n      <h2 className=\"text-xl font-semibold tracking-tight\">Basis / Color standards</h2>\n      <div className=\"flex my-6\">\n        {items.map((c, i) => (\n          <button\n            key={c}\n            aria-label={c}\n            className=\"h-44 flex-1 transition-all aria-pressed:flex-[3]\"\n            style={{ background: c }}\n            aria-pressed={i === v}\n            onClick={() => set(i)}\n          />\n        ))}\n      </div>\n      <div className=\"flex flex-wrap items-center justify-between gap-3 font-mono\">\n        <b>{items[v]}</b>RGB{\" \"}\n        {items[v]\n          .slice(1)\n          .match(/../g)\n          ?.map((n) => parseInt(n, 16))\n          .join(\" / \")}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

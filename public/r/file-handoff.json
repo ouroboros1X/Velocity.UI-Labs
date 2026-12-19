@@ -1,0 +1,14 @@
+{
+  "name": "file-handoff",
+  "type": "registry:block",
+  "title": "File Handoff",
+  "description": "Stage local files and inspect transfer size.",
+  "files": [
+    {
+      "path": "components/blocks/examples/file-handoff.tsx",
+      "target": "components/blocks/examples/file-handoff.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nexport default function Demo({ variant = \"Default\" }: { variant?: string }) {\n  const [files, set] = useState<File[]>([])\n  return (\n    <section className=\"mx-auto w-full max-w-3xl rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:p-7 [&_button]:cursor-pointer [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:hover]:opacity-75 [&_input]:rounded-lg [&_input]:border [&_input]:p-2 [&_input]:min-w-0 [&_select]:border [&_select]:rounded-lg [&_select]:p-2 [&_select]:bg-white dark:[&_select]:bg-zinc-900\">\n      <header className=\"mb-5 flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">File Handoff</h2>\n        <span className=\"text-xs font-semibold uppercase tracking-widest text-indigo-700 dark:text-indigo-300\">\n          collaboration\n        </span>\n      </header>\n      <label className=\"block rounded-xl border border-dashed p-4\">\n        Select files locally\n        <input\n          className=\"block w-full\"\n          type=\"file\"\n          multiple\n          onChange={(e) => set(Array.from(e.target.files ?? []))}\n        />\n      </label>\n      {files.map((f, i) => (\n        <div\n          className=\"flex flex-wrap items-center justify-between gap-2 border-b py-3\"\n          key={i}\n        >\n          <span className=\"break-all\">{f.name}</span>\n          <button onClick={() => set(files.filter((_, j) => i !== j))}>\n            Remove\n          </button>\n        </div>\n      ))}\n      <p>{files.reduce((s, f) => s + f.size, 0)} bytes staged · No upload</p>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

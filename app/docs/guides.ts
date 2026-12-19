@@ -27,7 +27,7 @@ export const guides = [
   ["Unstyled or clipped UI","Load the global Tailwind stylesheet and required theme variables. Check ancestor overflow and stacking contexts for overlays. Give charts and backgrounds a container with usable dimensions."],
   ["Server rendering errors","Keep components using hooks, events or browser APIs behind a client boundary. Check whether the source accesses window or document during rendering."]]},
  {id:"velocity-mcp",title:"Velocity MCP",intro:"Connect AI coding assistants directly to the canonical Velocity UI component and block registry.",sections:[
-  ["Setup","Run node packages/velocity-mcp/src/index.js from the workspace root or configure @velocity-ui-labs/mcp in your MCP client (Cursor, Claude Desktop, Codex, or Antigravity) under mcpServers."],
+  ["Setup","Configure a stdio server named velocity with command npx and arguments -y and @velocity-ui-labs/mcp. For a pinned release, use @velocity-ui-labs/mcp@0.1.0."],
   ["Available tools","Use search_components to filter by keyword, kind, or category; get_component for props and examples; list_categories for live counts; get_install_plan for npm and registry JSON resolution; and recommend_for_task to match UI requirements."],
-  ["Canonical sync","The MCP server reads directly from the same canonical registry powering the website and npm package, exposing velocity://registry so AI assistants always see newly added components and blocks."]]}
+  ["Registry","The installed server includes a release snapshot at velocity://registry. Website-only entries have no npm import. Update the server to get a newer snapshot."]]},
 ]

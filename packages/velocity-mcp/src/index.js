@@ -4,55 +4,12 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { ListResourcesRequestSchema, ReadResourceRequestSchema, ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
-
-const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const pkgRegistryPath = path.join(workspace, "packages/velocity-ui-labs/registry.json");
-const webRegistryPath = path.join(workspace, "registry.json");
-const compCatalogPath = path.join(workspace, "content/component-catalog.json");
-const blkCatalogPath = path.join(workspace, "content/block-catalog.json");
-
-const pkgRegistry = JSON.parse(await readFile(pkgRegistryPath, "utf8"));
-const webRegistry = existsSync(webRegistryPath) ? JSON.parse(await readFile(webRegistryPath, "utf8")) : { items: [] };
-const compCatalog = existsSync(compCatalogPath) ? JSON.parse(await readFile(compCatalogPath, "utf8")) : [];
-const blkCatalog = existsSync(blkCatalogPath) ? JSON.parse(await readFile(blkCatalogPath, "utf8")).blocks ?? [] : [];
-
-const compMeta = new Map(compCatalog.map((c) => [c.slug, c]));
-const blkMeta = new Map(blkCatalog.map((b) => [b.slug, b]));
-
-const entryMap = new Map();
-for (const entry of pkgRegistry.entries) {
-  entryMap.set(entry.id, entry);
-}
-
-for (const item of webRegistry.items ?? []) {
-  if (entryMap.has(item.name)) continue;
-  const isBlock = item.type === "registry:block";
-  const meta = isBlock ? blkMeta.get(item.name) : compMeta.get(item.name);
-  entryMap.set(item.name, {
-    id: item.name,
-    name: item.title || meta?.name || item.name,
-    kind: isBlock ? "block" : "component",
-    description: item.description || meta?.description || "",
-    category: meta?.category || (isBlock ? "blocks" : "components"),
-    tags: [isBlock ? "block" : "component", meta?.category].filter(Boolean),
-    importPath: `velocity-ui-labs/${item.name}`,
-    exports: [],
-    documentation: isBlock ? `#block/${item.name}` : `#ui/${item.name}`,
-    props: [],
-    variants: meta?.variants ?? [],
-    examples: [],
-    dependencies: [],
-    styles: [],
-    client: true,
-    related: [],
-    provenance: { source: item.files?.[0]?.path ?? "", license: "Apache-2.0" },
-  });
-}
-
-const allEntries = [...entryMap.values()];
-const server = new Server({ name: "velocity-ui-labs", version: "0.2.0" }, { capabilities: { resources: {}, tools: {} } });
+const { pkgRegistry, allEntries } = existsSync(new URL("../workspace.js", import.meta.url))
+  ? await import("../workspace.js")
+  : JSON.parse(await readFile(new URL("../snapshot/registry.json", import.meta.url), "utf8"));
+const entryMap = new Map(allEntries.map(entry => [entry.id, entry]));
+const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+const server = new Server({ name: manifest.name, version: manifest.version }, { capabilities: { resources: {}, tools: {} } });
 const text = (value) => ({ content: [{ type: "text", text: JSON.stringify(value, null, 2) }] });
 const publicEntry = ({ id, name, kind, description, category, tags, importPath, exports, documentation, props, variants, examples, dependencies, styles, client, related, provenance }) => ({
   id, name, kind, description, category, tags, importPath, exports, documentation, props, variants, examples, dependencies, styles, client, related, provenance,
@@ -183,7 +140,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     return text({
       id: entry.id,
       kind: entry.kind,
-      npmInstall: "npm install velocity-ui-labs",
+      npmInstall: entry.importPath ? "npm install velocity-ui-labs" : null,
       importPath: entry.importPath,
       registryResource: `/r/${entry.id}.json`,
       dependencies: entry.dependencies ?? [],
