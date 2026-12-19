@@ -16,7 +16,7 @@ function SocialProofDemo({ variant }: { variant: 'Marquee' | 'Grid' }) {
       <SocialProofFooter
         brand={SPECTRUM.name}
         stats={SPECTRUM_STATS}
-        eyebrow="Shipping on Spectrum UI"
+        eyebrow="Shipping on Velocity UI"
         groups={SHORT_GROUPS}
         links={SPECTRUM_UTILITY}
         copyright={SPECTRUM.copyright}

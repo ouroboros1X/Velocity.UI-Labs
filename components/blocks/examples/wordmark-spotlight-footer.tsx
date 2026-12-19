@@ -14,7 +14,7 @@ function WordmarkSpotlightDemo({ variant }: { variant: 'Spotlight' | 'Static' })
   return (
     <Frame>
       <WordmarkSpotlightFooter
-        wordmark="SPECTRUM"
+        wordmark="VELOCITY"
         tagline={SPECTRUM.tagline}
         groups={SHORT_GROUPS}
         legal={SPECTRUM_UTILITY}

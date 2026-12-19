@@ -11,7 +11,7 @@ function WaitlistDemo({ variant }: { variant: 'Waitlist' | 'Launched' }) {
     <Frame>
       <WaitlistFooter
         brand={SPECTRUM.name}
-        headline="Spectrum Pro. Get in before we open the doors."
+        headline="Velocity Pro. Get in before we open the doors."
         blurb="Templates, Figma kits and the private blocks. Invites go out in the order they were requested."
         avatars={SPECTRUM_WAITLIST_AVATARS}
         links={SPECTRUM_UTILITY}

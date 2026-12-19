@@ -5,7 +5,7 @@ import React, { useState } from "react";
 const SOURCES = [
   { id: 1, title: "packages/velocity-mcp/src/index.js", score: "0.96", excerpt: "Exposes canonical component search and retrieval tools over stdio MCP." },
   { id: 2, title: "scripts/register-website-component.mjs", score: "0.91", excerpt: "Registers component metadata, docs JSON, and public/r resource payloads." },
-  { id: 3, title: "verify.mjs", score: "0.87", excerpt: "Validates registry consistency across components, blocks, shadcn, and Aceternity." },
+  { id: 3, title: "verify.mjs", score: "0.87", excerpt: "Validates registry consistency across Velocity UI components and blocks." },
 ];
 
 export function AiRagSourcesDrawerBlock({ variant = "Citations" }: { variant?: string }) {

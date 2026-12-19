@@ -42,7 +42,7 @@ export const SPECTRUM_SITEMAP: FooterLinkGroup[] = [
     links: [
       { label: 'Next.js', href: '/nextjs-ui-library' },
       { label: 'Tailwind CSS', href: '/tailwind-component-library' },
-      { label: 'shadcn/ui', href: '/design-system-integration' },
+      { label: 'Velocity UI', href: '/docs/guide/styling-and-themes' },
       { label: 'Motion', href: '/animation-library' },
       { label: 'TypeScript', href: '/react-component-library' },
       { label: 'v0 and Cursor', href: '/docs' },
@@ -80,7 +80,7 @@ export const SPECTRUM_COLUMNS: { groups: FooterLinkGroup[] }[] = [
       {
         title: 'Install',
         links: [
-          { label: 'shadcn CLI', href: '/docs/guide/installation' },
+          { label: 'Velocity CLI', href: '/docs/guide/introduction' },
           { label: 'Copy and paste', href: '/copy-paste-react-components' },
           { label: 'Registry JSON', href: '/docs' },
           { label: 'MCP', href: '/docs' },

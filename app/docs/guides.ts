@@ -5,7 +5,7 @@ export const guides = [
  {id:"installation",title:"Copy-paste setup",intro:"Install the dependencies listed on the example page and copy its source files into your project.",sections:[
   ["Project configuration","The examples use React, TypeScript and the @/ import alias pointing at the project root. For a TypeScript project, add a paths mapping of @/* to ./* in tsconfig.json and configure the same alias in your bundler."],
   ["Copy the files","Open Installation on an example page. Run its dependency command, then save each listed file at the displayed path. Preserve license comments and any accompanying notices. Import the usage example from a client component when it uses hooks or browser APIs."],
-  ["Styles","Examples using Tailwind classes need Tailwind CSS 4 and the theme variables used by their primitives. Copy the relevant global styles and utility files from the listed source dependencies. HeroUI examples also require the styles package import described on their pages."]]},
+  ["Styles","Examples using Tailwind classes need Tailwind CSS 4 and the theme variables used by their primitives. Copy the relevant global styles and utility files from the listed source dependencies. Velocity-1 theme-kit examples also include their own local kit.css stylesheet."]]},
  {id:"first-component",title:"Your first component",intro:"Start with a live example and adapt its copied source.",sections:[
   ["Copy and render","Open a component, choose its example and copy the Usage snippet. Follow Installation to copy the example and its imported local files. Render the snippet from a client component if the source uses state or event handlers."],
   ["Adapt content","Edit the copied example’s labels and data. Check the imported primitive’s signature before changing props. Test the interaction in your own application."]]},
@@ -13,8 +13,8 @@ export const guides = [
   ["Integrate a section","Copy the block example and its listed dependencies. Its source shows the constituent components, fixture imports and variant values. Replace fixture content with your application data while retaining required fields."],
   ["Connect actions","Inspect each handler in the copied source. Wire navigation, form submissions and service calls to your application. Pricing displays do not process payments and authentication examples do not authenticate users."]]},
  {id:"styling",title:"Styling and themes",intro:"Styles are supplied by the copied source and its dependencies.",sections:[
-  ["Tailwind and tokens","Tailwind utility classes live in the component files. The shadcn-style primitives use CSS variables such as --background, --foreground, --border and --ring. Supply those variables in your global stylesheet and include copied files in Tailwind scanning."],
-  ["HeroUI","For HeroUI examples install @heroui/react@3.2.9 and @heroui/styles@3.2.9. Import @heroui/styles after Tailwind in the global stylesheet. Local kit examples also import their own kit.css where needed."],
+  ["Tailwind and tokens","Tailwind utility classes live in the component files. Velocity UI primitives use CSS variables such as --background, --foreground, --border and --ring. Supply those variables in your global stylesheet and include copied files in Tailwind scanning."],
+  ["Velocity-1 Theme Kit","Theme-kit examples include their own local kit.css stylesheet and CSS token variables for dark and light modes."],
   ["Dark mode","Apply the dark class to the document when using class-based dark variants. Check both themes after changing colors or tokens."]]},
  {id:"utilities",title:"Shared utilities",intro:"Local imports are part of the source you copy.",sections:[
   ["Class merging","The lib/utils.ts helper combines clsx and tailwind-merge through cn. Copy it when it appears in the file list and preserve its alias or update imports consistently."],

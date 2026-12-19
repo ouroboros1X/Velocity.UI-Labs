@@ -33,7 +33,7 @@ Named exports are also available from `velocity-ui-labs`. Components and blocks 
 
 ## Attribution
 
-The primitives are adapted from shadcn/ui and Spectrum UI. The MIT and Apache 2.0 licenses and source notices are preserved in `licenses/`. React, Radix UI and the other dependencies retain their own licenses.
+Velocity UI packages ship with clean React + TypeScript source and MIT / Apache-2.0 license notices preserved in `licenses/`. React, Radix UI, and peer dependencies retain their own licenses.
 
 ## Registry
 

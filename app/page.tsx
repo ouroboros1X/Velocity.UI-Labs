@@ -793,7 +793,12 @@ export default function Gallery() {
   }, [open])
   useEffect(() => {
     function sync() {
-      const next = resolveRoute(location.hash.slice(1) || "home")
+      const rawHash = decodeURIComponent(location.hash.slice(1) || "home")
+      if (/^(reference|references|credits)(\/|$)/i.test(rawHash)) {
+        location.replace("/docs/guide/introduction")
+        return
+      }
+      const next = resolveRoute(rawHash)
       if (!familyFor(next)) {
         if (last.current !== next) {
           search("")
