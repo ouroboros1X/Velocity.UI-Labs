@@ -208,11 +208,11 @@ export function CollectionHero() {
   )
 }
 const picks = [
-  { slug: "bento-analytics-block", icon: PanelsTopLeft },
-  { slug: "vx-authentication", icon: Fingerprint },
-  { slug: "vx-chat", icon: MessagesSquare },
-  { slug: "product-cart-drawer-block", icon: ShoppingBag },
-  { slug: "pricing-tier-comparison-block", icon: ChartNoAxesCombined },
+  { slug: "vx-dashboard", icon: ChartNoAxesCombined },
+  { slug: "kanban-sprint-board", icon: PanelsTopLeft },
+  { slug: "bento-feature-showcase-block", icon: MessagesSquare },
+  { slug: "billing-plan-switcher-block", icon: Fingerprint },
+  { slug: "checkout-payment-block", icon: ShoppingBag },
 ].map(({ slug, icon }) => ({ item: bySlug.get(slug)!, icon }))
 
 export function BlockShelf() {

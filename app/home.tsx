@@ -397,12 +397,12 @@ function Finale() {
         </div>
         <div className="footer-info">
           <div className="footer-credit">
-            <span>© 2026 Velocity UI.</span>
-            <span>Designed and developed by Vinayak Dhemare.</span>
+            <span>© 2026 Velocity UI. All rights reserved.</span>
+            <span>Designed and developed by Vinayak D.</span>
           </div>
           <div className="footer-actions">
-            <a href="https://github.com/ouroboros1X" target="_blank" rel="noopener noreferrer" aria-label="Vinayak Dhemare on GitHub"><Github size={18} /></a>
-            <a href="https://www.linkedin.com/in/vinayakdhemare/" target="_blank" rel="noopener noreferrer" aria-label="Vinayak Dhemare on LinkedIn"><Linkedin size={18} /></a>
+            <a href="https://github.com/ouroboros1X" target="_blank" rel="noopener noreferrer" aria-label="Vinayak D. on GitHub"><Github size={18} /></a>
+            <a href="https://www.linkedin.com/in/vinayakdhemare/" target="_blank" rel="noopener noreferrer" aria-label="Vinayak D. on LinkedIn"><Linkedin size={18} /></a>
             <button onClick={() => window.scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})}>Back to top <ArrowUp size={16} /></button>
           </div>
         </div>
