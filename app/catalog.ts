@@ -95,13 +95,11 @@ const items: Entry[] = [
   ...components.map((x) => ({
     ...x,
     category: originalBackgrounds.has(x.slug) ? "Backgrounds" : group(x.slug),
-    url: originalBackgrounds.has(x.slug) || originalComponents.has(x.slug) ? undefined : "https://ui.spectrumhq.in/docs/" + x.slug,
   })),
   ...blocks.map((x) => ({
     ...x,
     block: true,
     category: blockNames[x.category] ?? x.category[0].toUpperCase() + x.category.slice(1),
-    url: "velocityOriginal" in x ? undefined : "https://ui.spectrumhq.in/blocks/" + x.category,
   })),
 ]
 for (const item of items) {
@@ -181,16 +179,16 @@ const groups: Record<string, Record<string, string>> = {
     "ace-container-text-flip": "Resizable",
     "ace-layout-text-flip": "Inline",
   },
-  "Bento Grid": { "bento-grid": "Interactive", "ace-bento-grid": "Reference" },
-  "Tracing Beam": { "tracing-beam": "Interactive", "ace-tracing-beam": "Reference" },
-  "Card Stack": { "card-stack": "Interactive", "ace-card-stack": "Reference" },
-  "Macbook Scroll": { "macbook-scroll": "Interactive", "ace-macbook-scroll": "Reference" },
-  "Hero Parallax": { "hero-parallax": "Interactive", "ace-hero-parallax": "Reference" },
-  "ASCII Art": { "ascii-art": "Interactive", "ace-ascii-art": "Reference" },
-  "Magnetic Button": { "magnetic-button": "Interactive", "ace-magnetic-button": "Reference" },
-  "Evervault Card": { "evervault-card": "Interactive", "ace-evervault-card": "Reference" },
-  "Sticky Banner": { "sticky-banner": "Interactive", "ace-sticky-banner": "Reference" },
-  "Link Preview": { "link-preview": "Interactive", "ace-link-preview": "Reference" },
+  "Bento Grid": { "bento-grid": "Interactive", "ace-bento-grid": "Showcase" },
+  "Tracing Beam": { "tracing-beam": "Interactive", "ace-tracing-beam": "Showcase" },
+  "Card Stack": { "card-stack": "Interactive", "ace-card-stack": "Showcase" },
+  "Macbook Scroll": { "macbook-scroll": "Interactive", "ace-macbook-scroll": "Showcase" },
+  "Hero Parallax": { "hero-parallax": "Interactive", "ace-hero-parallax": "Showcase" },
+  "ASCII Art": { "ascii-art": "Interactive", "ace-ascii-art": "Showcase" },
+  "Magnetic Button": { "magnetic-button": "Interactive", "ace-magnetic-button": "Showcase" },
+  "Evervault Card": { "evervault-card": "Interactive", "ace-evervault-card": "Showcase" },
+  "Sticky Banner": { "sticky-banner": "Interactive", "ace-sticky-banner": "Showcase" },
+  "Link Preview": { "link-preview": "Interactive", "ace-link-preview": "Showcase" },
 }
 const labels = new Map<string, string>()
 const names: Record<string, string> = {

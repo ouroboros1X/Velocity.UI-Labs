@@ -8,9 +8,9 @@ export interface AiSourcePillListProps {
 }
 
 const CITATIONS = [
-  { id: 1, domain: "ui.shadcn.com", title: "Accessible Dialog & Combobox Patterns" },
-  { id: 2, domain: "mantine.dev", title: "Color Picker & Alpha Slider Controls" },
-  { id: 3, domain: "magicui.design", title: "SVG Text Morphing & Scratch Reveal" },
+  { id: 1, domain: "velocity-ui-labs.vercel.app/docs", title: "Accessible Dialog & Combobox Patterns" },
+  { id: 2, domain: "velocity-ui-labs.vercel.app/mcp", title: "Color Picker & Alpha Slider Controls" },
+  { id: 3, domain: "velocity-ui-labs.vercel.app/velocity-1", title: "SVG Text Morphing & Scratch Reveal" },
 ];
 
 export function AiSourcePillList({ className = "" }: AiSourcePillListProps) {

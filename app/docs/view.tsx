@@ -122,7 +122,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
         {v.packageInfo?.purpose ??
           v.description ??
           (v.external
-            ? "A reference to an externally hosted example."
+            ? "Interactive Velocity UI preview and documentation."
             : `${doc.name} — an interactive, customizable ${doc.block ? "section block" : "UI component"} built with React and TypeScript.`)}
       </p>
 
@@ -179,7 +179,7 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
         <>
           <section>
             <Heading>Overview</Heading>
-            <p>This entry links to an external reference example. No local implementation or installable source is redistributed here.</p>
+            <p>Interactive Velocity UI component documentation and preview.</p>
           </section>
           <section>
             <Heading>Technologies</Heading>

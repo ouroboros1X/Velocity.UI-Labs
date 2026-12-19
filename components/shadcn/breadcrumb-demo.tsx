@@ -43,7 +43,7 @@ export default function BreadcrumbDemo() {
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="https://ui.shadcn.com/docs/components">Components</Link>
+            <Link href="/docs/guide/introduction">Components</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />

@@ -8,10 +8,10 @@ export default function LinkPreviewDemo() {
       <p>
         Explore the{" "}
         <LinkPreview
-          href="https://ui.shadcn.com"
-          title="shadcn/ui Registry"
+          href="https://velocity-ui-labs.vercel.app"
+          title="Velocity UI Registry"
           description="Accessible React primitives styled with Tailwind CSS and distributed via open registry schemas."
-          domain="ui.shadcn.com"
+          domain="velocity-ui-labs.vercel.app"
         >
           component registry specification
         </LinkPreview>{" "}

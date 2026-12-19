@@ -79,10 +79,10 @@ export default function NavigationMenuDemo() {
                   </a>
                 </NavigationMenuLink>
               </li>
-              <ListItem href="https://ui.shadcn.com/docs" title="Introduction">
+              <ListItem href="/docs/guide/introduction" title="Introduction">
                 Re-usable components built using Radix UI and Tailwind CSS.
               </ListItem>
-              <ListItem href="https://ui.shadcn.com/docs/installation" title="Installation">
+              <ListItem href="/docs/guide/introduction" title="Installation">
                 How to install dependencies and structure your app.
               </ListItem>
               <ListItem href="#shadcn-typography" title="Typography">
@@ -109,7 +109,7 @@ export default function NavigationMenuDemo() {
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="https://ui.shadcn.com/docs">Docs</Link>
+            <Link href="/docs/guide/introduction">Docs</Link>
           </NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem className="hidden md:block">
