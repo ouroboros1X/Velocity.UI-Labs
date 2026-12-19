@@ -1,0 +1,123 @@
+{
+  "id": "stepper-wizard",
+  "name": "Stepper Wizard",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/stepper-wizard",
+  "variants": [
+    {
+      "id": "stepper-wizard",
+      "route": "#ui/stepper-wizard",
+      "label": "Stepper Wizard",
+      "description": "Multi-step onboarding stepper with completion checkmarks and step navigation.",
+      "source": "app/registry/stepper-wizard/stepper-wizard-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StepperWizard"
+          ],
+          "file": "components/spectrumui/stepper-wizard.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/stepper-wizard.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/stepper-wizard/stepper-wizard-demo.tsx",
+          "url": "/examples/files/app/registry/stepper-wizard/stepper-wizard-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/stepper-wizard.tsx",
+          "url": "/examples/files/components/spectrumui/stepper-wizard.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/stepper-wizard/stepper-wizard-demo.tsx",
+          "exports": [
+            {
+              "name": "StepperWizardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/stepper-wizard.tsx",
+          "exports": [
+            {
+              "name": "StepperWizard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ steps = DEFAULT_STEPS, className = \"\" }: StepperWizardProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "StepItem[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "StepperWizardProps",
+              "kind": "type",
+              "signature": "export interface StepperWizardProps {\n  steps?: StepItem[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "StepItem[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StepperWizard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setActive(idx)}",
+        "button onClick={() => setActive((a) => Math.max(0, a - 1))}",
+        "button onClick={() => setActive((a) => (a >= steps.length ? 0 : a + 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/stepper-wizard/stepper-wizard-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

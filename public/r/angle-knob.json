@@ -1,0 +1,14 @@
+{
+  "name": "angle-knob",
+  "type": "registry:component",
+  "title": "Angle Knob",
+  "description": "Draggable 360-degree circular angle slider with keyboard arrow support.",
+  "files": [
+    {
+      "path": "components/spectrumui/angle-knob.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/angle-knob.tsx",
+      "content": "\"use client\";\n\nimport React, { useRef, useState } from \"react\";\n\nexport interface AngleKnobProps {\n  defaultValue?: number;\n  label?: string;\n  className?: string;\n}\n\nexport function AngleKnob({\n  defaultValue = 135,\n  label = \"Gradient Angle\",\n  className = \"\",\n}: AngleKnobProps) {\n  const [angle, setAngle] = useState(defaultValue);\n  const dialRef = useRef<HTMLDivElement>(null);\n\n  const updateFromPointer = (clientX: number, clientY: number) => {\n    const rect = dialRef.current?.getBoundingClientRect();\n    if (!rect) return;\n    const cx = rect.left + rect.width / 2;\n    const cy = rect.top + rect.height / 2;\n    const deg = Math.round(((Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 450) % 360);\n    setAngle(deg);\n  };\n\n  return (\n    <div className={`inline-flex flex-col items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <span className=\"font-medium text-zinc-700 dark:text-zinc-300\">{label}</span>\n      <div\n        ref={dialRef}\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={label}\n        aria-valuemin={0}\n        aria-valuemax={359}\n        aria-valuenow={angle}\n        onPointerDown={(e) => {\n          e.currentTarget.setPointerCapture(e.pointerId);\n          updateFromPointer(e.clientX, e.clientY);\n        }}\n        onPointerMove={(e) => {\n          if (e.currentTarget.hasPointerCapture(e.pointerId)) updateFromPointer(e.clientX, e.clientY);\n        }}\n        onKeyDown={(e) => {\n          if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") {\n            e.preventDefault();\n            setAngle((a) => (a + 15) % 360);\n          } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") {\n            e.preventDefault();\n            setAngle((a) => (a + 345) % 360);\n          }\n        }}\n        className=\"relative flex h-24 w-24 cursor-pointer touch-none select-none items-center justify-center rounded-full border-2 border-zinc-200 bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-zinc-700 dark:bg-zinc-900\"\n      >\n        <div\n          className=\"pointer-events-none absolute inset-0\"\n          style={{ transform: `rotate(${angle}deg)` }}\n        >\n          <span className=\"mx-auto mt-1.5 block h-3 w-3 rounded-full bg-indigo-500 shadow\" />\n        </div>\n        <span className=\"font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100\">{angle}°</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

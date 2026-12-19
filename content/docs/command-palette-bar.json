@@ -1,0 +1,123 @@
+{
+  "id": "command-palette-bar",
+  "name": "Command Palette Bar",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/command-palette-bar",
+  "variants": [
+    {
+      "id": "command-palette-bar",
+      "route": "#ui/command-palette-bar",
+      "label": "Command Palette Bar",
+      "description": "Live-filtered command palette with keyboard Up/Down/Enter execution.",
+      "source": "app/registry/command-palette-bar/command-palette-bar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CommandPaletteBar"
+          ],
+          "file": "components/spectrumui/command-palette-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/command-palette-bar.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/command-palette-bar/command-palette-bar-demo.tsx",
+          "url": "/examples/files/app/registry/command-palette-bar/command-palette-bar-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/command-palette-bar.tsx",
+          "url": "/examples/files/components/spectrumui/command-palette-bar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/command-palette-bar/command-palette-bar-demo.tsx",
+          "exports": [
+            {
+              "name": "CommandPaletteBarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/command-palette-bar.tsx",
+          "exports": [
+            {
+              "name": "CommandPaletteBar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ entries = DEFAULT_ENTRIES, className = \"\" }: CommandPaletteBarProps)",
+              "fields": [
+                {
+                  "name": "entries",
+                  "type": "CommandEntry[]",
+                  "required": false,
+                  "default": "DEFAULT_ENTRIES"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CommandPaletteBarProps",
+              "kind": "type",
+              "signature": "export interface CommandPaletteBarProps {\n  entries?: CommandEntry[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "entries",
+                  "type": "CommandEntry[]",
+                  "required": false,
+                  "default": "DEFAULT_ENTRIES"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CommandPaletteBar"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => {\n            setQuery(e.target.value);\n            setActiveIdx(0);\n          }}",
+        "input onKeyDown={handleKeyDown}",
+        "button onClick={() => setLastRun(item.label)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/command-palette-bar/command-palette-bar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

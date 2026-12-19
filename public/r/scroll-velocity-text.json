@@ -1,0 +1,14 @@
+{
+  "name": "scroll-velocity-text",
+  "type": "registry:component",
+  "title": "Scroll Velocity Text",
+  "description": "Dual-row counter-scrolling kinetic typography strip with speed toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/scroll-velocity-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/scroll-velocity-text.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface ScrollVelocityTextProps {\n  text?: string;\n  className?: string;\n}\n\nexport function ScrollVelocityText({\n  text = \"VELOCITY UI • ORIGINAL COMPONENTS •\",\n  className = \"\",\n}: ScrollVelocityTextProps) {\n  const [turbo, setTurbo] = useState(false);\n  const dur = turbo ? \"4s\" : \"12s\";\n\n  return (\n    <div className={`w-full max-w-md space-y-2 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-4 text-white shadow-sm dark:border-zinc-800 ${className}`}>\n      <style>{`\n        @keyframes velocityKineticLeft {\n          0% { transform: translateX(0%); }\n          100% { transform: translateX(-50%); }\n        }\n        @keyframes velocityKineticRight {\n          0% { transform: translateX(-50%); }\n          100% { transform: translateX(0%); }\n        }\n      `}</style>\n      <div className=\"flex items-center justify-between text-[11px] text-zinc-400\">\n        <span>Kinetic Velocity</span>\n        <button\n          type=\"button\"\n          onClick={() => setTurbo((t) => !t)}\n          className={`rounded px-2 py-0.5 font-mono ${turbo ? \"bg-indigo-500 text-white\" : \"bg-zinc-900 text-zinc-300\"}`}\n        >\n          {turbo ? \"2.5x Speed\" : \"1x Speed\"}\n        </button>\n      </div>\n\n      <div className=\"overflow-hidden whitespace-nowrap py-1\">\n        <div\n          className=\"inline-block text-xl font-black tracking-tight text-white\"\n          style={{ animation: `velocityKineticLeft ${dur} linear infinite` }}\n        >\n          {text} {text} {text} {text}\n        </div>\n      </div>\n\n      <div className=\"overflow-hidden whitespace-nowrap py-1\">\n        <div\n          className=\"inline-block text-xl font-black tracking-tight text-indigo-400\"\n          style={{ animation: `velocityKineticRight ${dur} linear infinite` }}\n        >\n          {text} {text} {text} {text}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

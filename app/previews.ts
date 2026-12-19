@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "bento-feature-tile": lazy(() => import("@/app/registry/bento-feature-tile/bento-feature-tile-demo")),
+  "command-palette-bar": lazy(() => import("@/app/registry/command-palette-bar/command-palette-bar-demo")),
+  "toggle-button-group": lazy(() => import("@/app/registry/toggle-button-group/toggle-button-group-demo")),
+  "timeline-feed": lazy(() => import("@/app/registry/timeline-feed/timeline-feed-demo")),
+  "result-status-card": lazy(() => import("@/app/registry/result-status-card/result-status-card-demo")),
+  "rate-feedback": lazy(() => import("@/app/registry/rate-feedback/rate-feedback-demo")),
+  "tree-select-dropdown": lazy(() => import("@/app/registry/tree-select-dropdown/tree-select-dropdown-demo")),
+  "tags-input-field": lazy(() => import("@/app/registry/tags-input-field/tags-input-field-demo")),
+  "angle-knob": lazy(() => import("@/app/registry/angle-knob/angle-knob-demo")),
+  "stepper-wizard": lazy(() => import("@/app/registry/stepper-wizard/stepper-wizard-demo")),
+  "gradient-border-card": lazy(() => import("@/app/registry/gradient-border-card/gradient-border-card-demo")),
+  "split-text-reveal": lazy(() => import("@/app/registry/split-text-reveal/split-text-reveal-demo")),
+  "scroll-velocity-text": lazy(() => import("@/app/registry/scroll-velocity-text/scroll-velocity-text-demo")),
+  "interactive-grid-pattern": lazy(() => import("@/app/registry/interactive-grid-pattern/interactive-grid-pattern-demo")),
+  "marquee-strip": lazy(() => import("@/app/registry/marquee-strip/marquee-strip-demo")),
   "number-ticker-pad": lazy(() => import("@/app/registry/number-ticker-pad/number-ticker-pad-demo")),
   "heatmap-matrix": lazy(() => import("@/app/registry/heatmap-matrix/heatmap-matrix-demo")),
   "snippet-command-box": lazy(() => import("@/app/registry/snippet-command-box/snippet-command-box-demo")),

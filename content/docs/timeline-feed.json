@@ -1,0 +1,119 @@
+{
+  "id": "timeline-feed",
+  "name": "Timeline Feed",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/timeline-feed",
+  "variants": [
+    {
+      "id": "timeline-feed",
+      "route": "#ui/timeline-feed",
+      "label": "Timeline Feed",
+      "description": "Chronological event feed with severity dots and category filter.",
+      "source": "app/registry/timeline-feed/timeline-feed-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TimelineFeed"
+          ],
+          "file": "components/spectrumui/timeline-feed.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/timeline-feed.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/timeline-feed/timeline-feed-demo.tsx",
+          "url": "/examples/files/app/registry/timeline-feed/timeline-feed-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/timeline-feed.tsx",
+          "url": "/examples/files/components/spectrumui/timeline-feed.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/timeline-feed/timeline-feed-demo.tsx",
+          "exports": [
+            {
+              "name": "TimelineFeedDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/timeline-feed.tsx",
+          "exports": [
+            {
+              "name": "TimelineFeed",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ events = DEFAULT_EVENTS, className = \"\" }: TimelineFeedProps)",
+              "fields": [
+                {
+                  "name": "events",
+                  "type": "TimelineEvent[]",
+                  "required": false,
+                  "default": "DEFAULT_EVENTS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TimelineFeedProps",
+              "kind": "type",
+              "signature": "export interface TimelineFeedProps {\n  events?: TimelineEvent[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "events",
+                  "type": "TimelineEvent[]",
+                  "required": false,
+                  "default": "DEFAULT_EVENTS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TimelineFeed"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFilter(k)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/timeline-feed/timeline-feed-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

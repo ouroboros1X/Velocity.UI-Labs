@@ -1,0 +1,14 @@
+{
+  "name": "rate-feedback",
+  "type": "registry:component",
+  "title": "Rate Feedback",
+  "description": "Star rating bar with hover preview, descriptive label, and toggle clear.",
+  "files": [
+    {
+      "path": "components/spectrumui/rate-feedback.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/rate-feedback.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Star } from \"lucide-react\";\n\nexport interface RateFeedbackProps {\n  max?: number;\n  defaultValue?: number;\n  className?: string;\n}\n\nconst LABELS = [\"Poor\", \"Fair\", \"Good\", \"Great\", \"Excellent\"];\n\nexport function RateFeedback({ max = 5, defaultValue = 4, className = \"\" }: RateFeedbackProps) {\n  const [value, setValue] = useState(defaultValue);\n  const [hover, setHover] = useState<number | null>(null);\n  const shown = hover ?? value;\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center gap-1\" onMouseLeave={() => setHover(null)}>\n        {Array.from({ length: max }).map((_, idx) => {\n          const n = idx + 1;\n          const active = n <= shown;\n          return (\n            <button\n              key={n}\n              type=\"button\"\n              aria-label={`Rate ${n} of ${max}`}\n              onMouseEnter={() => setHover(n)}\n              onClick={() => setValue(n === value ? 0 : n)}\n              className=\"p-0.5 transition-transform hover:scale-110 focus:outline-none\"\n            >\n              <Star\n                className={`h-4 w-4 ${\n                  active ? \"fill-amber-400 text-amber-400\" : \"text-zinc-300 dark:text-zinc-700\"\n                }`}\n              />\n            </button>\n          );\n        })}\n      </div>\n      <span className=\"min-w-[64px] font-medium text-zinc-600 dark:text-zinc-400\">\n        {shown > 0 ? LABELS[shown - 1] ?? `${shown}/${max}` : \"Unrated\"}\n      </span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "split-text-reveal",
+  "type": "registry:component",
+  "title": "Split Text Reveal",
+  "description": "Staggered per-character animated text entrance with replay control.",
+  "files": [
+    {
+      "path": "components/spectrumui/split-text-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/split-text-reveal.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SplitTextRevealProps {\n  text?: string;\n  className?: string;\n}\n\nexport function SplitTextReveal({\n  text = \"Crafted for Velocity.\",\n  className = \"\",\n}: SplitTextRevealProps) {\n  const [run, setRun] = useState(0);\n  const chars = Array.from(text);\n\n  return (\n    <div className={`inline-flex flex-col items-start gap-3 rounded-2xl border border-zinc-200 bg-white px-5 py-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <style>{`\n        @keyframes velocityCharRise {\n          0% { opacity: 0; transform: translateY(12px); filter: blur(4px); }\n          100% { opacity: 1; transform: translateY(0); filter: blur(0); }\n        }\n      `}</style>\n      <div key={run} className=\"flex flex-wrap text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50\">\n        {chars.map((ch, idx) => (\n          <span\n            key={idx}\n            className=\"inline-block\"\n            style={{\n              opacity: 0,\n              animation: \"velocityCharRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards\",\n              animationDelay: `${idx * 28}ms`,\n            }}\n          >\n            {ch === \" \" ? \"\\u00A0\" : ch}\n          </span>\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900\"\n      >\n        Replay split reveal\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

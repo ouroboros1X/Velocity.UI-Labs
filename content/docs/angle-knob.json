@@ -1,0 +1,133 @@
+{
+  "id": "angle-knob",
+  "name": "Angle Knob",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/angle-knob",
+  "variants": [
+    {
+      "id": "angle-knob",
+      "route": "#ui/angle-knob",
+      "label": "Angle Knob",
+      "description": "Draggable 360-degree circular angle slider with keyboard arrow support.",
+      "source": "app/registry/angle-knob/angle-knob-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AngleKnob"
+          ],
+          "file": "components/spectrumui/angle-knob.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/angle-knob.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/angle-knob/angle-knob-demo.tsx",
+          "url": "/examples/files/app/registry/angle-knob/angle-knob-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/angle-knob.tsx",
+          "url": "/examples/files/components/spectrumui/angle-knob.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/angle-knob/angle-knob-demo.tsx",
+          "exports": [
+            {
+              "name": "AngleKnobDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/angle-knob.tsx",
+          "exports": [
+            {
+              "name": "AngleKnob",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  defaultValue = 135,\n  label = \"Gradient Angle\",\n  className = \"\",\n}: AngleKnobProps)",
+              "fields": [
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "135"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Gradient Angle\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AngleKnobProps",
+              "kind": "type",
+              "signature": "export interface AngleKnobProps {\n  defaultValue?: number;\n  label?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "135"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Gradient Angle\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AngleKnob"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerDown={(e) => {\n          e.currentTarget.setPointerCapture(e.pointerId);\n          updateFromPointer(e.clientX, e.clientY);\n        }}",
+        "div onPointerMove={(e) => {\n          if (e.currentTarget.hasPointerCapture(e.pointerId)) updateFromPointer(e.clientX, e.clientY);\n        }}",
+        "div onKeyDown={(e) => {\n          if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") {\n            e.preventDefault();\n            setAngle((a) => (a + 15) % 360);\n          } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") {\n            e.preventDefault();\n            setAngle((a) => (a + 345) % 360);\n          }\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/angle-knob/angle-knob-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

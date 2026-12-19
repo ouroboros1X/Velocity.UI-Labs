@@ -1,0 +1,14 @@
+{
+  "name": "bento-feature-tile",
+  "type": "registry:component",
+  "title": "Bento Feature Tile",
+  "description": "Hover-elevated bento feature card with subtle background grid reveal.",
+  "files": [
+    {
+      "path": "components/spectrumui/bento-feature-tile.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/bento-feature-tile.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { ArrowUpRight, Layers } from \"lucide-react\";\n\nexport interface BentoFeatureTileProps {\n  title?: string;\n  description?: string;\n  cta?: string;\n  className?: string;\n}\n\nexport function BentoFeatureTile({\n  title = \"Zero-Config Registry\",\n  description = \"Copy standalone React + TypeScript modules or install directly via npm and Velocity MCP.\",\n  cta = \"Explore registry\",\n  className = \"\",\n}: BentoFeatureTileProps) {\n  return (\n    <div\n      className={`group relative w-full max-w-xs overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 text-xs shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950 ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n        style={{\n          backgroundImage:\n            \"linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px)\",\n          backgroundSize: \"18px 18px\",\n        }}\n      />\n      <div className=\"relative z-10 flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400\">\n        <Layers className=\"h-4 w-4\" />\n      </div>\n      <h3 className=\"relative z-10 mt-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100\">{title}</h3>\n      <p className=\"relative z-10 mt-1.5 leading-relaxed text-zinc-600 dark:text-zinc-400\">{description}</p>\n      <div className=\"relative z-10 mt-4 inline-flex items-center gap-1 font-semibold text-indigo-600 transition-transform duration-200 group-hover:translate-x-0.5 dark:text-indigo-400\">\n        <span>{cta}</span>\n        <ArrowUpRight className=\"h-3.5 w-3.5\" />\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

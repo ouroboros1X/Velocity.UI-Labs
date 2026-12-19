@@ -1,0 +1,14 @@
+{
+  "name": "result-status-card",
+  "type": "registry:component",
+  "title": "Result Status Card",
+  "description": "Structured success, warning, and error status card with state switcher.",
+  "files": [
+    {
+      "path": "components/spectrumui/result-status-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/result-status-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AlertTriangle, CheckCircle2, XCircle } from \"lucide-react\";\n\nexport type ResultStatus = \"success\" | \"warning\" | \"error\";\n\nexport interface ResultStatusCardProps {\n  initialStatus?: ResultStatus;\n  className?: string;\n}\n\nconst CONFIG: Record<ResultStatus, { title: string; subtitle: string }> = {\n  success: { title: \"Package Verified\", subtitle: \"All TypeScript exports and registry checks passed cleanly.\" },\n  warning: { title: \"Peer Dependency Notice\", subtitle: \"Ensure tailwindcss@^4 is installed in your host app.\" },\n  error: { title: \"Verification Failed\", subtitle: \"Fix unresolved module imports before publishing to npm.\" },\n};\n\nexport function ResultStatusCard({ initialStatus = \"success\", className = \"\" }: ResultStatusCardProps) {\n  const [status, setStatus] = useState<ResultStatus>(initialStatus);\n  const info = CONFIG[status];\n\n  return (\n    <div className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-5 text-center text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-900\">\n        {status === \"success\" && <CheckCircle2 className=\"h-6 w-6 text-emerald-500\" />}\n        {status === \"warning\" && <AlertTriangle className=\"h-6 w-6 text-amber-500\" />}\n        {status === \"error\" && <XCircle className=\"h-6 w-6 text-rose-500\" />}\n      </div>\n      <h3 className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">{info.title}</h3>\n      <p className=\"mt-1 text-zinc-500 dark:text-zinc-400\">{info.subtitle}</p>\n      <div className=\"mt-4 flex justify-center gap-1.5\">\n        {([\"success\", \"warning\", \"error\"] as const).map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => setStatus(s)}\n            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium capitalize ${\n              status === s ? \"bg-zinc-900 text-white dark:bg-indigo-500\" : \"border border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400\"\n            }`}\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

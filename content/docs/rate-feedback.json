@@ -1,0 +1,135 @@
+{
+  "id": "rate-feedback",
+  "name": "Rate Feedback",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/rate-feedback",
+  "variants": [
+    {
+      "id": "rate-feedback",
+      "route": "#ui/rate-feedback",
+      "label": "Rate Feedback",
+      "description": "Star rating bar with hover preview, descriptive label, and toggle clear.",
+      "source": "app/registry/rate-feedback/rate-feedback-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RateFeedback"
+          ],
+          "file": "components/spectrumui/rate-feedback.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/rate-feedback.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/rate-feedback/rate-feedback-demo.tsx",
+          "url": "/examples/files/app/registry/rate-feedback/rate-feedback-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/rate-feedback.tsx",
+          "url": "/examples/files/components/spectrumui/rate-feedback.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/rate-feedback/rate-feedback-demo.tsx",
+          "exports": [
+            {
+              "name": "RateFeedbackDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/rate-feedback.tsx",
+          "exports": [
+            {
+              "name": "RateFeedback",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ max = 5, defaultValue = 4, className = \"\" }: RateFeedbackProps)",
+              "fields": [
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RateFeedbackProps",
+              "kind": "type",
+              "signature": "export interface RateFeedbackProps {\n  max?: number;\n  defaultValue?: number;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RateFeedback"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseLeave={() => setHover(null)}",
+        "button onMouseEnter={() => setHover(n)}",
+        "button onClick={() => setValue(n === value ? 0 : n)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/rate-feedback/rate-feedback-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

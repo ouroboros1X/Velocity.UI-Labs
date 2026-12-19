@@ -1,0 +1,127 @@
+{
+  "id": "result-status-card",
+  "name": "Result Status Card",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/result-status-card",
+  "variants": [
+    {
+      "id": "result-status-card",
+      "route": "#ui/result-status-card",
+      "label": "Result Status Card",
+      "description": "Structured success, warning, and error status card with state switcher.",
+      "source": "app/registry/result-status-card/result-status-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ResultStatusCard"
+          ],
+          "file": "components/spectrumui/result-status-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/result-status-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/result-status-card/result-status-card-demo.tsx",
+          "url": "/examples/files/app/registry/result-status-card/result-status-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/result-status-card.tsx",
+          "url": "/examples/files/components/spectrumui/result-status-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/result-status-card/result-status-card-demo.tsx",
+          "exports": [
+            {
+              "name": "ResultStatusCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/result-status-card.tsx",
+          "exports": [
+            {
+              "name": "ResultStatusCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ initialStatus = \"success\", className = \"\" }: ResultStatusCardProps)",
+              "fields": [
+                {
+                  "name": "initialStatus",
+                  "type": "ResultStatus",
+                  "required": false,
+                  "default": "\"success\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ResultStatus",
+              "kind": "type",
+              "signature": "export type ResultStatus = \"success\" | \"warning\" | \"error\";",
+              "fields": []
+            },
+            {
+              "name": "ResultStatusCardProps",
+              "kind": "type",
+              "signature": "export interface ResultStatusCardProps {\n  initialStatus?: ResultStatus;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "initialStatus",
+                  "type": "ResultStatus",
+                  "required": false,
+                  "default": "\"success\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ResultStatusCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setStatus(s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/result-status-card/result-status-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

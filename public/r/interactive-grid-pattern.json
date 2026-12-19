@@ -1,0 +1,14 @@
+{
+  "name": "interactive-grid-pattern",
+  "type": "registry:component",
+  "title": "Interactive Grid Pattern",
+  "description": "Interactive SVG square grid with hover trail and cell toggling.",
+  "files": [
+    {
+      "path": "components/spectrumui/interactive-grid-pattern.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/interactive-grid-pattern.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface InteractiveGridPatternProps {\n  rows?: number;\n  cols?: number;\n  className?: string;\n}\n\nexport function InteractiveGridPattern({\n  rows = 6,\n  cols = 10,\n  className = \"\",\n}: InteractiveGridPatternProps) {\n  const [lit, setLit] = useState<Record<string, boolean>>({ \"2-4\": true, \"2-5\": true, \"3-4\": true });\n  const size = 24;\n\n  const toggle = (key: string) => {\n    setLit((prev) => ({ ...prev, [key]: !prev[key] }));\n  };\n\n  return (\n    <div className={`inline-flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between text-xs\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Interactive Grid</span>\n        <button\n          type=\"button\"\n          onClick={() => setLit({})}\n          className=\"text-[11px] text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200\"\n        >\n          Clear\n        </button>\n      </div>\n\n      <svg width={cols * size} height={rows * size} className=\"max-w-full rounded-lg border border-zinc-200 dark:border-zinc-800\">\n        {Array.from({ length: rows }).map((_, r) =>\n          Array.from({ length: cols }).map((__, c) => {\n            const key = `${r}-${c}`;\n            const active = Boolean(lit[key]);\n            return (\n              <rect\n                key={key}\n                x={c * size}\n                y={r * size}\n                width={size}\n                height={size}\n                onMouseEnter={() => setLit((prev) => ({ ...prev, [key]: true }))}\n                onClick={() => toggle(key)}\n                className={`cursor-pointer stroke-zinc-200 transition-colors duration-300 dark:stroke-zinc-800 ${\n                  active ? \"fill-indigo-500/35\" : \"fill-transparent hover:fill-indigo-500/15\"\n                }`}\n              />\n            );\n          }),\n        )}\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
