@@ -1,0 +1,14 @@
+{
+  "name": "shiny-text",
+  "type": "registry:component",
+  "title": "Shiny Text",
+  "description": "Animated metallic diagonal sheen sweep across display typography.",
+  "files": [
+    {
+      "path": "components/spectrumui/shiny-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/shiny-text.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface ShinyTextProps {\n  text?: string;\n  className?: string;\n}\n\nexport function ShinyText({\n  text = \"Introducing Velocity UI 2.0\",\n  className = \"\",\n}: ShinyTextProps) {\n  const [speed, setSpeed] = useState<\"normal\" | \"fast\">(\"normal\");\n\n  return (\n    <div className={`inline-flex flex-col items-start gap-3 rounded-2xl border border-zinc-200 bg-zinc-950 px-5 py-4 shadow-sm dark:border-zinc-800 ${className}`}>\n      <style>{`\n        @keyframes velocityShinySweep {\n          0% { background-position: 100%; }\n          100% { background-position: -100%; }\n        }\n      `}</style>\n      <span\n        className=\"bg-clip-text text-xl font-bold tracking-tight text-transparent\"\n        style={{\n          backgroundImage:\n            \"linear-gradient(120deg, rgba(255,255,255,0.45) 40%, rgba(255,255,255,0.98) 50%, rgba(255,255,255,0.45) 60%)\",\n          backgroundSize: \"200% 100%\",\n          animation: `velocityShinySweep ${speed === \"fast\" ? \"1.6s\" : \"3.4s\"} linear infinite`,\n        }}\n      >\n        {text}\n      </span>\n      <button\n        type=\"button\"\n        onClick={() => setSpeed((s) => (s === \"normal\" ? \"fast\" : \"normal\"))}\n        className=\"rounded-md border border-zinc-800 px-2 py-0.5 text-[10px] text-zinc-400 hover:text-zinc-200\"\n      >\n        Speed: {speed}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

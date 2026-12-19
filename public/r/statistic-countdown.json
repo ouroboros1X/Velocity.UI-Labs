@@ -1,0 +1,14 @@
+{
+  "name": "statistic-countdown",
+  "type": "registry:component",
+  "title": "Statistic Countdown",
+  "description": "Live ticking HH:MM:SS countdown timer with pause and reset controls.",
+  "files": [
+    {
+      "path": "components/spectrumui/statistic-countdown.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/statistic-countdown.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface StatisticCountdownProps {\n  initialSeconds?: number;\n  title?: string;\n  className?: string;\n}\n\nexport function StatisticCountdown({\n  initialSeconds = 5420,\n  title = \"Release Window Closes\",\n  className = \"\",\n}: StatisticCountdownProps) {\n  const [seconds, setSeconds] = useState(initialSeconds);\n  const [running, setRunning] = useState(true);\n\n  useEffect(() => {\n    if (!running || seconds <= 0) return;\n    const id = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);\n    return () => clearInterval(id);\n  }, [running, seconds]);\n\n  const h = String(Math.floor(seconds / 3600)).padStart(2, \"0\");\n  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, \"0\");\n  const s = String(seconds % 60).padStart(2, \"0\");\n\n  return (\n    <div className={`inline-flex flex-col gap-2.5 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <span className=\"font-medium text-zinc-500 dark:text-zinc-400\">{title}</span>\n      <div className=\"font-mono text-2xl font-bold tracking-wider tabular-nums text-zinc-900 dark:text-zinc-50\">\n        {h}:{m}:{s}\n      </div>\n      <div className=\"flex gap-2\">\n        <button\n          type=\"button\"\n          onClick={() => setRunning((r) => !r)}\n          className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium dark:border-zinc-800\"\n        >\n          {running ? \"Pause\" : \"Resume\"}\n        </button>\n        <button\n          type=\"button\"\n          onClick={() => setSeconds(initialSeconds)}\n          className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium dark:border-zinc-800\"\n        >\n          Reset\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

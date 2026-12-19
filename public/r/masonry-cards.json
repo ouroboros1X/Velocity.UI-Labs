@@ -1,0 +1,14 @@
+{
+  "name": "masonry-cards",
+  "type": "registry:component",
+  "title": "Masonry Cards",
+  "description": "Responsive multi-column variable-height masonry layout with column toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/masonry-cards.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/masonry-cards.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface MasonryCardsProps {\n  className?: string;\n}\n\nconst CARDS = [\n  { id: 1, title: \"Tokens\", h: \"h-20\", tone: \"bg-indigo-500/10 text-indigo-600 dark:text-indigo-400\" },\n  { id: 2, title: \"Primitives\", h: \"h-28\", tone: \"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400\" },\n  { id: 3, title: \"Motion\", h: \"h-16\", tone: \"bg-amber-500/10 text-amber-600 dark:text-amber-400\" },\n  { id: 4, title: \"Charts\", h: \"h-24\", tone: \"bg-cyan-500/10 text-cyan-600 dark:text-cyan-400\" },\n  { id: 5, title: \"Blocks\", h: \"h-24\", tone: \"bg-rose-500/10 text-rose-600 dark:text-rose-400\" },\n  { id: 6, title: \"MCP\", h: \"h-16\", tone: \"bg-violet-500/10 text-violet-600 dark:text-violet-400\" },\n];\n\nexport function MasonryCards({ className = \"\" }: MasonryCardsProps) {\n  const [cols, setCols] = useState<2 | 3>(3);\n\n  return (\n    <div className={`w-full max-w-md space-y-3 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Masonry Layout</span>\n        <div className=\"flex gap-1\">\n          {([2, 3] as const).map((n) => (\n            <button\n              key={n}\n              type=\"button\"\n              onClick={() => setCols(n)}\n              className={`rounded-md px-2 py-0.5 font-mono text-[11px] ${\n                cols === n ? \"bg-zinc-900 text-white dark:bg-indigo-500\" : \"border border-zinc-200 text-zinc-500 dark:border-zinc-800\"\n              }`}\n            >\n              {n} cols\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className={cols === 3 ? \"columns-3 gap-2.5 space-y-2.5\" : \"columns-2 gap-2.5 space-y-2.5\"}>\n        {CARDS.map((card) => (\n          <div\n            key={card.id}\n            className={`${card.h} break-inside-avoid rounded-xl border border-zinc-200 p-3 font-semibold dark:border-zinc-800 ${card.tone}`}\n          >\n            {card.title}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

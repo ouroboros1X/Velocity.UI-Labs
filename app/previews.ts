@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "voice-waveform-bar": lazy(() => import("@/app/registry/voice-waveform-bar/voice-waveform-bar-demo")),
+  "pricing-tier-toggle": lazy(() => import("@/app/registry/pricing-tier-toggle/pricing-tier-toggle-demo")),
+  "autocomplete-combobox": lazy(() => import("@/app/registry/autocomplete-combobox/autocomplete-combobox-demo")),
+  "masonry-cards": lazy(() => import("@/app/registry/masonry-cards/masonry-cards-demo")),
+  "anchor-toc": lazy(() => import("@/app/registry/anchor-toc/anchor-toc-demo")),
+  "statistic-countdown": lazy(() => import("@/app/registry/statistic-countdown/statistic-countdown-demo")),
+  "number-formatter-input": lazy(() => import("@/app/registry/number-formatter-input/number-formatter-input-demo")),
+  "dropzone-uploader": lazy(() => import("@/app/registry/dropzone-uploader/dropzone-uploader-demo")),
+  "lens-magnifier": lazy(() => import("@/app/registry/lens-magnifier/lens-magnifier-demo")),
+  "direction-aware-card": lazy(() => import("@/app/registry/direction-aware-card/direction-aware-card-demo")),
+  "word-rotate": lazy(() => import("@/app/registry/word-rotate/word-rotate-demo")),
+  "animated-circular-progress": lazy(() => import("@/app/registry/animated-circular-progress/animated-circular-progress-demo")),
+  "retro-grid": lazy(() => import("@/app/registry/retro-grid/retro-grid-demo")),
+  "magnet-wrapper": lazy(() => import("@/app/registry/magnet-wrapper/magnet-wrapper-demo")),
+  "shiny-text": lazy(() => import("@/app/registry/shiny-text/shiny-text-demo")),
   "bento-feature-tile": lazy(() => import("@/app/registry/bento-feature-tile/bento-feature-tile-demo")),
   "command-palette-bar": lazy(() => import("@/app/registry/command-palette-bar/command-palette-bar-demo")),
   "toggle-button-group": lazy(() => import("@/app/registry/toggle-button-group/toggle-button-group-demo")),

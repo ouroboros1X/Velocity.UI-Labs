@@ -1,0 +1,132 @@
+{
+  "id": "direction-aware-card",
+  "name": "Direction Aware Card",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/direction-aware-card",
+  "variants": [
+    {
+      "id": "direction-aware-card",
+      "route": "#ui/direction-aware-card",
+      "label": "Direction Aware Card",
+      "description": "Card that detects cursor entry edge and slides overlay from that direction.",
+      "source": "app/registry/direction-aware-card/direction-aware-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DirectionAwareCard"
+          ],
+          "file": "components/spectrumui/direction-aware-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/direction-aware-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/direction-aware-card/direction-aware-card-demo.tsx",
+          "url": "/examples/files/app/registry/direction-aware-card/direction-aware-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/direction-aware-card.tsx",
+          "url": "/examples/files/components/spectrumui/direction-aware-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/direction-aware-card/direction-aware-card-demo.tsx",
+          "exports": [
+            {
+              "name": "DirectionAwareCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/direction-aware-card.tsx",
+          "exports": [
+            {
+              "name": "DirectionAwareCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Directional Hover\",\n  subtitle = \"Overlay enters from whichever edge your cursor crossed.\",\n  className = \"\",\n}: DirectionAwareCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Directional Hover\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Overlay enters from whichever edge your cursor crossed.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DirectionAwareCardProps",
+              "kind": "type",
+              "signature": "export interface DirectionAwareCardProps {\n  title?: string;\n  subtitle?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Directional Hover\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Overlay enters from whichever edge your cursor crossed.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DirectionAwareCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerEnter={(e) => {\n        setEdge(detectEdge(e));\n        setInside(true);\n      }}",
+        "div onPointerLeave={(e) => {\n        setEdge(detectEdge(e));\n        setInside(false);\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/direction-aware-card/direction-aware-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

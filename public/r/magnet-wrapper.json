@@ -1,0 +1,14 @@
+{
+  "name": "magnet-wrapper",
+  "type": "registry:component",
+  "title": "Magnet Wrapper",
+  "description": "Magnetic cursor-attracted element wrapper that springs back on leave.",
+  "files": [
+    {
+      "path": "components/spectrumui/magnet-wrapper.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/magnet-wrapper.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface MagnetWrapperProps {\n  label?: string;\n  strength?: number;\n  className?: string;\n}\n\nexport function MagnetWrapper({\n  label = \"Magnetic Action\",\n  strength = 0.35,\n  className = \"\",\n}: MagnetWrapperProps) {\n  const [offset, setOffset] = useState({ x: 0, y: 0 });\n  const [clicks, setClicks] = useState(0);\n\n  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    const dx = (e.clientX - (r.left + r.width / 2)) * strength;\n    const dy = (e.clientY - (r.top + r.height / 2)) * strength;\n    setOffset({ x: dx, y: dy });\n  };\n\n  return (\n    <div\n      onPointerMove={handleMove}\n      onPointerLeave={() => setOffset({ x: 0, y: 0 })}\n      className={`inline-flex h-28 w-56 items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 ${className}`}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setClicks((c) => c + 1)}\n        style={{ transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)` }}\n        className=\"rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white shadow-md transition-transform duration-150 ease-out hover:bg-zinc-800 dark:bg-indigo-500 dark:hover:bg-indigo-400\"\n      >\n        {label} {clicks > 0 ? `(${clicks})` : \"\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

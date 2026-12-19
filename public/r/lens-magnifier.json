@@ -1,0 +1,14 @@
+{
+  "name": "lens-magnifier",
+  "type": "registry:component",
+  "title": "Lens Magnifier",
+  "description": "Interactive circular magnifying lens over high-density card surfaces.",
+  "files": [
+    {
+      "path": "components/spectrumui/lens-magnifier.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/lens-magnifier.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface LensMagnifierProps {\n  zoom?: number;\n  className?: string;\n}\n\nexport function LensMagnifier({ zoom = 1.65, className = \"\" }: LensMagnifierProps) {\n  const [pos, setPos] = useState<{ x: number; y: number; active: boolean }>({ x: 140, y: 80, active: false });\n\n  const renderSurface = () => (\n    <div className=\"flex h-full w-full flex-col justify-between bg-gradient-to-br from-zinc-900 via-indigo-950 to-zinc-950 p-5 text-white\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"rounded-full bg-indigo-500/20 px-2.5 py-0.5 font-mono text-[10px] text-indigo-300\">\n          {zoom}x Optical Lens\n        </span>\n        <span className=\"font-mono text-[10px] text-zinc-400\">SVG + CSS Clip</span>\n      </div>\n      <div>\n        <div className=\"text-sm font-semibold\">Inspect High-Density UI</div>\n        <p className=\"mt-1 text-[11px] text-zinc-400\">Hover anywhere on the card to magnify micro-typography and grid lines.</p>\n      </div>\n    </div>\n  );\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });\n      }}\n      onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}\n      className={`relative h-44 w-72 cursor-zoom-in overflow-hidden rounded-2xl border border-zinc-200 shadow-md dark:border-zinc-800 ${className}`}\n    >\n      {renderSurface()}\n      {pos.active && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            clipPath: `circle(54px at ${pos.x}px ${pos.y}px)`,\n            transform: `scale(${zoom})`,\n            transformOrigin: `${pos.x}px ${pos.y}px`,\n          }}\n        >\n          {renderSurface()}\n        </div>\n      )}\n      {pos.active && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute h-[108px] w-[108px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/50 shadow-lg\"\n          style={{ left: pos.x, top: pos.y }}\n        />\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

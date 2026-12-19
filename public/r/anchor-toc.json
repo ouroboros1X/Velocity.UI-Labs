@@ -1,0 +1,14 @@
+{
+  "name": "anchor-toc",
+  "type": "registry:component",
+  "title": "Anchor TOC",
+  "description": "Table-of-contents spy navigation with active left-border indicator.",
+  "files": [
+    {
+      "path": "components/spectrumui/anchor-toc.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/anchor-toc.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface AnchorSection {\n  id: string;\n  label: string;\n  depth?: number;\n}\n\nexport interface AnchorTocProps {\n  sections?: AnchorSection[];\n  className?: string;\n}\n\nconst DEFAULT_SECTIONS: AnchorSection[] = [\n  { id: \"overview\", label: \"Overview\", depth: 0 },\n  { id: \"install\", label: \"Installation\", depth: 0 },\n  { id: \"cli\", label: \"CLI Setup\", depth: 1 },\n  { id: \"mcp\", label: \"MCP Integration\", depth: 1 },\n  { id: \"api\", label: \"API Reference\", depth: 0 },\n];\n\nexport function AnchorToc({ sections = DEFAULT_SECTIONS, className = \"\" }: AnchorTocProps) {\n  const [active, setActive] = useState(sections[0]?.id ?? \"\");\n\n  return (\n    <nav aria-label=\"On this page\" className={`w-56 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400\">On this page</div>\n      <ul className=\"space-y-1 border-l border-zinc-200 dark:border-zinc-800\">\n        {sections.map((s) => {\n          const isCurrent = active === s.id;\n          return (\n            <li key={s.id}>\n              <button\n                type=\"button\"\n                onClick={() => setActive(s.id)}\n                style={{ paddingLeft: `${12 + (s.depth ?? 0) * 12}px` }}\n                className={`-ml-px block w-full border-l-2 py-1 text-left transition ${\n                  isCurrent\n                    ? \"border-indigo-500 font-semibold text-indigo-600 dark:text-indigo-400\"\n                    : \"border-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100\"\n                }`}\n              >\n                {s.label}\n              </button>\n            </li>\n          );\n        })}\n      </ul>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

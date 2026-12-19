@@ -1,0 +1,120 @@
+{
+  "id": "lens-magnifier",
+  "name": "Lens Magnifier",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/lens-magnifier",
+  "variants": [
+    {
+      "id": "lens-magnifier",
+      "route": "#ui/lens-magnifier",
+      "label": "Lens Magnifier",
+      "description": "Interactive circular magnifying lens over high-density card surfaces.",
+      "source": "app/registry/lens-magnifier/lens-magnifier-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "LensMagnifier"
+          ],
+          "file": "components/spectrumui/lens-magnifier.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/lens-magnifier.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/lens-magnifier/lens-magnifier-demo.tsx",
+          "url": "/examples/files/app/registry/lens-magnifier/lens-magnifier-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/lens-magnifier.tsx",
+          "url": "/examples/files/components/spectrumui/lens-magnifier.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/lens-magnifier/lens-magnifier-demo.tsx",
+          "exports": [
+            {
+              "name": "LensMagnifierDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/lens-magnifier.tsx",
+          "exports": [
+            {
+              "name": "LensMagnifier",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ zoom = 1.65, className = \"\" }: LensMagnifierProps)",
+              "fields": [
+                {
+                  "name": "zoom",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.65"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LensMagnifierProps",
+              "kind": "type",
+              "signature": "export interface LensMagnifierProps {\n  zoom?: number;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "zoom",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.65"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LensMagnifier"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });\n      }}",
+        "div onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/lens-magnifier/lens-magnifier-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

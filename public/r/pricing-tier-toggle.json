@@ -1,0 +1,14 @@
+{
+  "name": "pricing-tier-toggle",
+  "type": "registry:component",
+  "title": "Pricing Tier Toggle",
+  "description": "Monthly and annual billing toggle card with feature checklist.",
+  "files": [
+    {
+      "path": "components/spectrumui/pricing-tier-toggle.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pricing-tier-toggle.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check } from \"lucide-react\";\n\nexport interface PricingTierToggleProps {\n  className?: string;\n}\n\nexport function PricingTierToggle({ className = \"\" }: PricingTierToggleProps) {\n  const [annual, setAnnual] = useState(true);\n  const price = annual ? 24 : 32;\n\n  return (\n    <div className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-white p-5 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">Pro Team</span>\n        <div className=\"inline-flex rounded-full bg-zinc-100 p-0.5 text-[11px] dark:bg-zinc-900\">\n          <button\n            type=\"button\"\n            onClick={() => setAnnual(false)}\n            className={`rounded-full px-2.5 py-0.5 font-medium ${!annual ? \"bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-white\" : \"text-zinc-500\"}`}\n          >\n            Monthly\n          </button>\n          <button\n            type=\"button\"\n            onClick={() => setAnnual(true)}\n            className={`rounded-full px-2.5 py-0.5 font-medium ${annual ? \"bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-white\" : \"text-zinc-500\"}`}\n          >\n            Annual\n          </button>\n        </div>\n      </div>\n\n      <div className=\"mt-4 flex items-baseline gap-1\">\n        <span className=\"text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50\">${price}</span>\n        <span className=\"text-zinc-500\">/ seat / mo</span>\n      </div>\n\n      <ul className=\"mt-4 space-y-2 text-zinc-600 dark:text-zinc-400\">\n        {[\"Unlimited registry exports\", \"Velocity MCP team sync\", \"Priority SSR benchmarks\"].map((feat) => (\n          <li key={feat} className=\"flex items-center gap-2\">\n            <Check className=\"h-3.5 w-3.5 text-emerald-500\" />\n            <span>{feat}</span>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

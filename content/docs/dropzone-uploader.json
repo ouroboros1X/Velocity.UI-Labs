@@ -1,0 +1,115 @@
+{
+  "id": "dropzone-uploader",
+  "name": "Dropzone Uploader",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/dropzone-uploader",
+  "variants": [
+    {
+      "id": "dropzone-uploader",
+      "route": "#ui/dropzone-uploader",
+      "label": "Dropzone Uploader",
+      "description": "Drag-and-drop file upload zone with file list and removal actions.",
+      "source": "app/registry/dropzone-uploader/dropzone-uploader-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DropzoneUploader"
+          ],
+          "file": "components/spectrumui/dropzone-uploader.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/dropzone-uploader.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/dropzone-uploader/dropzone-uploader-demo.tsx",
+          "url": "/examples/files/app/registry/dropzone-uploader/dropzone-uploader-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dropzone-uploader.tsx",
+          "url": "/examples/files/components/spectrumui/dropzone-uploader.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dropzone-uploader/dropzone-uploader-demo.tsx",
+          "exports": [
+            {
+              "name": "DropzoneUploaderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dropzone-uploader.tsx",
+          "exports": [
+            {
+              "name": "DropzoneUploader",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: DropzoneUploaderProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DropzoneUploaderProps",
+              "kind": "type",
+              "signature": "export interface DropzoneUploaderProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DropzoneUploader"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => inputRef.current?.click()}",
+        "div onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") {\n            e.preventDefault();\n            inputRef.current?.click();\n          }\n        }}",
+        "div onDragOver={(e) => {\n          e.preventDefault();\n          setDragging(true);\n        }}",
+        "div onDragLeave={() => setDragging(false)}",
+        "div onDrop={(e) => {\n          e.preventDefault();\n          setDragging(false);\n          addFiles(e.dataTransfer.files);\n        }}",
+        "input onChange={(e) => addFiles(e.target.files)}",
+        "button onClick={() => setFiles((p) => p.filter((_, i) => i !== idx))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dropzone-uploader/dropzone-uploader-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

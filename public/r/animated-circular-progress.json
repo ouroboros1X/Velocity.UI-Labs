@@ -1,0 +1,14 @@
+{
+  "name": "animated-circular-progress",
+  "type": "registry:component",
+  "title": "Animated Circular Progress",
+  "description": "Smooth SVG circular progress gauge with dynamic threshold colors.",
+  "files": [
+    {
+      "path": "components/spectrumui/animated-circular-progress.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/animated-circular-progress.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface AnimatedCircularProgressProps {\n  defaultValue?: number;\n  className?: string;\n}\n\nexport function AnimatedCircularProgress({\n  defaultValue = 74,\n  className = \"\",\n}: AnimatedCircularProgressProps) {\n  const [value, setValue] = useState(defaultValue);\n  const r = 42;\n  const circ = 2 * Math.PI * r;\n  const offset = circ * (1 - value / 100);\n  const stroke = value >= 80 ? \"#10b981\" : value >= 40 ? \"#6366f1\" : \"#f59e0b\";\n\n  return (\n    <div className={`inline-flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"relative flex h-24 w-24 items-center justify-center\">\n        <svg viewBox=\"0 0 100 100\" className=\"h-24 w-24 -rotate-90\">\n          <circle cx=\"50\" cy=\"50\" r={r} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"8\" className=\"text-zinc-100 dark:text-zinc-900\" />\n          <circle\n            cx=\"50\"\n            cy=\"50\"\n            r={r}\n            fill=\"none\"\n            stroke={stroke}\n            strokeWidth=\"8\"\n            strokeLinecap=\"round\"\n            strokeDasharray={circ}\n            strokeDashoffset={offset}\n            className=\"transition-all duration-500 ease-out\"\n          />\n        </svg>\n        <span className=\"absolute font-mono text-base font-bold text-zinc-900 dark:text-zinc-100\">{value}%</span>\n      </div>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <button\n          type=\"button\"\n          onClick={() => setValue((v) => Math.min(100, v + 10))}\n          className=\"rounded-lg border border-zinc-200 px-2.5 py-1 font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n        >\n          +10%\n        </button>\n        <button\n          type=\"button\"\n          onClick={() => setValue((v) => Math.max(0, v - 10))}\n          className=\"rounded-lg border border-zinc-200 px-2.5 py-1 font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n        >\n          -10%\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

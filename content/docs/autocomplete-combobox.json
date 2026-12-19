@@ -1,0 +1,124 @@
+{
+  "id": "autocomplete-combobox",
+  "name": "Autocomplete Combobox",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/autocomplete-combobox",
+  "variants": [
+    {
+      "id": "autocomplete-combobox",
+      "route": "#ui/autocomplete-combobox",
+      "label": "Autocomplete Combobox",
+      "description": "Searchable combobox with keyboard navigation and clear button.",
+      "source": "app/registry/autocomplete-combobox/autocomplete-combobox-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AutocompleteCombobox"
+          ],
+          "file": "components/spectrumui/autocomplete-combobox.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/autocomplete-combobox.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/autocomplete-combobox/autocomplete-combobox-demo.tsx",
+          "url": "/examples/files/app/registry/autocomplete-combobox/autocomplete-combobox-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/autocomplete-combobox.tsx",
+          "url": "/examples/files/components/spectrumui/autocomplete-combobox.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/autocomplete-combobox/autocomplete-combobox-demo.tsx",
+          "exports": [
+            {
+              "name": "AutocompleteComboboxDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/autocomplete-combobox.tsx",
+          "exports": [
+            {
+              "name": "AutocompleteCombobox",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  options = DEFAULT_OPTIONS,\n  className = \"\",\n}: AutocompleteComboboxProps)",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_OPTIONS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AutocompleteComboboxProps",
+              "kind": "type",
+              "signature": "export interface AutocompleteComboboxProps {\n  options?: string[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_OPTIONS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AutocompleteCombobox"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onFocus={() => setOpen(true)}",
+        "input onChange={(e) => {\n            setQuery(e.target.value);\n            setOpen(true);\n            setActiveIdx(0);\n          }}",
+        "button onClick={() => {\n              setQuery(\"\");\n              setOpen(true);\n            }}",
+        "button onClick={() => select(opt)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/autocomplete-combobox/autocomplete-combobox-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

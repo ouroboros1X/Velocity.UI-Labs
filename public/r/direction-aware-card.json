@@ -1,0 +1,14 @@
+{
+  "name": "direction-aware-card",
+  "type": "registry:component",
+  "title": "Direction Aware Card",
+  "description": "Card that detects cursor entry edge and slides overlay from that direction.",
+  "files": [
+    {
+      "path": "components/spectrumui/direction-aware-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/direction-aware-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface DirectionAwareCardProps {\n  title?: string;\n  subtitle?: string;\n  className?: string;\n}\n\ntype Edge = \"top\" | \"right\" | \"bottom\" | \"left\";\n\nexport function DirectionAwareCard({\n  title = \"Directional Hover\",\n  subtitle = \"Overlay enters from whichever edge your cursor crossed.\",\n  className = \"\",\n}: DirectionAwareCardProps) {\n  const [edge, setEdge] = useState<Edge>(\"bottom\");\n  const [inside, setInside] = useState(false);\n\n  const detectEdge = (e: React.PointerEvent<HTMLDivElement>): Edge => {\n    const r = e.currentTarget.getBoundingClientRect();\n    const w = r.width;\n    const h = r.height;\n    const x = (e.clientX - r.left - w / 2) * (w > h ? h / w : 1);\n    const y = (e.clientY - r.top - h / 2) * (h > w ? w / h : 1);\n    const d = Math.round((Math.atan2(y, x) * (180 / Math.PI) + 180) / 90 + 3) % 4;\n    return ([\"top\", \"right\", \"bottom\", \"left\"] as Edge[])[d];\n  };\n\n  const hiddenTransform: Record<Edge, string> = {\n    top: \"translateY(-100%)\",\n    right: \"translateX(100%)\",\n    bottom: \"translateY(100%)\",\n    left: \"translateX(-100%)\",\n  };\n\n  return (\n    <div\n      onPointerEnter={(e) => {\n        setEdge(detectEdge(e));\n        setInside(true);\n      }}\n      onPointerLeave={(e) => {\n        setEdge(detectEdge(e));\n        setInside(false);\n      }}\n      className={`relative h-44 w-72 cursor-pointer overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-indigo-500/20 via-zinc-900 to-zinc-950 p-5 text-white shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      <div className=\"flex h-full flex-col justify-end\">\n        <span className=\"font-mono text-[10px] uppercase tracking-wider text-indigo-300\">Edge: {edge}</span>\n        <div className=\"mt-1 text-sm font-semibold\">{title}</div>\n      </div>\n\n      <div\n        className=\"absolute inset-0 flex flex-col justify-end bg-zinc-950/90 p-5 transition-transform duration-200 ease-out\"\n        style={{ transform: inside ? \"translate(0, 0)\" : hiddenTransform[edge] }}\n      >\n        <div className=\"text-sm font-semibold text-white\">{title}</div>\n        <p className=\"mt-1 text-xs text-zinc-300\">{subtitle}</p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

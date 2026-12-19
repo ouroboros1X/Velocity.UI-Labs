@@ -1,0 +1,14 @@
+{
+  "name": "retro-grid",
+  "type": "registry:component",
+  "title": "Retro Grid",
+  "description": "Synthwave 3D perspective scrolling floor grid with tilt control.",
+  "files": [
+    {
+      "path": "components/spectrumui/retro-grid.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/retro-grid.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface RetroGridProps {\n  title?: string;\n  className?: string;\n}\n\nexport function RetroGrid({ title = \"Retro Horizon Grid\", className = \"\" }: RetroGridProps) {\n  const [angle, setAngle] = useState(65);\n\n  return (\n    <div className={`relative flex h-48 w-full max-w-sm flex-col items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-5 text-white shadow-sm dark:border-zinc-800 ${className}`}>\n      <style>{`\n        @keyframes velocityRetroScroll {\n          0% { transform: translateY(-50%); }\n          100% { transform: translateY(0%); }\n        }\n      `}</style>\n      <div className=\"pointer-events-none absolute inset-0 overflow-hidden opacity-60\" style={{ perspective: \"220px\" }}>\n        <div\n          className=\"absolute inset-0\"\n          style={{ transform: `rotateX(${angle}deg)` }}\n        >\n          <div\n            className=\"h-[300%] w-[200%] -ml-[50%]\"\n            style={{\n              backgroundImage:\n                \"linear-gradient(to right, rgba(99,102,241,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,102,241,0.45) 1px, transparent 1px)\",\n              backgroundSize: \"32px 32px\",\n              animation: \"velocityRetroScroll 10s linear infinite\",\n            }}\n          />\n        </div>\n        <div className=\"absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950\" />\n      </div>\n\n      <div className=\"relative z-10 text-center\">\n        <div className=\"text-sm font-bold tracking-tight\">{title}</div>\n        <div className=\"mt-2 flex items-center gap-2 text-[10px] text-zinc-400\">\n          <span>Tilt {angle}°</span>\n          <input\n            type=\"range\"\n            min={45}\n            max={78}\n            value={angle}\n            onChange={(e) => setAngle(Number(e.target.value))}\n            aria-label=\"Grid perspective angle\"\n            className=\"w-24 accent-indigo-400\"\n          />\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "word-rotate",
+  "type": "registry:component",
+  "title": "Word Rotate",
+  "description": "Vertical word rotation ticker with pause and play control.",
+  "files": [
+    {
+      "path": "components/spectrumui/word-rotate.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/word-rotate.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface WordRotateProps {\n  words?: string[];\n  intervalMs?: number;\n  className?: string;\n}\n\nconst DEFAULT_WORDS = [\"Build\", \"Ship\", \"Scale\", \"Verify\"];\n\nexport function WordRotate({\n  words = DEFAULT_WORDS,\n  intervalMs = 1800,\n  className = \"\",\n}: WordRotateProps) {\n  const [idx, setIdx] = useState(0);\n  const [paused, setPaused] = useState(false);\n\n  useEffect(() => {\n    if (paused) return;\n    const id = setInterval(() => setIdx((i) => (i + 1) % words.length), intervalMs);\n    return () => clearInterval(id);\n  }, [paused, words.length, intervalMs]);\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-sm shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <style>{`\n        @keyframes velocityWordIn {\n          0% { opacity: 0; transform: translateY(8px); }\n          100% { opacity: 1; transform: translateY(0); }\n        }\n      `}</style>\n      <span className=\"text-zinc-500\">Velocity helps you</span>\n      <span\n        key={idx}\n        className=\"min-w-[64px] font-bold text-indigo-600 dark:text-indigo-400\"\n        style={{ animation: \"velocityWordIn 0.35s ease-out\" }}\n      >\n        {words[idx]}\n      </span>\n      <button\n        type=\"button\"\n        onClick={() => setPaused((p) => !p)}\n        className=\"rounded-md border border-zinc-200 px-2 py-0.5 text-[10px] text-zinc-500 dark:border-zinc-800\"\n      >\n        {paused ? \"Play\" : \"Pause\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
