@@ -1,0 +1,99 @@
+{
+  "id": "scrub-field",
+  "name": "Scrub Field",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/scrub-field",
+  "variants": [
+    {
+      "id": "scrub-field",
+      "route": "#ui/scrub-field",
+      "label": "Scrub Field",
+      "description": "Scrub Field interactive Velocity UI component.",
+      "source": "app/registry/scrub-field/scrub-field-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npm install motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "ScrubField"
+          ],
+          "file": "components/velocity/rb/scrub-field.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/scrub-field.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/scrub-field/scrub-field-demo.tsx",
+          "url": "/examples/files/app/registry/scrub-field/scrub-field-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/scrub-field.tsx",
+          "url": "/examples/files/components/velocity/rb/scrub-field.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/scrub-field/scrub-field-demo.tsx",
+          "exports": [
+            {
+              "name": "ScrubFieldDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScrubField"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.div onPointerDown={handlePointerDown}",
+        "motion.div onPointerMove={handlePointerMove}",
+        "motion.div onPointerUp={() => end()}",
+        "motion.div onPointerCancel={() => end(true)}",
+        "motion.div onLostPointerCapture={() => end()}",
+        "label onClick={e => {\n          if (movedRef.current) e.preventDefault();\n        }}",
+        "input onFocus={handleFocus}",
+        "input onChange={e => {\n          typingRef.current = true;\n          setDraft(e.target.value);\n        }}",
+        "input onKeyDown={handleKeyDown}",
+        "input onBlur={handleBlur}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--sf-h)",
+        "var(--sf-w)",
+        "var(--sf-r)",
+        "var(--sf-accent)",
+        "var(--sf-fs)",
+        "var(--sf-chip)",
+        "var(--sf-ease-out)",
+        "var(--sf-ghost-ink)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/scrub-field/scrub-field-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "id": "flying-button",
+  "name": "Flying Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/flying-button",
+  "variants": [
+    {
+      "id": "flying-button",
+      "route": "#ui/flying-button",
+      "label": "Flying Button",
+      "description": "Flying Button interactive Velocity UI component.",
+      "source": "app/registry/flying-button/flying-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "FlyingButton"
+          ],
+          "file": "components/velocity/rb/flying-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/flying-button.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/flying-button/flying-button-demo.tsx",
+          "url": "/examples/files/app/registry/flying-button/flying-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/flying-button.tsx",
+          "url": "/examples/files/components/velocity/rb/flying-button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/flying-button/flying-button-demo.tsx",
+          "exports": [
+            {
+              "name": "FlyingButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/flying-button.tsx",
+          "exports": [
+            {
+              "name": "FlyingButton",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  children = 'Take off',\n  onClick,\n  theme = 'dark',\n  size = 'medium',\n  radius,\n  altitude = 170,\n  hoverTime = 2.4,\n  jets = 2,\n  thrusters = true,\n  trigger = 'hover',\n  carryCursor = true,\n  ramp = false,\n  rampColor,\n  smoke = 1,\n  turbulence = 1,\n  wobble = 1,\n  thrustColor,\n  smokeColor,\n  buttonColor,\n  textColor,\n  className = '',\n  style\n}: FlyingButtonProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "'Take off'"
+                },
+                {
+                  "name": "onClick",
+                  "type": "ClickHandler",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "theme",
+                  "type": "Theme",
+                  "required": false,
+                  "default": "'dark'"
+                },
+                {
+                  "name": "size",
+                  "type": "Size",
+                  "required": false,
+                  "default": "'medium'"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "altitude",
+                  "type": "number",
+                  "required": false,
+                  "default": "170"
+                },
+                {
+                  "name": "hoverTime",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "jets",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "thrusters",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "trigger",
+                  "type": "Trigger",
+                  "required": false,
+                  "default": "'hover'"
+                },
+                {
+                  "name": "carryCursor",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "ramp",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "rampColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "smoke",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "wobble",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "thrustColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "smokeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "buttonColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "textColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FlyingButtonProps",
+              "kind": "type",
+              "signature": "export interface FlyingButtonProps {\n  children?: ReactNode;\n  onClick?: ClickHandler;\n  theme?: Theme;\n  size?: Size;\n  radius?: number;\n  altitude?: number;\n  hoverTime?: number;\n  jets?: number;\n  thrusters?: boolean;\n  trigger?: Trigger;\n  carryCursor?: boolean;\n  ramp?: boolean;\n  smoke?: number;\n  turbulence?: number;\n  wobble?: number;\n  thrustColor?: string;\n  smokeColor?: string;\n  buttonColor?: string;\n  textColor?: string;\n  rampColor?: string;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "'Take off'"
+                },
+                {
+                  "name": "onClick",
+                  "type": "ClickHandler",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "theme",
+                  "type": "Theme",
+                  "required": false,
+                  "default": "'dark'"
+                },
+                {
+                  "name": "size",
+                  "type": "Size",
+                  "required": false,
+                  "default": "'medium'"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "altitude",
+                  "type": "number",
+                  "required": false,
+                  "default": "170"
+                },
+                {
+                  "name": "hoverTime",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "jets",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "thrusters",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "trigger",
+                  "type": "Trigger",
+                  "required": false,
+                  "default": "'hover'"
+                },
+                {
+                  "name": "carryCursor",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "ramp",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "smoke",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "wobble",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "thrustColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "smokeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "buttonColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "textColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rampColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "FlyingButton"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={e => propsRef.current.onClick && propsRef.current.onClick(e)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--fly-glow)",
+        "var(--fly-thrust)",
+        "var(--fly-ramp)",
+        "var(--fly-bg)",
+        "var(--fly-ink)",
+        "var(--fly-pod)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/flying-button/flying-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

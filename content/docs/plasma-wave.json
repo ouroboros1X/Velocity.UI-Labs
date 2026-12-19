@@ -1,0 +1,500 @@
+{
+  "id": "plasma-wave",
+  "name": "Plasma Wave",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/plasma-wave",
+  "variants": [
+    {
+      "id": "plasma-wave",
+      "route": "#ui/plasma-wave",
+      "label": "Plasma Wave",
+      "description": "Plasma Wave interactive Velocity UI component.",
+      "source": "app/registry/plasma-wave/plasma-wave-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "PlasmaWave"
+          ],
+          "file": "components/velocity/rb/plasma-wave.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/plasma-wave.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/plasma-wave/plasma-wave-demo.tsx",
+          "url": "/examples/files/app/registry/plasma-wave/plasma-wave-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/plasma-wave.tsx",
+          "url": "/examples/files/components/velocity/rb/plasma-wave.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/plasma-wave/plasma-wave-demo.tsx",
+          "exports": [
+            {
+              "name": "PlasmaWaveDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/plasma-wave.tsx",
+          "exports": [
+            {
+              "name": "PlasmaWave",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  colors = ['#A855F7', '#06B6D4'],\n  speed = 1,\n  speed1 = 0.05,\n  speed2 = 0.05,\n  dir2 = 1,\n  bend1 = 1,\n  bend2 = 0.5,\n  thickness = 0.3,\n  focalLength = 1.25,\n  rotationDeg = 0,\n  xOffset = 0,\n  yOffset = 0,\n  brightness = 1,\n  glow = 1,\n  core = 0.6,\n  grain = 0.03,\n  quality = 1,\n  mouseInteraction = true,\n  intro = true,\n  fade = 0,\n  opacity = 1,\n  lightMode = false,\n  paused = false,\n  dpr,\n  className = '',\n  ...rest\n}: PlasmaWaveProps)",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#A855F7', '#06B6D4']"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed1",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "speed2",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "dir2",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bend1",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bend2",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "focalLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.25"
+                },
+                {
+                  "name": "rotationDeg",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "xOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "yOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "core",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.03"
+                },
+                {
+                  "name": "quality",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "PlasmaWaveProps",
+              "kind": "type",
+              "signature": "export interface PlasmaWaveProps extends HTMLAttributes<HTMLDivElement> {\n  colors?: string[];\n  speed?: number;\n  speed1?: number;\n  speed2?: number;\n  dir2?: number;\n  bend1?: number;\n  bend2?: number;\n  thickness?: number;\n  focalLength?: number;\n  rotationDeg?: number;\n  xOffset?: number;\n  yOffset?: number;\n  brightness?: number;\n  glow?: number;\n  core?: number;\n  grain?: number;\n  quality?: number;\n  mouseInteraction?: boolean;\n  intro?: boolean;\n  fade?: number;\n  opacity?: number;\n  lightMode?: boolean;\n  paused?: boolean;\n  dpr?: number;\n}",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#A855F7', '#06B6D4']"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed1",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "speed2",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "dir2",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bend1",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bend2",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "focalLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.25"
+                },
+                {
+                  "name": "rotationDeg",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "xOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "yOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "core",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.03"
+                },
+                {
+                  "name": "quality",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "PlasmaWave"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/plasma-wave/plasma-wave-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

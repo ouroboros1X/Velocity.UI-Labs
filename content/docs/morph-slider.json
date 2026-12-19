@@ -1,0 +1,437 @@
+{
+  "id": "morph-slider",
+  "name": "Morph Slider",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/morph-slider",
+  "variants": [
+    {
+      "id": "morph-slider",
+      "route": "#ui/morph-slider",
+      "label": "Morph Slider",
+      "description": "Morph Slider interactive Velocity UI component.",
+      "source": "app/registry/morph-slider/morph-slider-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "gsap",
+        "ogl"
+      ],
+      "install": "npm install gsap@^3.15.1 ogl@^1.0.11",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "MorphSlider"
+          ],
+          "file": "components/velocity/rb/morph-slider.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/morph-slider.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/morph-slider/morph-slider-demo.tsx",
+          "url": "/examples/files/app/registry/morph-slider/morph-slider-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/morph-slider.tsx",
+          "url": "/examples/files/components/velocity/rb/morph-slider.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/morph-slider/morph-slider-demo.tsx",
+          "exports": [
+            {
+              "name": "MorphSliderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/morph-slider.tsx",
+          "exports": [
+            {
+              "name": "MorphSlider",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  items = DEFAULT_ITEMS,\n  startIndex = 0,\n  transition = 'melt',\n  duration = 1.1,\n  ease = 'power2.inOut',\n  intensity = 0.55,\n  scale = 2.4,\n  aberration = 0.35,\n  drift = 0.4,\n  autoplay = false,\n  autoplayDelay = 4,\n  loop = true,\n  radius = 16,\n  overlayColor = '#000000',\n  showCaptions = true,\n  showControls = true,\n  showIndicators = true,\n  className = '',\n  ...props\n}: MorphSliderProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "MorphItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "startIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "transition",
+                  "type": "MorphTransition",
+                  "required": false,
+                  "default": "'melt'"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "ease",
+                  "type": "string",
+                  "required": false,
+                  "default": "'power2.inOut'"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.55"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "aberration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "autoplayDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "overlayColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#000000'"
+                },
+                {
+                  "name": "showCaptions",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showControls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showIndicators",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "MorphSliderProps",
+              "kind": "type",
+              "signature": "export interface MorphSliderProps {\n  items?: MorphItem[];\n  startIndex?: number;\n  transition?: MorphTransition;\n  duration?: number;\n  ease?: string;\n  intensity?: number;\n  scale?: number;\n  aberration?: number;\n  drift?: number;\n  autoplay?: boolean;\n  autoplayDelay?: number;\n  loop?: boolean;\n  radius?: number;\n  overlayColor?: string;\n  showCaptions?: boolean;\n  showControls?: boolean;\n  showIndicators?: boolean;\n  className?: string;\n  [key: string]: unknown;\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "MorphItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "startIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "transition",
+                  "type": "MorphTransition",
+                  "required": false,
+                  "default": "'melt'"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "ease",
+                  "type": "string",
+                  "required": false,
+                  "default": "'power2.inOut'"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.55"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "aberration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "autoplayDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "overlayColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#000000'"
+                },
+                {
+                  "name": "showCaptions",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showControls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showIndicators",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "MorphSlider"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseEnter={() => setHovering(true)}",
+        "div onMouseLeave={() => setHovering(false)}",
+        "div onKeyDown={onKeyDown}",
+        "button onClick={handlePrev}",
+        "button onClick={handleNext}",
+        "button onClick={() => {\n                const engine = engineRef.current;\n                if (!engine || i === index) return;\n                engine.goTo(i > index ? 1 : -1);\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--ms-swap)",
+        "var(--ms-dot)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/morph-slider/morph-slider-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "sling-button",
+  "name": "Sling Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/sling-button",
+  "variants": [
+    {
+      "id": "sling-button",
+      "route": "#ui/sling-button",
+      "label": "Sling Button",
+      "description": "Sling Button interactive Velocity UI component.",
+      "source": "app/registry/sling-button/sling-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "install": "npm install @hugeicons/core-free-icons@^4.5.0 @hugeicons/react@^1.1.11 motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "SlingButton"
+          ],
+          "file": "components/velocity/rb/sling-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/sling-button.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/sling-button/sling-button-demo.tsx",
+          "url": "/examples/files/app/registry/sling-button/sling-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/sling-button.tsx",
+          "url": "/examples/files/components/velocity/rb/sling-button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/sling-button/sling-button-demo.tsx",
+          "exports": [
+            {
+              "name": "SlingButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SlingButton"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onPointerDown={onPointerDown}",
+        "button onPointerMove={onPointerMove}",
+        "button onPointerUp={e => release(e.pointerId, false)}",
+        "button onPointerCancel={e => release(e.pointerId, true)}",
+        "button onLostPointerCapture={e => release(e.pointerId, true)}",
+        "button onKeyDown={e => {\n            if (e.key === 'Escape' && grip.current) release(grip.current.id, true);\n          }}",
+        "button onClick={e => {\n            if (e.detail === 0 && !disabled && !grip.current) tap();\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--sl-size)",
+        "var(--sl-svg)",
+        "var(--sl-accent)",
+        "var(--sl-band)",
+        "var(--sl-stroke)",
+        "var(--sl-well)",
+        "var(--sl-pad)",
+        "var(--sl-dot)",
+        "var(--sl-icon)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/sling-button/sling-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

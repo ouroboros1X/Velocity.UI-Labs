@@ -1,0 +1,554 @@
+{
+  "id": "faulty-terminal",
+  "name": "Faulty Terminal",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/faulty-terminal",
+  "variants": [
+    {
+      "id": "faulty-terminal",
+      "route": "#ui/faulty-terminal",
+      "label": "Faulty Terminal",
+      "description": "Faulty Terminal interactive Velocity UI component.",
+      "source": "app/registry/faulty-terminal/faulty-terminal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "FaultyTerminal"
+          ],
+          "file": "components/velocity/rb/faulty-terminal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/faulty-terminal.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/faulty-terminal/faulty-terminal-demo.tsx",
+          "url": "/examples/files/app/registry/faulty-terminal/faulty-terminal-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/faulty-terminal.tsx",
+          "url": "/examples/files/components/velocity/rb/faulty-terminal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/faulty-terminal/faulty-terminal-demo.tsx",
+          "exports": [
+            {
+              "name": "FaultyTerminalDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/faulty-terminal.tsx",
+          "exports": [
+            {
+              "name": "FaultyTerminal",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  scale = 1,\n  gridMul = [2, 1],\n  digitSize = 1.5,\n  timeScale = 0.3,\n  pause = false,\n  scanlineIntensity = 0.3,\n  glitchAmount = 1,\n  flickerAmount = 1,\n  noiseAmp = 1,\n  chromaticAberration = 0,\n  dither = 0,\n  curvature = 0.2,\n  tint = '#ffffff',\n  mouseReact = true,\n  mouseStrength = 0.2,\n  pageLoadAnimation = true,\n  brightness = 1,\n  glyphs = 'blocks',\n  glow = 0.5,\n  persistence = 0.5,\n  scramble = 0.5,\n  mouseGlow = 0.6,\n  vignette = 0.25,\n  clickEffect = 'glitch',\n  variation,\n  lightMode = false,\n  dpr,\n  className = '',\n  style,\n  ...rest\n}: FaultyTerminalProps)",
+              "fields": [
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "gridMul",
+                  "type": "Vec2",
+                  "required": false,
+                  "default": "[2, 1]"
+                },
+                {
+                  "name": "digitSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "timeScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "pause",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scanlineIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "glitchAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "flickerAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "noiseAmp",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "chromaticAberration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "dither",
+                  "type": "number | boolean",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "curvature",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "tint",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "mouseReact",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "pageLoadAnimation",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glyphs",
+                  "type": "FaultyTerminalGlyphs",
+                  "required": false,
+                  "default": "'blocks'"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "persistence",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.25"
+                },
+                {
+                  "name": "clickEffect",
+                  "type": "FaultyTerminalClickEffect",
+                  "required": false,
+                  "default": "'glitch'"
+                },
+                {
+                  "name": "variation",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FaultyTerminalProps",
+              "kind": "type",
+              "signature": "export interface FaultyTerminalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {\n  scale?: number;\n  gridMul?: Vec2;\n  digitSize?: number;\n  timeScale?: number;\n  pause?: boolean;\n  scanlineIntensity?: number;\n  glitchAmount?: number;\n  flickerAmount?: number;\n  noiseAmp?: number;\n  chromaticAberration?: number;\n  dither?: number | boolean;\n  curvature?: number;\n  tint?: string;\n  mouseReact?: boolean;\n  mouseStrength?: number;\n  pageLoadAnimation?: boolean;\n  brightness?: number;\n  glyphs?: FaultyTerminalGlyphs;\n  glow?: number;\n  persistence?: number;\n  scramble?: number;\n  mouseGlow?: number;\n  vignette?: number;\n  clickEffect?: FaultyTerminalClickEffect;\n  variation?: number;\n  lightMode?: boolean;\n  dpr?: number;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "gridMul",
+                  "type": "Vec2",
+                  "required": false,
+                  "default": "[2, 1]"
+                },
+                {
+                  "name": "digitSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "timeScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "pause",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scanlineIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "glitchAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "flickerAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "noiseAmp",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "chromaticAberration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "dither",
+                  "type": "number | boolean",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "curvature",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "tint",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "mouseReact",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "pageLoadAnimation",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glyphs",
+                  "type": "FaultyTerminalGlyphs",
+                  "required": false,
+                  "default": "'blocks'"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "persistence",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.25"
+                },
+                {
+                  "name": "clickEffect",
+                  "type": "FaultyTerminalClickEffect",
+                  "required": false,
+                  "default": "'glitch'"
+                },
+                {
+                  "name": "variation",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "FaultyTerminal"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/faulty-terminal/faulty-terminal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

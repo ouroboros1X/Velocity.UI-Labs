@@ -1,0 +1,101 @@
+{
+  "id": "squish-switch",
+  "name": "Squish Switch",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/squish-switch",
+  "variants": [
+    {
+      "id": "squish-switch",
+      "route": "#ui/squish-switch",
+      "label": "Squish Switch",
+      "description": "Squish Switch interactive Velocity UI component.",
+      "source": "app/registry/squish-switch/squish-switch-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npm install motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "SquishSwitch"
+          ],
+          "file": "components/velocity/rb/squish-switch.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/squish-switch.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/squish-switch/squish-switch-demo.tsx",
+          "url": "/examples/files/app/registry/squish-switch/squish-switch-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/squish-switch.tsx",
+          "url": "/examples/files/components/velocity/rb/squish-switch.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/squish-switch/squish-switch-demo.tsx",
+          "exports": [
+            {
+              "name": "SquishSwitchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SquishSwitch"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onPointerDown={down}",
+        "button onPointerMove={move}",
+        "button onPointerUp={e => up(e, false)}",
+        "button onPointerCancel={e => up(e, true)}",
+        "button onLostPointerCapture={e => up(e, true)}",
+        "button onPointerEnter={(e: PointerEvent<HTMLButtonElement>) => {\n          if (e.pointerType === 'mouse' && !disabled && !reduce) swell.set(hoverScale);\n        }}",
+        "button onPointerLeave={() => swell.set(1)}",
+        "button onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {\n          if (e.key === 'Escape' && grip.current)\n            up({ pointerId: grip.current.id, currentTarget: e.currentTarget }, true);\n        }}",
+        "button onClick={click}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--ss-w)",
+        "var(--ss-h)",
+        "var(--ss-r)",
+        "var(--ss-track)",
+        "var(--ss-track-on)",
+        "var(--ss-fade)",
+        "var(--ss-inset)",
+        "var(--ss-thumb)",
+        "var(--ss-thumb-r)",
+        "var(--ss-thumb-color)",
+        "var(--ss-thumb-on)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/squish-switch/squish-switch-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

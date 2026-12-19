@@ -1,0 +1,329 @@
+{
+  "id": "fold-send",
+  "name": "Fold Send",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/fold-send",
+  "variants": [
+    {
+      "id": "fold-send",
+      "route": "#ui/fold-send",
+      "label": "Fold Send",
+      "description": "Fold Send interactive Velocity UI component.",
+      "source": "app/registry/fold-send/fold-send-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npm install motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "FoldSend"
+          ],
+          "file": "components/velocity/rb/fold-send.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/fold-send.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/fold-send/fold-send-demo.tsx",
+          "url": "/examples/files/app/registry/fold-send/fold-send-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/fold-send.tsx",
+          "url": "/examples/files/components/velocity/rb/fold-send.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/fold-send/fold-send-demo.tsx",
+          "exports": [
+            {
+              "name": "FoldSendDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/fold-send.tsx",
+          "exports": [
+            {
+              "name": "FoldSend",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  onSend,\n  onSuccess,\n  onError,\n  label = 'Send message',\n  pendingLabel = 'Sending',\n  successLabel = 'Sent',\n  retryLabel = 'Try again',\n  background = '#242426',\n  color = '#fafafa',\n  successColor = '#8cd8b6',\n  errorColor = '#f29b91',\n  width = 166,\n  height = 50,\n  radius = 15,\n  foldDuration = 480,\n  flightDuration = 570,\n  resetDelay = 1700,\n  disabled = false,\n  className = ''\n}: FoldSendProps)",
+              "fields": [
+                {
+                  "name": "onSend",
+                  "type": "() => void | Promise<void>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSuccess",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onError",
+                  "type": "(reason: unknown) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send message'"
+                },
+                {
+                  "name": "pendingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sending'"
+                },
+                {
+                  "name": "successLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sent'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try again'"
+                },
+                {
+                  "name": "background",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#242426'"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "successColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#8cd8b6'"
+                },
+                {
+                  "name": "errorColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#f29b91'"
+                },
+                {
+                  "name": "width",
+                  "type": "number",
+                  "required": false,
+                  "default": "166"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "15"
+                },
+                {
+                  "name": "foldDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "480"
+                },
+                {
+                  "name": "flightDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "570"
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1700"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "FoldSendProps",
+              "kind": "type",
+              "signature": "export interface FoldSendProps {\n  onSend?: () => void | Promise<void>;\n  onSuccess?: () => void;\n  onError?: (reason: unknown) => void;\n  label?: string;\n  pendingLabel?: string;\n  successLabel?: string;\n  retryLabel?: string;\n  color?: string;\n  background?: string;\n  successColor?: string;\n  errorColor?: string;\n  width?: number;\n  height?: number;\n  radius?: number;\n  foldDuration?: number;\n  flightDuration?: number;\n  resetDelay?: number;\n  disabled?: boolean;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "onSend",
+                  "type": "() => void | Promise<void>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSuccess",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onError",
+                  "type": "(reason: unknown) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send message'"
+                },
+                {
+                  "name": "pendingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sending'"
+                },
+                {
+                  "name": "successLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sent'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try again'"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "background",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#242426'"
+                },
+                {
+                  "name": "successColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#8cd8b6'"
+                },
+                {
+                  "name": "errorColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#f29b91'"
+                },
+                {
+                  "name": "width",
+                  "type": "number",
+                  "required": false,
+                  "default": "166"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "15"
+                },
+                {
+                  "name": "foldDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "480"
+                },
+                {
+                  "name": "flightDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "570"
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1700"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FoldSend"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.button onClick={send}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/fold-send/fold-send-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

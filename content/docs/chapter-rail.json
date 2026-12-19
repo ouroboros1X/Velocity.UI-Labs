@@ -1,0 +1,377 @@
+{
+  "id": "chapter-rail",
+  "name": "Chapter Rail",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/chapter-rail",
+  "variants": [
+    {
+      "id": "chapter-rail",
+      "route": "#ui/chapter-rail",
+      "label": "Chapter Rail",
+      "description": "Chapter Rail interactive Velocity UI component.",
+      "source": "app/registry/chapter-rail/chapter-rail-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npm install motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "ChapterRail"
+          ],
+          "file": "components/velocity/rb/chapter-rail.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/chapter-rail.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/chapter-rail/chapter-rail-demo.tsx",
+          "url": "/examples/files/app/registry/chapter-rail/chapter-rail-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/chapter-rail.tsx",
+          "url": "/examples/files/components/velocity/rb/chapter-rail.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/chapter-rail/chapter-rail-demo.tsx",
+          "exports": [
+            {
+              "name": "ChapterRailDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/chapter-rail.tsx",
+          "exports": [
+            {
+              "name": "ChapterRail",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  chapters = sample,\n  duration = 240,\n  value,\n  defaultValue = 53,\n  onChange,\n  onCommit,\n  accentColor = '#91caff',\n  surfaceColor = '#19191b',\n  inkColor = '#fafafa',\n  height = 7,\n  gap = 4,\n  thumbSize = 14,\n  previewWidth = 148,\n  showPreview = true,\n  showTime = true,\n  snap = true,\n  step = 1,\n  ariaLabel = 'Playback position',\n  disabled = false,\n  className = ''\n}: ChapterRailProps)",
+              "fields": [
+                {
+                  "name": "chapters",
+                  "type": "readonly Chapter[]",
+                  "required": false,
+                  "default": "sample"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "240"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "53"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(seconds: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCommit",
+                  "type": "(seconds: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#91caff'"
+                },
+                {
+                  "name": "surfaceColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#19191b'"
+                },
+                {
+                  "name": "inkColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "thumbSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "previewWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "148"
+                },
+                {
+                  "name": "showPreview",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showTime",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "snap",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Playback position'"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "Chapter",
+              "kind": "type",
+              "signature": "export interface Chapter {\n  title: string;\n  start: number;\n  thumbnail?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "start",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "thumbnail",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChapterRailProps",
+              "kind": "type",
+              "signature": "export interface ChapterRailProps {\n  chapters?: readonly Chapter[];\n  duration?: number;\n  value?: number;\n  defaultValue?: number;\n  onChange?: (seconds: number) => void;\n  onCommit?: (seconds: number) => void;\n  accentColor?: string;\n  surfaceColor?: string;\n  inkColor?: string;\n  height?: number;\n  gap?: number;\n  thumbSize?: number;\n  previewWidth?: number;\n  showPreview?: boolean;\n  showTime?: boolean;\n  snap?: boolean;\n  step?: number;\n  ariaLabel?: string;\n  disabled?: boolean;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "chapters",
+                  "type": "readonly Chapter[]",
+                  "required": false,
+                  "default": "sample"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "240"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "53"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(seconds: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCommit",
+                  "type": "(seconds: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#91caff'"
+                },
+                {
+                  "name": "surfaceColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#19191b'"
+                },
+                {
+                  "name": "inkColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "thumbSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "previewWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "148"
+                },
+                {
+                  "name": "showPreview",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showTime",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "snap",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Playback position'"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChapterRail"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={keyDown}",
+        "div onFocus={e => setFocus(e.currentTarget.matches(':focus-visible'))}",
+        "div onBlur={() => setFocus(false)}",
+        "div onPointerDown={e => {\n          if (disabled || !e.isPrimary || e.button !== 0) return;\n          drag.current = e.pointerId;\n          e.currentTarget.setPointerCapture(e.pointerId);\n          e.currentTarget.focus({ preventScroll: true });\n          setFocus(false);\n          const next = locate(e);\n          previewAt(next);\n          seek(next, false);\n        }}",
+        "div onPointerMove={e => {\n          if (disabled || !e.isPrimary) return;\n          const next = locate(e);\n          if (e.pointerType !== 'touch' || drag.current === e.pointerId) previewAt(next);\n          if (drag.current === e.pointerId) seek(next, false);\n        }}",
+        "div onPointerLeave={() => {\n          if (drag.current === null) setHover(null);\n        }}",
+        "div onPointerUp={e => {\n          if (drag.current !== e.pointerId) return;\n          drag.current = null;\n          if (!disabled) seek(locate(e), true);\n          if (e.pointerType !== 'mouse') setHover(null);\n        }}",
+        "div onLostPointerCapture={e => {\n          if (drag.current === e.pointerId) {\n            drag.current = null;\n            setHover(null);\n          }\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--chapter-half)",
+        "var(--chapter-ink)",
+        "var(--chapter-surface)",
+        "var(--chapter-width)",
+        "var(--chapter-accent)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/chapter-rail/chapter-rail-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

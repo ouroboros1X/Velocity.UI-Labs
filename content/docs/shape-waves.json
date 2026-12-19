@@ -1,0 +1,534 @@
+{
+  "id": "shape-waves",
+  "name": "Shape Waves",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/shape-waves",
+  "variants": [
+    {
+      "id": "shape-waves",
+      "route": "#ui/shape-waves",
+      "label": "Shape Waves",
+      "description": "Shape Waves interactive Velocity UI component.",
+      "source": "app/registry/shape-waves/shape-waves-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "vgpu"
+      ],
+      "install": "npm install vgpu@^0.6.0",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "ShapeWaves"
+          ],
+          "file": "components/velocity/rb/shape-waves.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/shape-waves.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/shape-waves/shape-waves-demo.tsx",
+          "url": "/examples/files/app/registry/shape-waves/shape-waves-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/shape-waves.tsx",
+          "url": "/examples/files/components/velocity/rb/shape-waves.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shape-waves/shape-waves-demo.tsx",
+          "exports": [
+            {
+              "name": "ShapeWavesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/shape-waves.tsx",
+          "exports": [
+            {
+              "name": "ShapeWaves",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  text = '',\n  fontFamily = 'Geist, \"Geist Sans\", system-ui, sans-serif',\n  fontWeight = 500,\n  textSize = 0.6,\n  shapes = 'mixed',\n  cellSize = 10,\n  dotSize = 0.75,\n  color = '#929292',\n  hoverColor = '#ffffff',\n  backgroundColor = '#000000',\n  speed = 1,\n  scale = 1,\n  contrast = 1,\n  brightness = 0.4,\n  flow = 0,\n  direction = 0,\n  fade = 0.25,\n  interactive = true,\n  splashRadius = 40,\n  splashStrength = 0.4,\n  glow = 0.35,\n  intro = true,\n  introDuration = 1.6,\n  introKey = 0,\n  paused = false,\n  onError,\n  className = ''\n}: ShapeWavesProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Geist, \"Geist Sans\", system-ui, sans-serif'"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "string | number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "textSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "shapes",
+                  "type": "ShapeWavesShapes",
+                  "required": false,
+                  "default": "'mixed'"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "dotSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#929292'"
+                },
+                {
+                  "name": "hoverColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#000000'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "contrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "flow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "direction",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.25"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "splashRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "splashStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "introDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "introKey",
+                  "type": "string | number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onError",
+                  "type": "(error: Error) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "ShapeWavesProps",
+              "kind": "type",
+              "signature": "export interface ShapeWavesProps {\n  text?: string;\n  fontFamily?: string;\n  fontWeight?: string | number;\n  textSize?: number;\n  shapes?: ShapeWavesShapes;\n  cellSize?: number;\n  dotSize?: number;\n  color?: string;\n  hoverColor?: string;\n  backgroundColor?: string;\n  speed?: number;\n  scale?: number;\n  contrast?: number;\n  brightness?: number;\n  flow?: number;\n  direction?: number;\n  fade?: number;\n  interactive?: boolean;\n  splashRadius?: number;\n  splashStrength?: number;\n  glow?: number;\n  intro?: boolean;\n  introDuration?: number;\n  introKey?: string | number;\n  paused?: boolean;\n  onError?: (error: Error) => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Geist, \"Geist Sans\", system-ui, sans-serif'"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "string | number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "textSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "shapes",
+                  "type": "ShapeWavesShapes",
+                  "required": false,
+                  "default": "'mixed'"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "dotSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#929292'"
+                },
+                {
+                  "name": "hoverColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#000000'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "contrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "flow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "direction",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.25"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "splashRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "splashStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "introDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "introKey",
+                  "type": "string | number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onError",
+                  "type": "(error: Error) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "ShapeWaves"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shape-waves/shape-waves-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

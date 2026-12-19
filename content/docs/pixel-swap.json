@@ -1,0 +1,349 @@
+{
+  "id": "pixel-swap",
+  "name": "Pixel Swap",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/pixel-swap",
+  "variants": [
+    {
+      "id": "pixel-swap",
+      "route": "#ui/pixel-swap",
+      "label": "Pixel Swap",
+      "description": "Pixel Swap interactive Velocity UI component.",
+      "source": "app/registry/pixel-swap/pixel-swap-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "PixelSwap"
+          ],
+          "file": "components/velocity/rb/pixel-swap.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/pixel-swap.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/pixel-swap/pixel-swap-demo.tsx",
+          "url": "/examples/files/app/registry/pixel-swap/pixel-swap-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/pixel-swap.tsx",
+          "url": "/examples/files/components/velocity/rb/pixel-swap.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pixel-swap/pixel-swap-demo.tsx",
+          "exports": [
+            {
+              "name": "PixelSwapDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/pixel-swap.tsx",
+          "exports": [
+            {
+              "name": "PixelSwap",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  firstContent,\n  secondContent,\n  pattern = 'pointer',\n  pixelSize = 48,\n  gap = 0,\n  pixelRadius = 0,\n  pixelScale = 0,\n  pixelSpin = 0,\n  duration = 400,\n  pixelDuration = 350,\n  randomness = 0.2,\n  bounce = 0.3,\n  trigger = 'hover',\n  intro = true,\n  initialActive = false,\n  active,\n  onActiveChange,\n  onComplete,\n  aspectRatio = '16 / 10',\n  className = '',\n  style\n}: PixelSwapProps)",
+              "fields": [
+                {
+                  "name": "firstContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "secondContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "pattern",
+                  "type": "| 'pointer'\n    | 'random'\n    | 'center'\n    | 'edges'\n    | 'left-to-right'\n    | 'right-to-left'\n    | 'top-to-bottom'\n    | 'bottom-to-top'\n    | 'diagonal'\n    | 'spiral'",
+                  "required": false,
+                  "default": "'pointer'"
+                },
+                {
+                  "name": "pixelSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "48"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelSpin",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                },
+                {
+                  "name": "pixelDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "350"
+                },
+                {
+                  "name": "randomness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "bounce",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "trigger",
+                  "type": "'hover' | 'click' | 'none'",
+                  "required": false,
+                  "default": "'hover'"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "initialActive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onActiveChange",
+                  "type": "(active: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "(active: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "aspectRatio",
+                  "type": "string",
+                  "required": false,
+                  "default": "'16 / 10'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PixelSwapProps",
+              "kind": "type",
+              "signature": "export interface PixelSwapProps {\n  firstContent?: ReactNode;\n  secondContent?: ReactNode;\n  pattern?:\n    | 'pointer'\n    | 'random'\n    | 'center'\n    | 'edges'\n    | 'left-to-right'\n    | 'right-to-left'\n    | 'top-to-bottom'\n    | 'bottom-to-top'\n    | 'diagonal'\n    | 'spiral';\n  pixelSize?: number;\n  gap?: number;\n  pixelRadius?: number;\n  pixelScale?: number;\n  pixelSpin?: number;\n  duration?: number;\n  pixelDuration?: number;\n  randomness?: number;\n  bounce?: number;\n  trigger?: 'hover' | 'click' | 'none';\n  intro?: boolean;\n  initialActive?: boolean;\n  active?: boolean;\n  onActiveChange?: (active: boolean) => void;\n  onComplete?: (active: boolean) => void;\n  aspectRatio?: string;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "firstContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "secondContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "pattern",
+                  "type": "| 'pointer'\n    | 'random'\n    | 'center'\n    | 'edges'\n    | 'left-to-right'\n    | 'right-to-left'\n    | 'top-to-bottom'\n    | 'bottom-to-top'\n    | 'diagonal'\n    | 'spiral'",
+                  "required": false,
+                  "default": "'pointer'"
+                },
+                {
+                  "name": "pixelSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "48"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pixelSpin",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                },
+                {
+                  "name": "pixelDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "350"
+                },
+                {
+                  "name": "randomness",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "bounce",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "trigger",
+                  "type": "'hover' | 'click' | 'none'",
+                  "required": false,
+                  "default": "'hover'"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "initialActive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onActiveChange",
+                  "type": "(active: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "(active: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "aspectRatio",
+                  "type": "string",
+                  "required": false,
+                  "default": "'16 / 10'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PixelSwap"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pixel-swap/pixel-swap-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

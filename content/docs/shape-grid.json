@@ -1,0 +1,506 @@
+{
+  "id": "shape-grid",
+  "name": "Shape Grid",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/shape-grid",
+  "variants": [
+    {
+      "id": "shape-grid",
+      "route": "#ui/shape-grid",
+      "label": "Shape Grid",
+      "description": "Shape Grid interactive Velocity UI component.",
+      "source": "app/registry/shape-grid/shape-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "ShapeGrid"
+          ],
+          "file": "components/velocity/rb/shape-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/shape-grid.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/shape-grid/shape-grid-demo.tsx",
+          "url": "/examples/files/app/registry/shape-grid/shape-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/shape-grid.tsx",
+          "url": "/examples/files/components/velocity/rb/shape-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shape-grid/shape-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "ShapeGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/shape-grid.tsx",
+          "exports": [
+            {
+              "name": "ShapeGrid",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  shape = 'square',\n  cellSize = 40,\n  lineWidth = 1,\n  direction = 'diagonal',\n  speed = 0.5,\n  lineColor = '#2a2734',\n  hoverColor = '#ffffff',\n  hoverFillColor,\n  fillOpacity = 0.15,\n  rainbow = false,\n  tiltX = 0,\n  tiltY = 0,\n  radius = 1.5,\n  trail = 0.6,\n  glow = 0.35,\n  twinkle = 0,\n  fade = 1,\n  clickCascade = true,\n  intro = true,\n  opacity = 1,\n  backgroundColor = 'transparent',\n  paused = false,\n  dpr,\n  className = '',\n  style\n}: ShapeGridProps)",
+              "fields": [
+                {
+                  "name": "shape",
+                  "type": "'square' | 'tile' | 'hexagon' | 'triangle' | 'diamond' | 'circle' | 'cross' | 'dot'",
+                  "required": false,
+                  "default": "'square'"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "lineWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "direction",
+                  "type": "'diagonal' | 'up' | 'down' | 'left' | 'right' | 'none'",
+                  "required": false,
+                  "default": "'diagonal'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "lineColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#2a2734'"
+                },
+                {
+                  "name": "hoverColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "hoverFillColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fillOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "rainbow",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "tiltX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "tiltY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "twinkle",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clickCascade",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShapeGridProps",
+              "kind": "type",
+              "signature": "export interface ShapeGridProps {\n  shape?: 'square' | 'tile' | 'hexagon' | 'triangle' | 'diamond' | 'circle' | 'cross' | 'dot';\n  cellSize?: number;\n  lineWidth?: number;\n  direction?: 'diagonal' | 'up' | 'down' | 'left' | 'right' | 'none';\n  speed?: number;\n  lineColor?: string;\n  hoverColor?: string;\n  hoverFillColor?: string;\n  fillOpacity?: number;\n  rainbow?: boolean;\n  tiltX?: number;\n  tiltY?: number;\n  radius?: number;\n  trail?: number;\n  glow?: number;\n  twinkle?: number;\n  fade?: number;\n  clickCascade?: boolean;\n  intro?: boolean;\n  opacity?: number;\n  backgroundColor?: string;\n  paused?: boolean;\n  dpr?: number;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "shape",
+                  "type": "'square' | 'tile' | 'hexagon' | 'triangle' | 'diamond' | 'circle' | 'cross' | 'dot'",
+                  "required": false,
+                  "default": "'square'"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "lineWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "direction",
+                  "type": "'diagonal' | 'up' | 'down' | 'left' | 'right' | 'none'",
+                  "required": false,
+                  "default": "'diagonal'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "lineColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#2a2734'"
+                },
+                {
+                  "name": "hoverColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "hoverFillColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fillOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "rainbow",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "tiltX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "tiltY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "twinkle",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clickCascade",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "ShapeGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shape-grid/shape-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

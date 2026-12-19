@@ -1,6 +1,7 @@
 export default {
   devIndicators: false,
   images: { unoptimized: true },
+  transpilePackages: ["three"],
   turbopack: { root: import.meta.dirname },
   experimental: { cpus: 2 },
   async redirects() {

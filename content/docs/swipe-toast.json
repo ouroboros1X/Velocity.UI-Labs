@@ -1,0 +1,103 @@
+{
+  "id": "swipe-toast",
+  "name": "Swipe Toast",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/swipe-toast",
+  "variants": [
+    {
+      "id": "swipe-toast",
+      "route": "#ui/swipe-toast",
+      "label": "Swipe Toast",
+      "description": "Swipe Toast interactive Velocity UI component.",
+      "source": "app/registry/swipe-toast/swipe-toast-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "install": "npm install @hugeicons/core-free-icons@^4.5.0 @hugeicons/react@^1.1.11 motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "SwipeToast"
+          ],
+          "file": "components/velocity/rb/swipe-toast.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/swipe-toast.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/swipe-toast/swipe-toast-demo.tsx",
+          "url": "/examples/files/app/registry/swipe-toast/swipe-toast-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/swipe-toast.tsx",
+          "url": "/examples/files/components/velocity/rb/swipe-toast.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/swipe-toast/swipe-toast-demo.tsx",
+          "exports": [
+            {
+              "name": "SwipeToastDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SwipeToast"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.div onPointerDown={onPointerDown}",
+        "motion.div onPointerMove={onPointerMove}",
+        "motion.div onPointerUp={onPointerUp}",
+        "motion.div onPointerCancel={onPointerUp}",
+        "motion.div onLostPointerCapture={onPointerUp}",
+        "motion.div onPointerEnter={e => {\n              if (pauseOnHover && e.pointerType === 'mouse') {\n                flags.current.hover = true;\n                syncFuse();\n              }\n            }}",
+        "motion.div onPointerLeave={e => {\n              if (e.pointerType === 'mouse') {\n                flags.current.hover = false;\n                syncFuse();\n              }\n            }}",
+        "motion.div onFocus={() => {\n              flags.current.focus = true;\n              syncFuse();\n            }}",
+        "motion.div onBlur={e => {\n              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {\n                flags.current.focus = false;\n                syncFuse();\n              }\n            }}",
+        "motion.div onKeyDown={e => {\n              if (e.key === 'Enter' || e.key === ' ') lastInput.current = 'keyboard';\n              if (e.key === 'Escape' && dismissible) {\n                e.stopPropagation();\n                close('escape');\n              }\n            }}",
+        "button onClick={() => {\n                  latest.current.onAction?.();\n                  close('action');\n                }}",
+        "button onClick={() => close('close')}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--st-w)",
+        "var(--st-ink)",
+        "var(--st-slide)",
+        "var(--st-gap)",
+        "var(--st-bg)",
+        "var(--st-radius)",
+        "var(--st-fuse)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/swipe-toast/swipe-toast-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Progress Log
 
+## 2026-12-19 — Full React Bits ts-tailwind & 3D/WebGL Migration (Complete, Verified & Built)
+
+- Migrated all `206` missing `ts-tailwind` components (Text Animations, Animations, Components, Backgrounds, and 3D/WebGL scenes) into `components/velocity/rb/<slug>.tsx` and `app/registry/<slug>/`, plus 4 `.glb` 3D assets (`sneaker.glb`, `sofa.glb`, `sunglasses.glb`, `watch.glb`) into `public/assets/velocity/3d/`.
+- Added `<VelocityViewportCanvas>` (`components/velocity/velocity-viewport-canvas.tsx`) with `IntersectionObserver` + WebGL support detection and configured `transpilePackages: ["three"]` in `next.config.mjs`.
+- Scrubbed `react-bits`, `reactbits`, `DavidHDev`, `davidhaz`, `jsrepo`, and `shadcn` references from migrated components, `app/typeset.css`, and `app/docs/packed-examples.tsx`.
+- **Verified Totals**: `894` website components (`737` catalog components), `457` website blocks (`432` catalog blocks), `1326` registry entries, `1395` JSON resources, `0` typecheck/build errors (`check-docs.mjs`, `verify.mjs`, `npm run typecheck`, `npm run mcp:smoke` resolving `1406` entries, `npx next build`, and live crawl of `1561` routes with `0` HTTP/Next errors).
+
 ## 2026-12-19 — npm release
 
 - Verified npm account vinayak_dhemare and organization ownership. Published @velocity-ui-labs/mcp@0.1.0. Public archive matched the tested bytes. Fresh installation passed five-tool smoke checks and resolved 982 entries across 35 categories.

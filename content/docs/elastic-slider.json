@@ -1,0 +1,660 @@
+{
+  "id": "elastic-slider",
+  "name": "Elastic Slider",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/elastic-slider",
+  "variants": [
+    {
+      "id": "elastic-slider",
+      "route": "#ui/elastic-slider",
+      "label": "Elastic Slider",
+      "description": "Elastic Slider interactive Velocity UI component.",
+      "source": "app/registry/elastic-slider/elastic-slider-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "install": "npm install @hugeicons/core-free-icons@^4.5.0 @hugeicons/react@^1.1.11",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "ElasticSlider"
+          ],
+          "file": "components/velocity/rb/elastic-slider.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/elastic-slider.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/elastic-slider/elastic-slider-demo.tsx",
+          "url": "/examples/files/app/registry/elastic-slider/elastic-slider-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/elastic-slider.tsx",
+          "url": "/examples/files/components/velocity/rb/elastic-slider.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/elastic-slider/elastic-slider-demo.tsx",
+          "exports": [
+            {
+              "name": "ElasticSliderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/elastic-slider.tsx",
+          "exports": [
+            {
+              "name": "ElasticSlider",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = 50,\n  startingValue = 0,\n  maxValue = 100,\n  isStepped = false,\n  stepSize = 1,\n  onChange,\n  onChangeEnd,\n  orientation = 'horizontal',\n  leftIcon = <HugeiconsIcon icon={VolumeLowIcon} size={20} strokeWidth={1.75} />,\n  rightIcon = <HugeiconsIcon icon={VolumeHighIcon} size={20} strokeWidth={1.75} />,\n  iconPlacement = 'outside',\n  valuePosition = 'top',\n  formatValue,\n  ticks = false,\n  thumb = false,\n  fillFrom,\n  thickness = 6,\n  activeThickness = 12,\n  radius,\n  restOpacity = 0.7,\n  growOnHover = true,\n  maxStretch = 50,\n  bounce = 0.5,\n  jumpToClick = true,\n  wheel = false,\n  trackColor = 'color-mix(in srgb, currentColor 18%, transparent)',\n  rangeColor = 'currentColor',\n  iconColor = 'currentColor',\n  contentColor = 'currentColor',\n  fillContentColor = 'auto',\n  thumbColor = '#ffffff',\n  disabled = false,\n  ariaLabel = 'Slider',\n  className = '',\n  style\n}: ElasticSliderProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "startingValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "maxValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "isStepped",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "stepSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChangeEnd",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "orientation",
+                  "type": "'horizontal' | 'vertical'",
+                  "required": false,
+                  "default": "'horizontal'"
+                },
+                {
+                  "name": "leftIcon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "<HugeiconsIcon icon={VolumeLowIcon} size={20} strokeWidth={1.75} />"
+                },
+                {
+                  "name": "rightIcon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "<HugeiconsIcon icon={VolumeHighIcon} size={20} strokeWidth={1.75} />"
+                },
+                {
+                  "name": "iconPlacement",
+                  "type": "'outside' | 'inside'",
+                  "required": false,
+                  "default": "'outside'"
+                },
+                {
+                  "name": "valuePosition",
+                  "type": "'top' | 'bubble' | 'inside' | 'none'",
+                  "required": false,
+                  "default": "'top'"
+                },
+                {
+                  "name": "formatValue",
+                  "type": "(value: number) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ticks",
+                  "type": "boolean | number[]",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "thumb",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fillFrom",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "activeThickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "restOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.7"
+                },
+                {
+                  "name": "growOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "maxStretch",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "bounce",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "jumpToClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheel",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "trackColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'color-mix(in srgb, currentColor 18%, transparent)'"
+                },
+                {
+                  "name": "rangeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "iconColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "contentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "fillContentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "thumbColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Slider'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ElasticSliderProps",
+              "kind": "type",
+              "signature": "export interface ElasticSliderProps {\n  value?: number;\n  defaultValue?: number;\n  startingValue?: number;\n  maxValue?: number;\n  isStepped?: boolean;\n  stepSize?: number;\n  onChange?: (value: number) => void;\n  onChangeEnd?: (value: number) => void;\n  orientation?: 'horizontal' | 'vertical';\n  leftIcon?: ReactNode;\n  rightIcon?: ReactNode;\n  iconPlacement?: 'outside' | 'inside';\n  valuePosition?: 'top' | 'bubble' | 'inside' | 'none';\n  formatValue?: (value: number) => string;\n  ticks?: boolean | number[];\n  thumb?: boolean;\n  fillFrom?: number;\n  thickness?: number;\n  activeThickness?: number;\n  radius?: number;\n  restOpacity?: number;\n  growOnHover?: boolean;\n  maxStretch?: number;\n  bounce?: number;\n  jumpToClick?: boolean;\n  wheel?: boolean;\n  trackColor?: string;\n  rangeColor?: string;\n  iconColor?: string;\n  contentColor?: string;\n  fillContentColor?: string;\n  thumbColor?: string;\n  disabled?: boolean;\n  ariaLabel?: string;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "startingValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "maxValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "isStepped",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "stepSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChangeEnd",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "orientation",
+                  "type": "'horizontal' | 'vertical'",
+                  "required": false,
+                  "default": "'horizontal'"
+                },
+                {
+                  "name": "leftIcon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "<HugeiconsIcon icon={VolumeLowIcon} size={20} strokeWidth={1.75} />"
+                },
+                {
+                  "name": "rightIcon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "<HugeiconsIcon icon={VolumeHighIcon} size={20} strokeWidth={1.75} />"
+                },
+                {
+                  "name": "iconPlacement",
+                  "type": "'outside' | 'inside'",
+                  "required": false,
+                  "default": "'outside'"
+                },
+                {
+                  "name": "valuePosition",
+                  "type": "'top' | 'bubble' | 'inside' | 'none'",
+                  "required": false,
+                  "default": "'top'"
+                },
+                {
+                  "name": "formatValue",
+                  "type": "(value: number) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ticks",
+                  "type": "boolean | number[]",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "thumb",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fillFrom",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "activeThickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "restOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.7"
+                },
+                {
+                  "name": "growOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "maxStretch",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "bounce",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "jumpToClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheel",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "trackColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'color-mix(in srgb, currentColor 18%, transparent)'"
+                },
+                {
+                  "name": "rangeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "iconColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "contentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'currentColor'"
+                },
+                {
+                  "name": "fillContentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "thumbColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#ffffff'"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Slider'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "ElasticSlider"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerEnter={() => {\n        motion.current.hovered = true;\n        autoInk();\n        refreshGoal();\n      }}",
+        "div onPointerLeave={() => {\n        motion.current.hovered = false;\n        refreshGoal();\n      }}",
+        "div onPointerDown={onPointerDown}",
+        "div onPointerMove={onPointerMove}",
+        "div onPointerUp={release}",
+        "div onPointerCancel={release}",
+        "div onLostPointerCapture={release}",
+        "div onKeyDown={onKeyDown}",
+        "div onFocus={event => {\n            motion.current.focused = event.currentTarget.matches(':focus-visible');\n            refreshGoal();\n          }}",
+        "div onBlur={() => {\n            motion.current.focused = false;\n            refreshGoal();\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--elastic-slider-track)",
+        "var(--elastic-slider-range)",
+        "var(--elastic-slider-content)",
+        "var(--elastic-slider-fill-content)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/elastic-slider/elastic-slider-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

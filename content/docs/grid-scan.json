@@ -1,0 +1,373 @@
+{
+  "id": "grid-scan",
+  "name": "Grid Scan",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/grid-scan",
+  "variants": [
+    {
+      "id": "grid-scan",
+      "route": "#ui/grid-scan",
+      "label": "Grid Scan",
+      "description": "Grid Scan interactive Velocity UI component.",
+      "source": "app/registry/grid-scan/grid-scan-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "GridScan"
+          ],
+          "file": "components/velocity/rb/grid-scan.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/grid-scan.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/grid-scan/grid-scan-demo.tsx",
+          "url": "/examples/files/app/registry/grid-scan/grid-scan-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/grid-scan.tsx",
+          "url": "/examples/files/components/velocity/rb/grid-scan.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/grid-scan/grid-scan-demo.tsx",
+          "exports": [
+            {
+              "name": "GridScanDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/grid-scan.tsx",
+          "exports": [
+            {
+              "name": "GridScan",
+              "kind": "export",
+              "signature": "({\n  linesColor,\n  scanColor,\n  cells = 8,\n  lineThickness = 1,\n  lineStyle = 'solid',\n  depth = 3,\n  depthFade = 0.6,\n  parallax = 1,\n  points = true,\n  reflection = 0.35,\n  shading = 0.7,\n  scanDirection = 'forward',\n  scanDuration = 2.4,\n  scanDelay = 1.6,\n  scanWidth = 1,\n  trail = 0.5,\n  glow = 0.6,\n  autoScan = true,\n  interactive = true,\n  clickEffect = 'ping',\n  enableWebcam = false,\n  showPreview = false,\n  modelsPath = MODELS_URL,\n  enableGyro = false,\n  intro = true,\n  lightMode = false,\n  dpr,\n  className = '',\n  style,\n  ...rest\n}: GridScanProps) "
+            },
+            {
+              "name": "GridScanProps",
+              "kind": "type",
+              "signature": "export interface GridScanProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {\n  linesColor?: string;\n  scanColor?: string;\n  cells?: number;\n  lineThickness?: number;\n  lineStyle?: GridScanLineStyle;\n  depth?: number;\n  depthFade?: number;\n  parallax?: number;\n  points?: boolean;\n  reflection?: number;\n  shading?: number;\n  scanDirection?: GridScanDirection;\n  scanDuration?: number;\n  scanDelay?: number;\n  scanWidth?: number;\n  trail?: number;\n  glow?: number;\n  autoScan?: boolean;\n  interactive?: boolean;\n  clickEffect?: GridScanClickEffect;\n  enableWebcam?: boolean;\n  showPreview?: boolean;\n  modelsPath?: string;\n  enableGyro?: boolean;\n  intro?: boolean;\n  lightMode?: boolean;\n  dpr?: number;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "linesColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "scanColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "cells",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lineThickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lineStyle",
+                  "type": "GridScanLineStyle",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "depthFade",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "parallax",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "points",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "reflection",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "shading",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "scanDirection",
+                  "type": "GridScanDirection",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "scanDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "scanDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "scanWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "autoScan",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "clickEffect",
+                  "type": "GridScanClickEffect",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "enableWebcam",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "showPreview",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "modelsPath",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "enableGyro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "GridScan"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/grid-scan/grid-scan-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

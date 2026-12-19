@@ -1,0 +1,360 @@
+{
+  "id": "mention-deck",
+  "name": "Mention Deck",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/mention-deck",
+  "variants": [
+    {
+      "id": "mention-deck",
+      "route": "#ui/mention-deck",
+      "label": "Mention Deck",
+      "description": "Mention Deck interactive Velocity UI component.",
+      "source": "app/registry/mention-deck/mention-deck-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "install": "npm install @hugeicons/core-free-icons@^4.5.0 @hugeicons/react@^1.1.11 motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "MentionDeck"
+          ],
+          "file": "components/velocity/rb/mention-deck.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/mention-deck.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/mention-deck/mention-deck-demo.tsx",
+          "url": "/examples/files/app/registry/mention-deck/mention-deck-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/mention-deck.tsx",
+          "url": "/examples/files/components/velocity/rb/mention-deck.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mention-deck/mention-deck-demo.tsx",
+          "exports": [
+            {
+              "name": "MentionDeckDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/mention-deck.tsx",
+          "exports": [
+            {
+              "name": "MentionDeck",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  items = sample,\n  value,\n  defaultValue = [],\n  onChange,\n  onQueryChange,\n  placeholder = 'Add context',\n  ariaLabel = 'Mention people, agents or documents',\n  maxItems = 5,\n  side = 'top',\n  showType = true,\n  background = '#19191b',\n  color = '#fafafa',\n  accent = '#bea4ff',\n  width = 354,\n  radius = 18,\n  duration = 210,\n  disabled = false,\n  className = ''\n}: MentionDeckProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "Mention[]",
+                  "required": false,
+                  "default": "sample"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(ids: string[], items: Mention[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onQueryChange",
+                  "type": "(query: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add context'"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Mention people, agents or documents'"
+                },
+                {
+                  "name": "maxItems",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "side",
+                  "type": "'top' | 'bottom'",
+                  "required": false,
+                  "default": "'top'"
+                },
+                {
+                  "name": "showType",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "background",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#19191b'"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "accent",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#bea4ff'"
+                },
+                {
+                  "name": "width",
+                  "type": "number",
+                  "required": false,
+                  "default": "354"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "210"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "Mention",
+              "kind": "type",
+              "signature": "export interface Mention {\n  id: string;\n  name: string;\n  type: 'person' | 'agent' | 'document';\n  color?: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "'person' | 'agent' | 'document'",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                }
+              ]
+            },
+            {
+              "name": "MentionDeckProps",
+              "kind": "type",
+              "signature": "export interface MentionDeckProps {\n  items?: Mention[];\n  value?: string[];\n  defaultValue?: string[];\n  onChange?: (ids: string[], items: Mention[]) => void;\n  onQueryChange?: (query: string) => void;\n  placeholder?: string;\n  ariaLabel?: string;\n  maxItems?: number;\n  side?: 'top' | 'bottom';\n  showType?: boolean;\n  background?: string;\n  color?: string;\n  accent?: string;\n  width?: number;\n  radius?: number;\n  duration?: number;\n  disabled?: boolean;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "Mention[]",
+                  "required": false,
+                  "default": "sample"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(ids: string[], items: Mention[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onQueryChange",
+                  "type": "(query: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add context'"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Mention people, agents or documents'"
+                },
+                {
+                  "name": "maxItems",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "side",
+                  "type": "'top' | 'bottom'",
+                  "required": false,
+                  "default": "'top'"
+                },
+                {
+                  "name": "showType",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "background",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#19191b'"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#fafafa'"
+                },
+                {
+                  "name": "accent",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#bea4ff'"
+                },
+                {
+                  "name": "width",
+                  "type": "number",
+                  "required": false,
+                  "default": "354"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "210"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MentionDeck"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onBlur={e => {\n          if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);\n        }}",
+        "div onClick={e => {\n            if (!(e.target as Element).closest('button')) {\n              input.current?.focus();\n              setExpanded(true);\n            }\n          }}",
+        "motion.button onClick={() => update(item, true)}",
+        "input onChange={e => {\n                edit(e.target.value);\n                setExpanded(true);\n              }}",
+        "button onClick={() => {\n                  input.current?.focus();\n                  setExpanded(!open);\n                }}",
+        "motion.div onMouseDown={e => e.preventDefault()}",
+        "div onPointerMove={e => {\n                    if (e.pointerType === 'mouse') setIndex(i);\n                  }}",
+        "div onClick={() => update(item)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--md-tint)",
+        "var(--md-bg)",
+        "var(--md-radius)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mention-deck/mention-deck-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

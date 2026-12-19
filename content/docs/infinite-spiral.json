@@ -1,0 +1,87 @@
+{
+  "id": "infinite-spiral",
+  "name": "Infinite Spiral",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/infinite-spiral",
+  "variants": [
+    {
+      "id": "infinite-spiral",
+      "route": "#ui/infinite-spiral",
+      "label": "Infinite Spiral",
+      "description": "Infinite Spiral interactive Velocity UI component.",
+      "source": "app/registry/infinite-spiral/infinite-spiral-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "InfiniteSpiral"
+          ],
+          "file": "components/velocity/rb/infinite-spiral.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/infinite-spiral.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/infinite-spiral/infinite-spiral-demo.tsx",
+          "url": "/examples/files/app/registry/infinite-spiral/infinite-spiral-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/infinite-spiral.tsx",
+          "url": "/examples/files/components/velocity/rb/infinite-spiral.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/infinite-spiral/infinite-spiral-demo.tsx",
+          "exports": [
+            {
+              "name": "InfiniteSpiralDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InfiniteSpiral"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseEnter={() => {\n        hoveredRef.current = true;\n      }}",
+        "div onMouseLeave={() => {\n        hoveredRef.current = false;\n      }}",
+        "div onPointerDown={event => {\n        if (!dragEnabled || event.button !== 0) return;\n        draggingRef.current = true;\n        dragMovedRef.current = false;\n        lastPointerYRef.current = event.clientY;\n        targetProgressRef.current = progressRef.current;\n        event.currentTarget.setPointerCapture(event.pointerId);\n        event.currentTarget.style.cursor = 'grabbing';\n      }}",
+        "div onPointerMove={event => {\n        if (!draggingRef.current) return;\n        const pointerDelta = event.clientY - lastPointerYRef.current;\n        lastPointerYRef.current = event.clientY;\n        if (Math.abs(pointerDelta) > 0.5) dragMovedRef.current = true;\n        targetProgressRef.current -= pointerDelta / Math.max(verticalSpacing, 1);\n      }}",
+        "div onPointerUp={stopDragging}",
+        "div onPointerCancel={stopDragging}",
+        "div onClickCapture={event => {\n        if (!dragMovedRef.current) return;\n        event.preventDefault();\n        event.stopPropagation();\n        dragMovedRef.current = false;\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spiral-height)",
+        "var(--spiral-width)",
+        "var(--spiral-radius)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/infinite-spiral/infinite-spiral-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

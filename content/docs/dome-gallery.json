@@ -1,0 +1,209 @@
+{
+  "id": "dome-gallery",
+  "name": "Dome Gallery",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/dome-gallery",
+  "variants": [
+    {
+      "id": "dome-gallery",
+      "route": "#ui/dome-gallery",
+      "label": "Dome Gallery",
+      "description": "Dome Gallery interactive Velocity UI component.",
+      "source": "app/registry/dome-gallery/dome-gallery-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@use-gesture/react"
+      ],
+      "install": "npm install @use-gesture/react@^10.3.1",
+      "parts": [
+        {
+          "names": [
+            "DomeGallery"
+          ],
+          "file": "components/velocity/rb/dome-gallery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/dome-gallery.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/dome-gallery/dome-gallery-demo.tsx",
+          "url": "/examples/files/app/registry/dome-gallery/dome-gallery-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/dome-gallery.tsx",
+          "url": "/examples/files/components/velocity/rb/dome-gallery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dome-gallery/dome-gallery-demo.tsx",
+          "exports": [
+            {
+              "name": "DomeGalleryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/dome-gallery.tsx",
+          "exports": [
+            {
+              "name": "DomeGallery",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  images = DEFAULT_IMAGES,\n  fit = 0.5,\n  fitBasis = 'auto',\n  minRadius = 600,\n  maxRadius = Infinity,\n  padFactor = 0.25,\n  overlayBlurColor = '#120F17',\n  maxVerticalRotationDeg = DEFAULTS.maxVerticalRotationDeg,\n  dragSensitivity = DEFAULTS.dragSensitivity,\n  enlargeTransitionMs = DEFAULTS.enlargeTransitionMs,\n  segments = DEFAULTS.segments,\n  dragDampening = 2,\n  openedImageWidth = '400px',\n  openedImageHeight = '400px',\n  imageBorderRadius = '30px',\n  openedImageBorderRadius = '30px',\n  grayscale = true\n}: DomeGalleryProps)",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "ImageItem[]",
+                  "required": false,
+                  "default": "DEFAULT_IMAGES"
+                },
+                {
+                  "name": "fit",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "fitBasis",
+                  "type": "'auto' | 'min' | 'max' | 'width' | 'height'",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "minRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "maxRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "Infinity"
+                },
+                {
+                  "name": "padFactor",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.25"
+                },
+                {
+                  "name": "overlayBlurColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#120F17'"
+                },
+                {
+                  "name": "maxVerticalRotationDeg",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULTS.maxVerticalRotationDeg"
+                },
+                {
+                  "name": "dragSensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULTS.dragSensitivity"
+                },
+                {
+                  "name": "enlargeTransitionMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULTS.enlargeTransitionMs"
+                },
+                {
+                  "name": "segments",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULTS.segments"
+                },
+                {
+                  "name": "dragDampening",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "openedImageWidth",
+                  "type": "string",
+                  "required": false,
+                  "default": "'400px'"
+                },
+                {
+                  "name": "openedImageHeight",
+                  "type": "string",
+                  "required": false,
+                  "default": "'400px'"
+                },
+                {
+                  "name": "imageBorderRadius",
+                  "type": "string",
+                  "required": false,
+                  "default": "'30px'"
+                },
+                {
+                  "name": "openedImageBorderRadius",
+                  "type": "string",
+                  "required": false,
+                  "default": "'30px'"
+                },
+                {
+                  "name": "grayscale",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DomeGallery"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={e => {\n                      if (draggingRef.current) return;\n                      if (movedRef.current) return;\n                      if (performance.now() - lastDragEndAt.current < 80) return;\n                      if (openingRef.current) return;\n                      openItemFromElement(e.currentTarget as HTMLElement);\n                    }}",
+        "div onPointerUp={e => {\n                      if ((e.nativeEvent as PointerEvent).pointerType !== 'touch') return;\n                      if (draggingRef.current) return;\n                      if (movedRef.current) return;\n                      if (performance.now() - lastDragEndAt.current < 80) return;\n                      if (openingRef.current) return;\n                      openItemFromElement(e.currentTarget as HTMLElement);\n                    }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--radius)",
+        "var(--segments-x)",
+        "var(--segments-y)",
+        "var(--circ)",
+        "var(--item-width)",
+        "var(--item-size-x)",
+        "var(--item-height)",
+        "var(--item-size-y)",
+        "var(--rot-y)",
+        "var(--offset-x)",
+        "var(--rot-x)",
+        "var(--offset-y)",
+        "var(--viewer-pad)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dome-gallery/dome-gallery-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

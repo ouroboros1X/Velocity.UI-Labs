@@ -1,0 +1,578 @@
+{
+  "id": "gradient-waves",
+  "name": "Gradient Waves",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/gradient-waves",
+  "variants": [
+    {
+      "id": "gradient-waves",
+      "route": "#ui/gradient-waves",
+      "label": "Gradient Waves",
+      "description": "Gradient Waves interactive Velocity UI component.",
+      "source": "app/registry/gradient-waves/gradient-waves-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "GradientWaves"
+          ],
+          "file": "components/velocity/rb/gradient-waves.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/gradient-waves.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/gradient-waves/gradient-waves-demo.tsx",
+          "url": "/examples/files/app/registry/gradient-waves/gradient-waves-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/gradient-waves.tsx",
+          "url": "/examples/files/components/velocity/rb/gradient-waves.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/gradient-waves/gradient-waves-demo.tsx",
+          "exports": [
+            {
+              "name": "GradientWavesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/gradient-waves.tsx",
+          "exports": [
+            {
+              "name": "GradientWaves",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  horizonColor = '#5227FF',\n  waveColor = '#FF9FFC',\n  crestColor = '#FFFFFF',\n  backgroundColor = 'transparent',\n  lightMode = false,\n  speed = 0.4,\n  amplitude = 2.5,\n  waveScale = 0.6,\n  waveRatio = 0.9,\n  swell = 35,\n  turbulence = 20,\n  tilt = 64,\n  zoom = 1,\n  height = 5.5,\n  fogDepth = 15,\n  relief = 1,\n  lightAngle = 120,\n  sheen = 0,\n  brightness = 1,\n  opacity = 1,\n  grain = 0.2,\n  quality = 'medium',\n  intro = true,\n  mouseInteraction = true,\n  parallaxStrength = 0.5,\n  mouseStrength = 0.6,\n  swellOnClick = true,\n  paused = false,\n  dpr = 2,\n  className = '',\n  style\n}: GradientWavesProps)",
+              "fields": [
+                {
+                  "name": "horizonColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#5227FF'"
+                },
+                {
+                  "name": "waveColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FF9FFC'"
+                },
+                {
+                  "name": "crestColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FFFFFF'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "amplitude",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.5"
+                },
+                {
+                  "name": "waveScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "waveRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "swell",
+                  "type": "number",
+                  "required": false,
+                  "default": "35"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "zoom",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "5.5"
+                },
+                {
+                  "name": "fogDepth",
+                  "type": "number",
+                  "required": false,
+                  "default": "15"
+                },
+                {
+                  "name": "relief",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "120"
+                },
+                {
+                  "name": "sheen",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "quality",
+                  "type": "'low' | 'medium' | 'high'",
+                  "required": false,
+                  "default": "'medium'"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "parallaxStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "swellOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GradientWavesProps",
+              "kind": "type",
+              "signature": "export interface GradientWavesProps {\n  horizonColor?: string;\n  waveColor?: string;\n  crestColor?: string;\n  backgroundColor?: string;\n  lightMode?: boolean;\n  speed?: number;\n  amplitude?: number;\n  waveScale?: number;\n  waveRatio?: number;\n  swell?: number;\n  turbulence?: number;\n  tilt?: number;\n  zoom?: number;\n  height?: number;\n  fogDepth?: number;\n  relief?: number;\n  lightAngle?: number;\n  sheen?: number;\n  brightness?: number;\n  opacity?: number;\n  grain?: number;\n  quality?: 'low' | 'medium' | 'high';\n  intro?: boolean;\n  mouseInteraction?: boolean;\n  parallaxStrength?: number;\n  mouseStrength?: number;\n  swellOnClick?: boolean;\n  paused?: boolean;\n  dpr?: number;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "horizonColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#5227FF'"
+                },
+                {
+                  "name": "waveColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FF9FFC'"
+                },
+                {
+                  "name": "crestColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FFFFFF'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "amplitude",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.5"
+                },
+                {
+                  "name": "waveScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "waveRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "swell",
+                  "type": "number",
+                  "required": false,
+                  "default": "35"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "zoom",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "5.5"
+                },
+                {
+                  "name": "fogDepth",
+                  "type": "number",
+                  "required": false,
+                  "default": "15"
+                },
+                {
+                  "name": "relief",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "120"
+                },
+                {
+                  "name": "sheen",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "quality",
+                  "type": "'low' | 'medium' | 'high'",
+                  "required": false,
+                  "default": "'medium'"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "parallaxStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "swellOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "GradientWaves"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/gradient-waves/gradient-waves-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

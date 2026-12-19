@@ -1,0 +1,532 @@
+{
+  "id": "orbit-images",
+  "name": "Orbit Images",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/orbit-images",
+  "variants": [
+    {
+      "id": "orbit-images",
+      "route": "#ui/orbit-images",
+      "label": "Orbit Images",
+      "description": "Orbit Images interactive Velocity UI component.",
+      "source": "app/registry/orbit-images/orbit-images-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "OrbitImages"
+          ],
+          "file": "components/velocity/rb/orbit-images.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/rb/orbit-images.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/orbit-images/orbit-images-demo.tsx",
+          "url": "/examples/files/app/registry/orbit-images/orbit-images-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/orbit-images.tsx",
+          "url": "/examples/files/components/velocity/rb/orbit-images.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/orbit-images/orbit-images-demo.tsx",
+          "exports": [
+            {
+              "name": "OrbitImagesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/orbit-images.tsx",
+          "exports": [
+            {
+              "name": "OrbitImages",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  images = [],\n  altPrefix = 'Orbiting image',\n  shape = 'ellipse',\n  customPath,\n  baseWidth = 1400,\n  radiusX = 700,\n  radiusY = 170,\n  radius = 300,\n  starPoints = 5,\n  starInnerRatio = 0.5,\n  rotation = -8,\n  duration = 40,\n  itemSize = 64,\n  direction = 'normal',\n  fill = true,\n  width = '100%',\n  height = 'auto',\n  className = '',\n  showPath = false,\n  pathColor = 'rgba(128,128,128,0.35)',\n  pathWidth = 2,\n  pathDash = 0,\n  easing = 'linear',\n  paused = false,\n  depth = 0.5,\n  itemRadius = 12,\n  shadow = 0.3,\n  hoverScale = 1.08,\n  hoverSpeed = 0.3,\n  draggable = true,\n  clickToFront = true,\n  onItemClick,\n  alignToPath = false,\n  intro = true,\n  centerContent\n}: OrbitImagesProps)",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "OrbitImage[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "altPrefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Orbiting image'"
+                },
+                {
+                  "name": "shape",
+                  "type": "OrbitShape",
+                  "required": false,
+                  "default": "'ellipse'"
+                },
+                {
+                  "name": "customPath",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "baseWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1400"
+                },
+                {
+                  "name": "radiusX",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "radiusY",
+                  "type": "number",
+                  "required": false,
+                  "default": "170"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                },
+                {
+                  "name": "starPoints",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "starInnerRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "rotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "-8"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "itemSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "direction",
+                  "type": "'normal' | 'reverse'",
+                  "required": false,
+                  "default": "'normal'"
+                },
+                {
+                  "name": "fill",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "'100%'"
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "showPath",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pathColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'rgba(128,128,128,0.35)'"
+                },
+                {
+                  "name": "pathWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "pathDash",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "easing",
+                  "type": "'linear' | 'easeIn' | 'easeOut' | 'easeInOut'",
+                  "required": false,
+                  "default": "'linear'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "itemRadius",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "shadow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "hoverScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.08"
+                },
+                {
+                  "name": "hoverSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clickToFront",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onItemClick",
+                  "type": "(index: number, src: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "alignToPath",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "centerContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OrbitImage",
+              "kind": "type",
+              "signature": "export type OrbitImage = string | { src: string; alt?: string };",
+              "fields": []
+            },
+            {
+              "name": "OrbitImagesProps",
+              "kind": "type",
+              "signature": "export interface OrbitImagesProps {\n  images?: OrbitImage[];\n  altPrefix?: string;\n  shape?: OrbitShape;\n  customPath?: string;\n  baseWidth?: number;\n  radiusX?: number;\n  radiusY?: number;\n  radius?: number;\n  starPoints?: number;\n  starInnerRatio?: number;\n  rotation?: number;\n  duration?: number;\n  itemSize?: number;\n  direction?: 'normal' | 'reverse';\n  fill?: boolean;\n  width?: number | string;\n  height?: number | string;\n  className?: string;\n  showPath?: boolean;\n  pathColor?: string;\n  pathWidth?: number;\n  pathDash?: number;\n  easing?: 'linear' | 'easeIn' | 'easeOut' | 'easeInOut';\n  paused?: boolean;\n  depth?: number;\n  itemRadius?: number | string;\n  shadow?: number;\n  hoverScale?: number;\n  hoverSpeed?: number;\n  draggable?: boolean;\n  clickToFront?: boolean;\n  onItemClick?: (index: number, src: string) => void;\n  alignToPath?: boolean;\n  intro?: boolean;\n  centerContent?: ReactNode;\n  responsive?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "OrbitImage[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "altPrefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Orbiting image'"
+                },
+                {
+                  "name": "shape",
+                  "type": "OrbitShape",
+                  "required": false,
+                  "default": "'ellipse'"
+                },
+                {
+                  "name": "customPath",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "baseWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1400"
+                },
+                {
+                  "name": "radiusX",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "radiusY",
+                  "type": "number",
+                  "required": false,
+                  "default": "170"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                },
+                {
+                  "name": "starPoints",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "starInnerRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "rotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "-8"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "itemSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "direction",
+                  "type": "'normal' | 'reverse'",
+                  "required": false,
+                  "default": "'normal'"
+                },
+                {
+                  "name": "fill",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "'100%'"
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "showPath",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pathColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'rgba(128,128,128,0.35)'"
+                },
+                {
+                  "name": "pathWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "pathDash",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "easing",
+                  "type": "'linear' | 'easeIn' | 'easeOut' | 'easeInOut'",
+                  "required": false,
+                  "default": "'linear'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "itemRadius",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "shadow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "hoverScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.08"
+                },
+                {
+                  "name": "hoverSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clickToFront",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onItemClick",
+                  "type": "(index: number, src: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "alignToPath",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "centerContent",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "responsive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OrbitImages"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [
+        "var(--orbit-radius)",
+        "var(--orbit-shadow)",
+        "var(--orbit-hover-scale)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/orbit-images/orbit-images-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

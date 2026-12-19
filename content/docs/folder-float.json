@@ -1,0 +1,226 @@
+{
+  "id": "folder-float",
+  "name": "Folder Float",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/folder-float",
+  "variants": [
+    {
+      "id": "folder-float",
+      "route": "#ui/folder-float",
+      "label": "Folder Float",
+      "description": "Folder Float interactive Velocity UI component.",
+      "source": "app/registry/folder-float/folder-float-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "matter-js"
+      ],
+      "install": "npm install matter-js@^0.20.0",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "FolderFloat"
+          ],
+          "file": "components/velocity/rb/folder-float.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/folder-float.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/folder-float/folder-float-demo.tsx",
+          "url": "/examples/files/app/registry/folder-float/folder-float-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/folder-float.tsx",
+          "url": "/examples/files/components/velocity/rb/folder-float.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/folder-float/folder-float-demo.tsx",
+          "exports": [
+            {
+              "name": "FolderFloatDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "FolderFloat"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerEnter={\n        hover\n          ? e => {\n              if (e.pointerType === 'mouse') set(true);\n            }\n          : undefined\n      }",
+        "div onPointerLeave={\n        hover\n          ? e => {\n              if (e.pointerType === 'mouse' && !world.current.drag && !e.currentTarget.querySelector(':focus-visible'))\n                set(false);\n            }\n          : undefined\n      }",
+        "div onBlur={e => {\n        if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(':hover')) set(false);\n      }}",
+        "button onClick={() => set(!open)}",
+        "button onPointerDown={e => down(e, i)}",
+        "button onPointerMove={e => move(e, i)}",
+        "button onPointerUp={e => up(e, i)}",
+        "button onPointerCancel={e => up(e, i)}",
+        "button onLostPointerCapture={e => up(e, i)}",
+        "button onClick={e => {\n                if (!dragged.current || e.detail === 0) pick(item, i);\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--ff-w)",
+        "var(--ff-tab)",
+        "var(--ff-h)",
+        "var(--ff-r)",
+        "var(--ff-back)",
+        "var(--ff-paper)",
+        "var(--ff-close)",
+        "var(--ff-ease-out)",
+        "var(--ff-open)",
+        "var(--ff-front)",
+        "var(--ff-label)",
+        "var(--ff-rest)",
+        "var(--ff-angle)",
+        "var(--ff-lift)",
+        "var(--ff-spread)",
+        "var(--ff-item)",
+        "var(--ff-item-ink)",
+        "var(--ff-n)",
+        "var(--i)",
+        "var(--ff-stagger)",
+        "var(--x)",
+        "var(--y)",
+        "var(--r)",
+        "var(--ff-spring)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/folder-float/folder-float-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

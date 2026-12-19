@@ -1,0 +1,436 @@
+{
+  "id": "splash-cursor",
+  "name": "Splash Cursor",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/splash-cursor",
+  "variants": [
+    {
+      "id": "splash-cursor",
+      "route": "#ui/splash-cursor",
+      "label": "Splash Cursor",
+      "description": "Splash Cursor interactive Velocity UI component.",
+      "source": "app/registry/splash-cursor/splash-cursor-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "SplashCursor"
+          ],
+          "file": "components/velocity/rb/splash-cursor.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/splash-cursor.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/splash-cursor/splash-cursor-demo.tsx",
+          "url": "/examples/files/app/registry/splash-cursor/splash-cursor-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/splash-cursor.tsx",
+          "url": "/examples/files/components/velocity/rb/splash-cursor.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/splash-cursor/splash-cursor-demo.tsx",
+          "exports": [
+            {
+              "name": "SplashCursorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/splash-cursor.tsx",
+          "exports": [
+            {
+              "name": "SplashCursor",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  colors = ['#4f8cff', '#2dd4bf', '#ffd166'],\n  rainbow = true,\n  colorSpeed = 1,\n  intensity = 1,\n  size = 1,\n  force = 1,\n  swirl = 3,\n  trail = 1,\n  momentum = 1,\n  shading = 1,\n  glow = 0,\n  quality = 'high',\n  clickSplash = true,\n  intro = true,\n  contained = false,\n  theme = 'dark',\n  zIndex = 50,\n  className = '',\n  style\n}: SplashCursorProps)",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#4f8cff', '#2dd4bf', '#ffd166']"
+                },
+                {
+                  "name": "rainbow",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "colorSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "force",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "momentum",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shading",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "quality",
+                  "type": "'low' | 'medium' | 'high'",
+                  "required": false,
+                  "default": "'high'"
+                },
+                {
+                  "name": "clickSplash",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "contained",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "theme",
+                  "type": "'dark' | 'light'",
+                  "required": false,
+                  "default": "'dark'"
+                },
+                {
+                  "name": "zIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SplashCursorProps",
+              "kind": "type",
+              "signature": "export interface SplashCursorProps {\n  colors?: string[];\n  rainbow?: boolean;\n  colorSpeed?: number;\n  intensity?: number;\n  size?: number;\n  force?: number;\n  swirl?: number;\n  trail?: number;\n  momentum?: number;\n  shading?: number;\n  glow?: number;\n  quality?: 'low' | 'medium' | 'high';\n  clickSplash?: boolean;\n  intro?: boolean;\n  contained?: boolean;\n  theme?: 'dark' | 'light';\n  zIndex?: number;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#4f8cff', '#2dd4bf', '#ffd166']"
+                },
+                {
+                  "name": "rainbow",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "colorSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "force",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "momentum",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shading",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "quality",
+                  "type": "'low' | 'medium' | 'high'",
+                  "required": false,
+                  "default": "'high'"
+                },
+                {
+                  "name": "clickSplash",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "contained",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "theme",
+                  "type": "'dark' | 'light'",
+                  "required": false,
+                  "default": "'dark'"
+                },
+                {
+                  "name": "zIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "SplashCursor"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/splash-cursor/splash-cursor-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

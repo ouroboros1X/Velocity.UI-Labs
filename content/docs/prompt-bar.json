@@ -1,0 +1,229 @@
+{
+  "id": "prompt-bar",
+  "name": "Prompt Bar",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/prompt-bar",
+  "variants": [
+    {
+      "id": "prompt-bar",
+      "route": "#ui/prompt-bar",
+      "label": "Prompt Bar",
+      "description": "Prompt Bar interactive Velocity UI component.",
+      "source": "app/registry/prompt-bar/prompt-bar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "install": "npm install @hugeicons/core-free-icons@^4.5.0 @hugeicons/react@^1.1.11 motion@^12.23.24",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "PromptBar"
+          ],
+          "file": "components/velocity/rb/prompt-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/prompt-bar.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/prompt-bar/prompt-bar-demo.tsx",
+          "url": "/examples/files/app/registry/prompt-bar/prompt-bar-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/prompt-bar.tsx",
+          "url": "/examples/files/components/velocity/rb/prompt-bar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/prompt-bar/prompt-bar-demo.tsx",
+          "exports": [
+            {
+              "name": "PromptBarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "PromptBar"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onBlur={e => {\n        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {\n          closeMenus();\n          setDismissed(true);\n        }\n      }}",
+        "div onPointerDown={e => {\n                  if (e.button !== 0 || !e.isPrimary) return;\n                  e.currentTarget.setPointerCapture(e.pointerId);\n                  e.currentTarget.focus({ preventScroll: true });\n                  effortFromPointer(e);\n                }}",
+        "div onPointerMove={e => {\n                  if (e.currentTarget.hasPointerCapture(e.pointerId)) effortFromPointer(e);\n                }}",
+        "div onLostPointerCapture={e => e.currentTarget.style.removeProperty('--pb-drag')}",
+        "div onKeyDown={onEffortKey}",
+        "button onMouseDown={e => e.preventDefault()}",
+        "button onPointerMove={e => {\n                    if (e.pointerType === 'mouse') setActive(i);\n                  }}",
+        "button onClick={() => pick(row)}",
+        "div onPointerDown={e => {\n          if (e.target === e.currentTarget || e.target === inputRef.current) closeMenus();\n        }}",
+        "div onClick={e => {\n          if (!(e.target as Element).closest('button')) focusInput();\n        }}",
+        "button onClick={() => {\n                    setAttachments(a => a.filter((_, j) => j !== i));\n                    focusInput();\n                  }}",
+        "textarea onChange={e => {\n            setDraft(e.target.value);\n            if (maxed && !reduce && sparkBoost > 0) charge.current = Math.min(1, charge.current + 0.38 * sparkBoost);\n            setDismissed(false);\n            closeMenus();\n            setActive(0);\n          }}",
+        "textarea onKeyDown={onKeyDown}",
+        "button onClick={() => {\n              setDismissed(true);\n              setModelOpen(false);\n              setEffortOpen(false);\n              setActive(0);\n              setPlusOpen(v => !v);\n              focusInput();\n            }}",
+        "button onClick={() => {\n                setDismissed(true);\n                setPlusOpen(false);\n                setEffortOpen(false);\n                setActive(Math.max(0, models.indexOf(model)));\n                setModelOpen(v => !v);\n                focusInput();\n              }}",
+        "button onClick={() => {\n                setDismissed(true);\n                setPlusOpen(false);\n                setModelOpen(false);\n                setEffortOpen(v => !v);\n                if (effortOpen) focusInput();\n              }}",
+        "button onClick={toggleListen}",
+        "button onPointerDown={down}",
+        "button onPointerUp={up}",
+        "button onPointerCancel={up}",
+        "button onPointerLeave={up}",
+        "button onClick={() => {\n              if (busy) latest.current.onStop?.();\n              else send();\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--pb-radius)",
+        "var(--pb-w)",
+        "var(--pb-ink)",
+        "var(--pb-spark)",
+        "var(--pb-menu)",
+        "var(--pb-accent)",
+        "var(--pb-fade)",
+        "var(--pb-position)",
+        "var(--pb-fill)",
+        "var(--pb-bg)",
+        "var(--pb-inner)",
+        "var(--pb-press)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/prompt-bar/prompt-bar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

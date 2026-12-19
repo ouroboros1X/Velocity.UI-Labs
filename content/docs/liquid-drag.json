@@ -1,0 +1,463 @@
+{
+  "id": "liquid-drag",
+  "name": "Liquid Drag",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/liquid-drag",
+  "variants": [
+    {
+      "id": "liquid-drag",
+      "route": "#ui/liquid-drag",
+      "label": "Liquid Drag",
+      "description": "Liquid Drag interactive Velocity UI component.",
+      "source": "app/registry/liquid-drag/liquid-drag-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "LiquidDrag"
+          ],
+          "file": "components/velocity/rb/liquid-drag.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/liquid-drag.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/liquid-drag/liquid-drag-demo.tsx",
+          "url": "/examples/files/app/registry/liquid-drag/liquid-drag-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/liquid-drag.tsx",
+          "url": "/examples/files/components/velocity/rb/liquid-drag.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/liquid-drag/liquid-drag-demo.tsx",
+          "exports": [
+            {
+              "name": "LiquidDragDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/liquid-drag.tsx",
+          "exports": [
+            {
+              "name": "LiquidDrag",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  items = DEFAULT_ITEMS,\n  initialIndex = 0,\n  draggable = true,\n  rotateImages = false,\n  keyboard = true,\n  showArrows = true,\n  loop = true,\n  duration = 0.85,\n  dragSensitivity = 1,\n  distortion = 1,\n  dispersion = 1,\n  shine = 1,\n  titleSize = 1,\n  imageSize = 1,\n  fontFamily = 'Helvetica Neue, Arial, sans-serif',\n  fontWeight = 500,\n  maxDpr = 2,\n  onIndexChange,\n  className = '',\n  style,\n  ariaLabel = 'Product carousel'\n}: LiquidDragProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "LiquidDragItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "initialIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "rotateImages",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "keyboard",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showArrows",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.85"
+                },
+                {
+                  "name": "dragSensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "distortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dispersion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shine",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "titleSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "imageSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Helvetica Neue, Arial, sans-serif'"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "maxDpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Product carousel'"
+                }
+              ]
+            },
+            {
+              "name": "LiquidDragProps",
+              "kind": "type",
+              "signature": "export type LiquidDragProps = {\n  items?: LiquidDragItem[];\n  initialIndex?: number;\n  draggable?: boolean;\n  rotateImages?: boolean;\n  keyboard?: boolean;\n  showArrows?: boolean;\n  loop?: boolean;\n  duration?: number;\n  dragSensitivity?: number;\n  distortion?: number;\n  dispersion?: number;\n  shine?: number;\n  titleSize?: number;\n  imageSize?: number;\n  fontFamily?: string;\n  fontWeight?: number;\n  maxDpr?: number;\n  onIndexChange?: (index: number) => void;\n  className?: string;\n  style?: CSSProperties;\n  ariaLabel?: string;\n};",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "LiquidDragItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "initialIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "rotateImages",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "keyboard",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showArrows",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.85"
+                },
+                {
+                  "name": "dragSensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "distortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dispersion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shine",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "titleSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "imageSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Helvetica Neue, Arial, sans-serif'"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "maxDpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Product carousel'"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "LiquidDrag"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={e => {\n        if (!keyboard || count < 2 || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;\n        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {\n          e.preventDefault();\n          controls.current?.go(e.key === 'ArrowRight' ? 1 : -1);\n        }\n      }}",
+        "button onClick={() => controls.current?.go(step)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/liquid-drag/liquid-drag-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

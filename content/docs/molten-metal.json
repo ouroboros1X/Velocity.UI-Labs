@@ -1,0 +1,542 @@
+{
+  "id": "molten-metal",
+  "name": "Molten Metal",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/molten-metal",
+  "variants": [
+    {
+      "id": "molten-metal",
+      "route": "#ui/molten-metal",
+      "label": "Molten Metal",
+      "description": "Molten Metal interactive Velocity UI component.",
+      "source": "app/registry/molten-metal/molten-metal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "MoltenMetal"
+          ],
+          "file": "components/velocity/rb/molten-metal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/molten-metal.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/molten-metal/molten-metal-demo.tsx",
+          "url": "/examples/files/app/registry/molten-metal/molten-metal-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/molten-metal.tsx",
+          "url": "/examples/files/components/velocity/rb/molten-metal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/molten-metal/molten-metal-demo.tsx",
+          "exports": [
+            {
+              "name": "MoltenMetalDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/molten-metal.tsx",
+          "exports": [
+            {
+              "name": "MoltenMetal",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  colors = ['#5227FF', '#FF9FFC'],\n  coreColor = '#FFFFFF',\n  backgroundColor = 'transparent',\n  lightMode = false,\n  speed = 0.35,\n  scale = 4,\n  detail = 3,\n  glow = 1.6,\n  thickness = 1,\n  swirl = 1,\n  turbulence = 0.2,\n  haze = 0.75,\n  brightness = 1.3,\n  colorMode = 'molten',\n  rotation = 0,\n  offsetX = 0,\n  offsetY = 0,\n  drift = 0.3,\n  grain = 0.05,\n  opacity = 1,\n  intro = true,\n  mouseInteraction = true,\n  mouseStrength = 0.5,\n  flareOnClick = true,\n  paused = false,\n  dpr = 2,\n  className = '',\n  style\n}: MoltenMetalProps)",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#5227FF', '#FF9FFC']"
+                },
+                {
+                  "name": "coreColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FFFFFF'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "detail",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "haze",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "colorMode",
+                  "type": "'molten' | 'ember' | 'frost'",
+                  "required": false,
+                  "default": "'molten'"
+                },
+                {
+                  "name": "rotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "offsetX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "offsetY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "flareOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MoltenMetalProps",
+              "kind": "type",
+              "signature": "export interface MoltenMetalProps {\n  colors?: string[];\n  coreColor?: string;\n  backgroundColor?: string;\n  lightMode?: boolean;\n  speed?: number;\n  scale?: number;\n  detail?: number;\n  glow?: number;\n  thickness?: number;\n  swirl?: number;\n  turbulence?: number;\n  haze?: number;\n  brightness?: number;\n  colorMode?: 'molten' | 'ember' | 'frost';\n  rotation?: number;\n  offsetX?: number;\n  offsetY?: number;\n  drift?: number;\n  grain?: number;\n  opacity?: number;\n  intro?: boolean;\n  mouseInteraction?: boolean;\n  mouseStrength?: number;\n  flareOnClick?: boolean;\n  paused?: boolean;\n  dpr?: number;\n  className?: string;\n  style?: CSSProperties;\n}",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['#5227FF', '#FF9FFC']"
+                },
+                {
+                  "name": "coreColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#FFFFFF'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "detail",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "turbulence",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.2"
+                },
+                {
+                  "name": "haze",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "colorMode",
+                  "type": "'molten' | 'ember' | 'frost'",
+                  "required": false,
+                  "default": "'molten'"
+                },
+                {
+                  "name": "rotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "offsetX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "offsetY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.05"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "flareOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "MoltenMetal"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/molten-metal/molten-metal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

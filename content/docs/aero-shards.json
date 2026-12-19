@@ -1,0 +1,556 @@
+{
+  "id": "aero-shards",
+  "name": "Aero Shards",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/aero-shards",
+  "variants": [
+    {
+      "id": "aero-shards",
+      "route": "#ui/aero-shards",
+      "label": "Aero Shards",
+      "description": "Aero Shards interactive Velocity UI component.",
+      "source": "app/registry/aero-shards/aero-shards-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "vgpu"
+      ],
+      "install": "npm install vgpu@^0.6.0",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "AeroShards"
+          ],
+          "file": "components/velocity/rb/aero-shards.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/aero-shards.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/aero-shards/aero-shards-demo.tsx",
+          "url": "/examples/files/app/registry/aero-shards/aero-shards-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/aero-shards.tsx",
+          "url": "/examples/files/components/velocity/rb/aero-shards.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/aero-shards/aero-shards-demo.tsx",
+          "exports": [
+            {
+              "name": "AeroShardsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/aero-shards.tsx",
+          "exports": [
+            {
+              "name": "AeroShards",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  shardColor = '#896ABD',\n  accentColor = '#A855F7',\n  backgroundColor = 'transparent',\n  lightMode = false,\n  placement = 'full',\n  material = 'glass',\n  count = 1300,\n  shardSize = 1,\n  spread = 1,\n  twist = 1,\n  billow = 1,\n  speed = 1,\n  scale = 1,\n  depthOfField = 0.75,\n  glow = 0.35,\n  grain = 0.06,\n  vignette = 0.3,\n  intro = true,\n  mouseInteraction = true,\n  mouseStrength = 0.6,\n  markers = 'plus',\n  pulseOnClick = true,\n  holdToGather = true,\n  parallax = 0.5,\n  paused = false,\n  dpr = 2,\n  className = '',\n  style,\n  onError\n}: AeroShardsProps)",
+              "fields": [
+                {
+                  "name": "shardColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#896ABD'"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#A855F7'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "placement",
+                  "type": "'full' | 'left' | 'right' | 'center'",
+                  "required": false,
+                  "default": "'full'"
+                },
+                {
+                  "name": "material",
+                  "type": "'glass' | 'chrome'",
+                  "required": false,
+                  "default": "'glass'"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "1300"
+                },
+                {
+                  "name": "shardSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "twist",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "billow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "depthOfField",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.06"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "markers",
+                  "type": "'plus' | 'dots' | 'none'",
+                  "required": false,
+                  "default": "'plus'"
+                },
+                {
+                  "name": "pulseOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "holdToGather",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "parallax",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onError",
+                  "type": "(error: Error) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AeroShardsProps",
+              "kind": "type",
+              "signature": "export interface AeroShardsProps {\n  shardColor?: string;\n  accentColor?: string;\n  backgroundColor?: string;\n  lightMode?: boolean;\n  placement?: 'full' | 'left' | 'right' | 'center';\n  material?: 'glass' | 'chrome';\n  count?: number;\n  shardSize?: number;\n  spread?: number;\n  twist?: number;\n  billow?: number;\n  speed?: number;\n  scale?: number;\n  depthOfField?: number;\n  glow?: number;\n  grain?: number;\n  vignette?: number;\n  intro?: boolean;\n  mouseInteraction?: boolean;\n  mouseStrength?: number;\n  markers?: 'plus' | 'dots' | 'none';\n  pulseOnClick?: boolean;\n  holdToGather?: boolean;\n  parallax?: number;\n  paused?: boolean;\n  dpr?: number;\n  className?: string;\n  style?: CSSProperties;\n  onError?: (error: Error) => void;\n}",
+              "fields": [
+                {
+                  "name": "shardColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#896ABD'"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#A855F7'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "placement",
+                  "type": "'full' | 'left' | 'right' | 'center'",
+                  "required": false,
+                  "default": "'full'"
+                },
+                {
+                  "name": "material",
+                  "type": "'glass' | 'chrome'",
+                  "required": false,
+                  "default": "'glass'"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "1300"
+                },
+                {
+                  "name": "shardSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "twist",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "billow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "depthOfField",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.75"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.06"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "mouseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "markers",
+                  "type": "'plus' | 'dots' | 'none'",
+                  "required": false,
+                  "default": "'plus'"
+                },
+                {
+                  "name": "pulseOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "holdToGather",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "parallax",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "style",
+                  "type": "CSSProperties",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onError",
+                  "type": "(error: Error) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "AeroShards"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/aero-shards/aero-shards-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

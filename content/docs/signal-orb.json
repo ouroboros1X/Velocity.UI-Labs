@@ -1,0 +1,368 @@
+{
+  "id": "signal-orb",
+  "name": "Signal Orb",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/signal-orb",
+  "variants": [
+    {
+      "id": "signal-orb",
+      "route": "#ui/signal-orb",
+      "label": "Signal Orb",
+      "description": "Signal Orb interactive Velocity UI component.",
+      "source": "app/registry/signal-orb/signal-orb-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "SignalOrb"
+          ],
+          "file": "components/velocity/rb/signal-orb.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/signal-orb.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/signal-orb/signal-orb-demo.tsx",
+          "url": "/examples/files/app/registry/signal-orb/signal-orb-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/signal-orb.tsx",
+          "url": "/examples/files/components/velocity/rb/signal-orb.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/signal-orb/signal-orb-demo.tsx",
+          "exports": [
+            {
+              "name": "SignalOrbDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/signal-orb.tsx",
+          "exports": [
+            {
+              "name": "SignalOrb",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  state = 'thinking',\n  level,\n  size = 204,\n  color = '#2852f5',\n  highlight = '#7ec9ff',\n  speed = 1,\n  intensity = 1,\n  sensitivity = 1,\n  followPointer = true,\n  paused = false,\n  onClick,\n  ariaLabel,\n  className = ''\n}: SignalOrbProps)",
+              "fields": [
+                {
+                  "name": "state",
+                  "type": "Phase",
+                  "required": false,
+                  "default": "'thinking'"
+                },
+                {
+                  "name": "level",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "204"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#2852f5'"
+                },
+                {
+                  "name": "highlight",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#7ec9ff'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "sensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "followPointer",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "SignalOrbProps",
+              "kind": "type",
+              "signature": "export interface SignalOrbProps {\n  state?: Phase;\n  level?: number;\n  size?: number;\n  color?: string;\n  highlight?: string;\n  speed?: number;\n  intensity?: number;\n  sensitivity?: number;\n  followPointer?: boolean;\n  paused?: boolean;\n  onClick?: () => void;\n  ariaLabel?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "state",
+                  "type": "Phase",
+                  "required": false,
+                  "default": "'thinking'"
+                },
+                {
+                  "name": "level",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "204"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#2852f5'"
+                },
+                {
+                  "name": "highlight",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#7ec9ff'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "sensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "followPointer",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "SignalOrb"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "Tag onClick={onClick}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--so-high)",
+        "var(--so-low)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/signal-orb/signal-orb-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

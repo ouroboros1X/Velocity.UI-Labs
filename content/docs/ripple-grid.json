@@ -1,0 +1,323 @@
+{
+  "id": "ripple-grid",
+  "name": "Ripple Grid",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/ripple-grid",
+  "variants": [
+    {
+      "id": "ripple-grid",
+      "route": "#ui/ripple-grid",
+      "label": "Ripple Grid",
+      "description": "Ripple Grid interactive Velocity UI component.",
+      "source": "app/registry/ripple-grid/ripple-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VelocityViewportCanvas"
+          ],
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "RippleGrid"
+          ],
+          "file": "components/velocity/rb/ripple-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/ripple-grid.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/ripple-grid/ripple-grid-demo.tsx",
+          "url": "/examples/files/app/registry/ripple-grid/ripple-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
+        },
+        {
+          "path": "components/velocity/rb/ripple-grid.tsx",
+          "url": "/examples/files/components/velocity/rb/ripple-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ripple-grid/ripple-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "RippleGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/rb/ripple-grid.tsx",
+          "exports": [
+            {
+              "name": "RippleGrid",
+              "kind": "export",
+              "signature": "({\n  color = '#ffffff',\n  variant = 'lines',\n  cellSize = 48,\n  lineWidth = 1,\n  glow = 0.6,\n  rippleStrength = 1,\n  rippleSpeed = 1,\n  rippleSize = 1,\n  autoRipple = 'center',\n  rippleInterval = 2.6,\n  tilt = 0,\n  rotation = 0,\n  mouseInteraction = true,\n  clickRipple = true,\n  intro = true,\n  fade = 0.5,\n  opacity = 1,\n  lightMode = false,\n  paused = false,\n  dpr,\n  className = '',\n  ...rest\n}: RippleGridProps) "
+            },
+            {
+              "name": "RippleGridProps",
+              "kind": "type",
+              "signature": "export interface RippleGridProps extends HTMLAttributes<HTMLDivElement> {\n  color?: string;\n  variant?: RippleGridVariant;\n  cellSize?: number;\n  lineWidth?: number;\n  glow?: number;\n  rippleStrength?: number;\n  rippleSpeed?: number;\n  rippleSize?: number;\n  autoRipple?: RippleGridAutoRipple;\n  rippleInterval?: number;\n  tilt?: number;\n  rotation?: number;\n  mouseInteraction?: boolean;\n  clickRipple?: boolean;\n  intro?: boolean;\n  fade?: number;\n  opacity?: number;\n  lightMode?: boolean;\n  paused?: boolean;\n  dpr?: number;\n}",
+              "fields": [
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "RippleGridVariant",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lineWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rippleStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rippleSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rippleSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "autoRipple",
+                  "type": "RippleGridAutoRipple",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rippleInterval",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "clickRipple",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VelocityViewportCanvas",
+        "RippleGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ripple-grid/ripple-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

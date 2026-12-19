@@ -957,7 +957,7 @@ export const packedExamples:Record<string,()=>ReactNode>={
 "flip-words":()=>(<WordFlipper words={["faster", "cleaner"]} mode="flip" />),
 "compare-slider":()=>(<CompareSlider before={<div>Before</div>} after={<div>After</div>} />),
 "json-input":()=>(<JsonInput defaultValue='{"ok":true}' />),
-"copy-button":()=>(<CopyButton value="npx velocity-ui-labs add globe-3d" />),
+"copy-button":()=>(<CopyButton value="npx velocity-ui@latest add globe-3d" />),
 "spoiler-reveal":()=>(<SpoilerReveal maxHeight={84}><p>Expandable content.</p></SpoilerReveal>),
 "dot-matrix-clock":()=>(<DotMatrixClock use24Hour />),
 "constellation-gallery":()=>(<ConstellationGallery items={[{ id: "1", title: "Shader", tag: "01", gradient: "linear-gradient(135deg,#0284c7,#4f46e5)" }]} />),
