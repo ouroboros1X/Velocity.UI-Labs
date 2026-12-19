@@ -419,9 +419,6 @@ function HeroStage() {
     <section className="home-lead">
       <div className="lead-inner">
         <div className="lead-copy">
-          <a className="lead-news" href="/docs/guide/velocity-mcp">
-            <Cable size={15} /> Introducing Velocity MCP <ArrowRight size={14} />
-          </a>
           <h1 aria-label="React components with a human touch.">
             <HoverLetters>React components</HoverLetters><br />
             <span><HoverLetters>with a human touch.</HoverLetters></span>
