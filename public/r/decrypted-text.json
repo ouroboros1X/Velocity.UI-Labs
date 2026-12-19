@@ -1,0 +1,14 @@
+{
+  "name": "decrypted-text",
+  "type": "registry:component",
+  "title": "Decrypted Text",
+  "description": "Cipher character scramble-to-reveal animation with replay trigger.",
+  "files": [
+    {
+      "path": "components/spectrumui/decrypted-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/decrypted-text.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface DecryptedTextProps {\n  text?: string;\n  className?: string;\n}\n\nconst GLYPHS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*\";\n\nexport function DecryptedText({\n  text = \"ENCRYPTED_REGISTRY_SYNC\",\n  className = \"\",\n}: DecryptedTextProps) {\n  const [display, setDisplay] = useState(text);\n  const [run, setRun] = useState(0);\n\n  useEffect(() => {\n    let iteration = 0;\n    const id = setInterval(() => {\n      setDisplay(\n        text\n          .split(\"\")\n          .map((ch, idx) => {\n            if (ch === \"_\" || ch === \" \") return ch;\n            if (idx < iteration) return text[idx];\n            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n          })\n          .join(\"\"),\n      );\n      iteration += 0.5;\n      if (iteration >= text.length) clearInterval(id);\n    }, 32);\n    return () => clearInterval(id);\n  }, [text, run]);\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-950 px-4 py-3 text-xs shadow-sm dark:border-zinc-800 ${className}`}>\n      <code className=\"font-mono text-sm font-semibold tracking-wider text-emerald-400\">{display}</code>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded-md border border-zinc-800 px-2 py-1 text-[10px] text-zinc-400 hover:text-zinc-200\"\n      >\n        Scramble\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "moving-border-button",
+  "type": "registry:component",
+  "title": "Moving Border Button",
+  "description": "Pill button with continuously orbiting conic border beam.",
+  "files": [
+    {
+      "path": "components/spectrumui/moving-border-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/moving-border-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface MovingBorderButtonProps {\n  label?: string;\n  className?: string;\n}\n\nexport function MovingBorderButton({\n  label = \"Explore Components\",\n  className = \"\",\n}: MovingBorderButtonProps) {\n  const [clicks, setClicks] = useState(0);\n\n  return (\n    <div className={`inline-block ${className}`}>\n      <style>{`\n        @keyframes velocityOrbitBorder {\n          0% { transform: rotate(0deg); }\n          100% { transform: rotate(360deg); }\n        }\n      `}</style>\n      <button\n        type=\"button\"\n        onClick={() => setClicks((c) => c + 1)}\n        className=\"relative inline-flex overflow-hidden rounded-full p-[1.5px] shadow-md active:scale-95\"\n      >\n        <span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -inset-[120%]\"\n          style={{\n            background: \"conic-gradient(from 0deg, transparent 72%, #6366f1 88%, #06b6d4 96%, transparent 100%)\",\n            animation: \"velocityOrbitBorder 2.6s linear infinite\",\n          }}\n        />\n        <span className=\"relative z-10 rounded-full bg-zinc-950 px-5 py-2 text-xs font-semibold text-white\">\n          {label} {clicks > 0 ? `(${clicks})` : \"\"}\n        </span>\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

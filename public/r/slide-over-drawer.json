@@ -1,0 +1,14 @@
+{
+  "name": "slide-over-drawer",
+  "type": "registry:component",
+  "title": "Slide Over Drawer",
+  "description": "Slide-over drawer panel with backdrop click and Escape key dismissal.",
+  "files": [
+    {
+      "path": "components/spectrumui/slide-over-drawer.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/slide-over-drawer.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { X } from \"lucide-react\";\n\nexport interface SlideOverDrawerProps {\n  title?: string;\n  className?: string;\n}\n\nexport function SlideOverDrawer({\n  title = \"Component Inspector\",\n  className = \"\",\n}: SlideOverDrawerProps) {\n  const [open, setOpen] = useState(true);\n\n  return (\n    <div\n      onKeyDown={(e) => {\n        if (e.key === \"Escape\") setOpen(false);\n      }}\n      className={`relative h-48 w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-900 ${className}`}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setOpen(true)}\n        className=\"rounded-lg bg-zinc-900 px-3 py-1.5 font-medium text-white dark:bg-indigo-500\"\n      >\n        Open Slide-Over\n      </button>\n\n      {open && (\n        <>\n          <div\n            onClick={() => setOpen(false)}\n            className=\"absolute inset-0 bg-black/35 backdrop-blur-[1px]\"\n          />\n          <aside\n            role=\"dialog\"\n            aria-label={title}\n            className=\"absolute inset-y-0 right-0 flex w-56 flex-col justify-between border-l border-zinc-200 bg-white p-4 shadow-xl dark:border-zinc-800 dark:bg-zinc-950\"\n          >\n            <div>\n              <div className=\"flex items-center justify-between\">\n                <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{title}</span>\n                <button\n                  type=\"button\"\n                  aria-label=\"Close drawer\"\n                  onClick={() => setOpen(false)}\n                  className=\"rounded p-1 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n                >\n                  <X className=\"h-3.5 w-3.5\" />\n                </button>\n              </div>\n              <p className=\"mt-2 leading-relaxed text-zinc-500 dark:text-zinc-400\">\n                Press Escape or click the backdrop to dismiss this slide-over panel.\n              </p>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => setOpen(false)}\n              className=\"w-full rounded-lg bg-indigo-600 py-1.5 font-semibold text-white hover:bg-indigo-500\"\n            >\n              Done\n            </button>\n          </aside>\n        </>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

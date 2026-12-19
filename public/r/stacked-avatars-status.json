@@ -1,0 +1,14 @@
+{
+  "name": "stacked-avatars-status",
+  "type": "registry:component",
+  "title": "Stacked Avatars Status",
+  "description": "Overlapping avatar stack with status rings and hover name readout.",
+  "files": [
+    {
+      "path": "components/spectrumui/stacked-avatars-status.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stacked-avatars-status.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface AvatarMember {\n  initials: string;\n  name: string;\n  status: \"online\" | \"busy\" | \"away\";\n  bg: string;\n}\n\nexport interface StackedAvatarsStatusProps {\n  members?: AvatarMember[];\n  className?: string;\n}\n\nconst DEFAULT_MEMBERS: AvatarMember[] = [\n  { initials: \"AK\", name: \"Aiden Kim\", status: \"online\", bg: \"bg-indigo-600\" },\n  { initials: \"MR\", name: \"Maya Rao\", status: \"online\", bg: \"bg-emerald-600\" },\n  { initials: \"LN\", name: \"Liam Ng\", status: \"busy\", bg: \"bg-amber-600\" },\n  { initials: \"SP\", name: \"Sofia Patel\", status: \"away\", bg: \"bg-rose-600\" },\n];\n\nexport function StackedAvatarsStatus({\n  members = DEFAULT_MEMBERS,\n  className = \"\",\n}: StackedAvatarsStatusProps) {\n  const [hovered, setHovered] = useState<string | null>(null);\n\n  return (\n    <div className={`inline-flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center -space-x-2\">\n        {members.map((m) => (\n          <button\n            key={m.name}\n            type=\"button\"\n            onMouseEnter={() => setHovered(m.name)}\n            onMouseLeave={() => setHovered(null)}\n            className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-white font-semibold text-white transition-transform hover:-translate-y-1 focus:outline-none dark:border-zinc-950 ${m.bg}`}\n          >\n            {m.initials}\n            <span\n              className={`absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-zinc-950 ${\n                m.status === \"online\" ? \"bg-emerald-400\" : m.status === \"busy\" ? \"bg-rose-500\" : \"bg-amber-400\"\n              }`}\n            />\n          </button>\n        ))}\n        <span className=\"flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-zinc-100 font-mono text-[11px] font-semibold text-zinc-700 dark:border-zinc-950 dark:bg-zinc-800 dark:text-zinc-300\">\n          +4\n        </span>\n      </div>\n      <span className=\"text-[11px] text-zinc-500\">{hovered ?? \"4 active reviewers\"}</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

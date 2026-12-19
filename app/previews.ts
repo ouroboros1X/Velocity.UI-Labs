@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "slide-over-drawer": lazy(() => import("@/app/registry/slide-over-drawer/slide-over-drawer-demo")),
+  "stacked-avatars-status": lazy(() => import("@/app/registry/stacked-avatars-status/stacked-avatars-status-demo")),
+  "breadcrumbs-overflow": lazy(() => import("@/app/registry/breadcrumbs-overflow/breadcrumbs-overflow-demo")),
+  "split-action-button": lazy(() => import("@/app/registry/split-action-button/split-action-button-demo")),
+  "status-ribbon-badge": lazy(() => import("@/app/registry/status-ribbon-badge/status-ribbon-badge-demo")),
+  "segmented-progress-bar": lazy(() => import("@/app/registry/segmented-progress-bar/segmented-progress-bar-demo")),
+  "multi-select-pills": lazy(() => import("@/app/registry/multi-select-pills/multi-select-pills-demo")),
+  "password-rules-input": lazy(() => import("@/app/registry/password-rules-input/password-rules-input-demo")),
+  "word-blur-reveal": lazy(() => import("@/app/registry/word-blur-reveal/word-blur-reveal-demo")),
+  "moving-border-button": lazy(() => import("@/app/registry/moving-border-button/moving-border-button-demo")),
+  "glare-hover-card": lazy(() => import("@/app/registry/glare-hover-card/glare-hover-card-demo")),
+  "decrypted-text": lazy(() => import("@/app/registry/decrypted-text/decrypted-text-demo")),
+  "true-focus-text": lazy(() => import("@/app/registry/true-focus-text/true-focus-text-demo")),
+  "pulsating-button": lazy(() => import("@/app/registry/pulsating-button/pulsating-button-demo")),
+  "dot-pattern-surface": lazy(() => import("@/app/registry/dot-pattern-surface/dot-pattern-surface-demo")),
   "voice-waveform-bar": lazy(() => import("@/app/registry/voice-waveform-bar/voice-waveform-bar-demo")),
   "pricing-tier-toggle": lazy(() => import("@/app/registry/pricing-tier-toggle/pricing-tier-toggle-demo")),
   "autocomplete-combobox": lazy(() => import("@/app/registry/autocomplete-combobox/autocomplete-combobox-demo")),

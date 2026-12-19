@@ -1,0 +1,14 @@
+{
+  "name": "pulsating-button",
+  "type": "registry:component",
+  "title": "Pulsating Button",
+  "description": "Pulsing halo CTA button with interactive trigger counter.",
+  "files": [
+    {
+      "path": "components/spectrumui/pulsating-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pulsating-button.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface PulsatingButtonProps {\n  label?: string;\n  pulseColor?: string;\n  className?: string;\n}\n\nexport function PulsatingButton({\n  label = \"Deploy Live\",\n  pulseColor = \"rgba(99, 102, 241, 0.55)\",\n  className = \"\",\n}: PulsatingButtonProps) {\n  const [count, setCount] = useState(0);\n\n  return (\n    <div className={`inline-flex items-center justify-center p-4 ${className}`}>\n      <style>{`\n        @keyframes velocityHaloPulse {\n          0%, 100% { transform: scale(1); opacity: 0.7; }\n          50% { transform: scale(1.16); opacity: 0.15; }\n        }\n      `}</style>\n      <button\n        type=\"button\"\n        onClick={() => setCount((c) => c + 1)}\n        className=\"relative inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md transition hover:bg-indigo-500 active:scale-95\"\n      >\n        <span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 rounded-xl\"\n          style={{\n            boxShadow: `0 0 0 4px ${pulseColor}`,\n            animation: \"velocityHaloPulse 1.8s ease-in-out infinite\",\n          }}\n        />\n        <span className=\"relative z-10\">\n          {label} {count > 0 ? `(${count})` : \"\"}\n        </span>\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

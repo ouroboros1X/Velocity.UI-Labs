@@ -9,11 +9,13 @@
       "id": "split-action-button",
       "route": "#ui/split-action-button",
       "label": "Split Action Button",
-      "description": "Primary action button paired with secondary quick-option toggle.",
+      "description": "Primary action button paired with selectable strategy dropdown.",
       "source": "app/registry/split-action-button/split-action-button-demo.tsx",
       "entry": "default",
-      "dependencies": [],
-      "install": "",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
       "parts": [
         {
           "names": [
@@ -30,16 +32,7 @@
           ]
         }
       ],
-      "packageInfo": {
-        "importPath": "velocity-ui-labs/split-action-button",
-        "usage": "<SplitActionButton />",
-        "version": "0.1.0",
-        "purpose": "Primary action button paired with secondary quick-option toggle.",
-        "guidance": [
-          "Supports keyboard Enter/Space toggle and light/dark themes.",
-          "Customize label, value, badge and accentColor props."
-        ]
-      },
+      "packageInfo": null,
       "files": [
         {
           "path": "app/registry/split-action-button/split-action-button-demo.tsx",
@@ -70,74 +63,38 @@
               "name": "SplitActionButton",
               "defaultExport": false,
               "kind": "function",
-              "signature": "({\n  label = \"Split Action Button\",\n  value = \"Deploy\",\n  badge = \"Prod\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: SplitActionButtonProps)",
+              "signature": "({\n  options = DEFAULT_ACTIONS,\n  className = \"\",\n}: SplitActionButtonProps)",
               "fields": [
                 {
-                  "name": "label",
-                  "type": "string",
+                  "name": "options",
+                  "type": "string[]",
                   "required": false,
-                  "default": "\"Split Action Button\""
-                },
-                {
-                  "name": "value",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"Deploy\""
-                },
-                {
-                  "name": "badge",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"Prod\""
-                },
-                {
-                  "name": "accentColor",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"#38bdf8\""
+                  "default": "DEFAULT_ACTIONS"
                 },
                 {
                   "name": "className",
-                  "type": "See parameter type",
-                  "required": null,
-                  "default": "—"
-                },
-                {
-                  "name": "children",
-                  "type": "See parameter type",
-                  "required": null,
-                  "default": "—"
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
                 }
               ]
             },
             {
               "name": "SplitActionButtonProps",
               "kind": "type",
-              "signature": "export interface SplitActionButtonProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "signature": "export interface SplitActionButtonProps {\n  options?: string[];\n  className?: string;\n}",
               "fields": [
                 {
-                  "name": "label",
-                  "type": "string",
+                  "name": "options",
+                  "type": "string[]",
                   "required": false,
-                  "default": "\"Split Action Button\""
+                  "default": "DEFAULT_ACTIONS"
                 },
                 {
-                  "name": "value",
+                  "name": "className",
                   "type": "string",
                   "required": false,
-                  "default": "\"Deploy\""
-                },
-                {
-                  "name": "badge",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"Prod\""
-                },
-                {
-                  "name": "accentColor",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"#38bdf8\""
+                  "default": "\"\""
                 }
               ]
             }
@@ -150,8 +107,9 @@
       "sampleText": [],
       "attributes": [],
       "events": [
-        "div onClick={() => setActive((a) => !a)}",
-        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+        "button onClick={() => setRuns((r) => r + 1)}",
+        "button onClick={() => setOpen((o) => !o)}",
+        "button onClick={() => {\n                setSelected(idx);\n                setOpen(false);\n              }}"
       ],
       "responsive": [],
       "tokens": [],

@@ -1,0 +1,14 @@
+{
+  "name": "glare-hover-card",
+  "type": "registry:component",
+  "title": "Glare Hover Card",
+  "description": "Diagonal specular light sweep card activated on pointer hover.",
+  "files": [
+    {
+      "path": "components/spectrumui/glare-hover-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/glare-hover-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface GlareHoverCardProps {\n  title?: string;\n  subtitle?: string;\n  className?: string;\n}\n\nexport function GlareHoverCard({\n  title = \"Specular Glare\",\n  subtitle = \"Diagonal light sweep across surface on pointer entry.\",\n  className = \"\",\n}: GlareHoverCardProps) {\n  const [hovered, setHovered] = useState(false);\n\n  return (\n    <div\n      onMouseEnter={() => setHovered(true)}\n      onMouseLeave={() => setHovered(false)}\n      className={`relative h-40 w-72 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-5 text-white shadow-md dark:border-zinc-800 ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 transition-transform duration-700 ease-out\"\n        style={{\n          background:\n            \"linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%)\",\n          transform: hovered ? \"translateX(120%)\" : \"translateX(-120%)\",\n        }}\n      />\n      <div className=\"relative z-10 flex h-full flex-col justify-between\">\n        <span className=\"w-fit rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium\">\n          Glare Surface\n        </span>\n        <div>\n          <h3 className=\"text-sm font-semibold\">{title}</h3>\n          <p className=\"mt-1 text-xs text-zinc-400\">{subtitle}</p>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

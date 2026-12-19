@@ -1,0 +1,14 @@
+{
+  "name": "dot-pattern-surface",
+  "type": "registry:component",
+  "title": "Dot Pattern Surface",
+  "description": "Radial-masked SVG dot matrix surface with accent tint toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/dot-pattern-surface.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/dot-pattern-surface.tsx",
+      "content": "\"use client\";\n\nimport React, { useId, useState } from \"react\";\n\nexport interface DotPatternSurfaceProps {\n  title?: string;\n  className?: string;\n}\n\nexport function DotPatternSurface({\n  title = \"Radial Dot Matrix\",\n  className = \"\",\n}: DotPatternSurfaceProps) {\n  const patternId = useId().replace(/:/g, \"\");\n  const [glow, setGlow] = useState(true);\n\n  return (\n    <div className={`relative flex h-44 w-full max-w-sm flex-col items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <svg className=\"pointer-events-none absolute inset-0 h-full w-full\" aria-hidden=\"true\">\n        <defs>\n          <pattern id={patternId} width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\">\n            <circle cx=\"2\" cy=\"2\" r=\"1.2\" className={glow ? \"fill-indigo-500/45\" : \"fill-zinc-400/35\"} />\n          </pattern>\n        </defs>\n        <rect\n          width=\"100%\"\n          height=\"100%\"\n          fill={`url(#${patternId})`}\n          style={{ maskImage: \"radial-gradient(circle at center, black 45%, transparent 90%)\" }}\n        />\n      </svg>\n\n      <div className=\"relative z-10 text-center\">\n        <div className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">{title}</div>\n        <button\n          type=\"button\"\n          onClick={() => setGlow((g) => !g)}\n          className=\"mt-2.5 rounded-lg border border-zinc-200 bg-white/90 px-3 py-1 text-[11px] font-medium text-zinc-700 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300\"\n        >\n          Tint: {glow ? \"Indigo\" : \"Neutral\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

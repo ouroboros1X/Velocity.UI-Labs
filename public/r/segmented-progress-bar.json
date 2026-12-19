@@ -1,0 +1,14 @@
+{
+  "name": "segmented-progress-bar",
+  "type": "registry:component",
+  "title": "Segmented Progress Bar",
+  "description": "Multi-segment stacked capacity bar with interactive legend breakdown.",
+  "files": [
+    {
+      "path": "components/spectrumui/segmented-progress-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/segmented-progress-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface ProgressSegment {\n  label: string;\n  value: number;\n  color: string;\n}\n\nexport interface SegmentedProgressBarProps {\n  segments?: ProgressSegment[];\n  className?: string;\n}\n\nconst DEFAULT_SEGMENTS: ProgressSegment[] = [\n  { label: \"Components\", value: 46, color: \"#6366f1\" },\n  { label: \"Blocks\", value: 29, color: \"#10b981\" },\n  { label: \"Registry\", value: 15, color: \"#f59e0b\" },\n];\n\nexport function SegmentedProgressBar({\n  segments = DEFAULT_SEGMENTS,\n  className = \"\",\n}: SegmentedProgressBarProps) {\n  const [hoverIdx, setHoverIdx] = useState<number | null>(null);\n  const total = segments.reduce((sum, s) => sum + s.value, 0);\n\n  return (\n    <div className={`w-full max-w-sm space-y-2.5 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Storage Allocation</span>\n        <span className=\"font-mono text-[11px] text-zinc-500\">\n          {hoverIdx !== null ? `${segments[hoverIdx].label}: ${segments[hoverIdx].value}%` : `${total}% used`}\n        </span>\n      </div>\n\n      <div className=\"flex h-3 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900\">\n        {segments.map((seg, idx) => (\n          <div\n            key={seg.label}\n            onMouseEnter={() => setHoverIdx(idx)}\n            onMouseLeave={() => setHoverIdx(null)}\n            style={{ width: `${seg.value}%`, backgroundColor: seg.color }}\n            className=\"h-full cursor-pointer transition-opacity hover:opacity-85\"\n          />\n        ))}\n      </div>\n\n      <div className=\"flex flex-wrap gap-3 pt-1\">\n        {segments.map((seg, idx) => (\n          <button\n            key={seg.label}\n            type=\"button\"\n            onMouseEnter={() => setHoverIdx(idx)}\n            onMouseLeave={() => setHoverIdx(null)}\n            className=\"inline-flex items-center gap-1.5 text-[11px] text-zinc-600 dark:text-zinc-400\"\n          >\n            <span className=\"h-2 w-2 rounded-full\" style={{ backgroundColor: seg.color }} />\n            <span>{seg.label}</span>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,16 +1,20 @@
 # Progress Log
 
+## Batch 5 — 15 Genuine Reference Components (Complete, Verified & Pushed)
+
+- **Magic UI**: `dot-pattern-surface`, `pulsating-button`
+- **React Bits**: `true-focus-text`, `decrypted-text`, `glare-hover-card`
+- **Aceternity UI**: `moving-border-button`, `word-blur-reveal`
+- **Mantine**: `password-rules-input`, `multi-select-pills`
+- **Ant Design**: `segmented-progress-bar`, `status-ribbon-badge`
+- **MUI**: `split-action-button`, `breadcrumbs-overflow`
+- **HeroUI**: `stacked-avatars-status`
+- **Tailwind Plus**: `slide-over-drawer`
+- **Verified Totals**: `613` website components (`456` catalog components), `248` website blocks (`222` catalog blocks), `836` registry entries, `905` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+
 ## Batch 4 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
-- **React Bits**: `shiny-text`, `magnet-wrapper`
-- **Magic UI**: `retro-grid`, `animated-circular-progress`, `word-rotate`
-- **Aceternity UI**: `direction-aware-card`, `lens-magnifier`
-- **Mantine**: `dropzone-uploader`, `number-formatter-input`
-- **Ant Design**: `statistic-countdown`, `anchor-toc`
-- **MUI**: `masonry-cards`, `autocomplete-combobox`
-- **Tailwind Plus**: `pricing-tier-toggle`
-- **21st.dev**: `voice-waveform-bar`
-- **Verified Totals**: `598` website components (`441` catalog components), `248` website blocks (`222` catalog blocks), `821` registry entries, `890` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+- `shiny-text`, `magnet-wrapper`, `retro-grid`, `animated-circular-progress`, `word-rotate`, `direction-aware-card`, `lens-magnifier`, `dropzone-uploader`, `number-formatter-input`, `statistic-countdown`, `anchor-toc`, `masonry-cards`, `autocomplete-combobox`, `pricing-tier-toggle`, `voice-waveform-bar`.
 
 ## Batch 3 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
@@ -24,4 +28,4 @@
 
 - `alpha-slider`, `hue-slider`, `ring-progress`, `segmented-control`, `warp-background`, `morphing-text`, `hexagon-pattern`, `glyph-matrix`, `flowing-menu`, `decay-card`, `proximity-dock`, `lamplight-reveal`, `particle-agent`, `tour-spotlight`, `mentions-input`.
 
-Next action: Implement and register Batch 5 of genuine missing components/blocks.
+Next action: Implement and register Batch 6 of genuine missing components/blocks.

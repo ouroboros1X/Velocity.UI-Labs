@@ -1,0 +1,14 @@
+{
+  "name": "true-focus-text",
+  "type": "registry:component",
+  "title": "True Focus Text",
+  "description": "Sequential word focus-frame highlighter locking onto active words.",
+  "files": [
+    {
+      "path": "components/spectrumui/true-focus-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/true-focus-text.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface TrueFocusTextProps {\n  words?: string[];\n  className?: string;\n}\n\nconst DEFAULT_WORDS = [\"Design\", \"Build\", \"Verify\", \"Ship\"];\n\nexport function TrueFocusText({ words = DEFAULT_WORDS, className = \"\" }: TrueFocusTextProps) {\n  const [activeIdx, setActiveIdx] = useState(0);\n  const [manual, setManual] = useState(false);\n\n  useEffect(() => {\n    if (manual) return;\n    const id = setInterval(() => setActiveIdx((i) => (i + 1) % words.length), 1500);\n    return () => clearInterval(id);\n  }, [manual, words.length]);\n\n  return (\n    <div\n      onMouseEnter={() => setManual(true)}\n      onMouseLeave={() => setManual(false)}\n      className={`inline-flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-950 px-5 py-4 shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      {words.map((word, idx) => {\n        const focused = idx === activeIdx;\n        return (\n          <button\n            key={word}\n            type=\"button\"\n            onMouseEnter={() => setActiveIdx(idx)}\n            onClick={() => setActiveIdx(idx)}\n            className={`relative px-2 py-1 text-xl font-black tracking-tight transition-all duration-300 focus:outline-none ${\n              focused ? \"text-white blur-0\" : \"text-zinc-500 blur-[1.5px]\"\n            }`}\n          >\n            {word}\n            {focused && (\n              <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0\">\n                <i className=\"absolute top-0 left-0 h-2 w-2 border-t-2 border-l-2 border-emerald-400\" />\n                <i className=\"absolute top-0 right-0 h-2 w-2 border-t-2 border-r-2 border-emerald-400\" />\n                <i className=\"absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-emerald-400\" />\n                <i className=\"absolute right-0 bottom-0 h-2 w-2 border-r-2 border-b-2 border-emerald-400\" />\n              </span>\n            )}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
