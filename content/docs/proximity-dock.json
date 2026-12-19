@@ -1,0 +1,123 @@
+{
+  "id": "proximity-dock",
+  "name": "Proximity Dock",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/proximity-dock",
+  "variants": [
+    {
+      "id": "proximity-dock",
+      "route": "#ui/proximity-dock",
+      "label": "Proximity Dock",
+      "description": "Proximity-magnified application dock with tooltips and active indicators.",
+      "source": "app/registry/proximity-dock/proximity-dock-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ProximityDock"
+          ],
+          "file": "components/spectrumui/proximity-dock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/proximity-dock.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/proximity-dock/proximity-dock-demo.tsx",
+          "url": "/examples/files/app/registry/proximity-dock/proximity-dock-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/proximity-dock.tsx",
+          "url": "/examples/files/components/spectrumui/proximity-dock.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/proximity-dock/proximity-dock-demo.tsx",
+          "exports": [
+            {
+              "name": "ProximityDockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/proximity-dock.tsx",
+          "exports": [
+            {
+              "name": "ProximityDock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ items = DEFAULT_DOCK_ITEMS, className = \"\" }: ProximityDockProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ProximityDockItem[]",
+                  "required": false,
+                  "default": "DEFAULT_DOCK_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ProximityDockProps",
+              "kind": "type",
+              "signature": "export interface ProximityDockProps {\n  items?: ProximityDockItem[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ProximityDockItem[]",
+                  "required": false,
+                  "default": "DEFAULT_DOCK_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ProximityDock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseMove={(e) => setMouseX(e.clientX)}",
+        "div onMouseLeave={() => setMouseX(null)}",
+        "button onClick={() => setActiveId(item.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/proximity-dock/proximity-dock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

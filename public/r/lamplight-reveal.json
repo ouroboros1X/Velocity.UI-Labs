@@ -1,0 +1,14 @@
+{
+  "name": "lamplight-reveal",
+  "type": "registry:component",
+  "title": "Lamplight Reveal",
+  "description": "Overhead conic lamplight spotlight card with live dimmer control.",
+  "files": [
+    {
+      "path": "components/spectrumui/lamplight-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/lamplight-reveal.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface LamplightRevealProps {\n  title?: string;\n  description?: string;\n  className?: string;\n}\n\nexport function LamplightReveal({\n  title = \"Focused Illumination\",\n  description = \"Conic overhead beam with adjustable intensity and crisp surface contrast.\",\n  className = \"\",\n}: LamplightRevealProps) {\n  const [intensity, setIntensity] = useState(75);\n  const [lit, setLit] = useState(true);\n\n  const alpha = lit ? (intensity / 100) * 0.45 : 0;\n\n  return (\n    <div className={`relative w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-6 text-white shadow-lg ${className}`}>\n      <div className=\"mx-auto mb-5 h-1 w-28 rounded-full bg-cyan-300/90 shadow-[0_0_20px_rgba(103,232,249,0.9)]\" />\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-48 transition-opacity duration-300\"\n        style={{\n          background: `conic-gradient(from 180deg at 50% 0%, transparent 130deg, rgba(34,211,238,${alpha}) 180deg, transparent 230deg)`,\n        }}\n      />\n      <div className=\"relative z-10 text-center\">\n        <h3 className=\"text-base font-semibold tracking-tight\">{title}</h3>\n        <p className=\"mt-1.5 text-xs leading-relaxed text-zinc-400\">{description}</p>\n      </div>\n      <div className=\"relative z-10 mt-5 flex items-center gap-3 border-t border-zinc-800 pt-3 text-[11px]\">\n        <button\n          type=\"button\"\n          onClick={() => setLit((v) => !v)}\n          className={`rounded-lg px-2.5 py-1 font-medium ${\n            lit ? \"bg-cyan-400 text-zinc-950\" : \"bg-zinc-900 text-zinc-400\"\n          }`}\n        >\n          {lit ? \"Lamp On\" : \"Lamp Off\"}\n        </button>\n        <input\n          type=\"range\"\n          min={20}\n          max={100}\n          value={intensity}\n          onChange={(e) => setIntensity(Number(e.target.value))}\n          aria-label=\"Lamp intensity\"\n          className=\"flex-1 accent-cyan-400\"\n        />\n        <span className=\"w-8 text-right font-mono text-zinc-400\">{intensity}%</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

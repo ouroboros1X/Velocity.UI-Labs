@@ -1,0 +1,14 @@
+{
+  "name": "hexagon-pattern",
+  "type": "registry:component",
+  "title": "Hexagon Pattern",
+  "description": "Interactive SVG honeycomb hexagon grid with live cell highlighting.",
+  "files": [
+    {
+      "path": "components/spectrumui/hexagon-pattern.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/hexagon-pattern.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface HexagonPatternProps {\n  rows?: number;\n  cols?: number;\n  radius?: number;\n  className?: string;\n}\n\nexport function HexagonPattern({\n  rows = 5,\n  cols = 8,\n  radius = 22,\n  className = \"\",\n}: HexagonPatternProps) {\n  const [active, setActive] = useState<string | null>(null);\n  const w = Math.sqrt(3) * radius;\n  const h = 2 * radius;\n\n  const pointsFor = (cx: number, cy: number) =>\n    Array.from({ length: 6 })\n      .map((_, i) => {\n        const angle = (Math.PI / 3) * i - Math.PI / 6;\n        return `${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`;\n      })\n      .join(\" \");\n\n  const hexes: { id: string; cx: number; cy: number }[] = [];\n  for (let r = 0; r < rows; r++) {\n    for (let c = 0; c < cols; c++) {\n      const cx = c * w + (r % 2 ? w / 2 : 0) + radius + 4;\n      const cy = r * (h * 0.75) + radius + 4;\n      hexes.push({ id: `${r}-${c}`, cx, cy });\n    }\n  }\n\n  const svgWidth = cols * w + w * 0.6 + 8;\n  const svgHeight = rows * (h * 0.75) + radius + 8;\n\n  return (\n    <div className={`relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <svg width={svgWidth} height={svgHeight} className=\"max-w-full\">\n        {hexes.map((hex) => {\n          const isOn = active === hex.id;\n          return (\n            <polygon\n              key={hex.id}\n              points={pointsFor(hex.cx, hex.cy)}\n              onMouseEnter={() => setActive(hex.id)}\n              onClick={() => setActive(hex.id)}\n              className={`cursor-pointer transition-all duration-300 ${\n                isOn\n                  ? \"fill-indigo-500/25 stroke-indigo-500\"\n                  : \"fill-transparent stroke-zinc-300 hover:fill-indigo-500/10 dark:stroke-zinc-800\"\n              }`}\n              strokeWidth={1.25}\n            />\n          );\n        })}\n      </svg>\n      <div className=\"pointer-events-none absolute bottom-2.5 right-3 rounded-md bg-white/80 px-2 py-0.5 font-mono text-[10px] text-zinc-600 backdrop-blur dark:bg-zinc-900/80 dark:text-zinc-400\">\n        {active ? `Cell ${active}` : \"Hover hex cell\"}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

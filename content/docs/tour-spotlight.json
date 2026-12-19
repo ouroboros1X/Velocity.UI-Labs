@@ -1,0 +1,123 @@
+{
+  "id": "tour-spotlight",
+  "name": "Tour Spotlight",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/tour-spotlight",
+  "variants": [
+    {
+      "id": "tour-spotlight",
+      "route": "#ui/tour-spotlight",
+      "label": "Tour Spotlight",
+      "description": "Multi-step guided product tour highlighting targets with keyboard Escape support.",
+      "source": "app/registry/tour-spotlight/tour-spotlight-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TourSpotlight"
+          ],
+          "file": "components/spectrumui/tour-spotlight.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/tour-spotlight.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/tour-spotlight/tour-spotlight-demo.tsx",
+          "url": "/examples/files/app/registry/tour-spotlight/tour-spotlight-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tour-spotlight.tsx",
+          "url": "/examples/files/components/spectrumui/tour-spotlight.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tour-spotlight/tour-spotlight-demo.tsx",
+          "exports": [
+            {
+              "name": "TourSpotlightDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tour-spotlight.tsx",
+          "exports": [
+            {
+              "name": "TourSpotlight",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ steps = DEFAULT_STEPS, className = \"\" }: TourSpotlightProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "TourStep[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TourSpotlightProps",
+              "kind": "type",
+              "signature": "export interface TourSpotlightProps {\n  steps?: TourStep[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "TourStep[]",
+                  "required": false,
+                  "default": "DEFAULT_STEPS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TourSpotlight"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={(e) => {\n        if (e.key === \"Escape\") setOpen(false);\n      }}",
+        "button onClick={() => {\n              setStepIdx(0);\n              setOpen(true);\n            }}",
+        "button onClick={() => setOpen(false)}",
+        "button onClick={() => setStepIdx((i) => Math.max(0, i - 1))}",
+        "button onClick={() => (stepIdx === steps.length - 1 ? setOpen(false) : setStepIdx((i) => i + 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tour-spotlight/tour-spotlight-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

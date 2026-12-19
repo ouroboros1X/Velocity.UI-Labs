@@ -1,0 +1,14 @@
+{
+  "name": "decay-card",
+  "type": "registry:component",
+  "title": "Decay Card",
+  "description": "SVG turbulence displacement card reacting organically to pointer movement.",
+  "files": [
+    {
+      "path": "components/spectrumui/decay-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/decay-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useId, useState } from \"react\";\n\nexport interface DecayCardProps {\n  title?: string;\n  subtitle?: string;\n  className?: string;\n}\n\nexport function DecayCard({\n  title = \"Organic Decay\",\n  subtitle = \"Move pointer across surface to warp displacement\",\n  className = \"\",\n}: DecayCardProps) {\n  const filterId = useId().replace(/:/g, \"\");\n  const [scale, setScale] = useState(0);\n  const [tilt, setTilt] = useState({ x: 0, y: 0 });\n\n  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    const rect = e.currentTarget.getBoundingClientRect();\n    const nx = (e.clientX - rect.left) / rect.width - 0.5;\n    const ny = (e.clientY - rect.top) / rect.height - 0.5;\n    setTilt({ x: nx * 12, y: ny * 12 });\n    setScale(Math.min(34, Math.round(Math.hypot(nx, ny) * 52)));\n  };\n\n  const reset = () => {\n    setScale(0);\n    setTilt({ x: 0, y: 0 });\n  };\n\n  return (\n    <div\n      onPointerMove={handleMove}\n      onPointerLeave={reset}\n      className={`relative h-48 w-full max-w-xs cursor-crosshair overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-5 text-white shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      <svg className=\"hidden\" aria-hidden=\"true\">\n        <defs>\n          <filter id={filterId}>\n            <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" result=\"noise\" />\n            <feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale={scale} xChannelSelector=\"R\" yChannelSelector=\"G\" />\n          </filter>\n        </defs>\n      </svg>\n\n      <div\n        className=\"absolute inset-0 transition-transform duration-200 ease-out\"\n        style={{\n          filter: `url(#${filterId})`,\n          transform: `translate(${tilt.x}px, ${tilt.y}px) scale(1.04)`,\n          background:\n            \"radial-gradient(circle at 30% 25%, rgba(99,102,241,0.55), transparent 55%), radial-gradient(circle at 75% 80%, rgba(236,72,153,0.45), transparent 55%)\",\n        }}\n      />\n\n      <div className=\"relative z-10 flex h-full flex-col justify-between\">\n        <span className=\"w-fit rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px]\">\n          displacement: {scale}px\n        </span>\n        <div>\n          <h3 className=\"text-base font-semibold\">{title}</h3>\n          <p className=\"mt-1 text-xs text-zinc-300\">{subtitle}</p>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

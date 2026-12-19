@@ -1,0 +1,133 @@
+{
+  "id": "mentions-input",
+  "name": "Mentions Input",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/mentions-input",
+  "variants": [
+    {
+      "id": "mentions-input",
+      "route": "#ui/mentions-input",
+      "label": "Mentions Input",
+      "description": "Textarea with @mention autocomplete dropdown and keyboard selection.",
+      "source": "app/registry/mentions-input/mentions-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MentionsInput"
+          ],
+          "file": "components/spectrumui/mentions-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/mentions-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/mentions-input/mentions-input-demo.tsx",
+          "url": "/examples/files/app/registry/mentions-input/mentions-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/mentions-input.tsx",
+          "url": "/examples/files/components/spectrumui/mentions-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mentions-input/mentions-input-demo.tsx",
+          "exports": [
+            {
+              "name": "MentionsInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/mentions-input.tsx",
+          "exports": [
+            {
+              "name": "MentionsInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  users = DEFAULT_USERS,\n  defaultValue = \"Assign review to @\",\n  className = \"\",\n}: MentionsInputProps)",
+              "fields": [
+                {
+                  "name": "users",
+                  "type": "MentionUser[]",
+                  "required": false,
+                  "default": "DEFAULT_USERS"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Assign review to @\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "MentionsInputProps",
+              "kind": "type",
+              "signature": "export interface MentionsInputProps {\n  users?: MentionUser[];\n  defaultValue?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "users",
+                  "type": "MentionUser[]",
+                  "required": false,
+                  "default": "DEFAULT_USERS"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Assign review to @\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MentionsInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "textarea onChange={(e) => {\n          setValue(e.target.value);\n          setActiveIdx(0);\n        }}",
+        "textarea onKeyDown={handleKeyDown}",
+        "button onClick={() => insertMention(u.handle)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mentions-input/mentions-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

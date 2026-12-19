@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "mentions-input": lazy(() => import("@/app/registry/mentions-input/mentions-input-demo")),
+  "tour-spotlight": lazy(() => import("@/app/registry/tour-spotlight/tour-spotlight-demo")),
+  "particle-agent": lazy(() => import("@/app/registry/particle-agent/particle-agent-demo")),
+  "lamplight-reveal": lazy(() => import("@/app/registry/lamplight-reveal/lamplight-reveal-demo")),
+  "proximity-dock": lazy(() => import("@/app/registry/proximity-dock/proximity-dock-demo")),
+  "decay-card": lazy(() => import("@/app/registry/decay-card/decay-card-demo")),
+  "flowing-menu": lazy(() => import("@/app/registry/flowing-menu/flowing-menu-demo")),
+  "glyph-matrix": lazy(() => import("@/app/registry/glyph-matrix/glyph-matrix-demo")),
+  "hexagon-pattern": lazy(() => import("@/app/registry/hexagon-pattern/hexagon-pattern-demo")),
+  "morphing-text": lazy(() => import("@/app/registry/morphing-text/morphing-text-demo")),
+  "warp-background": lazy(() => import("@/app/registry/warp-background/warp-background-demo")),
+  "segmented-control": lazy(() => import("@/app/registry/segmented-control/segmented-control-demo")),
+  "ring-progress": lazy(() => import("@/app/registry/ring-progress/ring-progress-demo")),
+  "hue-slider": lazy(() => import("@/app/registry/hue-slider/hue-slider-demo")),
+  "alpha-slider": lazy(() => import("@/app/registry/alpha-slider/alpha-slider-demo")),
   "image-morph-carousel": lazy(() => import("@/app/registry/image-morph-carousel/image-morph-carousel-demo")),
   "document-folder": lazy(() => import("@/app/registry/document-folder/document-folder-demo")),
   "accordion-gallery": lazy(() => import("@/app/registry/accordion-gallery/accordion-gallery-demo")),
