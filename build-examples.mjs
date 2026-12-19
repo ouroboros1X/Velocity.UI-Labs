@@ -53,7 +53,7 @@ const nonExt = new Map([
   ["studio-pass", { file: "components/velocity/pass.tsx", namedEntry: "Pass" }],
 ])
 
-assert.equal(nonExt.size, 747)
+assert.equal(nonExt.size, 757)
 
 const all = new Map([
   ...nonExt,

@@ -1,0 +1,119 @@
+{
+  "id": "ai-prompt-playground-block",
+  "name": "AI Prompt Playground Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-prompt-playground-block",
+  "variants": [
+    {
+      "id": "ai-prompt-playground-block",
+      "route": "#block/ai-prompt-playground-block",
+      "label": "AI Prompt Playground Block",
+      "description": "Interactive prompt workbench with model selector and temperature slider.",
+      "source": "components/blocks/examples/ai-prompt-playground-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/ai-prompt-playground-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-prompt-playground-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-prompt-playground-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-prompt-playground-block.tsx",
+          "exports": [
+            {
+              "name": "AiPromptPlaygroundBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Playground\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Playground\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Playground\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Playground\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Sparkles",
+        "Play",
+        "AiPromptPlaygroundBlock"
+      ],
+      "sampleText": [
+        "Prompt Playground (",
+        ")",
+        "velocity-2.5-pro",
+        "velocity-2.5-flash",
+        "temp",
+        "· run #",
+        "142ms",
+        "Run prompt"
+      ],
+      "attributes": [
+        "select aria-label=\"Model\"",
+        "select value={model}",
+        "select onChange={(e) => setModel(e.target.value)}",
+        "option value=\"velocity-2.5-pro\"",
+        "option value=\"velocity-2.5-flash\"",
+        "input type=\"range\"",
+        "input value={temp}",
+        "input onChange={(e) => setTemp(Number(e.target.value))}",
+        "input aria-label=\"Temperature\"",
+        "textarea value={prompt}",
+        "textarea onChange={(e) => setPrompt(e.target.value)}",
+        "button type=\"button\"",
+        "button onClick={() => setRuns((r) => r + 1)}",
+        "AiPromptPlaygroundBlock variant={variant}"
+      ],
+      "events": [
+        "select onChange={(e) => setModel(e.target.value)}",
+        "input onChange={(e) => setTemp(Number(e.target.value))}",
+        "textarea onChange={(e) => setPrompt(e.target.value)}",
+        "button onClick={() => setRuns((r) => r + 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-prompt-playground-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Playground\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Playground",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "newsletter-footer-block",
+  "name": "Newsletter Footer Block",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/newsletter-footer-block",
+  "variants": [
+    {
+      "id": "newsletter-footer-block",
+      "route": "#block/newsletter-footer-block",
+      "label": "Newsletter Footer Block",
+      "description": "Multi-column product footer with interactive newsletter subscription.",
+      "source": "components/blocks/examples/newsletter-footer-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/newsletter-footer-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/newsletter-footer-block.tsx",
+          "url": "/examples/files/components/blocks/examples/newsletter-footer-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/newsletter-footer-block.tsx",
+          "exports": [
+            {
+              "name": "NewsletterFooterBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Columns\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Columns\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Columns\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Columns\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NewsletterFooterBlock"
+      ],
+      "sampleText": [
+        "Velocity UI (",
+        ")",
+        "Get release notes whenever new components and blocks ship.",
+        "Library",
+        "Components",
+        "Blocks",
+        "Velocity MCP",
+        "Resources",
+        "Documentation",
+        "Changelog",
+        "Apache-2.0 License"
+      ],
+      "attributes": [
+        "input type=\"email\"",
+        "input required=true",
+        "input value={email}",
+        "button type=\"submit\"",
+        "NewsletterFooterBlock variant={variant}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n              e.preventDefault();\n              if (email.trim()) setSubscribed(true);\n            }}",
+        "input onChange={(e) => {\n                setEmail(e.target.value);\n                setSubscribed(false);\n              }}"
+      ],
+      "responsive": [
+        "md:grid-cols-4",
+        "md:col-span-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/newsletter-footer-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Columns\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Columns",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

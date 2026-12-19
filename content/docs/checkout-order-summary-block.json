@@ -1,0 +1,119 @@
+{
+  "id": "checkout-order-summary-block",
+  "name": "Checkout Order Summary Block",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/checkout-order-summary-block",
+  "variants": [
+    {
+      "id": "checkout-order-summary-block",
+      "route": "#block/checkout-order-summary-block",
+      "label": "Checkout Order Summary Block",
+      "description": "Interactive order summary with quantity steppers and promo code validation.",
+      "source": "components/blocks/examples/checkout-order-summary-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/checkout-order-summary-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/checkout-order-summary-block.tsx",
+          "url": "/examples/files/components/blocks/examples/checkout-order-summary-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/checkout-order-summary-block.tsx",
+          "exports": [
+            {
+              "name": "CheckoutOrderSummaryBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Summary\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Summary\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Summary\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Summary\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Minus",
+        "Plus",
+        "CheckoutOrderSummaryBlock"
+      ],
+      "sampleText": [
+        "Order Summary (",
+        ")",
+        "items",
+        "$",
+        "each",
+        "Apply",
+        "Subtotal",
+        "Promo (20%)",
+        "-$",
+        "Total"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label={`Decrease ${line.name}`}",
+        "button onClick={() => updateQty(line.id, -1)}",
+        "button type=\"button\"",
+        "button aria-label={`Increase ${line.name}`}",
+        "button onClick={() => updateQty(line.id, 1)}",
+        "input type=\"text\"",
+        "input value={promo}",
+        "input onChange={(e) => {\n            setPromo(e.target.value);\n            setApplied(false);\n          }}",
+        "button type=\"button\"",
+        "button onClick={() => setApplied(true)}",
+        "CheckoutOrderSummaryBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => updateQty(line.id, -1)}",
+        "button onClick={() => updateQty(line.id, 1)}",
+        "input onChange={(e) => {\n            setPromo(e.target.value);\n            setApplied(false);\n          }}",
+        "button onClick={() => setApplied(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/checkout-order-summary-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Summary\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce",
+      "external": false,
+      "options": [
+        "Summary",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

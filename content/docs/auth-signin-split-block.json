@@ -1,0 +1,108 @@
+{
+  "id": "auth-signin-split-block",
+  "name": "Auth Signin Split Block",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/auth-signin-split-block",
+  "variants": [
+    {
+      "id": "auth-signin-split-block",
+      "route": "#block/auth-signin-split-block",
+      "label": "Auth Signin Split Block",
+      "description": "Sign-in card supporting password and magic-link authentication modes.",
+      "source": "components/blocks/examples/auth-signin-split-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/auth-signin-split-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/auth-signin-split-block.tsx",
+          "url": "/examples/files/components/blocks/examples/auth-signin-split-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/auth-signin-split-block.tsx",
+          "exports": [
+            {
+              "name": "AuthSigninSplitBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Password\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Password\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Password\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Password\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuthSigninSplitBlock"
+      ],
+      "sampleText": [
+        "Sign in to Velocity",
+        "Access your saved component collections",
+        "Work email",
+        "Password"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "form onSubmit={(e) => {\n          e.preventDefault();\n          setSubmitted(true);\n        }}",
+        "input type=\"email\"",
+        "input required=true",
+        "input value={email}",
+        "input onChange={(e) => {\n              setEmail(e.target.value);\n              setSubmitted(false);\n            }}",
+        "input type=\"password\"",
+        "input required=true",
+        "input defaultValue=\"••••••••••••\"",
+        "button type=\"submit\"",
+        "AuthSigninSplitBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => {\n            setMode((m) => (m === \"password\" ? \"magic\" : \"password\"));\n            setSubmitted(false);\n          }}",
+        "form onSubmit={(e) => {\n          e.preventDefault();\n          setSubmitted(true);\n        }}",
+        "input onChange={(e) => {\n              setEmail(e.target.value);\n              setSubmitted(false);\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/auth-signin-split-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Password\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/accounts",
+      "external": false,
+      "options": [
+        "Password",
+        "Magic"
+      ],
+      "control": null
+    }
+  ]
+}

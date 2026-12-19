@@ -1,16 +1,16 @@
 # Progress Log
 
+## Batch 6 — 10 Genuine Reference Blocks (Complete, Verified & Pushed)
+
+- **Tailwind Plus / HeroUI Pro**: `hero-split-product-block`, `checkout-order-summary-block`, `pricing-three-tier-block`, `newsletter-footer-block`
+- **MUI X / Ant Design**: `bento-analytics-overview-block`, `invoice-ledger-table-block`, `team-members-roles-block`, `empty-integration-connect-block`
+- **shadcn/ui**: `auth-signin-split-block`
+- **21st.dev / HeroUI Pro**: `ai-prompt-playground-block`
+- **Verified Totals**: `613` website components (`456` catalog components), `258` website blocks (`232` catalog blocks), `846` registry entries, `915` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+
 ## Batch 5 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
-- **Magic UI**: `dot-pattern-surface`, `pulsating-button`
-- **React Bits**: `true-focus-text`, `decrypted-text`, `glare-hover-card`
-- **Aceternity UI**: `moving-border-button`, `word-blur-reveal`
-- **Mantine**: `password-rules-input`, `multi-select-pills`
-- **Ant Design**: `segmented-progress-bar`, `status-ribbon-badge`
-- **MUI**: `split-action-button`, `breadcrumbs-overflow`
-- **HeroUI**: `stacked-avatars-status`
-- **Tailwind Plus**: `slide-over-drawer`
-- **Verified Totals**: `613` website components (`456` catalog components), `248` website blocks (`222` catalog blocks), `836` registry entries, `905` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+- `dot-pattern-surface`, `pulsating-button`, `true-focus-text`, `decrypted-text`, `glare-hover-card`, `moving-border-button`, `word-blur-reveal`, `password-rules-input`, `multi-select-pills`, `segmented-progress-bar`, `status-ribbon-badge`, `split-action-button`, `breadcrumbs-overflow`, `stacked-avatars-status`, `slide-over-drawer`.
 
 ## Batch 4 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
@@ -28,4 +28,4 @@
 
 - `alpha-slider`, `hue-slider`, `ring-progress`, `segmented-control`, `warp-background`, `morphing-text`, `hexagon-pattern`, `glyph-matrix`, `flowing-menu`, `decay-card`, `proximity-dock`, `lamplight-reveal`, `particle-agent`, `tour-spotlight`, `mentions-input`.
 
-Next action: Implement and register Batch 6 of genuine missing components/blocks.
+Next action: Implement and register Batch 7 of genuine missing components/blocks.
