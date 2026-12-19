@@ -2,6 +2,7 @@ import "./globals.css"
 import { ThemeProvider } from "next-themes"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
+import { Analytics } from "@vercel/analytics/next"
 
 const title = "Velocity UI — React Components and Blocks"
 const description =
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         >
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
