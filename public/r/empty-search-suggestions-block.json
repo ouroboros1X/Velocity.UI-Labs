@@ -1,0 +1,14 @@
+{
+  "name": "empty-search-suggestions-block",
+  "type": "registry:block",
+  "title": "Empty Search Suggestions Block",
+  "description": "Zero-results search empty state with clickable quick-suggestion chips.",
+  "files": [
+    {
+      "path": "components/blocks/examples/empty-search-suggestions-block.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/examples/empty-search-suggestions-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { SearchX } from \"lucide-react\";\n\nconst SUGGESTIONS = [\"alpha-slider\", \"ring-progress\", \"warp-background\", \"hero-split-product-block\"];\n\nexport function EmptySearchSuggestionsBlock({ variant = \"Suggestions\" }: { variant?: string }) {\n  const [selected, setSelected] = useState<string | null>(null);\n\n  return (\n    <div className=\"w-full max-w-md rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950\">\n      <div className=\"mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-500 dark:bg-zinc-900\">\n        <SearchX className=\"h-5 w-5\" />\n      </div>\n      <h3 className=\"mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100\">\n        {selected ? `Jumping to \"${selected}\"` : `No matching components (${variant})`}\n      </h3>\n      <p className=\"mt-1 text-zinc-500\">Try one of these popular queries or clear your active filters.</p>\n\n      <div className=\"mt-4 flex flex-wrap justify-center gap-1.5\">\n        {SUGGESTIONS.map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => setSelected(s)}\n            className=\"rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[11px] text-zinc-700 hover:border-indigo-500 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300\"\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n\n      {selected && (\n        <button\n          type=\"button\"\n          onClick={() => setSelected(null)}\n          className=\"mt-3 text-[11px] font-medium text-indigo-600 dark:text-indigo-400\"\n        >\n          Reset selection\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport function Demo({ variant = \"Suggestions\" }: { variant?: string }) {\n  return <EmptySearchSuggestionsBlock variant={variant} />;\n}\n\nexport default Demo;\n"
+    }
+  ]
+}

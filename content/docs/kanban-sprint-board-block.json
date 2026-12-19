@@ -1,0 +1,102 @@
+{
+  "id": "kanban-sprint-board-block",
+  "name": "Kanban Sprint Board Block",
+  "category": "Productivity",
+  "block": true,
+  "route": "#block/kanban-sprint-board-block",
+  "variants": [
+    {
+      "id": "kanban-sprint-board-block",
+      "route": "#block/kanban-sprint-board-block",
+      "label": "Kanban Sprint Board Block",
+      "description": "Three-column interactive sprint board with stage progression controls.",
+      "source": "components/blocks/examples/kanban-sprint-board-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/kanban-sprint-board-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/kanban-sprint-board-block.tsx",
+          "url": "/examples/files/components/blocks/examples/kanban-sprint-board-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/kanban-sprint-board-block.tsx",
+          "exports": [
+            {
+              "name": "KanbanSprintBoardBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Board\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Board\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Board\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Board\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ArrowRight",
+        "KanbanSprintBoardBlock"
+      ],
+      "sampleText": [
+        "Sprint Board (",
+        ")",
+        "tasks",
+        "Move stage"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => advance(task.id)}",
+        "KanbanSprintBoardBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => advance(task.id)}"
+      ],
+      "responsive": [
+        "md:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/kanban-sprint-board-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Board\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/productivity",
+      "external": false,
+      "options": [
+        "Board",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,17 +1,22 @@
 # Progress Log
 
+## Batch 8 — 10 Genuine Reference Blocks (Complete, Verified & Pushed)
+
+- **Marketing**: `feature-bento-showcase-block`
+- **Accounts**: `api-keys-management-block`
+- **Productivity**: `kanban-sprint-board-block`
+- **Workspace**: `settings-notifications-matrix-block`
+- **Tables**: `audit-events-stream-block`
+- **Charts**: `mrr-cohort-retention-block`
+- **AI Assistants**: `ai-rag-sources-drawer-block`
+- **Pricing**: `pricing-comparison-matrix-block`
+- **Empty States**: `empty-search-suggestions-block`
+- **Commerce**: `product-cart-drawer-block`
+- **Verified Totals**: `628` website components (`471` catalog components), `268` website blocks (`242` catalog blocks), `871` registry entries, `940` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+
 ## Batch 7 — 15 Genuine Reference Components (Complete, Verified & Pushed)
 
-- **HeroUI**: `segmented-input-otp`
-- **MUI**: `rating-half-stars`, `speed-dial-fab`
-- **Ant Design**: `avatar-badge-indicator`, `collapse-accordion-panel`
-- **Mantine**: `pagination-compact-bar`, `spotlight-command-modal`
-- **Magic UI**: `typing-animation-text`, `cool-mode-particles`
-- **React Bits**: `blur-text-entrance`, `count-up-stat`
-- **Aceternity UI**: `floating-dock-bar`, `lamp-header-glow`
-- **Tailwind Plus**: `notification-bell-popover`
-- **21st.dev**: `ai-thinking-accordion`
-- **Verified Totals**: `628` website components (`471` catalog components), `258` website blocks (`232` catalog blocks), `861` registry entries, `930` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed.
+- `segmented-input-otp`, `rating-half-stars`, `speed-dial-fab`, `avatar-badge-indicator`, `collapse-accordion-panel`, `pagination-compact-bar`, `spotlight-command-modal`, `typing-animation-text`, `cool-mode-particles`, `blur-text-entrance`, `count-up-stat`, `floating-dock-bar`, `lamp-header-glow`, `notification-bell-popover`, `ai-thinking-accordion`.
 
 ## Batch 6 — 10 Genuine Reference Blocks (Complete, Verified & Pushed)
 
@@ -25,4 +30,4 @@
 - Batch 4: `shiny-text`, `magnet-wrapper`, `retro-grid`, `animated-circular-progress`, `word-rotate`, `direction-aware-card`, `lens-magnifier`, `dropzone-uploader`, `number-formatter-input`, `statistic-countdown`, `anchor-toc`, `masonry-cards`, `autocomplete-combobox`, `pricing-tier-toggle`, `voice-waveform-bar`.
 - Batch 5: `dot-pattern-surface`, `pulsating-button`, `true-focus-text`, `decrypted-text`, `glare-hover-card`, `moving-border-button`, `word-blur-reveal`, `password-rules-input`, `multi-select-pills`, `segmented-progress-bar`, `status-ribbon-badge`, `split-action-button`, `breadcrumbs-overflow`, `stacked-avatars-status`, `slide-over-drawer`.
 
-Next action: Implement and register Batch 8 of genuine missing components/blocks.
+Next action: Implement and register Batch 9 of genuine missing components/blocks.

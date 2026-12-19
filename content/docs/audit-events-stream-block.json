@@ -1,0 +1,109 @@
+{
+  "id": "audit-events-stream-block",
+  "name": "Audit Events Stream Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/audit-events-stream-block",
+  "variants": [
+    {
+      "id": "audit-events-stream-block",
+      "route": "#block/audit-events-stream-block",
+      "label": "Audit Events Stream Block",
+      "description": "Searchable and severity-filterable audit log stream with timestamps.",
+      "source": "components/blocks/examples/audit-events-stream-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/audit-events-stream-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/audit-events-stream-block.tsx",
+          "url": "/examples/files/components/blocks/examples/audit-events-stream-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/audit-events-stream-block.tsx",
+          "exports": [
+            {
+              "name": "AuditEventsStreamBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Stream\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Stream\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Stream\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Stream\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuditEventsStreamBlock"
+      ],
+      "sampleText": [
+        "Audit Events (",
+        ")",
+        "All",
+        "Info",
+        "Warn",
+        "Error",
+        "by"
+      ],
+      "attributes": [
+        "input type=\"text\"",
+        "input value={query}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "select aria-label=\"Severity filter\"",
+        "select value={sev}",
+        "select onChange={(e) => setSev(e.target.value as typeof sev)}",
+        "option value=\"all\"",
+        "option value=\"info\"",
+        "option value=\"warn\"",
+        "option value=\"error\"",
+        "AuditEventsStreamBlock variant={variant}"
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "select onChange={(e) => setSev(e.target.value as typeof sev)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/audit-events-stream-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Stream\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Stream",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "api-keys-management-block",
+  "name": "API Keys Management Block",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/api-keys-management-block",
+  "variants": [
+    {
+      "id": "api-keys-management-block",
+      "route": "#block/api-keys-management-block",
+      "label": "API Keys Management Block",
+      "description": "API key manager with token creation, reveal toggle, copy, and revoke.",
+      "source": "components/blocks/examples/api-keys-management-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/api-keys-management-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/api-keys-management-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-keys-management-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-keys-management-block.tsx",
+          "exports": [
+            {
+              "name": "ApiKeysManagementBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"List\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"List\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Plus",
+        "EyeOff",
+        "Eye",
+        "Check",
+        "Copy",
+        "Trash2",
+        "ApiKeysManagementBlock"
+      ],
+      "sampleText": [
+        "API Keys (",
+        ")",
+        "Manage scoped tokens for CLI and MCP access",
+        "New key",
+        "·"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={createKey}",
+        "button type=\"button\"",
+        "button aria-label=\"Toggle reveal\"",
+        "button onClick={() => setRevealed((p) => ({ ...p, [k.id]: !p[k.id] }))}",
+        "button type=\"button\"",
+        "button aria-label=\"Copy token\"",
+        "button onClick={() => copy(k)}",
+        "button type=\"button\"",
+        "button aria-label=\"Revoke token\"",
+        "button onClick={() => setKeys((prev) => prev.filter((x) => x.id !== k.id))}",
+        "ApiKeysManagementBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={createKey}",
+        "button onClick={() => setRevealed((p) => ({ ...p, [k.id]: !p[k.id] }))}",
+        "button onClick={() => copy(k)}",
+        "button onClick={() => setKeys((prev) => prev.filter((x) => x.id !== k.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-keys-management-block\"\n\nexport default function Example() {\n  return <Demo variant={\"List\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/accounts",
+      "external": false,
+      "options": [
+        "List",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

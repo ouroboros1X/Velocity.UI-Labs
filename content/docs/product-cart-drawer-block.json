@@ -1,0 +1,104 @@
+{
+  "id": "product-cart-drawer-block",
+  "name": "Product Cart Drawer Block",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/product-cart-drawer-block",
+  "variants": [
+    {
+      "id": "product-cart-drawer-block",
+      "route": "#block/product-cart-drawer-block",
+      "label": "Product Cart Drawer Block",
+      "description": "Shopping bag drawer with item removal and free-shipping threshold bar.",
+      "source": "components/blocks/examples/product-cart-drawer-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/product-cart-drawer-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/product-cart-drawer-block.tsx",
+          "url": "/examples/files/components/blocks/examples/product-cart-drawer-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/product-cart-drawer-block.tsx",
+          "exports": [
+            {
+              "name": "ProductCartDrawerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Bag\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bag\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Bag\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bag\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShoppingBag",
+        "Trash2",
+        "ProductCartDrawerBlock"
+      ],
+      "sampleText": [
+        "Shopping Bag (",
+        ")",
+        "items",
+        "%",
+        "$",
+        "Subtotal"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label={`Remove ${item.name}`}",
+        "button onClick={() => setItems((p) => p.filter((x) => x.id !== item.id))}",
+        "ProductCartDrawerBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setItems((p) => p.filter((x) => x.id !== item.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/product-cart-drawer-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Bag\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce",
+      "external": false,
+      "options": [
+        "Bag",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

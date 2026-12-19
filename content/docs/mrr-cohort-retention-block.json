@@ -1,0 +1,100 @@
+{
+  "id": "mrr-cohort-retention-block",
+  "name": "MRR Cohort Retention Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/mrr-cohort-retention-block",
+  "variants": [
+    {
+      "id": "mrr-cohort-retention-block",
+      "route": "#block/mrr-cohort-retention-block",
+      "label": "MRR Cohort Retention Block",
+      "description": "Monthly cohort net revenue retention heatmap with cell hover readout.",
+      "source": "components/blocks/examples/mrr-cohort-retention-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/mrr-cohort-retention-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/mrr-cohort-retention-block.tsx",
+          "url": "/examples/files/components/blocks/examples/mrr-cohort-retention-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/mrr-cohort-retention-block.tsx",
+          "exports": [
+            {
+              "name": "MrrCohortRetentionBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Cohort\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Cohort\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Cohort\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Cohort\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MrrCohortRetentionBlock"
+      ],
+      "sampleText": [
+        "Net MRR Retention (",
+        ")",
+        "112% NRR",
+        "Cohort",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "attributes": [
+        "div onMouseEnter={() => setHighlight(v !== null ? `${c.month} Month ${idx + 1}: ${v}% retained` : null)}",
+        "MrrCohortRetentionBlock variant={variant}"
+      ],
+      "events": [
+        "div onMouseEnter={() => setHighlight(v !== null ? `${c.month} Month ${idx + 1}: ${v}% retained` : null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/mrr-cohort-retention-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Cohort\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Cohort",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

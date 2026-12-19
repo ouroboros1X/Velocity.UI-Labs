@@ -1,0 +1,101 @@
+{
+  "id": "settings-notifications-matrix-block",
+  "name": "Settings Notifications Matrix Block",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/settings-notifications-matrix-block",
+  "variants": [
+    {
+      "id": "settings-notifications-matrix-block",
+      "route": "#block/settings-notifications-matrix-block",
+      "label": "Settings Notifications Matrix Block",
+      "description": "Notification preferences matrix with Email, Push, and Slack switches.",
+      "source": "components/blocks/examples/settings-notifications-matrix-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/settings-notifications-matrix-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/settings-notifications-matrix-block.tsx",
+          "url": "/examples/files/components/blocks/examples/settings-notifications-matrix-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/settings-notifications-matrix-block.tsx",
+          "exports": [
+            {
+              "name": "SettingsNotificationsMatrixBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Matrix\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Matrix\""
+                }
+              ]
+            },
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Matrix\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Matrix\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SettingsNotificationsMatrixBlock"
+      ],
+      "sampleText": [
+        "Notification Channels (",
+        ")",
+        "Choose how each workspace event notifies your team",
+        "Event",
+        "Email",
+        "Push",
+        "Slack"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label={`${r.label} ${ch}`}",
+        "button onClick={() => toggle(r.id, ch)}",
+        "SettingsNotificationsMatrixBlock variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => toggle(r.id, ch)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/settings-notifications-matrix-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Matrix\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/workspace",
+      "external": false,
+      "options": [
+        "Matrix",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}
