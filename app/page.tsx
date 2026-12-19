@@ -378,6 +378,9 @@ export default function Gallery() {
   const [list, compact] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
   const [finding, find] = useState(false)
+  const PAGE_SIZE = 36
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const loadMoreRef = useRef<HTMLDivElement>(null)
 
   const last = useRef("")
   const scroll = useRef(0)
@@ -449,6 +452,21 @@ export default function Gallery() {
       window.removeEventListener("keydown", keyboard)
     }
   }, [])
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [hash, term, sort])
+  useEffect(() => {
+    const el = loadMoreRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisibleCount((c) => c + PAGE_SIZE)
+      },
+      { rootMargin: "320px" },
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [hash, term, sort, list])
   useEffect(() => {
     document.title = studio?colorTitle(tool)+" — Velocity UI":home
       ? "Velocity UI — React Components and Blocks"
@@ -724,7 +742,20 @@ export default function Gallery() {
                   </div>
                 </div>
                 {results.length ? (
-                  cards(results, list)
+                  <>
+                    {cards(results.slice(0, visibleCount), list)}
+                    {visibleCount < results.length && (
+                      <div ref={loadMoreRef} style={{ display: "flex", justifyContent: "center", gap: 12, padding: "28px 0 12px" }}>
+                        <button
+                          type="button"
+                          className="v-action"
+                          onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                        >
+                          Show more ({Math.min(PAGE_SIZE, results.length - visibleCount)} of {results.length - visibleCount} remaining)
+                        </button>
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <div className="v-empty">
                     <Bookmark />

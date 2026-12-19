@@ -26,6 +26,27 @@ export function CollectionHero() {
     [guest, choose] = useState("")
   return (
     <section className="collection">
+      <a
+        href="#docs/guide/velocity-mcp"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          padding: "6px 12px",
+          borderRadius: 999,
+          border: "1px solid var(--line)",
+          background: "var(--surface)",
+          color: "var(--muted)",
+          fontSize: 12,
+          fontWeight: 500,
+          textDecoration: "none",
+          marginBottom: 18,
+        }}
+      >
+        <span style={{ width: 7, height: 7, borderRadius: 999, background: "var(--accent)" }} />
+        <span>658+ Components · 268+ Blocks · Velocity MCP Ready</span>
+        <ArrowUpRight size={13} />
+      </a>
       <h1 aria-label="React components with a human touch.">
         <HoverLetters>React components</HoverLetters>
         <br />

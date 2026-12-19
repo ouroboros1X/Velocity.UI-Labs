@@ -1468,14 +1468,33 @@ html.dark body:has(.demo-mini) {
   .library-category select { width: 100%; }
 }
 
-/* One shared grid for the library canvas. Opaque surfaces cover it naturally. */
+/* Refined ambient glow + micro-dot canvas for library pages. */
 .velocity:not([data-home="true"]) {
   background-color: var(--paper);
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ink) 4.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4.5%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
+    radial-gradient(ellipse 75% 40% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  background-position: 0 0, 0 0;
   background-attachment: fixed;
+}
+.velocity-ultra-strip {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto 72px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 52%),
+    var(--surface);
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 860px) {
+  .velocity-ultra-strip {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+  }
 }
 .velocity .v-side, .velocity .v-top { background-color: var(--paper); }
 .v-tile > .tile-doc-link {position:absolute;z-index:2;right:46px;bottom:8px;width:34px;height:38px;display:grid;place-items:center;color:var(--muted);border-radius:8px}

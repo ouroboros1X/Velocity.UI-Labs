@@ -477,6 +477,90 @@ function Finale() {
     </>
   )
 }
+function EcosystemPulse() {
+  const [copiedMcp, setCopiedMcp] = useState(false)
+  const ecosystems = ["HeroUI", "shadcn/ui", "Aceternity UI", "Magic UI", "React Bits", "21st.dev", "Material UI", "Ant Design", "Mantine", "Tailwind Plus"]
+  const copyMcp = () => {
+    navigator.clipboard?.writeText("npx -y @velocity-ui-labs/mcp")
+    setCopiedMcp(true)
+    setTimeout(() => setCopiedMcp(false), 1600)
+  }
+  return (
+    <section className="velocity-ultra-strip edition" aria-label="Ecosystem and MCP">
+      <div style={{ display: "grid", gap: 12 }}>
+        <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--accent)" }}>
+          Canonical Registry &amp; Velocity MCP
+        </span>
+        <h2 style={{ margin: 0, fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.15 }}>
+          Ten ecosystems, one verified library.
+        </h2>
+        <p style={{ margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.6 }}>
+          Original React + TypeScript implementations across {ecosystems.length} design ecosystems, synced live to the Velocity MCP server with 5 discovery tools.
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
+          {ecosystems.map((name) => (
+            <span
+              key={name}
+              style={{
+                padding: "4px 10px",
+                borderRadius: 999,
+                border: "1px solid var(--line)",
+                fontSize: 12,
+                color: "var(--ink)",
+                background: "var(--paper)",
+              }}
+            >
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div style={{ display: "grid", gap: 12, padding: 18, borderRadius: 16, border: "1px solid var(--line)", background: "var(--paper)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--muted)" }}>
+          <span>MCP Server Command</span>
+          <a href="#docs/guide/velocity-mcp" style={{ color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>
+            MCP Docs →
+          </a>
+        </div>
+        <button
+          type="button"
+          onClick={copyMcp}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+            padding: "10px 12px",
+            borderRadius: 12,
+            border: "1px solid var(--line)",
+            background: "var(--surface)",
+            color: "var(--ink)",
+            fontFamily: "monospace",
+            fontSize: 12,
+            cursor: "pointer",
+          }}
+        >
+          <span>$ npx -y @velocity-ui-labs/mcp</span>
+          <span style={{ color: "var(--accent)", fontFamily: "sans-serif", fontWeight: 600 }}>
+            {copiedMcp ? "Copied" : "Copy"}
+          </span>
+        </button>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, textAlign: "center" }}>
+          {[
+            { k: "Components", v: "658+" },
+            { k: "Blocks", v: "268+" },
+            { k: "MCP Tools", v: "5" },
+          ].map((stat) => (
+            <div key={stat.k} style={{ padding: "8px 6px", borderRadius: 10, border: "1px solid var(--line)" }}>
+              <div style={{ fontSize: 16, fontWeight: 700, fontFamily: "monospace" }}>{stat.v}</div>
+              <div style={{ fontSize: 11, color: "var(--muted)" }}>{stat.k}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 export function Home({ save, search }: { save: Save; search: (q: string) => void }) {
   return (
     <MotionConfig reducedMotion="user">
@@ -488,6 +572,7 @@ export function Home({ save, search }: { save: Save; search: (q: string) => void
         <Movement />
         <Studio />
         <Workflow />
+        <EcosystemPulse />
         <Finale />
       </div>
     </MotionConfig>

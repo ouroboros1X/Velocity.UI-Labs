@@ -1,6 +1,20 @@
-# Velocity UI local MCP
+# Velocity UI MCP (`@velocity-ui-labs/mcp`)
 
-A read-only Model Context Protocol server that reads the generated package registry at `packages/velocity-ui-labs/registry.json`. It exposes the complete registry as `velocity://registry` and provides `search_components` and `get_component` tools. It never writes project files or runs package installation commands.
+A read-only Model Context Protocol (MCP) server backed by the canonical Velocity UI component and block registries (`packages/velocity-ui-labs/registry.json` + `registry.json`). It exposes the full catalog as `velocity://registry` and provides five discovery and planning tools.
+
+## Tools
+
+| Tool | Purpose | Key Arguments |
+| --- | --- | --- |
+| `search_components` | Search components and blocks by keyword, kind, or category | `query`, `kind?` (`component` \| `block`), `category?`, `limit?` |
+| `get_component` | Retrieve full documentation, exports, variants, and examples | `id` |
+| `list_categories` | List all component/block categories with live counts | `kind?` (`component` \| `block`) |
+| `get_install_plan` | Resolve npm import path, registry JSON URL, and dependencies | `id` |
+| `recommend_for_task` | Rank matching components and blocks for a UI task description | `task`, `limit?` |
+
+## Resource
+
+- `velocity://registry` (`application/json`) — Complete canonical metadata for all registered components and blocks.
 
 ## Run locally
 
@@ -10,7 +24,7 @@ From the workspace root:
 node packages/velocity-mcp/src/index.js
 ```
 
-Configure an MCP client to launch that command with the workspace root as its working directory. For example:
+### Client configuration (Claude Desktop / Cursor / Codex / Antigravity)
 
 ```json
 {
@@ -23,10 +37,21 @@ Configure an MCP client to launch that command with the workspace root as its wo
 }
 ```
 
-The server expects the workspace dependencies to be installed. The registry is generated during the existing package preparation workflow. No npm publication or remote service is involved.
+Or when installed via npm (`@velocity-ui-labs/mcp`):
+
+```json
+{
+  "mcpServers": {
+    "velocity-ui": {
+      "command": "npx",
+      "args": ["-y", "@velocity-ui-labs/mcp"]
+    }
+  }
+}
+```
 
 ## Validate
 
 ```sh
-node packages/velocity-mcp/src/smoke-test.js
+npm run mcp:smoke
 ```
