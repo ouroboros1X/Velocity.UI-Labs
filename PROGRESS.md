@@ -16,6 +16,20 @@
 - Centered the original heading on a subtle grid, removed the sculpture, and added six live demos and Velocity MCP links. Featured blocks opens on Account Access with five selectable layouts. No registry or package changes.
 - npm run typecheck and git diff --check passed. Local Chrome checked overflow at 1440, 810 and 390px and switching from Account Access to Chat Workspace. Local preview only.
 
+## Batch 13 — 15 Genuine Reference Components (Complete, Verified & Pushed)
+
+- **Mantine**: `hex-swatch-selector`, `spoiler-collapse-box`
+- **Ant Design**: `result-status-banner`, `statistic-countdown-tile`
+- **MUI**: `chip-filter-bar`, `linear-buffer-progress`
+- **HeroUI**: `kbd-combo-badge`, `circular-meter-gauge`
+- **shadcn/ui**: `collapsible-tree-panel`
+- **Aceternity UI**: `glare-hover-surface`
+- **Magic UI**: `meteors-hero-card`
+- **React Bits**: `shiny-sweep-button`, `decipher-text-badge`
+- **Tailwind Plus**: `stacked-feed-timeline`
+- **21st.dev**: `ai-token-budget-bar`
+- **Verified Totals**: `688` website components (`531` catalog components), `458` website blocks (`432` catalog blocks), `1121` registry entries, `1190` JSON resources, `0` typecheck/example errors, `npm run mcp:smoke` passed (`1202` entries).
+
 ## Batch 12 — 10 Genuine Reference Blocks (Complete, Verified & Pushed)
 
 - **Marketing**: `bento-feature-showcase-block`

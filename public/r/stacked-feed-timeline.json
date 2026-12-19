@@ -1,0 +1,14 @@
+{
+  "name": "stacked-feed-timeline",
+  "type": "registry:component",
+  "title": "Stacked Feed Timeline",
+  "description": "Compact activity timeline with actor highlights and relative timestamps.",
+  "files": [
+    {
+      "path": "components/spectrumui/stacked-feed-timeline.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stacked-feed-timeline.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface FeedEvent {\n  actor: string\n  action: string\n  time: string\n}\n\nexport interface StackedFeedTimelineProps {\n  events?: FeedEvent[]\n  className?: string\n}\n\nconst DEFAULT_EVENTS: FeedEvent[] = [\n  { actor: \"Vinayak\", action: \"published Batch 12 blocks\", time: \"2m ago\" },\n  { actor: \"MCP Server\", action: \"indexed 1,187 entries\", time: \"5m ago\" },\n  { actor: \"CI Runner\", action: \"verified typecheck & docs\", time: \"9m ago\" },\n]\n\nexport function StackedFeedTimeline({\n  events = DEFAULT_EVENTS,\n  className = \"\",\n}: StackedFeedTimelineProps) {\n  return (\n    <ul className={`w-full max-w-sm space-y-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-sm ${className}`}>\n      {events.map((ev, i) => (\n        <li key={i} className=\"flex items-start justify-between gap-3 text-xs\">\n          <div className=\"flex items-start gap-2.5\">\n            <span className=\"mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500\" />\n            <div>\n              <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{ev.actor}</span>{\" \"}\n              <span className=\"text-zinc-600 dark:text-zinc-400\">{ev.action}</span>\n            </div>\n          </div>\n          <span className=\"shrink-0 font-mono text-[11px] text-zinc-400\">{ev.time}</span>\n        </li>\n      ))}\n    </ul>\n  )\n}\n"
+    }
+  ]
+}

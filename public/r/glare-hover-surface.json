@@ -1,0 +1,14 @@
+{
+  "name": "glare-hover-surface",
+  "type": "registry:component",
+  "title": "Glare Hover Surface",
+  "description": "Pointer-tracked specular glare card with subtle radial highlight.",
+  "files": [
+    {
+      "path": "components/spectrumui/glare-hover-surface.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/glare-hover-surface.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Layers } from \"lucide-react\"\n\nexport interface GlareHoverSurfaceProps {\n  title?: string\n  subtitle?: string\n  className?: string\n}\n\nexport function GlareHoverSurface({\n  title = \"Specular Glare Card\",\n  subtitle = \"Move your pointer across this surface to inspect the dynamic light reflection.\",\n  className = \"\",\n}: GlareHoverSurfaceProps) {\n  const [pos, setPos] = React.useState({ x: 50, y: 50, active: false })\n\n  return (\n    <div\n      onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPos({\n          x: ((e.clientX - r.left) / r.width) * 100,\n          y: ((e.clientY - r.top) / r.height) * 100,\n          active: true,\n        })\n      }}\n      onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}\n      className={`relative w-full max-w-xs overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 p-5 text-zinc-100 shadow-md ${className}`}\n    >\n      <div\n        className=\"pointer-events-none absolute inset-0 transition-opacity duration-200\"\n        style={{\n          opacity: pos.active ? 1 : 0,\n          background: `radial-gradient(circle 140px at ${pos.x}% ${pos.y}%, rgba(255,255,255,0.16), transparent 70%)`,\n        }}\n      />\n      <Layers className=\"w-5 h-5 text-emerald-400 mb-3\" />\n      <h3 className=\"text-sm font-semibold\">{title}</h3>\n      <p className=\"mt-1.5 text-xs text-zinc-400 leading-relaxed\">{subtitle}</p>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

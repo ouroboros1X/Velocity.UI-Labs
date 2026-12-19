@@ -1,0 +1,14 @@
+{
+  "name": "circular-meter-gauge",
+  "type": "registry:component",
+  "title": "Circular Meter Gauge",
+  "description": "Threshold-colored SVG circular score gauge with interactive slider.",
+  "files": [
+    {
+      "path": "components/spectrumui/circular-meter-gauge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/circular-meter-gauge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface CircularMeterGaugeProps {\n  value?: number\n  label?: string\n  className?: string\n}\n\nexport function CircularMeterGauge({\n  value: initialValue = 86,\n  label = \"Performance Score\",\n  className = \"\",\n}: CircularMeterGaugeProps) {\n  const [value, setValue] = React.useState(initialValue)\n  const r = 46\n  const circ = 2 * Math.PI * r\n  const offset = circ - (value / 100) * circ\n  const color = value >= 80 ? \"#10b981\" : value >= 50 ? \"#f59e0b\" : \"#ef4444\"\n\n  return (\n    <div className={`inline-flex flex-col items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-sm ${className}`}>\n      <div className=\"relative h-28 w-28 flex items-center justify-center\">\n        <svg className=\"h-28 w-28 -rotate-90\" viewBox=\"0 0 112 112\">\n          <circle cx=\"56\" cy=\"56\" r={r} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"10\" className=\"text-zinc-200 dark:text-zinc-800\" />\n          <circle\n            cx=\"56\" cy=\"56\" r={r}\n            fill=\"none\"\n            stroke={color}\n            strokeWidth=\"10\"\n            strokeLinecap=\"round\"\n            strokeDasharray={circ}\n            strokeDashoffset={offset}\n            className=\"transition-all duration-300\"\n          />\n        </svg>\n        <span className=\"absolute font-mono text-2xl font-bold text-zinc-900 dark:text-zinc-100\">{value}</span>\n      </div>\n      <div className=\"text-xs font-medium text-zinc-600 dark:text-zinc-400\">{label}</div>\n      <input\n        type=\"range\"\n        min={10}\n        max={100}\n        value={value}\n        aria-label={label}\n        onChange={(e) => setValue(Number(e.target.value))}\n        className=\"w-28 accent-emerald-500\"\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

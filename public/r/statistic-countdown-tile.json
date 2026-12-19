@@ -1,0 +1,14 @@
+{
+  "name": "statistic-countdown-tile",
+  "type": "registry:component",
+  "title": "Statistic Countdown Tile",
+  "description": "Formatted HH:MM:SS countdown timer with pause, resume, and reset controls.",
+  "files": [
+    {
+      "path": "components/spectrumui/statistic-countdown-tile.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/statistic-countdown-tile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Pause, Play, RotateCcw } from \"lucide-react\"\n\nexport interface StatisticCountdownTileProps {\n  initialSeconds?: number\n  label?: string\n  className?: string\n}\n\nexport function StatisticCountdownTile({\n  initialSeconds = 5420,\n  label = \"Next Release Window\",\n  className = \"\",\n}: StatisticCountdownTileProps) {\n  const [seconds, setSeconds] = React.useState(initialSeconds)\n  const [running, setRunning] = React.useState(true)\n\n  React.useEffect(() => {\n    if (!running || seconds <= 0) return\n    const id = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000)\n    return () => clearInterval(id)\n  }, [running, seconds])\n\n  const hrs = String(Math.floor(seconds / 3600)).padStart(2, \"0\")\n  const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, \"0\")\n  const secs = String(seconds % 60).padStart(2, \"0\")\n\n  return (\n    <div className={`inline-flex items-center gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 shadow-sm ${className}`}>\n      <div>\n        <div className=\"text-[11px] font-medium text-zinc-500 dark:text-zinc-400\">{label}</div>\n        <div className=\"font-mono text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums\">\n          {hrs}:{mins}:{secs}\n        </div>\n      </div>\n      <div className=\"flex items-center gap-1\">\n        <button\n          type=\"button\"\n          aria-label={running ? \"Pause countdown\" : \"Resume countdown\"}\n          onClick={() => setRunning((r) => !r)}\n          className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 p-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800\"\n        >\n          {running ? <Pause className=\"w-3.5 h-3.5\" /> : <Play className=\"w-3.5 h-3.5\" />}\n        </button>\n        <button\n          type=\"button\"\n          aria-label=\"Reset countdown\"\n          onClick={() => setSeconds(initialSeconds)}\n          className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 p-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800\"\n        >\n          <RotateCcw className=\"w-3.5 h-3.5\" />\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

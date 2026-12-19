@@ -1,0 +1,14 @@
+{
+  "name": "decipher-text-badge",
+  "type": "registry:component",
+  "title": "Decipher Text Badge",
+  "description": "Interactive scramble-to-clear monospace badge on hover or click.",
+  "files": [
+    {
+      "path": "components/spectrumui/decipher-text-badge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/decipher-text-badge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface DecipherTextBadgeProps {\n  text?: string\n  className?: string\n}\n\nconst CHARS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\"\n\nexport function DecipherTextBadge({\n  text = \"VELOCITY_READY\",\n  className = \"\",\n}: DecipherTextBadgeProps) {\n  const [display, setDisplay] = React.useState(text)\n\n  const scramble = () => {\n    let step = 0\n    const id = setInterval(() => {\n      step++\n      setDisplay(\n        text\n          .split(\"\")\n          .map((ch, idx) => (idx < step ? ch : CHARS[Math.floor(Math.random() * CHARS.length)]))\n          .join(\"\"),\n      )\n      if (step >= text.length) clearInterval(id)\n    }, 35)\n  }\n\n  return (\n    <button\n      type=\"button\"\n      onMouseEnter={scramble}\n      onClick={scramble}\n      className={`inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 px-4 py-2 font-mono text-xs font-semibold tracking-wider text-emerald-400 shadow-sm ${className}`}\n    >\n      <span className=\"h-2 w-2 rounded-full bg-emerald-400\" />\n      <span>{display}</span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

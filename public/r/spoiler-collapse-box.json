@@ -1,0 +1,14 @@
+{
+  "name": "spoiler-collapse-box",
+  "type": "registry:component",
+  "title": "Spoiler Collapse Box",
+  "description": "Expandable text disclosure container with line-clamp toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/spoiler-collapse-box.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spoiler-collapse-box.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nexport interface SpoilerCollapseBoxProps {\n  title?: string\n  content?: string\n  className?: string\n}\n\nexport function SpoilerCollapseBox({\n  title = \"Architecture Notes\",\n  content = \"Velocity UI components ship as self-contained React and TypeScript modules with zero runtime lock-in. Every token adapts seamlessly across light and dark surfaces, respects prefers-reduced-motion, and exposes clean props for composition.\",\n  className = \"\",\n}: SpoilerCollapseBoxProps) {\n  const [expanded, setExpanded] = React.useState(false)\n\n  return (\n    <div className={`w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-sm ${className}`}>\n      <h3 className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-1.5\">{title}</h3>\n      <p className={`text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 transition-all ${expanded ? \"\" : \"line-clamp-2\"}`}>\n        {content}\n      </p>\n      <button\n        type=\"button\"\n        onClick={() => setExpanded((e) => !e)}\n        aria-expanded={expanded}\n        className=\"mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline\"\n      >\n        <span>{expanded ? \"Show less\" : \"Show more\"}</span>\n        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expanded ? \"rotate-180\" : \"\"}`} />\n      </button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

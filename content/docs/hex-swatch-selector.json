@@ -1,0 +1,148 @@
+{
+  "id": "hex-swatch-selector",
+  "name": "Hex Swatch Selector",
+  "category": "Colors",
+  "block": false,
+  "route": "#ui/hex-swatch-selector",
+  "variants": [
+    {
+      "id": "hex-swatch-selector",
+      "route": "#ui/hex-swatch-selector",
+      "label": "Hex Swatch Selector",
+      "description": "Interactive color swatch grid with live hex readout and clipboard copy.",
+      "source": "app/registry/hex-swatch-selector/hex-swatch-selector-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "HexSwatchSelector"
+          ],
+          "file": "components/spectrumui/hex-swatch-selector.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/hex-swatch-selector.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/hex-swatch-selector/hex-swatch-selector-demo.tsx",
+          "url": "/examples/files/app/registry/hex-swatch-selector/hex-swatch-selector-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/hex-swatch-selector.tsx",
+          "url": "/examples/files/components/spectrumui/hex-swatch-selector.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/hex-swatch-selector/hex-swatch-selector-demo.tsx",
+          "exports": [
+            {
+              "name": "HexSwatchSelectorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/hex-swatch-selector.tsx",
+          "exports": [
+            {
+              "name": "HexSwatchSelector",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  colors = DEFAULT_COLORS,\n  defaultColor = \"#10b981\",\n  onChange,\n  className = \"\",\n}: HexSwatchSelectorProps)",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_COLORS"
+                },
+                {
+                  "name": "defaultColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#10b981\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(color: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "HexSwatchSelectorProps",
+              "kind": "type",
+              "signature": "export interface HexSwatchSelectorProps {\n  colors?: string[]\n  defaultColor?: string\n  onChange?: (color: string) => void\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "colors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_COLORS"
+                },
+                {
+                  "name": "defaultColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#10b981\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(color: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HexSwatchSelector"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n            navigator.clipboard?.writeText(selected)\n            setCopied(true)\n            setTimeout(() => setCopied(false), 1200)\n          }}",
+        "button onClick={() => pick(c)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/hex-swatch-selector/hex-swatch-selector-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/hex-swatch-selector",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "linear-buffer-progress",
+  "type": "registry:component",
+  "title": "Linear Buffer Progress",
+  "description": "Determinate progress bar with secondary streaming buffer track.",
+  "files": [
+    {
+      "path": "components/spectrumui/linear-buffer-progress.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/linear-buffer-progress.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface LinearBufferProgressProps {\n  label?: string\n  className?: string\n}\n\nexport function LinearBufferProgress({\n  label = \"Streaming Bundle Sync\",\n  className = \"\",\n}: LinearBufferProgressProps) {\n  const [progress, setProgress] = React.useState(48)\n  const buffer = Math.min(100, progress + 24)\n\n  return (\n    <div className={`w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-sm ${className}`}>\n      <div className=\"flex items-center justify-between text-xs mb-2\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{label}</span>\n        <span className=\"font-mono text-zinc-500\">\n          {progress}% / {buffer}% buf\n        </span>\n      </div>\n      <div className=\"relative h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900\">\n        <div\n          className=\"absolute inset-y-0 left-0 rounded-full bg-emerald-500/30 transition-all duration-300\"\n          style={{ width: `${buffer}%` }}\n        />\n        <div\n          className=\"absolute inset-y-0 left-0 rounded-full bg-emerald-500 transition-all duration-300\"\n          style={{ width: `${progress}%` }}\n        />\n      </div>\n      <div className=\"mt-3 flex justify-end gap-2\">\n        <button\n          type=\"button\"\n          onClick={() => setProgress((p) => (p >= 90 ? 15 : p + 15))}\n          className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 py-1 text-[11px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          Advance +15%\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

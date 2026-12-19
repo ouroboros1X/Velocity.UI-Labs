@@ -1,0 +1,14 @@
+{
+  "name": "shiny-sweep-button",
+  "type": "registry:component",
+  "title": "Shiny Sweep Button",
+  "description": "Specular light-sweep CTA button with crisp hover sheen.",
+  "files": [
+    {
+      "path": "components/spectrumui/shiny-sweep-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/shiny-sweep-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Sparkles } from \"lucide-react\"\n\nexport interface ShinySweepButtonProps {\n  label?: string\n  onClick?: () => void\n  className?: string\n}\n\nexport function ShinySweepButton({\n  label = \"Upgrade to Pro\",\n  onClick,\n  className = \"\",\n}: ShinySweepButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      onClick={onClick}\n      className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-zinc-300 dark:border-zinc-700 bg-zinc-900 dark:bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white shadow-md transition-transform active:scale-95 ${className}`}\n    >\n      <span\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full\"\n      />\n      <Sparkles className=\"w-3.5 h-3.5 text-emerald-400\" />\n      <span>{label}</span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

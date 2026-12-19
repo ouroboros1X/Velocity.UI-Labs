@@ -1,0 +1,14 @@
+{
+  "name": "chip-filter-bar",
+  "type": "registry:component",
+  "title": "Chip Filter Bar",
+  "description": "Multi-select removable filter chip strip with clear-all reset.",
+  "files": [
+    {
+      "path": "components/spectrumui/chip-filter-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/chip-filter-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\n\nexport interface ChipFilterBarProps {\n  options?: string[]\n  className?: string\n}\n\nconst DEFAULT_OPTIONS = [\"React 19\", \"TypeScript\", \"Tailwind CSS\", \"Accessible\", \"Dark Mode\"]\n\nexport function ChipFilterBar({ options = DEFAULT_OPTIONS, className = \"\" }: ChipFilterBarProps) {\n  const [selected, setSelected] = React.useState<string[]>([\"React 19\", \"TypeScript\"])\n\n  const toggle = (item: string) => {\n    setSelected((prev) => (prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]))\n  }\n\n  return (\n    <div className={`w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 shadow-sm ${className}`}>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        {options.map((opt) => {\n          const active = selected.includes(opt)\n          return (\n            <button\n              key={opt}\n              type=\"button\"\n              onClick={() => toggle(opt)}\n              aria-pressed={active}\n              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border transition-colors ${\n                active\n                  ? \"border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300\"\n                  : \"border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400\"\n              }`}\n            >\n              <span>{opt}</span>\n              {active && <X className=\"w-3 h-3\" />}\n            </button>\n          )\n        })}\n        {selected.length > 0 && (\n          <button\n            type=\"button\"\n            onClick={() => setSelected([])}\n            className=\"text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 px-1.5\"\n          >\n            Clear\n          </button>\n        )}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

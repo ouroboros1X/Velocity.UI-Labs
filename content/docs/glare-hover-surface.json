@@ -1,0 +1,134 @@
+{
+  "id": "glare-hover-surface",
+  "name": "Glare Hover Surface",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/glare-hover-surface",
+  "variants": [
+    {
+      "id": "glare-hover-surface",
+      "route": "#ui/glare-hover-surface",
+      "label": "Glare Hover Surface",
+      "description": "Pointer-tracked specular glare card with subtle radial highlight.",
+      "source": "app/registry/glare-hover-surface/glare-hover-surface-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GlareHoverSurface"
+          ],
+          "file": "components/spectrumui/glare-hover-surface.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/glare-hover-surface.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/glare-hover-surface/glare-hover-surface-demo.tsx",
+          "url": "/examples/files/app/registry/glare-hover-surface/glare-hover-surface-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/glare-hover-surface.tsx",
+          "url": "/examples/files/components/spectrumui/glare-hover-surface.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/glare-hover-surface/glare-hover-surface-demo.tsx",
+          "exports": [
+            {
+              "name": "GlareHoverSurfaceDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/glare-hover-surface.tsx",
+          "exports": [
+            {
+              "name": "GlareHoverSurface",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Specular Glare Card\",\n  subtitle = \"Move your pointer across this surface to inspect the dynamic light reflection.\",\n  className = \"\",\n}: GlareHoverSurfaceProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Specular Glare Card\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move your pointer across this surface to inspect the dynamic light reflection.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "GlareHoverSurfaceProps",
+              "kind": "type",
+              "signature": "export interface GlareHoverSurfaceProps {\n  title?: string\n  subtitle?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Specular Glare Card\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move your pointer across this surface to inspect the dynamic light reflection.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GlareHoverSurface"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPos({\n          x: ((e.clientX - r.left) / r.width) * 100,\n          y: ((e.clientY - r.top) / r.height) * 100,\n          active: true,\n        })\n      }}",
+        "div onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/glare-hover-surface/glare-hover-surface-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/glare-hover-surface",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

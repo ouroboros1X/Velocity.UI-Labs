@@ -1,0 +1,14 @@
+{
+  "name": "result-status-banner",
+  "type": "registry:component",
+  "title": "Result Status Banner",
+  "description": "Multi-state result banner supporting success, info, warning, and error modes.",
+  "files": [
+    {
+      "path": "components/spectrumui/result-status-banner.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/result-status-banner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AlertTriangle, CheckCircle2, Info, XCircle } from \"lucide-react\"\n\nexport interface ResultStatusBannerProps {\n  status?: \"success\" | \"info\" | \"warning\" | \"error\"\n  title?: string\n  description?: string\n  className?: string\n}\n\nconst STYLES = {\n  success: { icon: CheckCircle2, color: \"text-emerald-500\", bg: \"bg-emerald-500/10\" },\n  info: { icon: Info, color: \"text-blue-500\", bg: \"bg-blue-500/10\" },\n  warning: { icon: AlertTriangle, color: \"text-amber-500\", bg: \"bg-amber-500/10\" },\n  error: { icon: XCircle, color: \"text-rose-500\", bg: \"bg-rose-500/10\" },\n}\n\nexport function ResultStatusBanner({\n  status: initialStatus = \"success\",\n  title = \"Deployment Verified\",\n  description = \"All 1,106 registry entries and TypeScript checks passed.\",\n  className = \"\",\n}: ResultStatusBannerProps) {\n  const [status, setStatus] = React.useState(initialStatus)\n  const cfg = STYLES[status]\n  const Icon = cfg.icon\n\n  return (\n    <div className={`w-full max-w-md rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-center shadow-sm ${className}`}>\n      <div className={`mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full ${cfg.bg}`}>\n        <Icon className={`w-5 h-5 ${cfg.color}`} />\n      </div>\n      <h3 className=\"text-sm font-bold text-zinc-900 dark:text-zinc-100\">{title}</h3>\n      <p className=\"mt-1 text-xs text-zinc-500 dark:text-zinc-400\">{description}</p>\n      <div className=\"mt-4 flex flex-wrap items-center justify-center gap-1.5\">\n        {([\"success\", \"info\", \"warning\", \"error\"] as const).map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => setStatus(s)}\n            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium capitalize border transition-colors ${\n              status === s\n                ? \"border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900\"\n                : \"border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400\"\n            }`}\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

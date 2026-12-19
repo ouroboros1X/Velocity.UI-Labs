@@ -1,0 +1,14 @@
+{
+  "name": "ai-token-budget-bar",
+  "type": "registry:component",
+  "title": "AI Token Budget Bar",
+  "description": "Prompt and completion token breakdown bar with estimated cost readout.",
+  "files": [
+    {
+      "path": "components/spectrumui/ai-token-budget-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ai-token-budget-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface AiTokenBudgetBarProps {\n  promptTokens?: number\n  completionTokens?: number\n  limit?: number\n  className?: string\n}\n\nexport function AiTokenBudgetBar({\n  promptTokens = 1840,\n  completionTokens = 920,\n  limit = 4096,\n  className = \"\",\n}: AiTokenBudgetBarProps) {\n  const total = promptTokens + completionTokens\n  const pPct = Math.round((promptTokens / limit) * 100)\n  const cPct = Math.round((completionTokens / limit) * 100)\n\n  return (\n    <div className={`w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 shadow-sm ${className}`}>\n      <div className=\"flex items-center justify-between text-xs mb-2\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Context Window</span>\n        <span className=\"font-mono text-zinc-500\">\n          {total.toLocaleString()} / {limit.toLocaleString()} tok\n        </span>\n      </div>\n      <div className=\"flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900\">\n        <div className=\"bg-blue-500\" style={{ width: `${pPct}%` }} title={`Prompt: ${promptTokens}`} />\n        <div className=\"bg-emerald-500\" style={{ width: `${cPct}%` }} title={`Completion: ${completionTokens}`} />\n      </div>\n      <div className=\"mt-2.5 flex items-center justify-between text-[11px] text-zinc-500\">\n        <span>Prompt: {promptTokens}</span>\n        <span>Completion: {completionTokens}</span>\n        <span className=\"font-mono\">~${(total * 0.000003).toFixed(4)}</span>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}
