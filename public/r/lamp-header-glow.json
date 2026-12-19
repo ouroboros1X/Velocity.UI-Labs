@@ -1,0 +1,14 @@
+{
+  "name": "lamp-header-glow",
+  "type": "registry:component",
+  "title": "Lamp Header Glow",
+  "description": "Glowing top-bar header with ambient radial wash and accent switcher.",
+  "files": [
+    {
+      "path": "components/spectrumui/lamp-header-glow.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/lamp-header-glow.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface LampHeaderGlowProps {\n  title?: string;\n  className?: string;\n}\n\nexport function LampHeaderGlow({\n  title = \"Velocity Design System\",\n  className = \"\",\n}: LampHeaderGlowProps) {\n  const [hue, setHue] = useState<\"cyan\" | \"indigo\">(\"cyan\");\n  const color = hue === \"cyan\" ? \"rgba(34,211,238,0.35)\" : \"rgba(129,140,248,0.35)\";\n  const bar = hue === \"cyan\" ? \"bg-cyan-400\" : \"bg-indigo-400\";\n\n  return (\n    <div className={`relative w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 px-6 py-8 text-center text-white shadow-md ${className}`}>\n      <div className={`mx-auto h-0.5 w-32 rounded-full ${bar} shadow-[0_0_18px_currentColor]`} />\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none mx-auto h-20 w-56 -translate-y-2 rounded-full blur-2xl\"\n        style={{ background: color }}\n      />\n      <h3 className=\"-mt-10 text-base font-bold tracking-tight\">{title}</h3>\n      <button\n        type=\"button\"\n        onClick={() => setHue((h) => (h === \"cyan\" ? \"indigo\" : \"cyan\"))}\n        className=\"mt-3 rounded-lg border border-zinc-800 px-2.5 py-1 text-[11px] text-zinc-300 hover:bg-zinc-900\"\n      >\n        Switch glow ({hue})\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

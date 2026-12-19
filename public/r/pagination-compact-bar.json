@@ -1,0 +1,14 @@
+{
+  "name": "pagination-compact-bar",
+  "type": "registry:component",
+  "title": "Pagination Compact Bar",
+  "description": "Compact ellipsis pagination bar with previous and next navigation.",
+  "files": [
+    {
+      "path": "components/spectrumui/pagination-compact-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pagination-compact-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\n\nexport interface PaginationCompactBarProps {\n  totalPages?: number;\n  className?: string;\n}\n\nexport function PaginationCompactBar({ totalPages = 12, className = \"\" }: PaginationCompactBarProps) {\n  const [page, setPage] = useState(4);\n\n  const pages = [1, Math.max(2, page - 1), page, Math.min(totalPages - 1, page + 1), totalPages]\n    .filter((v, i, arr) => v >= 1 && v <= totalPages && arr.indexOf(v) === i)\n    .sort((a, b) => a - b);\n\n  return (\n    <nav aria-label=\"Pagination\" className={`inline-flex items-center gap-1 rounded-2xl border border-zinc-200 bg-white p-2 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <button\n        type=\"button\"\n        aria-label=\"Previous page\"\n        disabled={page === 1}\n        onClick={() => setPage((p) => Math.max(1, p - 1))}\n        className=\"rounded-lg p-1.5 text-zinc-600 hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900\"\n      >\n        <ChevronLeft className=\"h-3.5 w-3.5\" />\n      </button>\n\n      {pages.map((n, idx) => (\n        <React.Fragment key={n}>\n          {idx > 0 && n - pages[idx - 1] > 1 && <span className=\"px-1 text-zinc-400\">...</span>}\n          <button\n            type=\"button\"\n            aria-current={page === n ? \"page\" : undefined}\n            onClick={() => setPage(n)}\n            className={`min-w-[28px] rounded-lg px-2 py-1 font-mono font-medium transition ${\n              page === n\n                ? \"bg-indigo-600 text-white\"\n                : \"text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-900\"\n            }`}\n          >\n            {n}\n          </button>\n        </React.Fragment>\n      ))}\n\n      <button\n        type=\"button\"\n        aria-label=\"Next page\"\n        disabled={page === totalPages}\n        onClick={() => setPage((p) => Math.min(totalPages, p + 1))}\n        className=\"rounded-lg p-1.5 text-zinc-600 hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900\"\n      >\n        <ChevronRight className=\"h-3.5 w-3.5\" />\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

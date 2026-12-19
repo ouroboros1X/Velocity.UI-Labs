@@ -1,0 +1,14 @@
+{
+  "name": "blur-text-entrance",
+  "type": "registry:component",
+  "title": "Blur Text Entrance",
+  "description": "Per-word directional blur-to-crisp entrance animation with replay.",
+  "files": [
+    {
+      "path": "components/spectrumui/blur-text-entrance.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blur-text-entrance.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface BlurTextEntranceProps {\n  text?: string;\n  className?: string;\n}\n\nexport function BlurTextEntrance({\n  text = \"Motion clarity with accessible focus.\",\n  className = \"\",\n}: BlurTextEntranceProps) {\n  const [run, setRun] = useState(0);\n  const words = text.split(\" \");\n\n  return (\n    <div className={`w-full max-w-md space-y-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <style>{`\n        @keyframes velocityBlurReveal {\n          0% { opacity: 0; filter: blur(10px); transform: translateY(-10px); }\n          100% { opacity: 1; filter: blur(0px); transform: translateY(0); }\n        }\n      `}</style>\n      <div key={run} className=\"flex flex-wrap gap-x-1.5 text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50\">\n        {words.map((w, idx) => (\n          <span\n            key={idx}\n            style={{\n              opacity: 0,\n              animation: \"velocityBlurReveal 0.55s ease-out forwards\",\n              animationDelay: `${idx * 75}ms`,\n            }}\n          >\n            {w}\n          </span>\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:text-zinc-400\"\n      >\n        Replay blur\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "speed-dial-fab",
+  "name": "Speed Dial FAB",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/speed-dial-fab",
+  "variants": [
+    {
+      "id": "speed-dial-fab",
+      "route": "#ui/speed-dial-fab",
+      "label": "Speed Dial FAB",
+      "description": "Floating action button expanding vertical quick actions with Escape dismiss.",
+      "source": "app/registry/speed-dial-fab/speed-dial-fab-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SpeedDialFab"
+          ],
+          "file": "components/spectrumui/speed-dial-fab.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/speed-dial-fab.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/speed-dial-fab/speed-dial-fab-demo.tsx",
+          "url": "/examples/files/app/registry/speed-dial-fab/speed-dial-fab-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/speed-dial-fab.tsx",
+          "url": "/examples/files/components/spectrumui/speed-dial-fab.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/speed-dial-fab/speed-dial-fab-demo.tsx",
+          "exports": [
+            {
+              "name": "SpeedDialFabDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/speed-dial-fab.tsx",
+          "exports": [
+            {
+              "name": "SpeedDialFab",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: SpeedDialFabProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SpeedDialFabProps",
+              "kind": "type",
+              "signature": "export interface SpeedDialFabProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpeedDialFab"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={(e) => {\n        if (e.key === \"Escape\") setOpen(false);\n      }}",
+        "button onClick={() => setLastAction(act.label)}",
+        "button onClick={() => setOpen((o) => !o)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/speed-dial-fab/speed-dial-fab-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

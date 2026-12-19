@@ -1,0 +1,14 @@
+{
+  "name": "count-up-stat",
+  "type": "registry:component",
+  "title": "Count Up Stat",
+  "description": "Eased decimal metric counter with tabular-nums formatting and replay.",
+  "files": [
+    {
+      "path": "components/spectrumui/count-up-stat.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/count-up-stat.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface CountUpStatProps {\n  end?: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  className?: string;\n}\n\nexport function CountUpStat({\n  end = 99.98,\n  decimals = 2,\n  prefix = \"\",\n  suffix = \"%\",\n  className = \"\",\n}: CountUpStatProps) {\n  const [val, setVal] = useState(0);\n  const [run, setRun] = useState(0);\n\n  useEffect(() => {\n    let raf = 0;\n    const start = performance.now();\n    const tick = (now: number) => {\n      const p = Math.min(1, (now - start) / 850);\n      const eased = 1 - Math.pow(1 - p, 3);\n      setVal(end * eased);\n      if (p < 1) raf = requestAnimationFrame(tick);\n    };\n    raf = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(raf);\n  }, [end, run]);\n\n  return (\n    <div className={`inline-flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div>\n        <div className=\"text-[11px] text-zinc-500\">Uptime SLA</div>\n        <div className=\"mt-0.5 font-mono text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400\">\n          {prefix}\n          {val.toFixed(decimals)}\n          {suffix}\n        </div>\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium dark:border-zinc-800\"\n      >\n        Replay\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

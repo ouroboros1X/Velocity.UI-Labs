@@ -1,0 +1,14 @@
+{
+  "name": "typing-animation-text",
+  "type": "registry:component",
+  "title": "Typing Animation Text",
+  "description": "Typewriter terminal headline with blinking cursor and replay button.",
+  "files": [
+    {
+      "path": "components/spectrumui/typing-animation-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/typing-animation-text.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface TypingAnimationTextProps {\n  text?: string;\n  speedMs?: number;\n  className?: string;\n}\n\nexport function TypingAnimationText({\n  text = \"npx velocity-ui add alpha-slider\",\n  speedMs = 55,\n  className = \"\",\n}: TypingAnimationTextProps) {\n  const [len, setLen] = useState(0);\n  const [run, setRun] = useState(0);\n\n  useEffect(() => {\n    setLen(0);\n    const id = setInterval(() => {\n      setLen((n) => {\n        if (n >= text.length) {\n          clearInterval(id);\n          return n;\n        }\n        return n + 1;\n      });\n    }, speedMs);\n    return () => clearInterval(id);\n  }, [text, speedMs, run]);\n\n  return (\n    <div className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-950 px-4 py-3 text-xs text-white shadow-sm dark:border-zinc-800 ${className}`}>\n      <code className=\"font-mono text-emerald-400\">\n        {text.slice(0, len)}\n        <span className=\"ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-emerald-400 align-middle\" />\n      </code>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded border border-zinc-800 px-2 py-0.5 text-[10px] text-zinc-400 hover:text-white\"\n      >\n        Replay\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

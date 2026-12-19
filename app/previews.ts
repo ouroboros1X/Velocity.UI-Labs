@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "ai-thinking-accordion": lazy(() => import("@/app/registry/ai-thinking-accordion/ai-thinking-accordion-demo")),
+  "notification-bell-popover": lazy(() => import("@/app/registry/notification-bell-popover/notification-bell-popover-demo")),
+  "lamp-header-glow": lazy(() => import("@/app/registry/lamp-header-glow/lamp-header-glow-demo")),
+  "floating-dock-bar": lazy(() => import("@/app/registry/floating-dock-bar/floating-dock-bar-demo")),
+  "count-up-stat": lazy(() => import("@/app/registry/count-up-stat/count-up-stat-demo")),
+  "blur-text-entrance": lazy(() => import("@/app/registry/blur-text-entrance/blur-text-entrance-demo")),
+  "cool-mode-particles": lazy(() => import("@/app/registry/cool-mode-particles/cool-mode-particles-demo")),
+  "typing-animation-text": lazy(() => import("@/app/registry/typing-animation-text/typing-animation-text-demo")),
+  "spotlight-command-modal": lazy(() => import("@/app/registry/spotlight-command-modal/spotlight-command-modal-demo")),
+  "pagination-compact-bar": lazy(() => import("@/app/registry/pagination-compact-bar/pagination-compact-bar-demo")),
+  "collapse-accordion-panel": lazy(() => import("@/app/registry/collapse-accordion-panel/collapse-accordion-panel-demo")),
+  "avatar-badge-indicator": lazy(() => import("@/app/registry/avatar-badge-indicator/avatar-badge-indicator-demo")),
+  "speed-dial-fab": lazy(() => import("@/app/registry/speed-dial-fab/speed-dial-fab-demo")),
+  "rating-half-stars": lazy(() => import("@/app/registry/rating-half-stars/rating-half-stars-demo")),
+  "segmented-input-otp": lazy(() => import("@/app/registry/segmented-input-otp/segmented-input-otp-demo")),
   "slide-over-drawer": lazy(() => import("@/app/registry/slide-over-drawer/slide-over-drawer-demo")),
   "stacked-avatars-status": lazy(() => import("@/app/registry/stacked-avatars-status/stacked-avatars-status-demo")),
   "breadcrumbs-overflow": lazy(() => import("@/app/registry/breadcrumbs-overflow/breadcrumbs-overflow-demo")),

@@ -1,0 +1,14 @@
+{
+  "name": "ai-thinking-accordion",
+  "type": "registry:component",
+  "title": "Ai Thinking Accordion",
+  "description": "Collapsible AI reasoning trace displaying step-by-step execution.",
+  "files": [
+    {
+      "path": "components/spectrumui/ai-thinking-accordion.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ai-thinking-accordion.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronDown, Sparkles } from \"lucide-react\";\n\nexport interface AiThinkingAccordionProps {\n  className?: string;\n}\n\nexport function AiThinkingAccordion({ className = \"\" }: AiThinkingAccordionProps) {\n  const [open, setOpen] = useState(true);\n  const steps = [\n    \"Checked existing registry slugs for duplicate behavior\",\n    \"Generated standalone TypeScript module with zero @/ imports\",\n    \"Verified light/dark tokens and keyboard ARIA attributes\",\n  ];\n\n  return (\n    <div className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen((o) => !o)}\n        className=\"flex w-full items-center justify-between px-4 py-3 text-left\"\n      >\n        <span className=\"inline-flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100\">\n          <Sparkles className=\"h-3.5 w-3.5 text-violet-500\" />\n          Thought for 1.4s · 3 steps\n        </span>\n        <ChevronDown className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${open ? \"rotate-180\" : \"\"}`} />\n      </button>\n\n      {open && (\n        <ol className=\"space-y-1.5 border-t border-zinc-200 px-4 py-3 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400\">\n          {steps.map((step, idx) => (\n            <li key={step} className=\"flex gap-2\">\n              <span className=\"font-mono text-zinc-400\">{idx + 1}.</span>\n              <span>{step}</span>\n            </li>\n          ))}\n        </ol>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

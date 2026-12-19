@@ -1,0 +1,14 @@
+{
+  "name": "rating-half-stars",
+  "type": "registry:component",
+  "title": "Rating Half Stars",
+  "description": "Half-star precision rating control with keyboard Left/Right support.",
+  "files": [
+    {
+      "path": "components/spectrumui/rating-half-stars.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/rating-half-stars.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Star } from \"lucide-react\";\n\nexport interface RatingHalfStarsProps {\n  defaultValue?: number;\n  className?: string;\n}\n\nexport function RatingHalfStars({ defaultValue = 3.5, className = \"\" }: RatingHalfStarsProps) {\n  const [value, setValue] = useState(defaultValue);\n\n  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {\n    if (e.key === \"ArrowRight\" || e.key === \"ArrowUp\") {\n      e.preventDefault();\n      setValue((v) => Math.min(5, v + 0.5));\n    } else if (e.key === \"ArrowLeft\" || e.key === \"ArrowDown\") {\n      e.preventDefault();\n      setValue((v) => Math.max(0, v - 0.5));\n    }\n  };\n\n  return (\n    <div\n      role=\"slider\"\n      tabIndex={0}\n      aria-label=\"Precision rating\"\n      aria-valuemin={0}\n      aria-valuemax={5}\n      aria-valuenow={value}\n      onKeyDown={handleKeyDown}\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-zinc-800 dark:bg-zinc-950 ${className}`}\n    >\n      <div className=\"flex items-center gap-1\">\n        {[1, 2, 3, 4, 5].map((n) => {\n          const full = value >= n;\n          const half = !full && value >= n - 0.5;\n          return (\n            <div key={n} className=\"relative h-5 w-5\">\n              <Star className=\"h-5 w-5 text-zinc-300 dark:text-zinc-700\" />\n              {(full || half) && (\n                <div className=\"absolute inset-0 overflow-hidden\" style={{ width: full ? \"100%\" : \"50%\" }}>\n                  <Star className=\"h-5 w-5 fill-amber-400 text-amber-400\" />\n                </div>\n              )}\n              <button\n                type=\"button\"\n                aria-label={`Rate ${n - 0.5} stars`}\n                onClick={() => setValue(n - 0.5)}\n                className=\"absolute inset-y-0 left-0 w-1/2 cursor-pointer\"\n              />\n              <button\n                type=\"button\"\n                aria-label={`Rate ${n} stars`}\n                onClick={() => setValue(n)}\n                className=\"absolute inset-y-0 right-0 w-1/2 cursor-pointer\"\n              />\n            </div>\n          );\n        })}\n      </div>\n      <span className=\"font-mono font-semibold text-zinc-700 dark:text-zinc-300\">{value.toFixed(1)}</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
