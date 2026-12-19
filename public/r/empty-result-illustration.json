@@ -1,0 +1,14 @@
+{
+  "name": "empty-result-illustration",
+  "type": "registry:component",
+  "title": "Empty Result Illustration",
+  "description": "Minimal empty state card with icon badge and interactive create action.",
+  "files": [
+    {
+      "path": "components/spectrumui/empty-result-illustration.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/empty-result-illustration.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Inbox } from \"lucide-react\";\n\nexport interface EmptyResultIllustrationProps {\n  title?: string;\n  description?: string;\n  className?: string;\n}\n\nexport function EmptyResultIllustration({\n  title = \"No records yet\",\n  description = \"Create your first entry to populate this collection.\",\n  className = \"\",\n}: EmptyResultIllustrationProps) {\n  const [created, setCreated] = useState(0);\n\n  return (\n    <div className={`w-full max-w-xs rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-500 dark:bg-zinc-900\">\n        <Inbox className=\"h-5 w-5\" />\n      </div>\n      <h3 className=\"mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100\">{title}</h3>\n      <p className=\"mt-1 text-zinc-500 dark:text-zinc-400\">{description}</p>\n      <button\n        type=\"button\"\n        onClick={() => setCreated((c) => c + 1)}\n        className=\"mt-4 rounded-xl bg-zinc-950 px-3.5 py-2 font-semibold text-white hover:bg-zinc-800 dark:bg-indigo-500\"\n      >\n        {created > 0 ? `Created (${created})` : \"Create entry\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

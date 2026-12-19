@@ -1,0 +1,14 @@
+{
+  "name": "safari-browser-frame",
+  "type": "registry:component",
+  "title": "Safari Browser Frame",
+  "description": "macOS browser chrome frame with address bar and reload trigger.",
+  "files": [
+    {
+      "path": "components/spectrumui/safari-browser-frame.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/safari-browser-frame.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Lock, RotateCw } from \"lucide-react\";\n\nexport interface SafariBrowserFrameProps {\n  url?: string;\n  children?: React.ReactNode;\n  className?: string;\n}\n\nexport function SafariBrowserFrame({\n  url = \"https://velocity.ui/components\",\n  children,\n  className = \"\",\n}: SafariBrowserFrameProps) {\n  const [reloads, setReloads] = useState(0);\n\n  return (\n    <div className={`w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 bg-white text-xs shadow-md dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900\">\n        <div className=\"flex items-center gap-1.5\">\n          <span className=\"h-2.5 w-2.5 rounded-full bg-rose-400\" />\n          <span className=\"h-2.5 w-2.5 rounded-full bg-amber-400\" />\n          <span className=\"h-2.5 w-2.5 rounded-full bg-emerald-400\" />\n        </div>\n        <div className=\"flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1 font-mono text-[10px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400\">\n          <Lock className=\"h-2.5 w-2.5 text-emerald-500\" />\n          <span>{url}</span>\n        </div>\n        <button\n          type=\"button\"\n          aria-label=\"Reload preview\"\n          onClick={() => setReloads((r) => r + 1)}\n          className=\"rounded p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200\"\n        >\n          <RotateCw className=\"h-3 w-3\" />\n        </button>\n      </div>\n      <div key={reloads} className=\"p-5 text-center\">\n        {children ?? (\n          <div>\n            <div className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">Browser Viewport Ready</div>\n            <p className=\"mt-1 text-zinc-500\">Clean macOS Safari chrome wrapper for product previews.</p>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

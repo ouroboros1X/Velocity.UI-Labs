@@ -1,0 +1,14 @@
+{
+  "name": "swatch-palette-strip",
+  "type": "registry:component",
+  "title": "Swatch Palette Strip",
+  "description": "Curated circular color swatch selector with active ring and hex readout.",
+  "files": [
+    {
+      "path": "components/spectrumui/swatch-palette-strip.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/swatch-palette-strip.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check } from \"lucide-react\";\n\nconst SWATCHES = [\"#6366f1\", \"#06b6d4\", \"#10b981\", \"#f59e0b\", \"#ec4899\", \"#ef4444\", \"#8b5cf6\", \"#18181b\"];\n\nexport interface SwatchPaletteStripProps {\n  defaultColor?: string;\n  className?: string;\n}\n\nexport function SwatchPaletteStrip({ defaultColor = \"#6366f1\", className = \"\" }: SwatchPaletteStripProps) {\n  const [color, setColor] = useState(defaultColor);\n\n  return (\n    <div className={`inline-flex flex-col gap-2.5 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between gap-4\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Accent Swatch</span>\n        <span className=\"font-mono text-[11px] text-zinc-500\">{color}</span>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        {SWATCHES.map((hex) => {\n          const active = color === hex;\n          return (\n            <button\n              key={hex}\n              type=\"button\"\n              aria-label={`Select ${hex}`}\n              onClick={() => setColor(hex)}\n              style={{ backgroundColor: hex }}\n              className={`flex h-6 w-6 items-center justify-center rounded-full text-white transition-transform hover:scale-110 focus:outline-none ${\n                active ? \"ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-zinc-950\" : \"\"\n              }`}\n            >\n              {active && <Check className=\"h-3 w-3\" />}\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

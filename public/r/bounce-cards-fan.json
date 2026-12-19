@@ -1,0 +1,14 @@
+{
+  "name": "bounce-cards-fan",
+  "type": "registry:component",
+  "title": "Bounce Cards Fan",
+  "description": "Fanned stack of overlapping cards that spread apart smoothly on hover.",
+  "files": [
+    {
+      "path": "components/spectrumui/bounce-cards-fan.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/bounce-cards-fan.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface BounceCardsFanProps {\n  className?: string;\n}\n\nconst DECK = [\n  { title: \"Primitives\", bg: \"bg-indigo-600\", base: \"-rotate-6 -translate-x-10\", spread: \"-rotate-12 -translate-x-20\" },\n  { title: \"Blocks\", bg: \"bg-emerald-600\", base: \"rotate-0 translate-y-0\", spread: \"-translate-y-3\" },\n  { title: \"MCP Sync\", bg: \"bg-amber-600\", base: \"rotate-6 translate-x-10\", spread: \"rotate-12 translate-x-20\" },\n];\n\nexport function BounceCardsFan({ className = \"\" }: BounceCardsFanProps) {\n  const [hover, setHover] = useState(false);\n\n  return (\n    <div\n      onMouseEnter={() => setHover(true)}\n      onMouseLeave={() => setHover(false)}\n      className={`relative flex h-44 w-72 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}\n    >\n      {DECK.map((card) => (\n        <div\n          key={card.title}\n          className={`absolute flex h-28 w-24 items-end rounded-2xl border border-white/20 p-3 text-xs font-semibold text-white shadow-lg transition-transform duration-300 ease-out ${card.bg} ${\n            hover ? card.spread : card.base\n          }`}\n        >\n          {card.title}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

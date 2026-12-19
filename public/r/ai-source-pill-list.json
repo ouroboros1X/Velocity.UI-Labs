@@ -1,0 +1,14 @@
+{
+  "name": "ai-source-pill-list",
+  "type": "registry:component",
+  "title": "Ai Source Pill List",
+  "description": "Clickable inline citation pills expanding a source preview card.",
+  "files": [
+    {
+      "path": "components/spectrumui/ai-source-pill-list.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ai-source-pill-list.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ExternalLink } from \"lucide-react\";\n\nexport interface AiSourcePillListProps {\n  className?: string;\n}\n\nconst CITATIONS = [\n  { id: 1, domain: \"ui.shadcn.com\", title: \"Accessible Dialog & Combobox Patterns\" },\n  { id: 2, domain: \"mantine.dev\", title: \"Color Picker & Alpha Slider Controls\" },\n  { id: 3, domain: \"magicui.design\", title: \"SVG Text Morphing & Scratch Reveal\" },\n];\n\nexport function AiSourcePillList({ className = \"\" }: AiSourcePillListProps) {\n  const [activeId, setActiveId] = useState(1);\n  const current = CITATIONS.find((c) => c.id === activeId) ?? CITATIONS[0];\n\n  return (\n    <div className={`w-full max-w-sm space-y-2.5 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex flex-wrap gap-1.5\">\n        {CITATIONS.map((c) => (\n          <button\n            key={c.id}\n            type=\"button\"\n            onClick={() => setActiveId(c.id)}\n            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${\n              activeId === c.id\n                ? \"border-indigo-500 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400\"\n                : \"border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400\"\n            }`}\n          >\n            <span>[{c.id}]</span>\n            <span>{c.domain}</span>\n          </button>\n        ))}\n      </div>\n\n      <div className=\"flex items-center justify-between rounded-xl bg-zinc-50 px-3 py-2.5 dark:bg-zinc-900\">\n        <div>\n          <div className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{current.title}</div>\n          <div className=\"font-mono text-[10px] text-zinc-500\">{current.domain}</div>\n        </div>\n        <ExternalLink className=\"h-3.5 w-3.5 text-zinc-400\" />\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "card-spotlight-grid",
+  "name": "Card Spotlight Grid",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/card-spotlight-grid",
+  "variants": [
+    {
+      "id": "card-spotlight-grid",
+      "route": "#ui/card-spotlight-grid",
+      "label": "Card Spotlight Grid",
+      "description": "Dark surface revealing a radial dot-grid pattern beneath the cursor.",
+      "source": "app/registry/card-spotlight-grid/card-spotlight-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CardSpotlightGrid"
+          ],
+          "file": "components/spectrumui/card-spotlight-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/card-spotlight-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/card-spotlight-grid/card-spotlight-grid-demo.tsx",
+          "url": "/examples/files/app/registry/card-spotlight-grid/card-spotlight-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/card-spotlight-grid.tsx",
+          "url": "/examples/files/components/spectrumui/card-spotlight-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/card-spotlight-grid/card-spotlight-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "CardSpotlightGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/card-spotlight-grid.tsx",
+          "exports": [
+            {
+              "name": "CardSpotlightGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Spotlight Dot Reveal\",\n  description = \"Move pointer across surface to illuminate the subtle dot matrix underneath.\",\n  className = \"\",\n}: CardSpotlightGridProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Spotlight Dot Reveal\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move pointer across surface to illuminate the subtle dot matrix underneath.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CardSpotlightGridProps",
+              "kind": "type",
+              "signature": "export interface CardSpotlightGridProps {\n  title?: string;\n  description?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Spotlight Dot Reveal\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move pointer across surface to illuminate the subtle dot matrix underneath.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CardSpotlightGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });\n      }}",
+        "div onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/card-spotlight-grid/card-spotlight-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

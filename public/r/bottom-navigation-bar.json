@@ -1,0 +1,14 @@
+{
+  "name": "bottom-navigation-bar",
+  "type": "registry:component",
+  "title": "Bottom Navigation Bar",
+  "description": "Mobile-style bottom tab bar with active tint and notification badge.",
+  "files": [
+    {
+      "path": "components/spectrumui/bottom-navigation-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/bottom-navigation-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Compass, Heart, Home, User } from \"lucide-react\";\n\nexport interface BottomNavigationBarProps {\n  className?: string;\n}\n\nconst TABS = [\n  { id: \"home\", label: \"Home\", icon: <Home className=\"h-4 w-4\" /> },\n  { id: \"explore\", label: \"Explore\", icon: <Compass className=\"h-4 w-4\" /> },\n  { id: \"saved\", label: \"Saved\", icon: <Heart className=\"h-4 w-4\" />, badge: 3 },\n  { id: \"profile\", label: \"Profile\", icon: <User className=\"h-4 w-4\" /> },\n];\n\nexport function BottomNavigationBar({ className = \"\" }: BottomNavigationBarProps) {\n  const [active, setActive] = useState(\"home\");\n\n  return (\n    <nav aria-label=\"Mobile navigation\" className={`grid w-72 grid-cols-4 rounded-2xl border border-zinc-200 bg-white p-1.5 text-[11px] shadow-md dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      {TABS.map((t) => {\n        const isOn = active === t.id;\n        return (\n          <button\n            key={t.id}\n            type=\"button\"\n            onClick={() => setActive(t.id)}\n            className={`relative flex flex-col items-center gap-0.5 rounded-xl py-2 transition ${\n              isOn ? \"bg-indigo-500/10 font-semibold text-indigo-600 dark:text-indigo-400\" : \"text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200\"\n            }`}\n          >\n            {t.icon}\n            <span>{t.label}</span>\n            {t.badge && (\n              <span className=\"absolute top-1.5 right-3 rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white\">\n                {t.badge}\n              </span>\n            )}\n          </button>\n        );\n      })}\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

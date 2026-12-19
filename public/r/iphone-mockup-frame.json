@@ -1,0 +1,14 @@
+{
+  "name": "iphone-mockup-frame",
+  "type": "registry:component",
+  "title": "Iphone Mockup Frame",
+  "description": "Mobile device frame with Dynamic Island and screen theme toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/iphone-mockup-frame.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/iphone-mockup-frame.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface IphoneMockupFrameProps {\n  title?: string;\n  className?: string;\n}\n\nexport function IphoneMockupFrame({ title = \"Velocity Mobile\", className = \"\" }: IphoneMockupFrameProps) {\n  const [darkScreen, setDarkScreen] = useState(true);\n\n  return (\n    <div className={`inline-flex flex-col items-center gap-2 ${className}`}>\n      <div className=\"relative h-64 w-36 rounded-[26px] border-4 border-zinc-800 bg-zinc-900 p-2 shadow-xl\">\n        <div className=\"mx-auto mb-2 h-3 w-12 rounded-full bg-black\" />\n        <div\n          className={`flex h-[212px] flex-col justify-between rounded-[18px] p-3 text-xs transition-colors ${\n            darkScreen ? \"bg-zinc-950 text-white\" : \"bg-zinc-50 text-zinc-900\"\n          }`}\n        >\n          <div>\n            <span className=\"font-mono text-[9px] text-indigo-500\">LIVE</span>\n            <div className=\"mt-1 font-semibold leading-tight\">{title}</div>\n          </div>\n          <button\n            type=\"button\"\n            onClick={() => setDarkScreen((d) => !d)}\n            className=\"rounded-lg bg-indigo-600 px-2 py-1 text-[10px] font-medium text-white\"\n          >\n            {darkScreen ? \"Light screen\" : \"Dark screen\"}\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

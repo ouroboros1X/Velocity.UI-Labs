@@ -1,0 +1,14 @@
+{
+  "name": "faq-accordion-plus",
+  "type": "registry:component",
+  "title": "FAQ Accordion Plus",
+  "description": "Divided FAQ accordion list with plus and minus toggle indicators.",
+  "files": [
+    {
+      "path": "components/spectrumui/faq-accordion-plus.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/faq-accordion-plus.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Minus, Plus } from \"lucide-react\";\n\nexport interface FaqAccordionPlusProps {\n  className?: string;\n}\n\nconst FAQS = [\n  { q: \"Are components copy-paste ready?\", a: \"Yes. Every component is self-contained TypeScript with Tailwind v4 classes.\" },\n  { q: \"Does it support React 19 and Next.js 16?\", a: \"Yes. Tested with Next.js 16, React 19, and strict tsc --noEmit.\" },\n  { q: \"How does Velocity MCP stay in sync?\", a: \"The MCP server reads directly from the canonical registry index.\" },\n];\n\nexport function FaqAccordionPlus({ className = \"\" }: FaqAccordionPlusProps) {\n  const [openIdx, setOpenIdx] = useState<number | null>(0);\n\n  return (\n    <div className={`w-full max-w-md divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white px-4 text-xs shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      {FAQS.map((item, idx) => {\n        const open = openIdx === idx;\n        return (\n          <div key={item.q} className=\"py-3\">\n            <button\n              type=\"button\"\n              aria-expanded={open}\n              onClick={() => setOpenIdx(open ? null : idx)}\n              className=\"flex w-full items-center justify-between gap-3 text-left font-semibold text-zinc-900 dark:text-zinc-100\"\n            >\n              <span>{item.q}</span>\n              {open ? <Minus className=\"h-3.5 w-3.5 shrink-0 text-indigo-500\" /> : <Plus className=\"h-3.5 w-3.5 shrink-0 text-zinc-400\" />}\n            </button>\n            {open && <p className=\"mt-2 leading-relaxed text-zinc-500 dark:text-zinc-400\">{item.a}</p>}\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

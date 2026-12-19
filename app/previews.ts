@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "ai-source-pill-list": lazy(() => import("@/app/registry/ai-source-pill-list/ai-source-pill-list-demo")),
+  "faq-accordion-plus": lazy(() => import("@/app/registry/faq-accordion-plus/faq-accordion-plus-demo")),
+  "tracing-beam-article": lazy(() => import("@/app/registry/tracing-beam-article/tracing-beam-article-demo")),
+  "card-spotlight-grid": lazy(() => import("@/app/registry/card-spotlight-grid/card-spotlight-grid-demo")),
+  "bounce-cards-fan": lazy(() => import("@/app/registry/bounce-cards-fan/bounce-cards-fan-demo")),
+  "falling-text-physics": lazy(() => import("@/app/registry/falling-text-physics/falling-text-physics-demo")),
+  "iphone-mockup-frame": lazy(() => import("@/app/registry/iphone-mockup-frame/iphone-mockup-frame-demo")),
+  "safari-browser-frame": lazy(() => import("@/app/registry/safari-browser-frame/safari-browser-frame-demo")),
+  "scratch-to-reveal": lazy(() => import("@/app/registry/scratch-to-reveal/scratch-to-reveal-demo")),
+  "bottom-navigation-bar": lazy(() => import("@/app/registry/bottom-navigation-bar/bottom-navigation-bar-demo")),
+  "floating-label-field": lazy(() => import("@/app/registry/floating-label-field/floating-label-field-demo")),
+  "watermark-layer": lazy(() => import("@/app/registry/watermark-layer/watermark-layer-demo")),
+  "empty-result-illustration": lazy(() => import("@/app/registry/empty-result-illustration/empty-result-illustration-demo")),
+  "swatch-palette-strip": lazy(() => import("@/app/registry/swatch-palette-strip/swatch-palette-strip-demo")),
+  "year-picker-grid": lazy(() => import("@/app/registry/year-picker-grid/year-picker-grid-demo")),
   "user-profile-popover": lazy(() => import("@/app/registry/user-profile-popover/user-profile-popover-demo")),
   "code-diff-inline": lazy(() => import("@/app/registry/code-diff-inline/code-diff-inline-demo")),
   "stats-row-band": lazy(() => import("@/app/registry/stats-row-band/stats-row-band-demo")),

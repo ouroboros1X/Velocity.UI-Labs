@@ -1,0 +1,14 @@
+{
+  "name": "floating-label-field",
+  "type": "registry:component",
+  "title": "Floating Label Field",
+  "description": "Outlined input with animated floating label and live validation state.",
+  "files": [
+    {
+      "path": "components/spectrumui/floating-label-field.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/floating-label-field.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface FloatingLabelFieldProps {\n  label?: string;\n  defaultValue?: string;\n  className?: string;\n}\n\nexport function FloatingLabelField({\n  label = \"Workspace Slug\",\n  defaultValue = \"velocity-core\",\n  className = \"\",\n}: FloatingLabelFieldProps) {\n  const [value, setValue] = useState(defaultValue);\n  const [focused, setFocused] = useState(false);\n  const raised = focused || value.length > 0;\n  const invalid = value.includes(\" \");\n\n  return (\n    <div className={`w-full max-w-xs space-y-1.5 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"relative\">\n        <input\n          type=\"text\"\n          value={value}\n          onFocus={() => setFocused(true)}\n          onBlur={() => setFocused(false)}\n          onChange={(e) => setValue(e.target.value)}\n          className={`w-full rounded-xl border bg-transparent px-3 pt-4 pb-1.5 text-zinc-900 outline-none transition dark:text-zinc-100 ${\n            invalid\n              ? \"border-rose-500\"\n              : focused\n                ? \"border-indigo-500 ring-2 ring-indigo-500/20\"\n                : \"border-zinc-200 dark:border-zinc-800\"\n          }`}\n        />\n        <label\n          className={`pointer-events-none absolute left-3 transition-all duration-150 ${\n            raised\n              ? \"top-1 text-[10px] font-medium text-indigo-600 dark:text-indigo-400\"\n              : \"top-3 text-xs text-zinc-400\"\n          }`}\n        >\n          {label}\n        </label>\n      </div>\n      <p className={`text-[11px] ${invalid ? \"text-rose-500\" : \"text-zinc-400\"}`}>\n        {invalid ? \"Slugs cannot contain spaces.\" : \"Lowercase letters and hyphens only.\"}\n      </p>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

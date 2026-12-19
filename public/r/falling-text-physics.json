@@ -1,0 +1,14 @@
+{
+  "name": "falling-text-physics",
+  "type": "registry:component",
+  "title": "Falling Text Physics",
+  "description": "Interactive word chips that drop and tilt with reset control.",
+  "files": [
+    {
+      "path": "components/spectrumui/falling-text-physics.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/falling-text-physics.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface FallingTextPhysicsProps {\n  words?: string[];\n  className?: string;\n}\n\nconst DEFAULT_WORDS = [\"React\", \"TypeScript\", \"Motion\", \"Tailwind\", \"Accessible\", \"MCP\"];\n\nexport function FallingTextPhysics({ words = DEFAULT_WORDS, className = \"\" }: FallingTextPhysicsProps) {\n  const [dropped, setDropped] = useState(false);\n\n  return (\n    <div className={`w-full max-w-sm space-y-3 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Gravity Word Chips</span>\n        <button\n          type=\"button\"\n          onClick={() => setDropped((d) => !d)}\n          className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium dark:border-zinc-800\"\n        >\n          {dropped ? \"Reset\" : \"Drop words\"}\n        </button>\n      </div>\n\n      <div className=\"flex h-28 flex-wrap items-start gap-2 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900\">\n        {words.map((w, idx) => (\n          <span\n            key={w}\n            style={{\n              transform: dropped ? `translateY(58px) rotate(${(idx % 2 === 0 ? 1 : -1) * (6 + idx * 3)}deg)` : \"translateY(0) rotate(0deg)\",\n              transitionDelay: `${idx * 45}ms`,\n            }}\n            className=\"inline-block rounded-lg border border-zinc-200 bg-white px-2.5 py-1 font-medium text-zinc-800 shadow-2xs transition-transform duration-500 ease-out dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200\"\n          >\n            {w}\n          </span>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
