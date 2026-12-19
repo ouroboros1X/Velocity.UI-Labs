@@ -1,0 +1,14 @@
+{
+  "name": "confetti-burst-trigger",
+  "type": "registry:component",
+  "title": "Confetti Burst Trigger",
+  "description": "Canvas-based physics confetti burst triggered on button click.",
+  "files": [
+    {
+      "path": "components/spectrumui/confetti-burst-trigger.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/confetti-burst-trigger.tsx",
+      "content": "\"use client\";\n\nimport React, { useRef, useState } from \"react\";\n\nexport interface ConfettiBurstTriggerProps {\n  label?: string;\n  className?: string;\n}\n\nexport function ConfettiBurstTrigger({\n  label = \"Launch Confetti\",\n  className = \"\",\n}: ConfettiBurstTriggerProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const [count, setCount] = useState(0);\n\n  const fire = () => {\n    setCount((c) => c + 1);\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const colors = [\"#6366f1\", \"#10b981\", \"#f59e0b\", \"#ec4899\", \"#06b6d4\"];\n    const particles = Array.from({ length: 40 }).map(() => {\n      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;\n      const speed = 3 + Math.random() * 4.5;\n      return {\n        x: canvas.width / 2,\n        y: canvas.height - 16,\n        vx: Math.cos(angle) * speed,\n        vy: Math.sin(angle) * speed,\n        color: colors[Math.floor(Math.random() * colors.length)],\n        size: 3 + Math.random() * 3,\n        alpha: 1,\n      };\n    });\n\n    const step = () => {\n      ctx.clearRect(0, 0, canvas.width, canvas.height);\n      let alive = false;\n      for (const p of particles) {\n        p.x += p.vx;\n        p.y += p.vy;\n        p.vy += 0.16;\n        p.alpha -= 0.018;\n        if (p.alpha > 0) {\n          alive = true;\n          ctx.globalAlpha = Math.max(0, p.alpha);\n          ctx.fillStyle = p.color;\n          ctx.fillRect(p.x, p.y, p.size, p.size);\n        }\n      }\n      ctx.globalAlpha = 1;\n      if (alive) requestAnimationFrame(step);\n    };\n    requestAnimationFrame(step);\n  };\n\n  return (\n    <div className={`relative flex h-40 w-full max-w-xs flex-col items-center justify-end overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <canvas ref={canvasRef} width={280} height={150} className=\"pointer-events-none absolute inset-0 h-full w-full\" />\n      <button\n        type=\"button\"\n        onClick={fire}\n        className=\"relative z-10 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 active:scale-95\"\n      >\n        {label} ({count})\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

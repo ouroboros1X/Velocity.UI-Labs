@@ -1,0 +1,14 @@
+{
+  "name": "spoiler-toggle",
+  "type": "registry:component",
+  "title": "Spoiler Toggle",
+  "description": "Collapsible long-text spoiler with gradient fade and smooth expand/collapse.",
+  "files": [
+    {
+      "path": "components/spectrumui/spoiler-toggle.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spoiler-toggle.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SpoilerToggleProps {\n  maxHeight?: number;\n  showLabel?: string;\n  hideLabel?: string;\n  children?: React.ReactNode;\n  className?: string;\n}\n\nexport function SpoilerToggle({\n  maxHeight = 76,\n  showLabel = \"Show more\",\n  hideLabel = \"Hide\",\n  children,\n  className = \"\",\n}: SpoilerToggleProps) {\n  const [expanded, setExpanded] = useState(false);\n\n  return (\n    <div className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div\n        className=\"relative overflow-hidden transition-[max-height] duration-300 ease-in-out\"\n        style={{ maxHeight: expanded ? 420 : maxHeight }}\n      >\n        <div className=\"space-y-2 leading-relaxed text-zinc-700 dark:text-zinc-300\">\n          {children ?? (\n            <>\n              <p>\n                Velocity UI components are authored as standalone, zero-dependency TypeScript modules with full light and dark mode tokens, keyboard accessibility, and responsive behavior built in.\n              </p>\n              <p>\n                Each component ships both via the copy-ready registry and the installable npm package, while staying synchronized with the canonical Velocity MCP server so AI assistants can discover and compose them accurately.\n              </p>\n            </>\n          )}\n        </div>\n        {!expanded && (\n          <div\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent dark:from-zinc-950\"\n          />\n        )}\n      </div>\n\n      <button\n        type=\"button\"\n        aria-expanded={expanded}\n        onClick={() => setExpanded((e) => !e)}\n        className=\"mt-2.5 text-[11px] font-semibold text-indigo-600 hover:text-indigo-500 focus:outline-none dark:text-indigo-400\"\n      >\n        {expanded ? hideLabel : showLabel}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

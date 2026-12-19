@@ -1,0 +1,14 @@
+{
+  "name": "number-ticker-pad",
+  "type": "registry:component",
+  "title": "Number Ticker Pad",
+  "description": "Eased animated number counter with replay button and tabular formatting.",
+  "files": [
+    {
+      "path": "components/spectrumui/number-ticker-pad.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/number-ticker-pad.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\n\nexport interface NumberTickerPadProps {\n  target?: number;\n  prefix?: string;\n  suffix?: string;\n  durationMs?: number;\n  className?: string;\n}\n\nexport function NumberTickerPad({\n  target = 14820,\n  prefix = \"\",\n  suffix = \"+\",\n  durationMs = 900,\n  className = \"\",\n}: NumberTickerPadProps) {\n  const [run, setRun] = useState(0);\n  const [current, setCurrent] = useState(0);\n\n  useEffect(() => {\n    let raf = 0;\n    const start = performance.now();\n    const tick = (now: number) => {\n      const t = Math.min(1, (now - start) / durationMs);\n      const eased = 1 - Math.pow(1 - t, 3);\n      setCurrent(Math.round(target * eased));\n      if (t < 1) raf = requestAnimationFrame(tick);\n    };\n    raf = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(raf);\n  }, [target, durationMs, run]);\n\n  return (\n    <div className={`inline-flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-5 py-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div>\n        <div className=\"text-[11px] text-zinc-500\">Monthly Installs</div>\n        <div className=\"mt-0.5 font-mono text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50\">\n          {prefix}\n          {current.toLocaleString()}\n          {suffix}\n        </div>\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900\"\n      >\n        Replay\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

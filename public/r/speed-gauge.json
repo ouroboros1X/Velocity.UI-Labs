@@ -1,0 +1,14 @@
+{
+  "name": "speed-gauge",
+  "type": "registry:component",
+  "title": "Speed Gauge",
+  "description": "Semi-circular SVG arc gauge with animated needle and threshold colors.",
+  "files": [
+    {
+      "path": "components/spectrumui/speed-gauge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/speed-gauge.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SpeedGaugeProps {\n  defaultValue?: number;\n  max?: number;\n  unit?: string;\n  className?: string;\n}\n\nexport function SpeedGauge({\n  defaultValue = 68,\n  max = 100,\n  unit = \"req/s\",\n  className = \"\",\n}: SpeedGaugeProps) {\n  const [value, setValue] = useState(defaultValue);\n  const ratio = Math.min(1, Math.max(0, value / max));\n  const r = 56;\n  const halfCirc = Math.PI * r;\n  const dash = ratio * halfCirc;\n  const angle = -90 + ratio * 180;\n  const tone = ratio > 0.85 ? \"#ef4444\" : ratio > 0.6 ? \"#f59e0b\" : \"#10b981\";\n\n  return (\n    <div className={`flex w-full max-w-xs flex-col items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <svg viewBox=\"0 0 140 84\" className=\"w-44 overflow-visible\">\n        <path\n          d=\"M 14 74 A 56 56 0 0 1 126 74\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth={12}\n          strokeLinecap=\"round\"\n          className=\"text-zinc-100 dark:text-zinc-900\"\n        />\n        <path\n          d=\"M 14 74 A 56 56 0 0 1 126 74\"\n          fill=\"none\"\n          stroke={tone}\n          strokeWidth={12}\n          strokeLinecap=\"round\"\n          strokeDasharray={`${dash} ${halfCirc}`}\n          className=\"transition-all duration-300\"\n        />\n        <g transform={`translate(70 74) rotate(${angle})`} className=\"transition-transform duration-300\">\n          <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-44\" stroke=\"currentColor\" strokeWidth={2.5} strokeLinecap=\"round\" className=\"text-zinc-900 dark:text-zinc-100\" />\n          <circle cx=\"0\" cy=\"0\" r=\"4.5\" fill=\"currentColor\" className=\"text-zinc-900 dark:text-zinc-100\" />\n        </g>\n      </svg>\n\n      <div className=\"text-center\">\n        <div className=\"text-lg font-bold tabular-nums text-zinc-900 dark:text-zinc-100\">\n          {value} <span className=\"text-xs font-normal text-zinc-500\">{unit}</span>\n        </div>\n      </div>\n\n      <input\n        type=\"range\"\n        min={0}\n        max={max}\n        value={value}\n        onChange={(e) => setValue(Number(e.target.value))}\n        aria-label=\"Gauge throughput\"\n        className=\"w-full accent-indigo-500\"\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "spotlight-reveal-card",
+  "type": "registry:component",
+  "title": "Spotlight Reveal Card",
+  "description": "Pointer-tracking radial spotlight card with subtle surface glow.",
+  "files": [
+    {
+      "path": "components/spectrumui/spotlight-reveal-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spotlight-reveal-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SpotlightRevealCardProps {\n  title?: string;\n  description?: string;\n  spotlightColor?: string;\n  className?: string;\n}\n\nexport function SpotlightRevealCard({\n  title = \"Pointer Spotlight\",\n  description = \"Radial highlight tracks cursor coordinates across the dark surface.\",\n  spotlightColor = \"rgba(99, 102, 241, 0.28)\",\n  className = \"\",\n}: SpotlightRevealCardProps) {\n  const [pos, setPos] = useState({ x: 120, y: 80, active: false });\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });\n      }}\n      onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}\n      className={`relative w-full max-w-xs overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-5 text-white shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-px transition-opacity duration-300\"\n        style={{\n          opacity: pos.active ? 1 : 0.35,\n          background: `radial-gradient(240px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 75%)`,\n        }}\n      />\n      <div className=\"relative z-10\">\n        <h3 className=\"text-sm font-semibold\">{title}</h3>\n        <p className=\"mt-1.5 text-xs leading-relaxed text-zinc-400\">{description}</p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

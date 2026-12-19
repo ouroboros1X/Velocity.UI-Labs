@@ -1,0 +1,144 @@
+{
+  "id": "spotlight-reveal-card",
+  "name": "Spotlight Reveal Card",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/spotlight-reveal-card",
+  "variants": [
+    {
+      "id": "spotlight-reveal-card",
+      "route": "#ui/spotlight-reveal-card",
+      "label": "Spotlight Reveal Card",
+      "description": "Pointer-tracking radial spotlight card with subtle surface glow.",
+      "source": "app/registry/spotlight-reveal-card/spotlight-reveal-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpotlightRevealCard"
+          ],
+          "file": "components/spectrumui/spotlight-reveal-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/spotlight-reveal-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/spotlight-reveal-card/spotlight-reveal-card-demo.tsx",
+          "url": "/examples/files/app/registry/spotlight-reveal-card/spotlight-reveal-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/spotlight-reveal-card.tsx",
+          "url": "/examples/files/components/spectrumui/spotlight-reveal-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spotlight-reveal-card/spotlight-reveal-card-demo.tsx",
+          "exports": [
+            {
+              "name": "SpotlightRevealCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/spotlight-reveal-card.tsx",
+          "exports": [
+            {
+              "name": "SpotlightRevealCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Pointer Spotlight\",\n  description = \"Radial highlight tracks cursor coordinates across the dark surface.\",\n  spotlightColor = \"rgba(99, 102, 241, 0.28)\",\n  className = \"\",\n}: SpotlightRevealCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Pointer Spotlight\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Radial highlight tracks cursor coordinates across the dark surface.\""
+                },
+                {
+                  "name": "spotlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(99, 102, 241, 0.28)\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SpotlightRevealCardProps",
+              "kind": "type",
+              "signature": "export interface SpotlightRevealCardProps {\n  title?: string;\n  description?: string;\n  spotlightColor?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Pointer Spotlight\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Radial highlight tracks cursor coordinates across the dark surface.\""
+                },
+                {
+                  "name": "spotlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(99, 102, 241, 0.28)\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpotlightRevealCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });\n      }}",
+        "div onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spotlight-reveal-card/spotlight-reveal-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tilted-scroll-card",
+  "type": "registry:component",
+  "title": "Tilted Scroll Card",
+  "description": "3D perspective pointer-tracked card with dynamic specular glare.",
+  "files": [
+    {
+      "path": "components/spectrumui/tilted-scroll-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/tilted-scroll-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface TiltedScrollCardProps {\n  title?: string;\n  badge?: string;\n  className?: string;\n}\n\nexport function TiltedScrollCard({\n  title = \"Velocity Engine\",\n  badge = \"3D Perspective\",\n  className = \"\",\n}: TiltedScrollCardProps) {\n  const [rot, setRot] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });\n\n  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    const r = e.currentTarget.getBoundingClientRect();\n    const px = (e.clientX - r.left) / r.width;\n    const py = (e.clientY - r.top) / r.height;\n    setRot({\n      rx: (0.5 - py) * 18,\n      ry: (px - 0.5) * 18,\n      gx: px * 100,\n      gy: py * 100,\n    });\n  };\n\n  return (\n    <div style={{ perspective: \"900px\" }} className={`inline-block ${className}`}>\n      <div\n        onPointerMove={onMove}\n        onPointerLeave={() => setRot({ rx: 0, ry: 0, gx: 50, gy: 50 })}\n        style={{\n          transform: `rotateX(${rot.rx.toFixed(1)}deg) rotateY(${rot.ry.toFixed(1)}deg)`,\n        }}\n        className=\"relative h-44 w-72 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 p-5 text-white shadow-xl transition-transform duration-150 ease-out dark:border-zinc-800\"\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background: `radial-gradient(circle at ${rot.gx}% ${rot.gy}%, rgba(255,255,255,0.22), transparent 55%)`,\n          }}\n        />\n        <span className=\"inline-block rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium\">\n          {badge}\n        </span>\n        <div className=\"mt-10 text-base font-semibold tracking-tight\">{title}</div>\n        <p className=\"mt-1 text-xs text-zinc-400\">Pointer-tracked tilt with specular glare.</p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

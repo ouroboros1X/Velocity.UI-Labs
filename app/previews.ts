@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "number-ticker-pad": lazy(() => import("@/app/registry/number-ticker-pad/number-ticker-pad-demo")),
+  "heatmap-matrix": lazy(() => import("@/app/registry/heatmap-matrix/heatmap-matrix-demo")),
+  "snippet-command-box": lazy(() => import("@/app/registry/snippet-command-box/snippet-command-box-demo")),
+  "confetti-burst-trigger": lazy(() => import("@/app/registry/confetti-burst-trigger/confetti-burst-trigger-demo")),
+  "spotlight-reveal-card": lazy(() => import("@/app/registry/spotlight-reveal-card/spotlight-reveal-card-demo")),
+  "circular-text-ring": lazy(() => import("@/app/registry/circular-text-ring/circular-text-ring-demo")),
+  "tilted-scroll-card": lazy(() => import("@/app/registry/tilted-scroll-card/tilted-scroll-card-demo")),
+  "snackbar-queue": lazy(() => import("@/app/registry/snackbar-queue/snackbar-queue-demo")),
+  "sparkline-trend": lazy(() => import("@/app/registry/sparkline-trend/sparkline-trend-demo")),
+  "speed-gauge": lazy(() => import("@/app/registry/speed-gauge/speed-gauge-demo")),
+  "descriptions-grid": lazy(() => import("@/app/registry/descriptions-grid/descriptions-grid-demo")),
+  "qr-code-card": lazy(() => import("@/app/registry/qr-code-card/qr-code-card-demo")),
+  "cascader-select": lazy(() => import("@/app/registry/cascader-select/cascader-select-demo")),
+  "json-input-editor": lazy(() => import("@/app/registry/json-input-editor/json-input-editor-demo")),
+  "spoiler-toggle": lazy(() => import("@/app/registry/spoiler-toggle/spoiler-toggle-demo")),
   "mentions-input": lazy(() => import("@/app/registry/mentions-input/mentions-input-demo")),
   "tour-spotlight": lazy(() => import("@/app/registry/tour-spotlight/tour-spotlight-demo")),
   "particle-agent": lazy(() => import("@/app/registry/particle-agent/particle-agent-demo")),

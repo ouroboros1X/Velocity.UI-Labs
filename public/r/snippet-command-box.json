@@ -1,0 +1,14 @@
+{
+  "name": "snippet-command-box",
+  "type": "registry:component",
+  "title": "Snippet Command Box",
+  "description": "Terminal command snippet with package-manager tabs and copy feedback.",
+  "files": [
+    {
+      "path": "components/spectrumui/snippet-command-box.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/snippet-command-box.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport interface SnippetCommandBoxProps {\n  commands?: Record<string, string>;\n  className?: string;\n}\n\nconst DEFAULT_COMMANDS: Record<string, string> = {\n  npm: \"npm install velocity-ui-labs\",\n  pnpm: \"pnpm add velocity-ui-labs\",\n  bun: \"bun add velocity-ui-labs\",\n};\n\nexport function SnippetCommandBox({\n  commands = DEFAULT_COMMANDS,\n  className = \"\",\n}: SnippetCommandBoxProps) {\n  const managers = Object.keys(commands);\n  const [pm, setPm] = useState(managers[0] ?? \"npm\");\n  const [copied, setCopied] = useState(false);\n  const cmd = commands[pm] ?? \"\";\n\n  const copy = () => {\n    navigator.clipboard?.writeText(cmd);\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1500);\n  };\n\n  return (\n    <div className={`w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 text-xs text-zinc-100 shadow-sm dark:border-zinc-800 ${className}`}>\n      <div className=\"flex items-center justify-between border-b border-zinc-800 px-3 py-2\">\n        <div className=\"flex gap-1\">\n          {managers.map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => setPm(m)}\n              className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition ${\n                pm === m ? \"bg-zinc-800 text-white\" : \"text-zinc-400 hover:text-zinc-200\"\n              }`}\n            >\n              {m}\n            </button>\n          ))}\n        </div>\n        <button\n          type=\"button\"\n          onClick={copy}\n          aria-label=\"Copy install command\"\n          className=\"inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] text-zinc-400 hover:bg-zinc-800 hover:text-white\"\n        >\n          {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-400\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n          <span>{copied ? \"Copied\" : \"Copy\"}</span>\n        </button>\n      </div>\n      <div className=\"flex items-center gap-2 px-3.5 py-3 font-mono text-[11px]\">\n        <span className=\"select-none text-emerald-400\">$</span>\n        <code className=\"truncate\">{cmd}</code>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
