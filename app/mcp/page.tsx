@@ -201,7 +201,7 @@ export default function McpDashboardPage() {
       return JSON.stringify(
         {
           id: hit.id,
-          cli: `npx shadcn@latest add @velocity-ui/${hit.id}`,
+          cli: `npx velocity-ui-labs add ${hit.id}`,
           packageInstall: "npm install velocity-ui-labs",
           registryResource: `velocity://registry`,
         },

@@ -191,11 +191,9 @@ export function DocPage({ doc, selected }: { doc: DocFamily; selected: string })
           </section>
           <section>
             <Heading>Source</Heading>
-            {v.url && (
-              <a href={v.url} target="_blank" rel="noreferrer">
-                Visit original reference ↗
-              </a>
-            )}
+            <a href={"/#ui/" + v.id}>
+              Open in Velocity UI Library ↗
+            </a>
           </section>
         </>
       ) : (

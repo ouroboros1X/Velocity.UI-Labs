@@ -15,9 +15,9 @@ export interface CopyButtonProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const DEFAULT_COMMANDS: CopyCommandOption[] = [
-  { id: "npm", label: "npm", command: "npx shadcn@latest add @spectrumui/globe-3d" },
-  { id: "pnpm", label: "pnpm", command: "pnpm dlx shadcn@latest add @spectrumui/globe-3d" },
-  { id: "bun", label: "bun", command: "bunx --bun shadcn@latest add @spectrumui/globe-3d" },
+  { id: "npm", label: "npm", command: "npx velocity-ui-labs add globe-3d" },
+  { id: "pnpm", label: "pnpm", command: "pnpm dlx velocity-ui-labs add globe-3d" },
+  { id: "bun", label: "bun", command: "bunx --bun velocity-ui-labs add globe-3d" },
 ]
 
 /** Multi-package-manager CLI copy bar and reusable clipboard feedback trigger. */

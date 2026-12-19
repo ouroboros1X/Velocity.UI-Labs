@@ -96,10 +96,10 @@ export function Preview({
 }) {
   if (item.thumbnail && !demos[item.slug])
     return (
-      <a href={item.url} rel="noreferrer" target="_blank" className="v-ref">
+      <a href={"/docs/" + item.slug} className="v-ref">
         <Reference item={item} />
         <span>
-          Open live example <ArrowUpRight size={15} />
+          Open documentation <ArrowUpRight size={15} />
         </span>
       </a>
     )

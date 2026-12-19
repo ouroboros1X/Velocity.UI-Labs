@@ -7,7 +7,7 @@ const chapters = [
     id: "registry",
     title: "1. Unified Registry",
     description: "Install individual primitives with zero runtime overhead.",
-    preview: <span className="font-mono text-xs text-sky-400">npx shadcn@latest add @spectrumui/bento-grid</span>,
+    preview: <span className="font-mono text-xs text-sky-400">npx velocity-ui-labs add bento-grid</span>,
   },
   {
     id: "themes",

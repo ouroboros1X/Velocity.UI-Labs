@@ -201,11 +201,6 @@ function Detail({
         <a className="v-action" href={"/docs/" + item.slug}>
           <BookOpen /> Documentation
         </a>
-        {item.url && (
-          <a className="v-action" href={item.url} target="_blank" rel="noreferrer">
-            Reference <ArrowUpRight />
-          </a>
-        )}
       </div>
       {description && <p className="v-desc">{description}</p>}
       <div className="v-workbench">

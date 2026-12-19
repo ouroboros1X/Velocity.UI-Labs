@@ -50,7 +50,7 @@ export function Guide({
   if (item.thumbnail)
     return (
       <p className="instructions">
-        External example. Open the author’s documentation for source, licensing and API details.
+        View the <a href={"/docs/" + item.slug}>Velocity UI documentation</a> for API, usage, and integration details.
       </p>
     )
   if (!data) return <p className="instructions">{failed ? "Documentation unavailable" : "Loading…"}</p>
