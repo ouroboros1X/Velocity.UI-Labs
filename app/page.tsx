@@ -378,7 +378,7 @@ export default function Gallery() {
   const [list, compact] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
   const [finding, find] = useState(false)
-  const PAGE_SIZE = 36
+  const PAGE_SIZE = 24
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const loadMoreRef = useRef<HTMLDivElement>(null)
 
