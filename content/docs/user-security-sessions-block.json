@@ -1,0 +1,88 @@
+{
+  "id": "user-security-sessions-block",
+  "name": "User Security Sessions Block",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/user-security-sessions-block",
+  "variants": [
+    {
+      "id": "user-security-sessions-block",
+      "route": "#block/user-security-sessions-block",
+      "label": "User Security Sessions Block",
+      "description": "Active device sessions list with IP metadata and instant revoke controls.",
+      "source": "components/blocks/examples/user-security-sessions-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/user-security-sessions-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/user-security-sessions-block.tsx",
+          "url": "/examples/files/components/blocks/examples/user-security-sessions-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/user-security-sessions-block.tsx",
+          "exports": [
+            {
+              "name": "UserSecuritySessionsBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShieldAlert",
+        "Smartphone",
+        "Laptop"
+      ],
+      "sampleText": [
+        "Active Sessions",
+        "Manage devices currently signed in to your workspace.",
+        "(Current)",
+        "·",
+        "Revoke"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setSessions((prev) => prev.filter((x) => x.id !== s.id))}"
+      ],
+      "events": [
+        "button onClick={() => setSessions((prev) => prev.filter((x) => x.id !== s.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/user-security-sessions-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact",
+        "Strict"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "commerce-order-review-block",
+  "name": "Commerce Order Review Block",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/commerce-order-review-block",
+  "variants": [
+    {
+      "id": "commerce-order-review-block",
+      "route": "#block/commerce-order-review-block",
+      "label": "Commerce Order Review Block",
+      "description": "Live checkout order summary with seat stepper, promo code, and total breakdown.",
+      "source": "components/blocks/examples/commerce-order-review-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/commerce-order-review-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/commerce-order-review-block.tsx",
+          "url": "/examples/files/components/blocks/examples/commerce-order-review-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/commerce-order-review-block.tsx",
+          "exports": [
+            {
+              "name": "CommerceOrderReviewBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Minus",
+        "Plus",
+        "Tag"
+      ],
+      "sampleText": [
+        "Order Summary",
+        "Velocity UI Pro License",
+        "$49.00 per seat",
+        "Apply",
+        "Subtotal",
+        "$",
+        ".00",
+        "Promo (-20%)",
+        "-$",
+        "Processing",
+        "$8.00",
+        "Total"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label=\"Decrease\"",
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button type=\"button\"",
+        "button aria-label=\"Increase\"",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "input value={promo}",
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "button type=\"button\"",
+        "button onClick={() => setDiscountApplied(true)}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "button onClick={() => setDiscountApplied(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/commerce-order-review-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact",
+        "Tax"
+      ],
+      "control": null
+    }
+  ]
+}

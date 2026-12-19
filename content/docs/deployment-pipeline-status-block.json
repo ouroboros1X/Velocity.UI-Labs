@@ -1,0 +1,85 @@
+{
+  "id": "deployment-pipeline-status-block",
+  "name": "Deployment Pipeline Status Block",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/deployment-pipeline-status-block",
+  "variants": [
+    {
+      "id": "deployment-pipeline-status-block",
+      "route": "#block/deployment-pipeline-status-block",
+      "label": "Deployment Pipeline Status Block",
+      "description": "Multi-stage CI/CD release matrix with one-click rollback simulation.",
+      "source": "components/blocks/examples/deployment-pipeline-status-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/deployment-pipeline-status-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/deployment-pipeline-status-block.tsx",
+          "url": "/examples/files/components/blocks/examples/deployment-pipeline-status-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/deployment-pipeline-status-block.tsx",
+          "exports": [
+            {
+              "name": "DeploymentPipelineStatusBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RotateCcw",
+        "CheckCircle2"
+      ],
+      "sampleText": [
+        "Release v2.14.0 · main"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setRolledBack((r) => !r)}"
+      ],
+      "events": [
+        "button onClick={() => setRolledBack((r) => !r)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/deployment-pipeline-status-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Canary",
+        "History"
+      ],
+      "control": null
+    }
+  ]
+}

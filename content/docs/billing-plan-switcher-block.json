@@ -1,0 +1,102 @@
+{
+  "id": "billing-plan-switcher-block",
+  "name": "Billing Plan Switcher Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/billing-plan-switcher-block",
+  "variants": [
+    {
+      "id": "billing-plan-switcher-block",
+      "route": "#block/billing-plan-switcher-block",
+      "label": "Billing Plan Switcher Block",
+      "description": "Monthly and annual billing toggle with seat slider and tier comparison cards.",
+      "source": "components/blocks/examples/billing-plan-switcher-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/billing-plan-switcher-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/billing-plan-switcher-block.tsx",
+          "url": "/examples/files/components/blocks/examples/billing-plan-switcher-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/billing-plan-switcher-block.tsx",
+          "exports": [
+            {
+              "name": "BillingPlanSwitcherBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Monthly\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Monthly\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Check"
+      ],
+      "sampleText": [
+        "Transparent team pricing",
+        "Scale seats as your engineering team grows.",
+        "Seats:",
+        "Monthly",
+        "Annual (-24%)",
+        "Popular",
+        "$",
+        "/mo for",
+        "seats",
+        "Choose"
+      ],
+      "attributes": [
+        "input type=\"range\"",
+        "input value={seats}",
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "button type=\"button\"",
+        "button onClick={() => setAnnual(false)}",
+        "button type=\"button\"",
+        "button onClick={() => setAnnual(true)}",
+        "button type=\"button\""
+      ],
+      "events": [
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "button onClick={() => setAnnual(false)}",
+        "button onClick={() => setAnnual(true)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "md:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/billing-plan-switcher-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Monthly\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Monthly",
+        "Annual",
+        "Enterprise"
+      ],
+      "control": null
+    }
+  ]
+}

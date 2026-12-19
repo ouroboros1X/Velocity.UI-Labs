@@ -1,0 +1,100 @@
+{
+  "id": "ai-workflow-canvas-block",
+  "name": "AI Workflow Canvas Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-workflow-canvas-block",
+  "variants": [
+    {
+      "id": "ai-workflow-canvas-block",
+      "route": "#block/ai-workflow-canvas-block",
+      "label": "AI Workflow Canvas Block",
+      "description": "Interactive AI prompt composer with model selector and temperature slider.",
+      "source": "components/blocks/examples/ai-workflow-canvas-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/ai-workflow-canvas-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-workflow-canvas-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-workflow-canvas-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-workflow-canvas-block.tsx",
+          "exports": [
+            {
+              "name": "AiWorkflowCanvasBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Compact\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Compact\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Sparkles",
+        "Play"
+      ],
+      "sampleText": [
+        "AI Workflow Composer",
+        "velocity-sonnet-4",
+        "velocity-flash-2",
+        "Temp:",
+        "Run Workflow"
+      ],
+      "attributes": [
+        "select aria-label=\"Model\"",
+        "select value={model}",
+        "select onChange={(e) => setModel(e.target.value)}",
+        "option value=\"velocity-sonnet-4\"",
+        "option value=\"velocity-flash-2\"",
+        "input type=\"range\"",
+        "input value={temp}",
+        "input onChange={(e) => setTemp(Number(e.target.value))}",
+        "textarea value={prompt}",
+        "textarea onChange={(e) => setPrompt(e.target.value)}",
+        "button type=\"button\"",
+        "button onClick={() => setRan(true)}"
+      ],
+      "events": [
+        "select onChange={(e) => setModel(e.target.value)}",
+        "input onChange={(e) => setTemp(Number(e.target.value))}",
+        "textarea onChange={(e) => setPrompt(e.target.value)}",
+        "button onClick={() => setRan(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-workflow-canvas-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Compact\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Compact",
+        "Expanded",
+        "Streaming"
+      ],
+      "control": null
+    }
+  ]
+}

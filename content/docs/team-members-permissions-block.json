@@ -1,0 +1,98 @@
+{
+  "id": "team-members-permissions-block",
+  "name": "Team Members Permissions Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/team-members-permissions-block",
+  "variants": [
+    {
+      "id": "team-members-permissions-block",
+      "route": "#block/team-members-permissions-block",
+      "label": "Team Members Permissions Block",
+      "description": "Searchable team roster table with inline role selectors and member invite action.",
+      "source": "components/blocks/examples/team-members-permissions-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/team-members-permissions-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/team-members-permissions-block.tsx",
+          "url": "/examples/files/components/blocks/examples/team-members-permissions-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-members-permissions-block.tsx",
+          "exports": [
+            {
+              "name": "TeamMembersPermissionsBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Search",
+        "UserPlus"
+      ],
+      "sampleText": [
+        "Invite",
+        "Member",
+        "Email",
+        "Role",
+        "Owner",
+        "Maintainer",
+        "Viewer"
+      ],
+      "attributes": [
+        "input value={query}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button type=\"button\"",
+        "select aria-label={`Role for ${m.name}`}",
+        "select value={m.role}",
+        "select onChange={(e) => updateRole(m.id, e.target.value)}",
+        "option value=\"Owner\"",
+        "option value=\"Maintainer\"",
+        "option value=\"Viewer\""
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={() =>\n            setMembers((prev) => [\n              ...prev,\n              { id: String(Date.now()), name: `Member ${prev.length + 1}`, email: `user${prev.length + 1}@velocityui.dev`, role: \"Viewer\" },\n            ])\n          }",
+        "select onChange={(e) => updateRole(m.id, e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-members-permissions-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact",
+        "Audit"
+      ],
+      "control": null
+    }
+  ]
+}
