@@ -1,0 +1,14 @@
+{
+  "name": "wobble-tilt-card",
+  "type": "registry:component",
+  "title": "Wobble Tilt Card",
+  "description": "Pointer-driven elastic wobble surface with subtle scale lift.",
+  "files": [
+    {
+      "path": "components/spectrumui/wobble-tilt-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/wobble-tilt-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface WobbleTiltCardProps {\n  title?: string;\n  description?: string;\n  className?: string;\n}\n\nexport function WobbleTiltCard({\n  title = \"Elastic Wobble Surface\",\n  description = \"Tracks pointer offset with subtle translation and inner scale.\",\n  className = \"\",\n}: WobbleTiltCardProps) {\n  const [pos, setPos] = useState({ x: 0, y: 0, hovering: false });\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        const x = (e.clientX - (r.left + r.width / 2)) / 18;\n        const y = (e.clientY - (r.top + r.height / 2)) / 18;\n        setPos({ x, y, hovering: true });\n      }}\n      onPointerLeave={() => setPos({ x: 0, y: 0, hovering: false })}\n      style={{\n        transform: `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) scale(${pos.hovering ? 1.02 : 1})`,\n      }}\n      className={`w-full max-w-xs rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-5 text-white shadow-lg transition-transform duration-150 ease-out ${className}`}\n    >\n      <h3 className=\"text-sm font-bold\">{title}</h3>\n      <p className=\"mt-1.5 text-xs text-indigo-100\">{description}</p>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

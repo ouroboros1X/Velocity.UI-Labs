@@ -1,0 +1,14 @@
+{
+  "name": "stepper-dots-mobile",
+  "type": "registry:component",
+  "title": "Stepper Dots Mobile",
+  "description": "Compact dot-indicator step navigator with Back and Next controls.",
+  "files": [
+    {
+      "path": "components/spectrumui/stepper-dots-mobile.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stepper-dots-mobile.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\n\nexport interface StepperDotsMobileProps {\n  steps?: number;\n  className?: string;\n}\n\nexport function StepperDotsMobile({ steps = 5, className = \"\" }: StepperDotsMobileProps) {\n  const [active, setActive] = useState(1);\n\n  return (\n    <div className={`inline-flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <button\n        type=\"button\"\n        disabled={active === 0}\n        onClick={() => setActive((a) => Math.max(0, a - 1))}\n        className=\"inline-flex items-center gap-1 font-medium text-zinc-700 disabled:opacity-40 dark:text-zinc-300\"\n      >\n        <ChevronLeft className=\"h-3.5 w-3.5\" />\n        Back\n      </button>\n\n      <div className=\"flex items-center gap-1.5\">\n        {Array.from({ length: steps }).map((_, idx) => (\n          <button\n            key={idx}\n            type=\"button\"\n            aria-label={`Go to step ${idx + 1}`}\n            onClick={() => setActive(idx)}\n            className={`h-2 rounded-full transition-all ${\n              active === idx ? \"w-5 bg-indigo-600\" : \"w-2 bg-zinc-300 dark:bg-zinc-700\"\n            }`}\n          />\n        ))}\n      </div>\n\n      <button\n        type=\"button\"\n        disabled={active === steps - 1}\n        onClick={() => setActive((a) => Math.min(steps - 1, a + 1))}\n        className=\"inline-flex items-center gap-1 font-medium text-zinc-700 disabled:opacity-40 dark:text-zinc-300\"\n      >\n        Next\n        <ChevronRight className=\"h-3.5 w-3.5\" />\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

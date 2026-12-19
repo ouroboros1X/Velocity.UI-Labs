@@ -1,0 +1,14 @@
+{
+  "name": "stats-row-band",
+  "type": "registry:component",
+  "title": "Stats Row Band",
+  "description": "Three-column divided stats strip with tabular-nums metrics.",
+  "files": [
+    {
+      "path": "components/spectrumui/stats-row-band.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stats-row-band.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\n\nexport interface StatsRowBandProps {\n  className?: string;\n}\n\nconst STATS = [\n  { label: \"Components\", value: \"643+\", note: \"Across 10 ecosystems\" },\n  { label: \"Blocks\", value: \"268+\", note: \"Interactive layouts\" },\n  { label: \"Type Errors\", value: \"0\", note: \"Strict tsc verified\" },\n];\n\nexport function StatsRowBand({ className = \"\" }: StatsRowBandProps) {\n  return (\n    <dl className={`grid w-full max-w-lg grid-cols-1 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white text-xs shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      {STATS.map((s) => (\n        <div key={s.label} className=\"p-4\">\n          <dt className=\"text-zinc-500\">{s.label}</dt>\n          <dd className=\"mt-1 font-mono text-xl font-bold text-zinc-950 dark:text-zinc-50\">{s.value}</dd>\n          <div className=\"mt-0.5 text-[11px] text-zinc-400\">{s.note}</div>\n        </div>\n      ))}\n    </dl>\n  );\n}\n"
+    }
+  ]
+}

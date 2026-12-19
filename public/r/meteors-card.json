@@ -1,0 +1,14 @@
+{
+  "name": "meteors-card",
+  "type": "registry:component",
+  "title": "Meteors Card",
+  "description": "Dark cosmic card with animated diagonal falling meteor streaks.",
+  "files": [
+    {
+      "path": "components/spectrumui/meteors-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/meteors-card.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\n\nexport interface MeteorsCardProps {\n  title?: string;\n  description?: string;\n  count?: number;\n  className?: string;\n}\n\nexport function MeteorsCard({\n  title = \"Meteor Shower\",\n  description = \"Diagonal cosmic streaks animated with pure CSS transforms.\",\n  count = 10,\n  className = \"\",\n}: MeteorsCardProps) {\n  return (\n    <div className={`relative h-44 w-full max-w-xs overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-5 text-white shadow-lg ${className}`}>\n      <style>{`\n        @keyframes velocityMeteorFall {\n          0% { transform: rotate(215deg) translateX(0); opacity: 1; }\n          70% { opacity: 1; }\n          100% { transform: rotate(215deg) translateX(-280px); opacity: 0; }\n        }\n      `}</style>\n      {Array.from({ length: count }).map((_, idx) => (\n        <span\n          key={idx}\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute top-0 h-0.5 w-12 rounded-full bg-gradient-to-r from-indigo-400 to-transparent\"\n          style={{\n            left: `${(idx * 13) % 95}%`,\n            animation: `velocityMeteorFall ${(2.2 + (idx % 4) * 0.6).toFixed(1)}s linear infinite`,\n            animationDelay: `${((idx * 0.35) % 2).toFixed(2)}s`,\n          }}\n        />\n      ))}\n      <div className=\"relative z-10 flex h-full flex-col justify-end\">\n        <h3 className=\"text-sm font-semibold\">{title}</h3>\n        <p className=\"mt-1 text-xs text-zinc-400\">{description}</p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

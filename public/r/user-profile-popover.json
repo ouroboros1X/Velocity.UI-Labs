@@ -1,0 +1,14 @@
+{
+  "name": "user-profile-popover",
+  "type": "registry:component",
+  "title": "User Profile Popover",
+  "description": "User avatar trigger opening a profile summary card with Follow button.",
+  "files": [
+    {
+      "path": "components/spectrumui/user-profile-popover.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/user-profile-popover.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface UserProfilePopoverProps {\n  name?: string;\n  handle?: string;\n  bio?: string;\n  className?: string;\n}\n\nexport function UserProfilePopover({\n  name = \"Maya Rao\",\n  handle = \"@mayarao\",\n  bio = \"Design systems architect maintaining Velocity UI primitives and MCP schemas.\",\n  className = \"\",\n}: UserProfilePopoverProps) {\n  const [open, setOpen] = useState(true);\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <div className={`w-full max-w-xs space-y-2 text-xs ${className}`}>\n      <button\n        type=\"button\"\n        onClick={() => setOpen((o) => !o)}\n        className=\"inline-flex items-center gap-2.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-left shadow-sm dark:border-zinc-800 dark:bg-zinc-950\"\n      >\n        <span className=\"flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 font-semibold text-white\">\n          MR\n        </span>\n        <div>\n          <div className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{name}</div>\n          <div className=\"text-[11px] text-zinc-500\">{handle}</div>\n        </div>\n      </button>\n\n      {open && (\n        <div className=\"rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg dark:border-zinc-800 dark:bg-zinc-950\">\n          <div className=\"flex items-center justify-between\">\n            <div>\n              <div className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{name}</div>\n              <div className=\"text-[11px] text-zinc-500\">{handle}</div>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => setFollowing((f) => !f)}\n              className={`rounded-full px-3 py-1 text-[11px] font-semibold ${\n                following\n                  ? \"border border-zinc-200 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300\"\n                  : \"bg-indigo-600 text-white\"\n              }`}\n            >\n              {following ? \"Following\" : \"Follow\"}\n            </button>\n          </div>\n          <p className=\"mt-2.5 leading-relaxed text-zinc-600 dark:text-zinc-400\">{bio}</p>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

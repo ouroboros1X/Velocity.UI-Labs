@@ -1,0 +1,132 @@
+{
+  "id": "wobble-tilt-card",
+  "name": "Wobble Tilt Card",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/wobble-tilt-card",
+  "variants": [
+    {
+      "id": "wobble-tilt-card",
+      "route": "#ui/wobble-tilt-card",
+      "label": "Wobble Tilt Card",
+      "description": "Pointer-driven elastic wobble surface with subtle scale lift.",
+      "source": "app/registry/wobble-tilt-card/wobble-tilt-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "WobbleTiltCard"
+          ],
+          "file": "components/spectrumui/wobble-tilt-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/wobble-tilt-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/wobble-tilt-card/wobble-tilt-card-demo.tsx",
+          "url": "/examples/files/app/registry/wobble-tilt-card/wobble-tilt-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/wobble-tilt-card.tsx",
+          "url": "/examples/files/components/spectrumui/wobble-tilt-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/wobble-tilt-card/wobble-tilt-card-demo.tsx",
+          "exports": [
+            {
+              "name": "WobbleTiltCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/wobble-tilt-card.tsx",
+          "exports": [
+            {
+              "name": "WobbleTiltCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Elastic Wobble Surface\",\n  description = \"Tracks pointer offset with subtle translation and inner scale.\",\n  className = \"\",\n}: WobbleTiltCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Elastic Wobble Surface\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tracks pointer offset with subtle translation and inner scale.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "WobbleTiltCardProps",
+              "kind": "type",
+              "signature": "export interface WobbleTiltCardProps {\n  title?: string;\n  description?: string;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Elastic Wobble Surface\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tracks pointer offset with subtle translation and inner scale.\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WobbleTiltCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect();\n        const x = (e.clientX - (r.left + r.width / 2)) / 18;\n        const y = (e.clientY - (r.top + r.height / 2)) / 18;\n        setPos({ x, y, hovering: true });\n      }}",
+        "div onPointerLeave={() => setPos({ x: 0, y: 0, hovering: false })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/wobble-tilt-card/wobble-tilt-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,6 +1,21 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "user-profile-popover": lazy(() => import("@/app/registry/user-profile-popover/user-profile-popover-demo")),
+  "code-diff-inline": lazy(() => import("@/app/registry/code-diff-inline/code-diff-inline-demo")),
+  "stats-row-band": lazy(() => import("@/app/registry/stats-row-band/stats-row-band-demo")),
+  "spotlight-hero-badge": lazy(() => import("@/app/registry/spotlight-hero-badge/spotlight-hero-badge-demo")),
+  "wobble-tilt-card": lazy(() => import("@/app/registry/wobble-tilt-card/wobble-tilt-card-demo")),
+  "gradient-mesh-text": lazy(() => import("@/app/registry/gradient-mesh-text/gradient-mesh-text-demo")),
+  "text-highlighter-marker": lazy(() => import("@/app/registry/text-highlighter-marker/text-highlighter-marker-demo")),
+  "border-beam-card": lazy(() => import("@/app/registry/border-beam-card/border-beam-card-demo")),
+  "meteors-card": lazy(() => import("@/app/registry/meteors-card/meteors-card-demo")),
+  "stepper-dots-mobile": lazy(() => import("@/app/registry/stepper-dots-mobile/stepper-dots-mobile-demo")),
+  "skeleton-shimmer-card": lazy(() => import("@/app/registry/skeleton-shimmer-card/skeleton-shimmer-card-demo")),
+  "popconfirm-inline": lazy(() => import("@/app/registry/popconfirm-inline/popconfirm-inline-demo")),
+  "statistic-trend-card": lazy(() => import("@/app/registry/statistic-trend-card/statistic-trend-card-demo")),
+  "chip-group-filter": lazy(() => import("@/app/registry/chip-group-filter/chip-group-filter-demo")),
+  "month-picker-grid": lazy(() => import("@/app/registry/month-picker-grid/month-picker-grid-demo")),
   "ai-thinking-accordion": lazy(() => import("@/app/registry/ai-thinking-accordion/ai-thinking-accordion-demo")),
   "notification-bell-popover": lazy(() => import("@/app/registry/notification-bell-popover/notification-bell-popover-demo")),
   "lamp-header-glow": lazy(() => import("@/app/registry/lamp-header-glow/lamp-header-glow-demo")),

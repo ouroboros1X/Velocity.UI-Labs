@@ -1,0 +1,14 @@
+{
+  "name": "statistic-trend-card",
+  "type": "registry:component",
+  "title": "Statistic Trend Card",
+  "description": "KPI metric card with trend badge and 7d/30d/90d timeframe toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/statistic-trend-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/statistic-trend-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ArrowDownRight, ArrowUpRight } from \"lucide-react\";\n\nexport interface StatisticTrendCardProps {\n  className?: string;\n}\n\nconst DATA = {\n  \"7d\": { value: \"$18,420\", delta: \"+14.2%\", positive: true },\n  \"30d\": { value: \"$74,910\", delta: \"+22.8%\", positive: true },\n  \"90d\": { value: \"$210,300\", delta: \"-1.4%\", positive: false },\n};\n\nexport function StatisticTrendCard({ className = \"\" }: StatisticTrendCardProps) {\n  const [period, setPeriod] = useState<\"7d\" | \"30d\" | \"90d\">(\"7d\");\n  const current = DATA[period];\n\n  return (\n    <div className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-white p-4 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950 ${className}`}>\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-zinc-500\">Net Revenue</span>\n        <div className=\"flex gap-1\">\n          {([\"7d\", \"30d\", \"90d\"] as const).map((p) => (\n            <button\n              key={p}\n              type=\"button\"\n              onClick={() => setPeriod(p)}\n              className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${\n                period === p ? \"bg-zinc-900 text-white dark:bg-indigo-500\" : \"text-zinc-400 hover:text-zinc-700\"\n              }`}\n            >\n              {p}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"mt-2 flex items-baseline justify-between\">\n        <span className=\"text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50\">{current.value}</span>\n        <span\n          className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${\n            current.positive\n              ? \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\"\n              : \"bg-rose-500/15 text-rose-600 dark:text-rose-400\"\n          }`}\n        >\n          {current.positive ? <ArrowUpRight className=\"h-3 w-3\" /> : <ArrowDownRight className=\"h-3 w-3\" />}\n          {current.delta}\n        </span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

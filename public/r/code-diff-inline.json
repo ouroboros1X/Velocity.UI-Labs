@@ -1,0 +1,14 @@
+{
+  "name": "code-diff-inline",
+  "type": "registry:component",
+  "title": "Code Diff Inline",
+  "description": "Inline code diff viewer with line numbers and context-only toggle.",
+  "files": [
+    {
+      "path": "components/spectrumui/code-diff-inline.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/code-diff-inline.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface CodeDiffInlineProps {\n  className?: string;\n}\n\nconst LINES = [\n  { n: 12, type: \"ctx\", text: \"export function useRegistry() {\" },\n  { n: 13, type: \"del\", text: \"  return fetch('/api/legacy-items')\" },\n  { n: 14, type: \"add\", text: \"  return fetch('/r/registry.json')\" },\n  { n: 15, type: \"ctx\", text: \"}\" },\n];\n\nexport function CodeDiffInline({ className = \"\" }: CodeDiffInlineProps) {\n  const [onlyChanges, setOnlyChanges] = useState(false);\n  const visible = onlyChanges ? LINES.filter((l) => l.type !== \"ctx\") : LINES;\n\n  return (\n    <div className={`w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 text-xs text-zinc-100 shadow-sm dark:border-zinc-800 ${className}`}>\n      <div className=\"flex items-center justify-between border-b border-zinc-800 px-3.5 py-2\">\n        <span className=\"font-mono text-[11px] text-zinc-400\">registry-hook.ts</span>\n        <button\n          type=\"button\"\n          onClick={() => setOnlyChanges((o) => !o)}\n          className=\"rounded border border-zinc-800 px-2 py-0.5 text-[10px] text-zinc-300 hover:bg-zinc-900\"\n        >\n          {onlyChanges ? \"Show context\" : \"Only diff\"}\n        </button>\n      </div>\n      <div className=\"py-1 font-mono text-[11px]\">\n        {visible.map((line) => (\n          <div\n            key={`${line.n}-${line.type}`}\n            className={`flex gap-3 px-3.5 py-1 ${\n              line.type === \"add\"\n                ? \"bg-emerald-500/15 text-emerald-300\"\n                : line.type === \"del\"\n                  ? \"bg-rose-500/15 text-rose-300\"\n                  : \"text-zinc-400\"\n            }`}\n          >\n            <span className=\"w-4 select-none text-zinc-600\">{line.n}</span>\n            <span className=\"w-2 select-none\">{line.type === \"add\" ? \"+\" : line.type === \"del\" ? \"-\" : \" \"}</span>\n            <span className=\"truncate\">{line.text}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}
