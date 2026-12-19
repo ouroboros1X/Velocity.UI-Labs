@@ -133,6 +133,7 @@ function Detail({
   save,
   previous,
   next,
+  siblings = [],
 }: {
   item: Entry
   family: Family
@@ -140,6 +141,7 @@ function Detail({
   save: ReactNode
   previous?: Family
   next?: Family
+  siblings?: Family[]
 }) {
   const [mode, change] = useState("Preview")
   const [choice, choose] = useState(0)
@@ -366,7 +368,16 @@ function Detail({
           </div>
         )}
       </div>
-      <InlineDocs item={item} family={family} description={description} variant={item.variants?.[choice]} />
+      <InlineDocs
+        item={item}
+        family={family}
+        description={description}
+        choice={choice}
+        choose={choose}
+        siblings={siblings}
+        previous={previous}
+        next={next}
+      />
     </>
   )
 }
@@ -375,150 +386,366 @@ function InlineDocs({
   item,
   family,
   description,
-  variant,
+  choice,
+  choose,
+  siblings,
+  previous,
+  next,
 }: {
   item: Entry
   family: Family
   description?: string
-  variant?: string
+  choice: number
+  choose: (i: number) => void
+  siblings: Family[]
+  previous?: Family
+  next?: Family
 }) {
   const [installTab, setInstallTab] = useState<"cli" | "manual">("cli")
+  const [activeSection, setActiveSection] = useState("doc-installation")
   const exportSymbol = family.name.replace(/[^A-Za-z0-9]/g, "")
-  const usageSnippet = variant
-    ? `<${exportSymbol} variant="${variant}" />`
+  const activeVariant = item.variants?.[choice]
+  const hasVariants = (item.variants && item.variants.length > 0) || family.examples.length > 1
+  const usageSnippet = activeVariant
+    ? `<${exportSymbol} variant="${activeVariant}" />`
     : `<${exportSymbol} />`
 
+  const related = siblings.filter((s) => s.slug !== family.slug).slice(0, 4)
+
+  const tocItems: { id: string; label: string; sub?: boolean }[] = [
+    { id: "doc-installation", label: "Installation" },
+    ...(hasVariants
+      ? [
+          { id: "doc-variants", label: "Variants" },
+          ...(item.variants ?? []).slice(0, 5).map((v) => ({
+            id: "doc-variants",
+            label: v,
+            sub: true,
+          })),
+        ]
+      : []),
+    { id: "doc-overview", label: "Overview" },
+    { id: "doc-technologies", label: "Technologies" },
+    { id: "doc-usage", label: "Usage" },
+    { id: "doc-props", label: "Props" },
+    { id: "doc-use-cases", label: "Use cases" },
+    { id: "doc-features", label: "Features" },
+    { id: "doc-accessibility", label: "Accessibility" },
+    { id: "doc-customization", label: "Customization" },
+    ...(related.length > 0 ? [{ id: "doc-related", label: "Related components" }] : []),
+    { id: "doc-guides", label: "Topic guides" },
+    { id: "doc-faq", label: `${family.name} FAQ` },
+  ]
+
+  useEffect(() => {
+    const ids = Array.from(new Set(tocItems.map((t) => t.id)))
+    const elements = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+    if (!elements.length) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting)
+        if (visible?.target.id) setActiveSection(visible.target.id)
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 },
+    )
+    for (const el of elements) observer.observe(el)
+    return () => observer.disconnect()
+  }, [item.slug, hasVariants, related.length])
+
+  const scrollToSection = (id: string) => {
+    setActiveSection(id)
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
   return (
-    <section
-      aria-label={`${family.name} documentation`}
-      style={{
-        marginTop: 32,
-        paddingTop: 28,
-        borderTop: "1px solid var(--line)",
-        display: "grid",
-        gap: 28,
-      }}
-    >
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-        <div>
-          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Documentation</h2>
-          <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--muted)" }}>
-            Installation, usage, technologies, accessibility, and FAQ for {family.name}.
+    <section className="v-doc-shell" aria-label={`${family.name} documentation`}>
+      <div className="v-doc-main">
+        <div id="doc-installation" className="v-doc-section">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+            <h2>Installation</h2>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <CopyButton value={`@velocity-ui/${item.slug}`} label={`@velocity-ui/${item.slug}`} />
+              <div className="v-doc-tabs" role="group" aria-label="Installation method">
+                <button type="button" aria-pressed={installTab === "cli"} onClick={() => setInstallTab("cli")}>
+                  CLI
+                </button>
+                <button type="button" aria-pressed={installTab === "manual"} onClick={() => setInstallTab("manual")}>
+                  Manual
+                </button>
+              </div>
+            </div>
+          </div>
+          {installTab === "cli" ? (
+            <CodePanel code={`npx shadcn@latest add @velocity-ui/${item.slug}`} language="Shell" />
+          ) : (
+            <CodePanel
+              code={`npm install velocity-ui-labs\n\nimport { ${exportSymbol} } from "velocity-ui-labs/${item.slug}"`}
+              language="TSX"
+            />
+          )}
+        </div>
+
+        {hasVariants && (
+          <div id="doc-variants" className="v-doc-section">
+            <h2>Variants</h2>
+            <p>
+              Switch between variants below to update the live preview above and the generated usage snippet.
+            </p>
+            <div className="v-doc-chips">
+              {family.examples.length > 1 &&
+                family.examples.map((ex) => (
+                  <a
+                    key={ex.slug}
+                    className="v-doc-chip"
+                    href={hrefFor(ex.slug)}
+                    aria-pressed={ex.slug === item.slug}
+                  >
+                    {variantName(ex.slug)}
+                  </a>
+                ))}
+              {item.variants?.map((v, i) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="v-doc-chip"
+                  aria-pressed={choice === i}
+                  onClick={() => choose(i)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div id="doc-overview" className="v-doc-section">
+          <h2>Overview</h2>
+          <p>
+            {description ||
+              `${family.name} is a reusable ${family.block ? "block" : "component"} in the ${family.category} category.`}
+          </p>
+          <p>
+            This implementation is designed for {family.category.toLowerCase()} workflows and ships as editable React
+            and TypeScript source so its behavior, tokens, and responsive styling stay directly inside your project.
           </p>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <CopyButton value={`@velocity-ui/${item.slug}`} label={`@velocity-ui/${item.slug}`} />
-          <a className="v-action" href={"/docs/" + item.slug}>
-            <BookOpen /> Full API &amp; Props →
-          </a>
-        </div>
-      </div>
 
-      <div style={{ display: "grid", gap: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Installation</h3>
-          <div style={{ display: "inline-flex", gap: 4, padding: 3, borderRadius: 9, border: "1px solid var(--line)", background: "var(--surface)" }}>
-            {(["cli", "manual"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setInstallTab(t)}
-                style={{
-                  border: 0,
-                  borderRadius: 6,
-                  padding: "4px 10px",
-                  fontSize: 12,
-                  fontWeight: 500,
-                  cursor: "pointer",
-                  background: installTab === t ? "var(--paper)" : "transparent",
-                  color: installTab === t ? "var(--ink)" : "var(--muted)",
-                }}
-              >
-                {t.toUpperCase()}
-              </button>
+        <div id="doc-technologies" className="v-doc-section">
+          <h2>Technologies</h2>
+          <div className="v-doc-chips">
+            {["React", "TypeScript", "Tailwind CSS", "Velocity UI", "Velocity MCP"].map((tech) => (
+              <span key={tech} className="v-doc-chip">
+                {tech}
+              </span>
             ))}
           </div>
+          <p>
+            Zero proprietary runtime lock-in. Styling uses Velocity UI CSS variables with full light and dark mode
+            support.
+          </p>
         </div>
-        {installTab === "cli" ? (
-          <CodePanel code={`npx shadcn@latest add @velocity-ui/${item.slug}`} language="Shell" />
-        ) : (
-          <CodePanel code={`npm install velocity-ui-labs\n\n// Import directly:\nimport { ${exportSymbol} } from "velocity-ui-labs/${item.slug}"`} language="TSX" />
+
+        <div id="doc-usage" className="v-doc-section">
+          <h2>Usage</h2>
+          <p>
+            Import <code>{exportSymbol}</code> after installation and render it directly in your React component tree.
+          </p>
+          <CodePanel code={usageSnippet} language="TSX" />
+        </div>
+
+        <div id="doc-props" className="v-doc-section">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+            <h2>Props</h2>
+            <a className="v-action" href={"/docs/" + item.slug}>
+              <BookOpen /> Full API page →
+            </a>
+          </div>
+          <div className="v-doc-table-wrap">
+            <table className="v-doc-table">
+              <thead>
+                <tr>
+                  <th>Prop</th>
+                  <th>Type</th>
+                  <th>Required</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.variants && item.variants.length > 0 && (
+                  <tr>
+                    <td>
+                      <code>variant</code>
+                    </td>
+                    <td>
+                      <code>{item.variants.map((v) => `"${v}"`).join(" | ")}</code>
+                    </td>
+                    <td>No</td>
+                    <td>Selects the active visual or behavioral variant for {family.name}.</td>
+                  </tr>
+                )}
+                <tr>
+                  <td>
+                    <code>className</code>
+                  </td>
+                  <td>
+                    <code>string</code>
+                  </td>
+                  <td>No</td>
+                  <td>Optional CSS / Tailwind utility classes merged onto the root container.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>children</code>
+                  </td>
+                  <td>
+                    <code>React.ReactNode</code>
+                  </td>
+                  <td>No</td>
+                  <td>Custom content or composition slot when extending {family.name}.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="doc-use-cases" className="v-doc-section">
+          <h2>Use cases</h2>
+          <ul className="v-doc-list">
+            <li>Production interfaces needing a dedicated {family.category.toLowerCase()} pattern</li>
+            <li>Interactive product dashboards, web apps, and marketing surfaces</li>
+            <li>Theme-aware light and dark mode React applications</li>
+          </ul>
+        </div>
+
+        <div id="doc-features" className="v-doc-section">
+          <h2>Features</h2>
+          <ul className="v-doc-list">
+            <li>Copy-paste TypeScript &amp; React source that remains inside your repository</li>
+            <li>Interactive live preview with desktop, tablet, mobile, and theme controls</li>
+            <li>Consistent Velocity UI token support for light and dark themes</li>
+            <li>Discoverable via Velocity MCP (<code>get_component</code> &amp; <code>get_install_plan</code>)</li>
+            <li>Reduced-motion respectful transitions and clean keyboard navigation</li>
+          </ul>
+        </div>
+
+        <div id="doc-accessibility" className="v-doc-section">
+          <h2>Accessibility</h2>
+          <ul className="v-doc-list">
+            <li>Preserves semantic HTML landmarks, roles, and ARIA attributes where applicable</li>
+            <li>Keyboard focus-visible outlines and logical tab order across interactive controls</li>
+            <li>Respects <code>prefers-reduced-motion</code> media preferences</li>
+          </ul>
+        </div>
+
+        <div id="doc-customization" className="v-doc-section">
+          <h2>Customization</h2>
+          <ul className="v-doc-list">
+            <li>Override spacing, colors, and radii via CSS custom properties or Tailwind utility classes</li>
+            <li>Use the <code>className</code> prop for local layout adjustments, or edit the copied source directly</li>
+          </ul>
+        </div>
+
+        {related.length > 0 && (
+          <div id="doc-related" className="v-doc-section">
+            <h2>Related components</h2>
+            <div className="v-doc-related">
+              {related.map((rel) => (
+                <a key={rel.slug} className="v-doc-related-card" href={hrefFor(rel.slug)}>
+                  <strong>{rel.name}</strong>
+                  <span>{rel.description || `Explore ${rel.name} in ${rel.category}.`}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         )}
+
+        <div id="doc-guides" className="v-doc-section">
+          <h2>Topic guides</h2>
+          <p>See how {family.name} fits into broader Velocity UI architecture and tooling workflows.</p>
+          <div className="v-doc-chips">
+            <a className="v-doc-chip" href="/docs/guide/introduction">
+              Introduction
+            </a>
+            <a className="v-doc-chip" href="/docs/guide/velocity-mcp">
+              Velocity MCP Server
+            </a>
+            <a className="v-doc-chip" href="/docs/guide/theming">
+              Theming &amp; Tokens
+            </a>
+            <a className="v-doc-chip" href="/docs/guide/accessibility">
+              Accessible React Components
+            </a>
+          </div>
+        </div>
+
+        <div id="doc-faq" className="v-doc-section">
+          <h2>{family.name} FAQ</h2>
+          <div className="v-doc-faq">
+            <details>
+              <summary>Is {family.name} free to use in commercial projects?</summary>
+              <p>
+                Yes. Velocity UI original implementations are Apache-2.0 licensed and free for commercial and open-source
+                projects.
+              </p>
+            </details>
+            <details>
+              <summary>How do I install {family.name}?</summary>
+              <p>
+                Run <code>npx shadcn@latest add @velocity-ui/{item.slug}</code> or install <code>velocity-ui-labs</code>{" "}
+                and import directly.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use {family.name} in Next.js App Router?</summary>
+              <p>
+                Yes. All Velocity UI components work cleanly with Next.js App Router and React 19 client boundaries.
+              </p>
+            </details>
+            <details>
+              <summary>How do I retrieve {family.name} via Velocity MCP?</summary>
+              <p>
+                Call <code>get_component</code> or <code>get_install_plan</code> with id <code>{item.slug}</code>.
+              </p>
+            </details>
+          </div>
+          {(previous || next) && (
+            <div className="v-doc-pager">
+              {previous ? (
+                <a href={hrefFor(previous.slug)}>
+                  <small>← Previous</small>
+                  <strong>{previous.name}</strong>
+                </a>
+              ) : (
+                <div />
+              )}
+              {next && (
+                <a href={hrefFor(next.slug)} style={{ textAlign: "right" }}>
+                  <small>Next →</small>
+                  <strong>{next.name}</strong>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
-      <div style={{ display: "grid", gap: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Overview</h3>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65, color: "var(--muted)" }}>
-          {description || `${family.name} is an interactive ${family.block ? "block" : "component"} in the ${family.category} category, built with React, TypeScript, and Tailwind CSS.`}
-        </p>
-      </div>
-
-      <div style={{ display: "grid", gap: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Technologies</h3>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {["React", "TypeScript", "Tailwind CSS", "Velocity MCP"].map((tech) => (
-            <span
-              key={tech}
-              style={{
-                padding: "4px 10px",
-                borderRadius: 8,
-                border: "1px solid var(--line)",
-                background: "var(--surface)",
-                fontSize: 12,
-                fontWeight: 500,
-              }}
+      <aside className="v-doc-toc" aria-label="On This Page">
+        <div className="v-doc-toc-title">On This Page</div>
+        <div className="v-doc-toc-list">
+          {tocItems.map((t, idx) => (
+            <button
+              key={`${t.id}-${t.label}-${idx}`}
+              type="button"
+              className="v-doc-toc-item"
+              data-sub={t.sub ? "true" : undefined}
+              data-active={!t.sub && activeSection === t.id ? "true" : undefined}
+              onClick={() => scrollToSection(t.id)}
             >
-              {tech}
-            </span>
+              {t.label}
+            </button>
           ))}
         </div>
-      </div>
-
-      <div style={{ display: "grid", gap: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Usage</h3>
-        <CodePanel code={usageSnippet} language="TSX" />
-      </div>
-
-      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-        <div style={{ padding: 16, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)" }}>
-          <h3 style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 600 }}>Use cases</h3>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
-            <li>{family.category} workflows</li>
-            <li>Light &amp; dark mode interfaces</li>
-            <li>Responsive web apps</li>
-          </ul>
-        </div>
-        <div style={{ padding: 16, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)" }}>
-          <h3 style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 600 }}>Accessibility &amp; Customization</h3>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
-            <li>Keyboard &amp; focus-visible support</li>
-            <li>Pass <code>className</code> or edit Tailwind tokens</li>
-            <li>Discoverable via Velocity MCP</li>
-          </ul>
-        </div>
-      </div>
-
-      <div style={{ display: "grid", gap: 8 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>FAQ</h3>
-        <div style={{ borderTop: "1px solid var(--line)" }}>
-          <details style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
-            <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 500 }}>
-              Is {family.name} free for commercial use?
-            </summary>
-            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)" }}>
-              Yes. Velocity UI original implementations are Apache-2.0 licensed and free for commercial and open-source projects.
-            </p>
-          </details>
-          <details style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
-            <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 500 }}>
-              How do I retrieve {family.name} via Velocity MCP?
-            </summary>
-            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)" }}>
-              Call <code>get_component</code> or <code>get_install_plan</code> with id <code>{item.slug}</code>.
-            </p>
-          </details>
-        </div>
-      </div>
+      </aside>
     </section>
   )
 }
@@ -846,6 +1073,7 @@ export default function Gallery() {
                   save={bookmark(family)}
                   previous={siblings[index - 1]}
                   next={siblings[index + 1]}
+                  siblings={siblings}
                 />
                 {siblings.length > 1 && (
                   <>
