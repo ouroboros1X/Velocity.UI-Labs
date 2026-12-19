@@ -551,7 +551,6 @@ export function Home({ save, search }: { save: Save; search: (q: string) => void
         <Wall save={save} search={search} />
         <BlockShelf />
         <Playground />
-        <EcosystemPulse />
         <CategoryExplorer />
         <Finale />
       </div>

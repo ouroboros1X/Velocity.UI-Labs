@@ -25,7 +25,7 @@ export function DocsShell({active, title, sections, children}: {active:string;ti
   </nav>
  </>
  return <div className="docs-app">
-  <header className="docs-header"><Logo/><a href="/#components">Library</a><a href="/docs/guide/introduction" aria-current="page">Documentation</a></header>
+  <header className="docs-header"><Logo/><a href="/#components">Library</a><a href="/docs/guide/introduction" aria-current={active==="guide/velocity-mcp"?undefined:"page"}>Documentation</a><a href="/docs/guide/velocity-mcp" aria-current={active==="guide/velocity-mcp"?"page":undefined}>MCP</a></header>
   <div className="docs-layout">
    <aside className="docs-sidebar">{nav}</aside>
    <main className="docs-main">
