@@ -70,6 +70,7 @@ import { Viewport, format, demoOptions } from "./viewport"
 import { Home } from "./home"
 import { CopyButton } from "./code-panel"
 import { Guide } from "./guide"
+import { CodePanel } from "./code-panel"
 import { Palette, matches } from "./palette"
 import "@/components/velocity/kit/kit.css"
 import "./gallery.css"
@@ -365,7 +366,160 @@ function Detail({
           </div>
         )}
       </div>
+      <InlineDocs item={item} family={family} description={description} variant={item.variants?.[choice]} />
     </>
+  )
+}
+
+function InlineDocs({
+  item,
+  family,
+  description,
+  variant,
+}: {
+  item: Entry
+  family: Family
+  description?: string
+  variant?: string
+}) {
+  const [installTab, setInstallTab] = useState<"cli" | "manual">("cli")
+  const exportSymbol = family.name.replace(/[^A-Za-z0-9]/g, "")
+  const usageSnippet = variant
+    ? `<${exportSymbol} variant="${variant}" />`
+    : `<${exportSymbol} />`
+
+  return (
+    <section
+      aria-label={`${family.name} documentation`}
+      style={{
+        marginTop: 32,
+        paddingTop: 28,
+        borderTop: "1px solid var(--line)",
+        display: "grid",
+        gap: 28,
+      }}
+    >
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <div>
+          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Documentation</h2>
+          <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--muted)" }}>
+            Installation, usage, technologies, accessibility, and FAQ for {family.name}.
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <CopyButton value={`@velocity-ui/${item.slug}`} label={`@velocity-ui/${item.slug}`} />
+          <a className="v-action" href={"/docs/" + item.slug}>
+            <BookOpen /> Full API &amp; Props →
+          </a>
+        </div>
+      </div>
+
+      <div style={{ display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Installation</h3>
+          <div style={{ display: "inline-flex", gap: 4, padding: 3, borderRadius: 9, border: "1px solid var(--line)", background: "var(--surface)" }}>
+            {(["cli", "manual"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setInstallTab(t)}
+                style={{
+                  border: 0,
+                  borderRadius: 6,
+                  padding: "4px 10px",
+                  fontSize: 12,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  background: installTab === t ? "var(--paper)" : "transparent",
+                  color: installTab === t ? "var(--ink)" : "var(--muted)",
+                }}
+              >
+                {t.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+        {installTab === "cli" ? (
+          <CodePanel code={`npx shadcn@latest add @velocity-ui/${item.slug}`} language="Shell" />
+        ) : (
+          <CodePanel code={`npm install velocity-ui-labs\n\n// Import directly:\nimport { ${exportSymbol} } from "velocity-ui-labs/${item.slug}"`} language="TSX" />
+        )}
+      </div>
+
+      <div style={{ display: "grid", gap: 8 }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Overview</h3>
+        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65, color: "var(--muted)" }}>
+          {description || `${family.name} is an interactive ${family.block ? "block" : "component"} in the ${family.category} category, built with React, TypeScript, and Tailwind CSS.`}
+        </p>
+      </div>
+
+      <div style={{ display: "grid", gap: 8 }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Technologies</h3>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {["React", "TypeScript", "Tailwind CSS", "Velocity MCP"].map((tech) => (
+            <span
+              key={tech}
+              style={{
+                padding: "4px 10px",
+                borderRadius: 8,
+                border: "1px solid var(--line)",
+                background: "var(--surface)",
+                fontSize: 12,
+                fontWeight: 500,
+              }}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ display: "grid", gap: 8 }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Usage</h3>
+        <CodePanel code={usageSnippet} language="TSX" />
+      </div>
+
+      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+        <div style={{ padding: 16, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)" }}>
+          <h3 style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 600 }}>Use cases</h3>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
+            <li>{family.category} workflows</li>
+            <li>Light &amp; dark mode interfaces</li>
+            <li>Responsive web apps</li>
+          </ul>
+        </div>
+        <div style={{ padding: 16, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)" }}>
+          <h3 style={{ margin: "0 0 8px", fontSize: 14, fontWeight: 600 }}>Accessibility &amp; Customization</h3>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
+            <li>Keyboard &amp; focus-visible support</li>
+            <li>Pass <code>className</code> or edit Tailwind tokens</li>
+            <li>Discoverable via Velocity MCP</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style={{ display: "grid", gap: 8 }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>FAQ</h3>
+        <div style={{ borderTop: "1px solid var(--line)" }}>
+          <details style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
+            <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 500 }}>
+              Is {family.name} free for commercial use?
+            </summary>
+            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)" }}>
+              Yes. Velocity UI original implementations are Apache-2.0 licensed and free for commercial and open-source projects.
+            </p>
+          </details>
+          <details style={{ borderBottom: "1px solid var(--line)", padding: "10px 0" }}>
+            <summary style={{ cursor: "pointer", fontSize: 14, fontWeight: 500 }}>
+              How do I retrieve {family.name} via Velocity MCP?
+            </summary>
+            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--muted)" }}>
+              Call <code>get_component</code> or <code>get_install_plan</code> with id <code>{item.slug}</code>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
   )
 }
 
