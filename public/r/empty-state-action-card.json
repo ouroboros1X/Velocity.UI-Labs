@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state-action-card",
+  "type": "registry:component",
+  "title": "Empty State Action Card",
+  "description": "Multi-mode empty state card switching No Data, Restricted, and Offline.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/empty-state-action-card/empty-state-action-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/empty-state-action-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Inbox, Lock, WifiOff } from \"lucide-react\";\n\nexport interface EmptyStateActionCardProps {\n  className?: string;\n}\n\nconst MODES = {\n  empty: { title: \"No projects yet\", desc: \"Create your first workspace project to begin.\", icon: Inbox },\n  locked: { title: \"Access restricted\", desc: \"Request Admin permissions to view billing.\", icon: Lock },\n  offline: { title: \"Connection lost\", desc: \"Reconnect to sync latest registry updates.\", icon: WifiOff },\n} as const;\n\ntype Mode = keyof typeof MODES;\n\nexport function EmptyStateActionCard({ className = \"\" }: EmptyStateActionCardProps) {\n  const [mode, setMode] = useState<Mode>(\"empty\");\n  const current = MODES[mode];\n  const Icon = current.icon;\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-dashed border-zinc-300 bg-white p-5 text-center text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-900\">\n        <Icon className=\"h-5 w-5\" />\n      </div>\n      <div className=\"mt-2.5 text-sm font-semibold\">{current.title}</div>\n      <p className=\"mt-1 text-zinc-500 dark:text-zinc-400\">{current.desc}</p>\n      <div className=\"mt-3 flex justify-center gap-1.5\">\n        {(Object.keys(MODES) as Mode[]).map((m) => (\n          <button\n            key={m}\n            type=\"button\"\n            onClick={() => setMode(m)}\n            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium capitalize ${\n              mode === m\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n            }`}\n          >\n            {m}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown-progress-ring",
+  "type": "registry:component",
+  "title": "Countdown Progress Ring",
+  "description": "Circular SVG countdown ring with start, pause, and reset controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/countdown-progress-ring/countdown-progress-ring.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/countdown-progress-ring.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { Pause, Play, RotateCcw } from \"lucide-react\";\n\nexport interface CountdownProgressRingProps {\n  className?: string;\n}\n\nexport function CountdownProgressRing({ className = \"\" }: CountdownProgressRingProps) {\n  const total = 30;\n  const [seconds, setSeconds] = useState(22);\n  const [running, setRunning] = useState(false);\n\n  useEffect(() => {\n    if (!running || seconds <= 0) return;\n    const id = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);\n    return () => clearInterval(id);\n  }, [running, seconds]);\n\n  const radius = 22;\n  const circ = 2 * Math.PI * radius;\n  const offset = circ * (1 - seconds / total);\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"relative flex h-14 w-14 items-center justify-center\">\n        <svg className=\"h-14 w-14 -rotate-90\" viewBox=\"0 0 56 56\">\n          <circle cx=\"28\" cy=\"28\" r={radius} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"4\" className=\"text-zinc-200 dark:text-zinc-800\" />\n          <circle\n            cx=\"28\"\n            cy=\"28\"\n            r={radius}\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"4\"\n            strokeDasharray={circ}\n            strokeDashoffset={offset}\n            strokeLinecap=\"round\"\n            className=\"text-indigo-500 transition-all\"\n          />\n        </svg>\n        <span className=\"absolute font-mono text-xs font-bold tabular-nums\">{seconds}s</span>\n      </div>\n\n      <div className=\"flex items-center gap-1.5\">\n        <button\n          type=\"button\"\n          onClick={() => setRunning((r) => !r)}\n          className=\"inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 font-semibold text-white hover:bg-indigo-500\"\n        >\n          {running ? <Pause className=\"h-3 w-3\" /> : <Play className=\"h-3 w-3\" />}\n          {running ? \"Pause\" : \"Start\"}\n        </button>\n        <button\n          type=\"button\"\n          onClick={() => {\n            setRunning(false);\n            setSeconds(total);\n          }}\n          aria-label=\"Reset timer\"\n          className=\"rounded-lg border border-zinc-200 p-1.5 dark:border-zinc-800\"\n        >\n          <RotateCcw className=\"h-3.5 w-3.5\" />\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

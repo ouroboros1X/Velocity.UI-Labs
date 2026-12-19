@@ -1,0 +1,23 @@
+{
+  "id": "ascii-ripple",
+  "description": "Simulate damped surface waves and map height, slope, drag, and drops to ASCII glyphs.",
+  "usage": "<AsciiRipple text=\"Waves carry every letter ·\" />",
+  "props": [
+    { "name": "text", "type": "string", "required": false, "description": "Passage repeated to fill the canvas surface." },
+    { "name": "chars", "type": "string", "required": false, "description": "Glyphs sorted from light to dense for the ripple map." },
+    { "name": "rippleColor", "type": "string", "required": false, "description": "Ink on positive wave crests." },
+    { "name": "troughColor", "type": "string", "required": false, "description": "Ink in negative wave troughs." },
+    { "name": "fontSize", "type": "number", "required": false, "default": "16", "description": "Glyph size in pixels." },
+    { "name": "resolution", "type": "number", "required": false, "default": "3", "description": "Additional pixels between simulation cells." },
+    { "name": "speed", "type": "number", "required": false, "default": "0.55", "description": "Wave propagation speed, clamped for stability." },
+    { "name": "damping", "type": "number", "required": false, "default": "0.045", "description": "Velocity loss per simulation step." },
+    { "name": "dropStrength", "type": "number", "required": false, "default": "1.2", "description": "Impulse added by a click or tap." },
+    { "name": "dragStrength", "type": "number", "required": false, "default": "0.3", "description": "Wake impulse added as the pointer moves." },
+    { "name": "rain", "type": "number", "required": false, "default": "0", "description": "Random surface drops per second." },
+    { "name": "interactive", "type": "boolean", "required": false, "default": "true", "description": "Enable pointer drops and wakes." },
+    { "name": "paused", "type": "boolean", "required": false, "default": "false", "description": "Render a still ASCII surface." },
+    { "name": "rippleRef", "type": "React.Ref<AsciiRippleHandle>", "required": false, "description": "Call drop(x,y,strength?,radius?) or calm() on the surface." }
+  ],
+  "variants": ["Pointer drops", "Pointer wake", "Rain drops", "Reduced-motion still surface"],
+  "guidance": ["Set a containing height to size the surface.", "The simulation grid follows the canvas cell count and runs only while visible."]
+}

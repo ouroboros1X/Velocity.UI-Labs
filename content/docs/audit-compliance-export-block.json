@@ -1,0 +1,150 @@
+{
+  "id": "audit-compliance-export-block",
+  "name": "Audit Compliance Export Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/audit-compliance-export-block",
+  "variants": [
+    {
+      "id": "audit-compliance-export-block",
+      "route": "#block/audit-compliance-export-block",
+      "label": "Audit Compliance Export Block",
+      "description": "SOC2 audit archive export builder with CSV/JSONL format and SHA-256 manifest.",
+      "source": "components/blocks/examples/audit-compliance-export-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuditComplianceExportBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/audit-compliance-export-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/audit-compliance-export-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/audit-compliance-export-block",
+        "usage": "import { AuditComplianceExportBlock } from \"velocity-ui-labs\"\n\n<AuditComplianceExportBlock />",
+        "version": "0.1.0",
+        "purpose": "SOC2 audit archive export builder with CSV/JSONL format and SHA-256 manifest.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/audit-compliance-export-block.tsx",
+          "url": "/examples/files/components/blocks/examples/audit-compliance-export-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/audit-compliance-export-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/audit-compliance-export-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/audit-compliance-export-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Export\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Export\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/audit-compliance-export-block.tsx",
+          "exports": [
+            {
+              "name": "AuditComplianceExportBlockVariant",
+              "kind": "type",
+              "signature": "export type AuditComplianceExportBlockVariant = \"Export\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AuditComplianceExportBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Export\",\n  className = \"\",\n}: AuditComplianceExportBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuditComplianceExportBlockVariant",
+                  "required": false,
+                  "default": "\"Export\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AuditComplianceExportBlockProps",
+              "kind": "type",
+              "signature": "export interface AuditComplianceExportBlockProps {\n  variant?: AuditComplianceExportBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuditComplianceExportBlockVariant",
+                  "required": false,
+                  "default": "\"Export\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuditComplianceExportBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuditComplianceExportBlock variant={variant as AuditComplianceExportBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n                setFormat(f);\n                setExported(false);\n              }}",
+        "button onClick={() => setSigned((s) => !s)}",
+        "button onClick={() => setExported(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/audit-compliance-export-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Export\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Export",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

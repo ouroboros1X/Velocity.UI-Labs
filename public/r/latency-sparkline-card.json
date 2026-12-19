@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "latency-sparkline-card",
+  "type": "registry:component",
+  "title": "Latency Sparkline Card",
+  "description": "Live p50/p95/p99 API latency card with region selector and SVG sparkline.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/latency-sparkline-card/latency-sparkline-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/latency-sparkline-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Activity } from \"lucide-react\";\n\nexport interface LatencySparklineCardProps {\n  className?: string;\n}\n\nconst REGIONS = {\n  \"us-east\": { p50: 14, p95: 38, p99: 72, points: [16, 15, 19, 14, 13, 18, 15, 14, 17, 14] },\n  \"eu-west\": { p50: 21, p95: 49, p99: 88, points: [24, 22, 26, 20, 23, 25, 21, 19, 22, 21] },\n  \"ap-south\": { p50: 29, p95: 64, p99: 112, points: [34, 31, 29, 36, 30, 28, 32, 27, 30, 29] },\n} as const;\n\ntype RegionKey = keyof typeof REGIONS;\n\nexport function LatencySparklineCard({ className = \"\" }: LatencySparklineCardProps) {\n  const [region, setRegion] = useState<RegionKey>(\"us-east\");\n  const data = REGIONS[region];\n  const max = Math.max(...data.points, 1);\n\n  const polyline = data.points\n    .map((v, i) => {\n      const x = (i / (data.points.length - 1)) * 180;\n      const y = 44 - (v / max) * 34;\n      return `${x.toFixed(1)},${y.toFixed(1)}`;\n    })\n    .join(\" \");\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Activity className=\"h-4 w-4 text-emerald-500\" />\n          <span>Edge API Latency</span>\n        </div>\n        <select\n          value={region}\n          onChange={(e) => setRegion(e.target.value as RegionKey)}\n          className=\"rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] outline-none dark:border-zinc-800 dark:bg-zinc-900\"\n        >\n          <option value=\"us-east\">us-east</option>\n          <option value=\"eu-west\">eu-west</option>\n          <option value=\"ap-south\">ap-south</option>\n        </select>\n      </div>\n\n      <div className=\"mt-3 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-900/60\">\n        <svg viewBox=\"0 0 180 48\" className=\"h-12 w-full overflow-visible\">\n          <polyline\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2.5\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n            className=\"text-emerald-500\"\n            points={polyline}\n          />\n        </svg>\n      </div>\n\n      <div className=\"mt-3 grid grid-cols-3 gap-2 text-center text-xs\">\n        <div className=\"rounded-lg bg-zinc-50 p-2 dark:bg-zinc-900\">\n          <div className=\"text-[10px] text-zinc-500\">p50</div>\n          <div className=\"font-mono font-semibold\">{data.p50}ms</div>\n        </div>\n        <div className=\"rounded-lg bg-zinc-50 p-2 dark:bg-zinc-900\">\n          <div className=\"text-[10px] text-zinc-500\">p95</div>\n          <div className=\"font-mono font-semibold\">{data.p95}ms</div>\n        </div>\n        <div className=\"rounded-lg bg-zinc-50 p-2 dark:bg-zinc-900\">\n          <div className=\"text-[10px] text-zinc-500\">p99</div>\n          <div className=\"font-mono font-semibold\">{data.p99}ms</div>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-counter-ticker",
+  "type": "registry:component",
+  "title": "Number Counter Ticker",
+  "description": "Animated count-up metric with replay button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/number-counter-ticker/number-counter-ticker.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/number-counter-ticker.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { RotateCcw } from \"lucide-react\";\n\nexport interface NumberCounterTickerProps {\n  className?: string;\n}\n\nexport function NumberCounterTicker({ className = \"\" }: NumberCounterTickerProps) {\n  const target = 12840;\n  const [val, setVal] = useState(target);\n\n  useEffect(() => {\n    if (val >= target) return;\n    const step = Math.max(120, Math.ceil((target - val) / 8));\n    const id = setTimeout(() => setVal((v) => Math.min(target, v + step)), 30);\n    return () => clearTimeout(id);\n  }, [val]);\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div>\n        <div className=\"text-[10px] uppercase tracking-wider text-zinc-400\">Weekly Installs</div>\n        <div className=\"font-mono text-lg font-bold tabular-nums\">{val.toLocaleString()}</div>\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setVal(0)}\n        aria-label=\"Replay counter\"\n        className=\"rounded-lg border border-zinc-200 p-1.5 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n      >\n        <RotateCcw className=\"h-3.5 w-3.5\" />\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

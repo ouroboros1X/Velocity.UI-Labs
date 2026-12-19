@@ -1,0 +1,162 @@
+{
+  "id": "json-input",
+  "name": "JSON Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/json-input",
+  "variants": [
+    {
+      "id": "json-input",
+      "route": "#ui/json-input",
+      "label": "JSON Input",
+      "description": "Validated JSON textarea editor with one-click pretty formatting, minification and real-time syntax diagnostics.",
+      "source": "app/registry/json-input/json-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "JsonInput"
+          ],
+          "file": "components/spectrumui/json-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/json-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/json-input",
+        "usage": "<JsonInput defaultValue='{\"ok\":true}' />",
+        "version": "0.1.0",
+        "purpose": "Validated JSON textarea editor with one-click pretty formatting, minification and real-time syntax diagnostics.",
+        "guidance": [
+          "Format and Minify controls disable automatically while JSON syntax is invalid.",
+          "Pass controlled value/onChange, defaultValue and header label."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/json-input/json-input-demo.tsx",
+          "url": "/examples/files/app/registry/json-input/json-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/json-input.tsx",
+          "url": "/examples/files/components/spectrumui/json-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/json-input/json-input-demo.tsx",
+          "exports": [
+            {
+              "name": "JsonInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/json-input.tsx",
+          "exports": [
+            {
+              "name": "JsonInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = '{\\n  \"registry\": \"velocity-ui\",\\n  \"components\": 184,\\n  \"mcp\": true\\n}',\n  onChange,\n  label = \"JSON Configuration\",\n  className,\n  ...props\n}: JsonInputProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "'{\\n  \"registry\": \"velocity-ui\",\\n  \"components\": 184,\\n  \"mcp\": true\\n}'"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string, valid: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"JSON Configuration\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "JsonInputProps",
+              "kind": "type",
+              "signature": "export interface JsonInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string\n  defaultValue?: string\n  onChange?: (value: string, valid: boolean) => void\n  label?: string\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "'{\\n  \"registry\": \"velocity-ui\",\\n  \"components\": 184,\\n  \"mcp\": true\\n}'"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string, valid: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"JSON Configuration\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "JsonInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => format(2)}",
+        "button onClick={() => format(0)}",
+        "textarea onChange={(e) => commit(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/json-input/json-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

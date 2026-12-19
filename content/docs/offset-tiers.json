@@ -1,0 +1,241 @@
+{
+  "id": "offset-tiers",
+  "name": "Offset Tiers",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/offset-tiers",
+  "variants": [
+    {
+      "id": "offset-tiers",
+      "route": "#block/offset-tiers",
+      "label": "Offset Tiers",
+      "description": "Staggered serif panels on a dot grid, with one entry price and expert CTAs.",
+      "source": "components/blocks/examples/offset-tiers.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "OffsetTiers"
+          ],
+          "file": "components/spectrumui/blocks/pricing/offset-tiers.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/offset-tiers.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/offset-tiers",
+        "usage": "\"use client\"\n\nimport { OffsetTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<OffsetTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present pricing plans with offset panels.",
+        "guidance": [
+          "Connect plan selection to your own checkout or navigation.",
+          "Supply plan data and choose a supported variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/offset-tiers.tsx",
+          "url": "/examples/files/components/blocks/examples/offset-tiers.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/offset-tiers.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/offset-tiers.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/reveal.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/reveal.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/_fixtures/plans.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/offset-tiers.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Staggered\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Staggered\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/offset-tiers.tsx",
+          "exports": [
+            {
+              "name": "OffsetTiers",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  plans,\n  eyebrow,\n  heading,\n  subheading,\n  currency = '$',\n  variant = 'Staggered',\n  className,\n}: OffsetTiersProps)",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "variant",
+                  "type": "OffsetTiersVariant",
+                  "required": false,
+                  "default": "'Staggered'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OffsetTiersProps",
+              "kind": "type",
+              "signature": "export interface OffsetTiersProps {\n  plans: Plan[];\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  currency?: string;\n  variant?: OffsetTiersVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "variant",
+                  "type": "OffsetTiersVariant",
+                  "required": false,
+                  "default": "'Staggered'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "exports": [
+            {
+              "name": "NORTHGATE_TIERS",
+              "kind": "export",
+              "signature": "Plan[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OffsetTiers"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "OffsetTiers variant={variant as 'Staggered' | 'Level'}"
+      ],
+      "events": [],
+      "responsive": [
+        "@3xl:mt-0",
+        "@3xl:mt-10",
+        "@3xl:mt-20",
+        "sm:px-10",
+        "sm:py-14",
+        "@sm:text-[34px]",
+        "@lg:text-[40px]",
+        "@3xl:grid-cols-3",
+        "@3xl:gap-9",
+        "@sm:px-8",
+        "@lg:px-9",
+        "@sm:text-[36px]"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/offset-tiers\"\n\nexport default function Example() {\n  return <Demo variant={\"Staggered\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Staggered",
+        "Level"
+      ],
+      "control": null
+    }
+  ]
+}

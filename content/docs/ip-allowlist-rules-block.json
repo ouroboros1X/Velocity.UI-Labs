@@ -1,0 +1,151 @@
+{
+  "id": "ip-allowlist-rules-block",
+  "name": "IP Allowlist Rules Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/ip-allowlist-rules-block",
+  "variants": [
+    {
+      "id": "ip-allowlist-rules-block",
+      "route": "#block/ip-allowlist-rules-block",
+      "label": "IP Allowlist Rules Block",
+      "description": "Security CIDR allowlist manager with add and remove controls.",
+      "source": "components/blocks/examples/ip-allowlist-rules-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "IpAllowlistRulesBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ip-allowlist-rules-block",
+        "usage": "import { IpAllowlistRulesBlock } from \"velocity-ui-labs\"\n\n<IpAllowlistRulesBlock />",
+        "version": "0.1.0",
+        "purpose": "Security CIDR allowlist manager with add and remove controls.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ip-allowlist-rules-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ip-allowlist-rules-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ip-allowlist-rules-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"CIDR\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"CIDR\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx",
+          "exports": [
+            {
+              "name": "IpAllowlistRulesBlockVariant",
+              "kind": "type",
+              "signature": "export type IpAllowlistRulesBlockVariant = \"CIDR\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "IpAllowlistRulesBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"CIDR\",\n  className = \"\",\n}: IpAllowlistRulesBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "IpAllowlistRulesBlockVariant",
+                  "required": false,
+                  "default": "\"CIDR\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "IpAllowlistRulesBlockProps",
+              "kind": "type",
+              "signature": "export interface IpAllowlistRulesBlockProps {\n  variant?: IpAllowlistRulesBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "IpAllowlistRulesBlockVariant",
+                  "required": false,
+                  "default": "\"CIDR\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IpAllowlistRulesBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "IpAllowlistRulesBlock variant={variant as IpAllowlistRulesBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setRules((prev) => prev.filter((x) => x.id !== r.id))}",
+        "form onSubmit={addIp}",
+        "input onChange={(e) => setCidr(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ip-allowlist-rules-block\"\n\nexport default function Example() {\n  return <Demo variant={\"CIDR\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "CIDR",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

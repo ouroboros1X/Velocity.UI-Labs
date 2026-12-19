@@ -1,0 +1,230 @@
+{
+  "id": "trash-empty",
+  "name": "Trash Is Empty",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/trash-is-empty",
+  "variants": [
+    {
+      "id": "trash-empty",
+      "route": "#block/trash-is-empty",
+      "label": "Trash Is Empty",
+      "description": "An empty trash that explains the retention window instead of celebrating.",
+      "source": "components/blocks/examples/trash-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TrashEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/trash-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/trash-empty.tsx",
+          "facts": [
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/trash-empty",
+        "usage": "\"use client\"\n\nimport { TrashEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TrashEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Trash Is Empty block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/trash-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/trash-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/trash-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/trash-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/trash-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/trash-empty.tsx",
+          "exports": [
+            {
+              "name": "TrashEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Trash',\n  title = 'Trash is empty',\n  description = 'Deleted items sit here for 30 days before they go for good. Nothing is waiting, so nothing is about to disappear.',\n  retentionDays = 30,\n  scheduled = 0,\n  restoreLabel = 'Restore from archive',\n  variant = 'Default',\n  className,\n}: TrashEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trash'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trash is empty'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deleted items sit here for 30 days before they go for good. Nothing is waiting, so nothing is about to disappear.'"
+                },
+                {
+                  "name": "retentionDays",
+                  "type": "number",
+                  "required": false,
+                  "default": "30"
+                },
+                {
+                  "name": "scheduled",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "restoreLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Restore from archive'"
+                },
+                {
+                  "name": "variant",
+                  "type": "TrashEmptyVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TrashEmptyProps",
+              "kind": "type",
+              "signature": "export interface TrashEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  retentionDays?: number;\n  /** Items still inside the retention window. Zero is the whole point here. */\n  scheduled?: number;\n  restoreLabel?: string;\n  variant?: TrashEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trash'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trash is empty'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deleted items sit here for 30 days before they go for good. Nothing is waiting, so nothing is about to disappear.'"
+                },
+                {
+                  "name": "retentionDays",
+                  "type": "number",
+                  "required": false,
+                  "default": "30"
+                },
+                {
+                  "name": "scheduled",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "restoreLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Restore from archive'"
+                },
+                {
+                  "name": "variant",
+                  "type": "TrashEmptyVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TrashEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TrashEmpty variant={variant as 'Default' | 'Retention'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/trash-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Default",
+        "Retention"
+      ],
+      "control": null
+    }
+  ]
+}

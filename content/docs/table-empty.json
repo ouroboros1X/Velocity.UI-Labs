@@ -1,0 +1,258 @@
+{
+  "id": "table-empty",
+  "name": "Empty Table",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-table",
+  "variants": [
+    {
+      "id": "table-empty",
+      "route": "#block/empty-table",
+      "label": "Empty Table",
+      "description": "A table that keeps its header and column widths, with rows that spring in.",
+      "source": "components/blocks/examples/table-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TableEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/table-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/table-empty.tsx",
+          "facts": [
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/table-empty",
+        "usage": "\"use client\"\n\nimport { TableEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TableEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Empty Table block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/table-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/table-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/table-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/table-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/table-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Overlay\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Overlay\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/table-empty.tsx",
+          "exports": [
+            {
+              "name": "TableEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Accounts',\n  title = 'No accounts yet',\n  description = 'The table keeps its columns so you can see the shape of what goes here. Add a row by hand or import the ones you already have.',\n  columns = COLUMNS,\n  seedRows = SEED,\n  addLabel = 'Add row',\n  importLabel = 'Import CSV',\n  onAdd,\n  variant = 'Overlay',\n  className,\n}: TableEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Accounts'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No accounts yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The table keeps its columns so you can see the shape of what goes here. Add a row by hand or import the ones you already have.'"
+                },
+                {
+                  "name": "columns",
+                  "type": "TableColumn[]",
+                  "required": false,
+                  "default": "COLUMNS"
+                },
+                {
+                  "name": "seedRows",
+                  "type": "TableRowSeed[]",
+                  "required": false,
+                  "default": "SEED"
+                },
+                {
+                  "name": "addLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add row'"
+                },
+                {
+                  "name": "importLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Import CSV'"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TableEmptyVariant",
+                  "required": false,
+                  "default": "'Overlay'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableEmptyProps",
+              "kind": "type",
+              "signature": "export interface TableEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  columns?: TableColumn[];\n  /** Rows the demo inserts, one per press, so the empty state can be left. */\n  seedRows?: TableRowSeed[];\n  addLabel?: string;\n  importLabel?: string;\n  onAdd?: () => void;\n  variant?: TableEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Accounts'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No accounts yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The table keeps its columns so you can see the shape of what goes here. Add a row by hand or import the ones you already have.'"
+                },
+                {
+                  "name": "columns",
+                  "type": "TableColumn[]",
+                  "required": false,
+                  "default": "COLUMNS"
+                },
+                {
+                  "name": "seedRows",
+                  "type": "TableRowSeed[]",
+                  "required": false,
+                  "default": "SEED"
+                },
+                {
+                  "name": "addLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add row'"
+                },
+                {
+                  "name": "importLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Import CSV'"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TableEmptyVariant",
+                  "required": false,
+                  "default": "'Overlay'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TableEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TableEmpty variant={variant as 'Overlay' | 'Inline' | 'Loading'}"
+      ],
+      "events": [
+        "EmptyAction onClick={addRow}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/table-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Overlay\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Overlay",
+        "Inline",
+        "Loading"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "invoice-builder-block",
+  "name": "Invoice Builder Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/invoice-builder-block",
+  "variants": [
+    {
+      "id": "invoice-builder-block",
+      "route": "#block/invoice-builder-block",
+      "label": "Invoice Builder Block",
+      "description": "Interactive invoice generator computing live line totals, tax and grand total with inline add/remove.",
+      "source": "components/blocks/examples/invoice-builder-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "InvoiceBuilderBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/invoice-builder-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/invoice-builder-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/invoice-builder-block",
+        "usage": "<InvoiceBuilderBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive invoice generator computing live line totals, tax and grand total with inline add/remove.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/invoice-builder-block.tsx",
+          "url": "/examples/files/components/blocks/examples/invoice-builder-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/invoice-builder-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/invoice-builder-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/invoice-builder-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Editor\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Editor\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/invoice-builder-block.tsx",
+          "exports": [
+            {
+              "name": "InvoiceBuilderBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Editor\", className }: InvoiceBuilderBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoiceBuilderBlockVariant",
+                  "required": false,
+                  "default": "\"Editor\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InvoiceBuilderBlockProps",
+              "kind": "type",
+              "signature": "export interface InvoiceBuilderBlockProps {\n  variant?: InvoiceBuilderBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoiceBuilderBlockVariant",
+                  "required": false,
+                  "default": "\"Editor\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InvoiceBuilderBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InvoiceBuilderBlock variant={variant as 'Editor' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={addLine}",
+        "input onChange={(e) => setLines((prev) => prev.map((x) => (x.id === l.id ? { ...x, desc: e.target.value } : x)))}",
+        "input onChange={(e) => setLines((prev) => prev.map((x) => (x.id === l.id ? { ...x, qty: Math.max(1, Number(e.target.value)) } : x)))}",
+        "button onClick={() => setLines((prev) => prev.filter((x) => x.id !== l.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/invoice-builder-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Editor\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Editor",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

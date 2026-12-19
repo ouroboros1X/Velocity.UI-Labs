@@ -1,0 +1,261 @@
+{
+  "id": "spectral-clouds",
+  "description": "A depth-sampled cloud volume with drifting spectral light, pointer steering, adjustable turbulence and soft bloom.",
+  "usage": "<SpectralClouds steps={40} octaves={4} spectrum={0.85} cursorInteraction />",
+  "props": [
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage height."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage width."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#7c3aed\"",
+      "description": "Base cloud tint."
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "default": "\"#e879f9\"",
+      "description": "Color of the brightest cloud regions."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"transparent\"",
+      "description": "Background behind the cloud volume."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Overall cloud animation speed."
+    },
+    {
+      "name": "steps",
+      "type": "number",
+      "default": "40",
+      "description": "Ray samples per pixel, clamped to 8–48."
+    },
+    {
+      "name": "octaves",
+      "type": "number",
+      "default": "4",
+      "description": "Turbulence octaves, clamped to 1–6."
+    },
+    {
+      "name": "focal",
+      "type": "number",
+      "default": "1",
+      "description": "Cloud volume field of view."
+    },
+    {
+      "name": "swirl",
+      "type": "number",
+      "default": ".6",
+      "description": "Amount of twist near the volume center."
+    },
+    {
+      "name": "swirlFalloff",
+      "type": "number",
+      "default": "5",
+      "description": "How quickly the swirl fades toward the edges."
+    },
+    {
+      "name": "waveAmp",
+      "type": "number",
+      "default": ".5",
+      "description": "Amplitude of the turbulence folds."
+    },
+    {
+      "name": "waveFreq",
+      "type": "number",
+      "default": "4",
+      "description": "Scale of the largest turbulence fold."
+    },
+    {
+      "name": "waveLapse",
+      "type": "number",
+      "default": "1.6",
+      "description": "Frequency growth through the cloud folds."
+    },
+    {
+      "name": "waveSpeed",
+      "type": "number",
+      "default": ".3",
+      "description": "Speed of the moving turbulence."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": ".25",
+      "description": "Depth of the cloud slab."
+    },
+    {
+      "name": "softness",
+      "type": "number",
+      "default": ".008",
+      "description": "Softness of the density edge."
+    },
+    {
+      "name": "passthrough",
+      "type": "number",
+      "default": ".15",
+      "description": "Additional distance rays continue past the cloud slab."
+    },
+    {
+      "name": "sky",
+      "type": "number",
+      "default": "7",
+      "description": "Strength of edge fade toward the viewport corners."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "default": "3.2",
+      "description": "Distance sampled through the volume."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": ".8",
+      "description": "Overall cloud opacity."
+    },
+    {
+      "name": "spectrum",
+      "type": "number",
+      "default": ".85",
+      "description": "Blend between the base tint and spectral color."
+    },
+    {
+      "name": "colorWave",
+      "type": "number",
+      "default": "12",
+      "description": "Frequency of spectral bands through the depth."
+    },
+    {
+      "name": "colorSpeed",
+      "type": "number",
+      "default": ".3",
+      "description": "Speed of spectral color travel."
+    },
+    {
+      "name": "colorTwist",
+      "type": "number",
+      "default": "1",
+      "description": "How strongly depth and position twist spectral color."
+    },
+    {
+      "name": "bloom",
+      "type": "number",
+      "default": ".35",
+      "description": "Strength of the brightest cloud core."
+    },
+    {
+      "name": "bloomPower",
+      "type": "number",
+      "default": "3",
+      "description": "Tightness of the bloom around dense cloud."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": ".035",
+      "description": "Film grain amount from zero to one."
+    },
+    {
+      "name": "grainRate",
+      "type": "number",
+      "default": "24",
+      "description": "Grain refresh rate per second."
+    },
+    {
+      "name": "vignette",
+      "type": "number",
+      "default": ".25",
+      "description": "Corner shading strength."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Overall effect opacity."
+    },
+    {
+      "name": "cursorSteer",
+      "type": "number",
+      "default": ".12",
+      "description": "How strongly pointer position leans the volume."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow mouse or pen movement to steer the cloud volume."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause motion. Reduced-motion preferences show a still frame."
+    },
+    {
+      "name": "resolution",
+      "type": "number",
+      "default": ".55",
+      "description": "Render resolution scale to trade detail for performance."
+    },
+    {
+      "name": "targetFps",
+      "type": "number",
+      "default": "60",
+      "description": "Desired frame-rate threshold used with maxFps."
+    },
+    {
+      "name": "maxFps",
+      "type": "number",
+      "default": "40",
+      "description": "Upper frame-rate cap."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "1.25",
+      "description": "Maximum device pixel ratio."
+    },
+    {
+      "name": "adaptiveQuality",
+      "type": "boolean",
+      "default": "true",
+      "description": "Lower the render scale if frame rate falls behind."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "—",
+      "description": "Content layered above the cloud volume."
+    }
+  ],
+  "variants": [
+    "Soft volumetric cloud slab with layered turbulence",
+    "Spectral color bands moving through cloud depth",
+    "Pointer-steered field with adjustable swirl and focal scale",
+    "Bloom, film grain and vignette controls",
+    "Responsive WebGL rendering with reduced-motion and CSS fallback"
+  ],
+  "guidance": [
+    "Use a transparent background to layer the cloud volume over a gradient or image.",
+    "Increase steps for smoother density at the cost of GPU time; lower resolution on mobile.",
+    "Use lower octaves for a softer, broader cloud bank.",
+    "Pointer steering is disabled for touch pointers so page gestures remain natural.",
+    "Reduced-motion preferences render a still image."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "chrome-ext-pair",
+  "name": "Chrome Ext Pair",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/chrome-ext-pair",
+  "variants": [
+    {
+      "id": "chrome-ext-pair",
+      "route": "#block/chrome-ext-pair",
+      "label": "Chrome Ext Pair",
+      "description": "Interactive Chrome Ext Pair block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/chrome-ext-pair.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChromeExtPair"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/chrome-ext-pair.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/chrome-ext-pair.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/chrome-ext-pair",
+        "usage": "<ChromeExtPair />",
+        "version": "0.1.0",
+        "purpose": "Interactive Chrome Ext Pair block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/chrome-ext-pair.tsx",
+          "url": "/examples/files/components/blocks/examples/chrome-ext-pair.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/chrome-ext-pair.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/chrome-ext-pair.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/chrome-ext-pair.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/chrome-ext-pair.tsx",
+          "exports": [
+            {
+              "name": "ChromeExtPair",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ChromeExtPairProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChromeExtPairVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChromeExtPairProps",
+              "kind": "type",
+              "signature": "export interface ChromeExtPairProps {\n  variant?: ChromeExtPairVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChromeExtPairVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChromeExtPair"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChromeExtPair variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/chrome-ext-pair\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

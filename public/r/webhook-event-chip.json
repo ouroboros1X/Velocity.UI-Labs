@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "webhook-event-chip",
+  "type": "registry:component",
+  "title": "Webhook Event Chip",
+  "description": "Selectable webhook topic chip with sample JSON payload peek.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/webhook-event-chip/webhook-event-chip.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/webhook-event-chip.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Webhook } from \"lucide-react\";\n\nexport interface WebhookEventChipProps {\n  className?: string;\n}\n\nconst TOPICS = [\n  { topic: \"payment.succeeded\", preview: '{ \"amount\": 2900, \"currency\": \"usd\" }' },\n  { topic: \"user.created\", preview: '{ \"userId\": \"usr_412\", \"plan\": \"pro\" }' },\n  { topic: \"deploy.ready\", preview: '{ \"region\": \"iad1\", \"durationMs\": 4120 }' },\n] as const;\n\nexport function WebhookEventChip({ className = \"\" }: WebhookEventChipProps) {\n  const [idx, setIdx] = useState(0);\n  const current = TOPICS[idx];\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-3.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex flex-wrap items-center gap-1.5 pb-2.5\">\n        <Webhook className=\"mr-1 h-3.5 w-3.5 text-violet-500\" />\n        {TOPICS.map((t, i) => (\n          <button\n            key={t.topic}\n            type=\"button\"\n            onClick={() => setIdx(i)}\n            className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${\n              idx === i\n                ? \"bg-violet-600 text-white\"\n                : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n            }`}\n          >\n            {t.topic}\n          </button>\n        ))}\n      </div>\n      <div className=\"rounded-lg bg-zinc-950 px-3 py-2 font-mono text-[11px] text-violet-200\">\n        {current.preview}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

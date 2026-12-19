@@ -1,0 +1,96 @@
+{
+  "id": "vx-color-field",
+  "name": "Color Field",
+  "category": "Colors",
+  "block": false,
+  "route": "#ui/color-field",
+  "variants": [
+    {
+      "id": "vx-color-field",
+      "route": "#ui/color-field",
+      "label": "Color Field",
+      "description": "Edit a hexadecimal color and see its swatch.",
+      "source": "components/velocity/kit/color-field.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@heroui/react"
+      ],
+      "install": "npm install @heroui/react@3.2.9",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/color-field.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/color-field.tsx",
+          "url": "/examples/files/components/velocity/kit/color-field.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/color-field.tsx",
+          "exports": [
+            {
+              "name": "ColorFieldDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = \"Color Field\",\n  initialColor = \"#127c58\",\n}: {\n  title?: string\n  initialColor?: string\n})",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Color Field\""
+                },
+                {
+                  "name": "initialColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#127c58\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ColorField",
+        "Label",
+        "ColorField.Group",
+        "ColorField.Input",
+        "ColorSwatch"
+      ],
+      "sampleText": [
+        "Hex color"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "ColorField defaultValue={tone}",
+        "ColorField onChange={(v) => {\n          if (v) set(v.toString(\"hex\"))\n        }}"
+      ],
+      "events": [
+        "ColorField onChange={(v) => {\n          if (v) set(v.toString(\"hex\"))\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/color-field\"\n\nexport default function Example() {\n  return <Demo title={\"Color Field\"} initialColor={\"#127c58\"} />\n}",
+      "url": "https://heroui.com/en/docs/react/components/color-field",
+      "external": false,
+      "options": [],
+      "control": {
+        "label": "Starting color",
+        "value": "#127c58"
+      }
+    }
+  ]
+}

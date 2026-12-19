@@ -1,0 +1,147 @@
+{
+  "id": "queue-worker-health",
+  "name": "Queue Worker Health",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/queue-worker-health",
+  "variants": [
+    {
+      "id": "queue-worker-health",
+      "route": "#block/queue-worker-health",
+      "label": "Queue Worker Health",
+      "description": "Interactive Queue Worker Health block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/queue-worker-health.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "QueueWorkerHealth"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/queue-worker-health.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/queue-worker-health.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/queue-worker-health",
+        "usage": "<QueueWorkerHealth />",
+        "version": "0.1.0",
+        "purpose": "Interactive Queue Worker Health block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/queue-worker-health.tsx",
+          "url": "/examples/files/components/blocks/examples/queue-worker-health.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/queue-worker-health.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/queue-worker-health.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/queue-worker-health.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/queue-worker-health.tsx",
+          "exports": [
+            {
+              "name": "QueueWorkerHealth",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: QueueWorkerHealthProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "QueueWorkerHealthVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QueueWorkerHealthProps",
+              "kind": "type",
+              "signature": "export interface QueueWorkerHealthProps {\n  variant?: QueueWorkerHealthVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "QueueWorkerHealthVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QueueWorkerHealth"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "QueueWorkerHealth variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/queue-worker-health\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

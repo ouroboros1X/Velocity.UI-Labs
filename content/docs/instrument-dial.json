@@ -1,0 +1,188 @@
+{
+  "id": "instrument-dial",
+  "name": "Instrument Dial",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/instrument-dial",
+  "variants": [
+    {
+      "id": "instrument-dial",
+      "route": "#ui/instrument-dial",
+      "label": "Instrument Dial",
+      "description": "Precision hairline SVG gauge dial with calibrated tick marks and smoothly eased mechanical needle indicator.",
+      "source": "app/registry/instrument-dial/instrument-dial-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "InstrumentDial"
+          ],
+          "file": "components/spectrumui/instrument-dial.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/instrument-dial/instrument-dial-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/instrument-dial",
+        "usage": "<InstrumentDial label=\"Throughput\" value={74} max={100} unit=\"%\" />",
+        "version": "0.1.0",
+        "purpose": "Precision hairline SVG gauge dial with calibrated tick marks and smoothly eased mechanical needle indicator.",
+        "guidance": [
+          "Clamps displayed needle angle between 0 and max across a 270-degree sweep.",
+          "Configure value, max, label, unit, accentColor and diameter size."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/instrument-dial/instrument-dial-demo.tsx",
+          "url": "/examples/files/app/registry/instrument-dial/instrument-dial-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/instrument-dial.tsx",
+          "url": "/examples/files/components/spectrumui/instrument-dial.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/instrument-dial/instrument-dial-demo.tsx",
+          "exports": [
+            {
+              "name": "InstrumentDialDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/instrument-dial.tsx",
+          "exports": [
+            {
+              "name": "InstrumentDial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label,\n  value,\n  max = 100,\n  unit = \"%\",\n  accentColor = \"#38bdf8\",\n  size = 180,\n  className,\n  ...props\n}: InstrumentDialProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"%\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "180"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InstrumentDialProps",
+              "kind": "type",
+              "signature": "export interface InstrumentDialProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string\n  value: number\n  max?: number\n  unit?: string\n  accentColor?: string\n  size?: number\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"%\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "180"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InstrumentDial"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InstrumentDial value={val}",
+        "input type=\"range\"",
+        "input value={val}",
+        "input aria-label=\"Throughput value\"",
+        "input onChange={(e) => setVal(Number(e.target.value))}"
+      ],
+      "events": [
+        "input onChange={(e) => setVal(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/instrument-dial/instrument-dial-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

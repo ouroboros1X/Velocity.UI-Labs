@@ -1,0 +1,221 @@
+{
+  "id": "rising-ink",
+  "name": "Rising Ink",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/rising-ink",
+  "variants": [
+    {
+      "id": "rising-ink",
+      "route": "#ui/rising-ink",
+      "label": "Rising Ink",
+      "description": "Raise individual letters into dimensional ink near the pointer.",
+      "source": "app/registry/rising-ink/rising-ink-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "RisingInk"
+          ],
+          "file": "components/spectrumui/rising-ink.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/rising-ink.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/rising-ink",
+        "usage": "<RisingInk text=\"Raise the standard.\" lift={0.5} radius={1.4} />",
+        "version": "0.1.0",
+        "purpose": "Raise nearby graphemes into dimensional ink as a pointer passes across the text.",
+        "guidance": [
+          "Use short headings and provide an appropriate container width.",
+          "Pointer updates are animation-frame throttled and do not update React state per movement."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/rising-ink/rising-ink-demo.tsx",
+          "url": "/examples/files/app/registry/rising-ink/rising-ink-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/rising-ink.tsx",
+          "url": "/examples/files/components/spectrumui/rising-ink.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/rising-ink/rising-ink-demo.tsx",
+          "exports": [
+            {
+              "name": "RisingInkDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/rising-ink.tsx",
+          "exports": [
+            {
+              "name": "RisingInk",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  colors = [\"#f2a77f\", \"#c34f24\"],\n  lift = .5,\n  radius = 1.4,\n  plates = 7,\n  interactive = true,\n  paused = false,\n  className,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: RisingInkProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#f2a77f\", \"#c34f24\"]"
+                },
+                {
+                  "name": "lift",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.4"
+                },
+                {
+                  "name": "plates",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RisingInkProps",
+              "kind": "type",
+              "signature": "export interface RisingInkProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  colors?: [string, string]\n  lift?: number\n  radius?: number\n  plates?: number\n  interactive?: boolean\n  paused?: boolean\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#f2a77f\", \"#c34f24\"]"
+                },
+                {
+                  "name": "lift",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.4"
+                },
+                {
+                  "name": "plates",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RisingInk"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "span onPointerMove={move}",
+        "span onPointerLeave={leave}"
+      ],
+      "responsive": [
+        "sm:text-6xl"
+      ],
+      "tokens": [
+        "var(--ink-far)",
+        "var(--ink-near)",
+        "var(--ink-shadow)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/rising-ink/rising-ink-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/rising-ink",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

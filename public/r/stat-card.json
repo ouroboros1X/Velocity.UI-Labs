@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "type": "registry:component",
+  "title": "Stat Card",
+  "description": "KPI statistic card combining tabular metric readout, trend pill and crisp inline SVG sparkline.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/stat-card/stat-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/stat-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { TrendingDown, TrendingUp } from \"lucide-react\"\n\nexport interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string\n  value: string\n  delta?: string\n  trend?: \"up\" | \"down\"\n  series?: number[]\n  accentColor?: string\n}\n\n/** KPI statistic card combining tabular metric readout, trend pill and crisp inline SVG sparkline. */\nexport function StatCard({\n  label,\n  value,\n  delta = \"+14.2%\",\n  trend = \"up\",\n  series = [18, 24, 21, 32, 29, 44, 48, 56],\n  accentColor = \"#38bdf8\",\n  className,\n  ...props\n}: StatCardProps) {\n  const max = Math.max(...series, 1)\n  const min = Math.min(...series, 0)\n  const range = Math.max(1, max - min)\n  const points = series\n    .map((v, i) => `${(i / Math.max(1, series.length - 1)) * 100},${32 - ((v - min) / range) * 28}`)\n    .join(\" \")\n\n  return (\n    <div\n      className={[\n        \"w-full max-w-xs rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium text-neutral-500\">{label}</span>\n        <span\n          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${\n            trend === \"up\"\n              ? \"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400\"\n              : \"bg-rose-500/10 text-rose-600 dark:text-rose-400\"\n          }`}\n        >\n          {trend === \"up\" ? <TrendingUp className=\"size-3\" /> : <TrendingDown className=\"size-3\" />}\n          {delta}\n        </span>\n      </div>\n\n      <p className=\"mt-2 font-mono text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100\">\n        {value}\n      </p>\n\n      <svg viewBox=\"0 0 100 34\" className=\"mt-3 h-9 w-full overflow-visible\">\n        <polyline\n          fill=\"none\"\n          stroke={accentColor}\n          strokeWidth={2}\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n          points={points}\n        />\n      </svg>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "state-machine-explorer",
+  "name": "State Machine Explorer",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/state-machine-explorer",
+  "variants": [
+    {
+      "id": "state-machine-explorer",
+      "route": "#ui/state-machine-explorer",
+      "label": "State Machine Explorer",
+      "description": "Explore state transitions and their history with interactive events.",
+      "source": "app/registry/state-machine-explorer/state-machine-explorer-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StateMachineExplorer"
+          ],
+          "file": "components/spectrumui/state-machine-explorer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/state-machine-explorer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/state-machine-explorer/state-machine-explorer-demo.tsx",
+          "url": "/examples/files/app/registry/state-machine-explorer/state-machine-explorer-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/state-machine-explorer.tsx",
+          "url": "/examples/files/components/spectrumui/state-machine-explorer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/state-machine-explorer/state-machine-explorer-demo.tsx",
+          "exports": [
+            {
+              "name": "StateMachineExplorerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/state-machine-explorer.tsx",
+          "exports": [
+            {
+              "name": "StateMachineExplorer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({initialState=\"idle\",transitions=example,className=\"\"}:StateMachineExplorerProps)",
+              "fields": [
+                {
+                  "name": "initialState",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"idle\""
+                },
+                {
+                  "name": "transitions",
+                  "type": "Record<string, Record<string, string>>",
+                  "required": false,
+                  "default": "example"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "StateMachineExplorerProps",
+              "kind": "type",
+              "signature": "export interface StateMachineExplorerProps {\n  initialState?: string\n  transitions?: Record<string, Record<string, string>>\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "initialState",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"idle\""
+                },
+                {
+                  "name": "transitions",
+                  "type": "Record<string, Record<string, string>>",
+                  "required": false,
+                  "default": "example"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StateMachineExplorer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={()=>advance(event)}",
+        "button onClick={reset}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/state-machine-explorer/state-machine-explorer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

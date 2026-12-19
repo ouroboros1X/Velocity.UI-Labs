@@ -1,0 +1,167 @@
+{
+  "id": "variable-proximity",
+  "name": "Variable Proximity",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/variable-proximity",
+  "variants": [
+    {
+      "id": "variable-proximity",
+      "route": "#ui/variable-proximity",
+      "label": "Variable Proximity",
+      "description": "Letter weight, scale, rise and color respond continuously to pointer distance.",
+      "source": "app/registry/variable-proximity/variable-proximity-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VariableProximity"
+          ],
+          "file": "components/spectrumui/variable-proximity.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/variable-proximity/variable-proximity-demo.tsx",
+          "url": "/examples/files/app/registry/variable-proximity/variable-proximity-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/variable-proximity.tsx",
+          "url": "/examples/files/components/spectrumui/variable-proximity.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/variable-proximity/variable-proximity-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/variable-proximity.tsx",
+          "exports": [
+            {
+              "name": "VariableProximity",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({text,radius=120,maxScale=1.22,maxRise=7,accentColor=\"#f97316\",weightRange=[400,800],className=\"\",...props}:VariableProximityProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "120"
+                },
+                {
+                  "name": "maxScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.22"
+                },
+                {
+                  "name": "maxRise",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "weightRange",
+                  "type": "readonly [number,number]",
+                  "required": false,
+                  "default": "[400,800]"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "VariableProximityProps",
+              "kind": "type",
+              "signature": "export interface VariableProximityProps extends React.HTMLAttributes<HTMLSpanElement>{text:string;radius?:number;maxScale?:number;maxRise?:number;accentColor?:string;weightRange?:readonly [number,number]}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "120"
+                },
+                {
+                  "name": "maxScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.22"
+                },
+                {
+                  "name": "maxRise",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "weightRange",
+                  "type": "readonly [number,number]",
+                  "required": false,
+                  "default": "[400,800]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VariableProximity"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "span onPointerMove={e=>{if(e.pointerType===\"touch\")return;refs.current.forEach(n=>{const r=n.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);n.style.setProperty(\"--near\",String(Math.max(0,1-d/Math.max(1,radius))))})}}",
+        "span onPointerLeave={clear}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/variable-proximity/variable-proximity-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

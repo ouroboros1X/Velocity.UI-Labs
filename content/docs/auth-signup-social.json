@@ -1,0 +1,147 @@
+{
+  "id": "auth-signup-social",
+  "name": "Create Account Flow",
+  "category": "Authentication",
+  "block": true,
+  "route": "#block/create-account-flow",
+  "variants": [
+    {
+      "id": "auth-signup-social",
+      "route": "#block/create-account-flow",
+      "label": "Create Account Flow",
+      "description": "Account registration card with workspace onboarding perks.",
+      "source": "components/blocks/examples/auth-signup-social.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuthSignupSocial"
+          ],
+          "file": "components/spectrumui/blocks/authentication/auth-signup-social.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-signup-social.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/auth-signup-social",
+        "usage": "<AuthSignupSocial />",
+        "version": "0.1.0",
+        "purpose": "Account registration card with workspace onboarding perks.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/auth-signup-social.tsx",
+          "url": "/examples/files/components/blocks/examples/auth-signup-social.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/authentication/auth-signup-social.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/authentication/auth-signup-social.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/auth-signup-social.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Centered\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-signup-social.tsx",
+          "exports": [
+            {
+              "name": "AuthSignupSocial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\", className }: AuthSignupSocialProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthSignupSocialVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AuthSignupSocialProps",
+              "kind": "type",
+              "signature": "export interface AuthSignupSocialProps {\n  variant?: AuthSignupSocialVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthSignupSocialVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuthSignupSocial"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuthSignupSocial variant={variant as 'Centered' | 'Split' | 'Minimal'}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          setSubmitted(true)\n        }}",
+        "input onChange={(e) => {\n              setEmail(e.target.value)\n              setSubmitted(false)\n            }}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/auth-signup-social\"\n\nexport default function Example() {\n  return <Demo variant={\"Centered\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/authentication",
+      "external": false,
+      "options": [
+        "Centered",
+        "Split",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

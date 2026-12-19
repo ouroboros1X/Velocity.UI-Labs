@@ -1,0 +1,220 @@
+{
+  "id": "test-results",
+  "name": "Test Results",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/test-results",
+  "variants": [
+    {
+      "id": "test-results",
+      "route": "#ui/test-results",
+      "label": "Test Results",
+      "description": "Automated test suite summary bar with pass/fail filtering, collapsible suites and inline error logs.",
+      "source": "app/registry/test-results/test-results-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TestResults"
+          ],
+          "file": "components/spectrumui/test-results.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/test-results.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/test-results",
+        "usage": "<TestResults suites={[{id:\"core\",name:\"Core suite\",cases:[{id:\"t1\",name:\"renders\",status:\"passed\",durationMs:14}]}]} />",
+        "version": "0.1.0",
+        "purpose": "Automated test suite summary bar with pass/fail filtering, collapsible suites and inline error logs.",
+        "guidance": [
+          "Suites containing failed test cases automatically expand by default.",
+          "Provide error text on failed cases to render formatted assertion diffs inline.",
+          "Use status filter tabs to isolate failures in large test runs."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/test-results/test-results-demo.tsx",
+          "url": "/examples/files/app/registry/test-results/test-results-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/test-results.tsx",
+          "url": "/examples/files/components/spectrumui/test-results.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/test-results/test-results-demo.tsx",
+          "exports": [
+            {
+              "name": "TestResultsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/test-results.tsx",
+          "exports": [
+            {
+              "name": "TestSuite",
+              "kind": "type",
+              "signature": "export interface TestSuite {\n  id: string\n  name: string\n  file?: string\n  cases: readonly TestCaseItem[]\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "file",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "cases",
+                  "type": "readonly TestCaseItem[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TestResults",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  suites,\n  defaultFilter = \"all\",\n  totalDurationMs,\n  className,\n  ...props\n}: TestResultsProps)",
+              "fields": [
+                {
+                  "name": "suites",
+                  "type": "readonly TestSuite[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultFilter",
+                  "type": "\"all\" | TestCaseStatus",
+                  "required": false,
+                  "default": "\"all\""
+                },
+                {
+                  "name": "totalDurationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TestCaseItem",
+              "kind": "type",
+              "signature": "export interface TestCaseItem {\n  id: string\n  name: string\n  status: TestCaseStatus\n  durationMs?: number\n  error?: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "TestCaseStatus",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "error",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TestResultsProps",
+              "kind": "type",
+              "signature": "export interface TestResultsProps extends React.HTMLAttributes<HTMLDivElement> {\n  suites: readonly TestSuite[]\n  defaultFilter?: \"all\" | TestCaseStatus\n  totalDurationMs?: number\n}",
+              "fields": [
+                {
+                  "name": "suites",
+                  "type": "readonly TestSuite[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultFilter",
+                  "type": "\"all\" | TestCaseStatus",
+                  "required": false,
+                  "default": "\"all\""
+                },
+                {
+                  "name": "totalDurationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TestResults"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFilter(tab)}",
+        "button onClick={() => setExpanded((prev) => ({ ...prev, [suite.id]: !isOpen }))}"
+      ],
+      "responsive": [
+        "sm:inline"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/test-results/test-results-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "integration-empty",
+  "name": "Connect a Source",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/connect-a-source",
+  "variants": [
+    {
+      "id": "integration-empty",
+      "route": "#block/connect-a-source",
+      "label": "Connect a Source",
+      "description": "A connector grid where tiles run a real connect sequence and settle into connected.",
+      "source": "components/blocks/examples/integration-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "IntegrationEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/integration-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/integration-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/integration-empty",
+        "usage": "\"use client\"\n\nimport { IntegrationEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<IntegrationEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Connect a Source block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/integration-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/integration-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/integration-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/integration-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/integration-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Catalog\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Catalog\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/integration-empty.tsx",
+          "exports": [
+            {
+              "name": "IntegrationEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Sources',\n  title = 'Nothing is connected yet',\n  description = 'A source is where your data comes from. Connect one and every chart, table and alert in this project has something to read.',\n  connectors = CONNECTORS,\n  browseLabel = 'Browse all 42 connectors',\n  onConnect,\n  variant = 'Catalog',\n  className,\n}: IntegrationEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sources'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing is connected yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A source is where your data comes from. Connect one and every chart, table and alert in this project has something to read.'"
+                },
+                {
+                  "name": "connectors",
+                  "type": "Connector[]",
+                  "required": false,
+                  "default": "CONNECTORS"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Browse all 42 connectors'"
+                },
+                {
+                  "name": "onConnect",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "IntegrationEmptyVariant",
+                  "required": false,
+                  "default": "'Catalog'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "IntegrationEmptyProps",
+              "kind": "type",
+              "signature": "export interface IntegrationEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  connectors?: Connector[];\n  browseLabel?: string;\n  onConnect?: (id: string) => void;\n  variant?: IntegrationEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sources'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing is connected yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A source is where your data comes from. Connect one and every chart, table and alert in this project has something to read.'"
+                },
+                {
+                  "name": "connectors",
+                  "type": "Connector[]",
+                  "required": false,
+                  "default": "CONNECTORS"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Browse all 42 connectors'"
+                },
+                {
+                  "name": "onConnect",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "IntegrationEmptyVariant",
+                  "required": false,
+                  "default": "'Catalog'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IntegrationEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "IntegrationEmpty variant={variant as 'Catalog' | 'Featured' | 'Minimal'}"
+      ],
+      "events": [
+        "motion.button onClick={() => connect(connector.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/integration-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Catalog\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Catalog",
+        "Featured",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

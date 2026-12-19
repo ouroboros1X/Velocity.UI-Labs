@@ -1,0 +1,153 @@
+{
+  "id": "changelog-subscribe-modal-block",
+  "name": "Changelog Subscribe Modal Block",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/changelog-subscribe-modal-block",
+  "variants": [
+    {
+      "id": "changelog-subscribe-modal-block",
+      "route": "#block/changelog-subscribe-modal-block",
+      "label": "Changelog Subscribe Modal Block",
+      "description": "Release digest subscription block with RSS feed copy and email form.",
+      "source": "components/blocks/examples/changelog-subscribe-modal-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChangelogSubscribeModalBlock"
+          ],
+          "file": "components/spectrumui/blocks/footers/changelog-subscribe-modal-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/changelog-subscribe-modal-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/changelog-subscribe-modal-block",
+        "usage": "import { ChangelogSubscribeModalBlock } from \"velocity-ui-labs\"\n\n<ChangelogSubscribeModalBlock />",
+        "version": "0.1.0",
+        "purpose": "Release digest subscription block with RSS feed copy and email form.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/changelog-subscribe-modal-block.tsx",
+          "url": "/examples/files/components/blocks/examples/changelog-subscribe-modal-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/changelog-subscribe-modal-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/changelog-subscribe-modal-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/changelog-subscribe-modal-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Email\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Email\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/changelog-subscribe-modal-block.tsx",
+          "exports": [
+            {
+              "name": "ChangelogSubscribeModalBlockVariant",
+              "kind": "type",
+              "signature": "export type ChangelogSubscribeModalBlockVariant = \"Email\" | \"RSS\";",
+              "fields": []
+            },
+            {
+              "name": "ChangelogSubscribeModalBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Email\",\n  className = \"\",\n}: ChangelogSubscribeModalBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogSubscribeModalBlockVariant",
+                  "required": false,
+                  "default": "\"Email\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ChangelogSubscribeModalBlockProps",
+              "kind": "type",
+              "signature": "export interface ChangelogSubscribeModalBlockProps {\n  variant?: ChangelogSubscribeModalBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogSubscribeModalBlockVariant",
+                  "required": false,
+                  "default": "\"Email\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChangelogSubscribeModalBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChangelogSubscribeModalBlock variant={variant as ChangelogSubscribeModalBlockVariant}"
+      ],
+      "events": [
+        "button onClick={copyRss}",
+        "form onSubmit={(e) => {\n          e.preventDefault();\n          if (email.includes(\"@\")) setSubscribed(true);\n        }}",
+        "input onChange={(e) => setEmail(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/changelog-subscribe-modal-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Email\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Email",
+        "RSS"
+      ],
+      "control": null
+    }
+  ]
+}

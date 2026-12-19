@@ -1,0 +1,36 @@
+{
+  "id": "vx-checkouts",
+  "description": "Adjust quantities, delivery and order totals before a simulated checkout.",
+  "usage": "\"use client\"\n\nimport { CheckoutSummary } from \"velocity-ui-labs/blocks/vx-checkouts\"\n\nexport default function Example() {\n  return (<CheckoutSummary initialItems={[{name:\"Print\",price:20,quantity:1}]} deliveryFee={4} onCheckout={()=>console.log(\"Checkout\")} />)\n}",
+  "guidance": [
+    "Increase or decrease quantities and select delivery. Checkout emits the line items and delivery flag for host processing.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "CheckoutSummary",
+      "signature": "CheckoutSummary({ initialItems, deliveryFee, onCheckout }: { initialItems: Line[]; deliveryFee: number; onCheckout: (items: Line[], delivery: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialItems",
+          "type": "Line[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "deliveryFee",
+          "type": "number",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onCheckout",
+          "type": "(items: Line[], delivery: boolean) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

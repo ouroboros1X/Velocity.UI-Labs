@@ -1,0 +1,633 @@
+{
+  "id": "axial-beam",
+  "name": "Axial Beam",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/axial-beam",
+  "variants": [
+    {
+      "id": "axial-beam",
+      "route": "#ui/axial-beam",
+      "label": "Axial Beam",
+      "description": "Radial fan, parallel depth field, falling ray pulses and interactive nexus laser beams.",
+      "source": "app/registry/axial-beam/axial-beam-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AxialBeam"
+          ],
+          "file": "components/spectrumui/axial-beam.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/axial-beam/axial-beam-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/axial-beam.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/axial-beam",
+        "usage": "<AxialBeam mode=\"fan\" rays={12} spread={38} interactive />",
+        "version": "0.1.0",
+        "purpose": "Radial fan, parallel field, falling ray pulses and interactive nexus laser beams.",
+        "guidance": [
+          "Use add blend on dark backgrounds and ink blend on light backgrounds.",
+          "Use mode=\"falling\" for traveling luminous rain pulses along fanning beams.",
+          "Use mode=\"nexus\" for 360-degree core laser beams with hover flare and click pulses.",
+          "Use mode=\"field\" for parallel beams with three depth layers and pointer parallax."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/axial-beam/axial-beam-demo.tsx",
+          "url": "/examples/files/app/registry/axial-beam/axial-beam-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/axial-beam.tsx",
+          "url": "/examples/files/components/spectrumui/axial-beam.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/axial-beam/axial-beam-demo.tsx",
+          "exports": [
+            {
+              "name": "AxialBeamDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/axial-beam.tsx",
+          "exports": [
+            {
+              "name": "AxialBeam",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ref,\n  intro = true,\n  waveStrength = 1,\n  mode = \"fan\",\n  spacing = 0.27,\n  depth = 1,\n  parallax = 1,\n  colors = [\"#5227ff\", \"#b84dff\", \"#ff9ffc\", \"#ffe6fa\"],\n  backgroundColor = \"#06040d\",\n  blend = \"add\",\n  originX = 0.5,\n  originY = -0.7,\n  angle = 0,\n  tilt = 20,\n  spread = 34,\n  rays = 10,\n  rayWidth = 1,\n  reach = 1.1,\n  swing = 1,\n  flicker = 0.6,\n  haze = 1,\n  intensity = 1,\n  speed = 1,\n  interactive = true,\n  cursorBoost = 1,\n  cursorWidth = 5,\n  cursorRadius = 0.08,\n  clickPulse = true,\n  pulseSpeed = 0.45,\n  pulseWidth = 0.04,\n  trailLength = 0.5,\n  motionBlur = 0.3,\n  bgGlow = 1.2,\n  grain = 0,\n  seed = 0,\n  paused = false,\n  dpr = 1.5,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  onClick,\n  ...props\n}: AxialBeamProps)",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<AxialBeamHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "waveStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "mode",
+                  "type": "\"fan\" | \"field\" | \"falling\" | \"nexus\"",
+                  "required": false,
+                  "default": "\"fan\""
+                },
+                {
+                  "name": "spacing",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.27"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "parallax",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#b84dff\", \"#ff9ffc\", \"#ffe6fa\"]"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#06040d\""
+                },
+                {
+                  "name": "blend",
+                  "type": "\"add\" | \"ink\"",
+                  "required": false,
+                  "default": "\"add\""
+                },
+                {
+                  "name": "originX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "originY",
+                  "type": "number",
+                  "required": false,
+                  "default": "-0.7"
+                },
+                {
+                  "name": "angle",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "34"
+                },
+                {
+                  "name": "rays",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "rayWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "swing",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "flicker",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "haze",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorBoost",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.08"
+                },
+                {
+                  "name": "clickPulse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "pulseSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "pulseWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "trailLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "motionBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "bgGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AxialBeamProps",
+              "kind": "type",
+              "signature": "export interface AxialBeamProps extends React.HTMLAttributes<HTMLDivElement> {\n  ref?: React.Ref<AxialBeamHandle>\n  intro?: boolean\n  waveStrength?: number\n  mode?: \"fan\" | \"field\" | \"falling\" | \"nexus\"\n  spacing?: number\n  depth?: number\n  parallax?: number\n  colors?: readonly string[]\n  backgroundColor?: string\n  blend?: \"add\" | \"ink\"\n  originX?: number\n  originY?: number\n  angle?: number\n  tilt?: number\n  spread?: number\n  rays?: number\n  rayWidth?: number\n  reach?: number\n  swing?: number\n  flicker?: number\n  haze?: number\n  intensity?: number\n  speed?: number\n  interactive?: boolean\n  cursorBoost?: number\n  cursorWidth?: number\n  cursorRadius?: number\n  clickPulse?: boolean\n  pulseSpeed?: number\n  pulseWidth?: number\n  trailLength?: number\n  motionBlur?: number\n  bgGlow?: number\n  grain?: number\n  seed?: number\n  paused?: boolean\n  dpr?: number\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<AxialBeamHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "waveStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "mode",
+                  "type": "\"fan\" | \"field\" | \"falling\" | \"nexus\"",
+                  "required": false,
+                  "default": "\"fan\""
+                },
+                {
+                  "name": "spacing",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.27"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "parallax",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#b84dff\", \"#ff9ffc\", \"#ffe6fa\"]"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#06040d\""
+                },
+                {
+                  "name": "blend",
+                  "type": "\"add\" | \"ink\"",
+                  "required": false,
+                  "default": "\"add\""
+                },
+                {
+                  "name": "originX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "originY",
+                  "type": "number",
+                  "required": false,
+                  "default": "-0.7"
+                },
+                {
+                  "name": "angle",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "34"
+                },
+                {
+                  "name": "rays",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "rayWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "swing",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "flicker",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "haze",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorBoost",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.08"
+                },
+                {
+                  "name": "clickPulse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "pulseSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "pulseWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "trailLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "motionBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "bgGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AxialBeam"
+      ],
+      "sampleText": [
+        "Axial Beam ·",
+        "Light finds a way."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "div onClick={click}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/axial-beam/axial-beam-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

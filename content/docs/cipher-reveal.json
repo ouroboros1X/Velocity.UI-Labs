@@ -1,0 +1,355 @@
+{
+  "id": "cipher-reveal",
+  "name": "Cipher Reveal",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/cipher-reveal",
+  "variants": [
+    {
+      "id": "cipher-reveal",
+      "route": "#ui/cipher-reveal",
+      "label": "Cipher Reveal",
+      "description": "Decode a text headline from randomized glyphs with configurable reveal order.",
+      "source": "app/registry/cipher-reveal/cipher-reveal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CipherReveal"
+          ],
+          "file": "components/spectrumui/cipher-reveal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/cipher-reveal.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cipher-reveal",
+        "usage": "<CipherReveal text=\"Ideas into reality\" trigger=\"mount\" />",
+        "version": "0.1.0",
+        "purpose": "An original text effect that resolves randomized glyphs into a headline.",
+        "guidance": [
+          "Use concise phrases for the decode animation.",
+          "Keep reduced-motion users in mind when choosing long durations."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cipher-reveal/cipher-reveal-demo.tsx",
+          "url": "/examples/files/app/registry/cipher-reveal/cipher-reveal-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cipher-reveal.tsx",
+          "url": "/examples/files/components/spectrumui/cipher-reveal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cipher-reveal/cipher-reveal-demo.tsx",
+          "exports": [
+            {
+              "name": "CipherRevealDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cipher-reveal.tsx",
+          "exports": [
+            {
+              "name": "CipherReveal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"Ideas into reality\", trigger = \"view\", order = \"left\", from = \"blank\", charset = \"auto\",\n  duration = 1.4, scramble = 0.45, rate = 14, hover = \"trail\", trailDuration = 0.36, loop = false,\n  interval = 5, color = \"currentColor\", scrambleColor = \"currentColor\", fontSize = \"clamp(2rem, 6vw, 4.5rem)\",\n  fontWeight = 600, as = \"span\", className, style, replayRef, onComplete, ...props\n}: CipherRevealProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ideas into reality\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"view\" | \"mount\" | \"manual\"",
+                  "required": false,
+                  "default": "\"view\""
+                },
+                {
+                  "name": "order",
+                  "type": "\"left\" | \"right\" | \"center\" | \"random\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "from",
+                  "type": "\"blank\" | \"scrambled\"",
+                  "required": false,
+                  "default": "\"blank\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.4"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "rate",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "hover",
+                  "type": "\"trail\" | \"replay\" | \"none\"",
+                  "required": false,
+                  "default": "\"trail\""
+                },
+                {
+                  "name": "trailDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.36"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "scrambleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2rem, 6vw, 4.5rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "replayRef",
+                  "type": "React.Ref<{ replay: () => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CipherRevealProps",
+              "kind": "type",
+              "signature": "export interface CipherRevealProps extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  text?: string\n  trigger?: \"view\" | \"mount\" | \"manual\"\n  order?: \"left\" | \"right\" | \"center\" | \"random\"\n  from?: \"blank\" | \"scrambled\"\n  charset?: string\n  duration?: number\n  scramble?: number\n  rate?: number\n  hover?: \"trail\" | \"replay\" | \"none\"\n  trailDuration?: number\n  loop?: boolean\n  interval?: number\n  color?: string\n  scrambleColor?: string\n  fontSize?: number | string\n  fontWeight?: number | string\n  as?: \"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"\n  replayRef?: React.Ref<{ replay: () => void }>\n  onComplete?: () => void\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ideas into reality\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"view\" | \"mount\" | \"manual\"",
+                  "required": false,
+                  "default": "\"view\""
+                },
+                {
+                  "name": "order",
+                  "type": "\"left\" | \"right\" | \"center\" | \"random\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "from",
+                  "type": "\"blank\" | \"scrambled\"",
+                  "required": false,
+                  "default": "\"blank\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.4"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "rate",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "hover",
+                  "type": "\"trail\" | \"replay\" | \"none\"",
+                  "required": false,
+                  "default": "\"trail\""
+                },
+                {
+                  "name": "trailDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.36"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "scrambleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2rem, 6vw, 4.5rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "replayRef",
+                  "type": "React.Ref<{ replay: () => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CipherReveal"
+      ],
+      "sampleText": [
+        "Replay decode"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => reveal.current?.replay()}"
+      ],
+      "events": [
+        "button onClick={() => reveal.current?.replay()}",
+        "Tag onPointerEnter={event => { props.onPointerEnter?.(event); if (hover === \"replay\") replay() }}",
+        "span onPointerEnter={() => hoverGlyph(index)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cipher-reveal/cipher-reveal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/cipher-reveal",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

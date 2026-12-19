@@ -1,0 +1,166 @@
+{
+  "id": "data",
+  "name": "Connecting Real Data",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/connecting-real-data",
+  "variants": [
+    {
+      "id": "data",
+      "route": "#block/connecting-real-data",
+      "label": "Connecting Real Data",
+      "description": "Wiring any chart to a real source: fetch, SWR or React Query, server components and streaming.",
+      "source": "components/blocks/examples/data.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FetchRecipe",
+            "QueryRecipe",
+            "StreamRecipe"
+          ],
+          "file": "app/registry/charts/chart-data.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/chart-data.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/data",
+        "usage": "\"use client\"\n\nimport { DefaultChartData } from \"velocity-ui-labs/blocks/data\"\n\nexport default function Example() {\n  return (<DefaultChartData />)\n}",
+        "version": "0.1.0",
+        "purpose": "Wiring any chart to a real source: fetch, SWR or React Query, server components and streaming.",
+        "guidance": [
+          "The DefaultChartData example uses sample data. Fetch, query and stream recipes simulate requests locally.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/data.tsx",
+          "url": "/examples/files/components/blocks/examples/data.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-data.tsx",
+          "url": "/examples/files/app/registry/charts/chart-data.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/market-chart.tsx",
+          "url": "/examples/files/app/registry/charts/market-chart.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/data.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Fetch\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Fetch\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/chart-data.tsx",
+          "exports": [
+            {
+              "name": "FetchRecipe",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className }: { className?: string })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QueryRecipe",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className }: { className?: string })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StreamRecipe",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className }: { className?: string })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QueryRecipe",
+        "StreamRecipe",
+        "FetchRecipe"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => onChange(option)}",
+        "OutcomePicker onChange={setOutcome}",
+        "MarketChart onRetry={reload}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/data\"\n\nexport default function Example() {\n  return <Demo variant={\"Fetch\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Fetch",
+        "Query",
+        "Stream"
+      ],
+      "control": null
+    }
+  ]
+}

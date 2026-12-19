@@ -1,0 +1,147 @@
+{
+  "id": "gallery-lightbox-bar",
+  "name": "Gallery Lightbox Bar",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/gallery-lightbox-bar",
+  "variants": [
+    {
+      "id": "gallery-lightbox-bar",
+      "route": "#block/gallery-lightbox-bar",
+      "label": "Gallery Lightbox Bar",
+      "description": "Interactive Gallery Lightbox Bar block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/gallery-lightbox-bar.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GalleryLightboxBar"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/gallery-lightbox-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/gallery-lightbox-bar.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/gallery-lightbox-bar",
+        "usage": "<GalleryLightboxBar />",
+        "version": "0.1.0",
+        "purpose": "Interactive Gallery Lightbox Bar block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/gallery-lightbox-bar.tsx",
+          "url": "/examples/files/components/blocks/examples/gallery-lightbox-bar.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/gallery-lightbox-bar.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/gallery-lightbox-bar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/gallery-lightbox-bar.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/gallery-lightbox-bar.tsx",
+          "exports": [
+            {
+              "name": "GalleryLightboxBar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: GalleryLightboxBarProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GalleryLightboxBarVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GalleryLightboxBarProps",
+              "kind": "type",
+              "signature": "export interface GalleryLightboxBarProps {\n  variant?: GalleryLightboxBarVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GalleryLightboxBarVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GalleryLightboxBar"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "GalleryLightboxBar variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/gallery-lightbox-bar\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

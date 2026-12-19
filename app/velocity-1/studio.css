@@ -1,0 +1,378 @@
+.one {
+  --paper: #fcfbf8;
+  --text: #1d1c21;
+  --soft: #74737a;
+  --rule: #19182921;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    15px/1.45 var(--font-geist-sans),
+    sans-serif;
+  padding: 0 4vw 60px;
+}
+.dark .one {
+  --paper: #111114;
+  --text: #faf9f7;
+  --soft: #aaa9af;
+  --rule: #ffffff26;
+}
+.one :is(header, nav, .bar, .intro) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.one header {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+.one .word {
+  font-size: 23px;
+  letter-spacing: -1.3px;
+  font-weight: 650;
+  padding: 0;
+  margin-right: auto;
+}
+.one .vmark {
+  mask: url(/velocity-nav.svg) left center/160px auto no-repeat;
+  background: currentColor;
+  width: 41px;
+  height: 29px;
+  padding: 0;
+}
+.one :is(a, button, select, input, textarea) {
+  font: inherit;
+  font-weight: 500;
+  border-radius: 11px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.one :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.one :is(select, input, textarea) {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--text);
+}
+.one input[type="color"] {
+  width: 60px;
+  height: 42px;
+  padding: 4px;
+}
+.one svg {
+  width: 18px;
+  height: 18px;
+}
+.one :is(nav, footer, h1, select) {
+  text-transform: capitalize;
+}
+.one :is(button, a):hover,
+.one [aria-current="true"] {
+  background-color: var(--rule);
+}
+.one :disabled {
+  opacity: 0.36;
+}
+.one .solid,
+.one output {
+  background: var(--text) !important;
+  color: var(--paper);
+  border-radius: 30px;
+  padding: 12px 21px;
+}
+.one output {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+}
+.one h1 {
+  font-weight: 560;
+  letter-spacing: -0.066em;
+  font-size: clamp(40px, 5vw, 86px);
+  line-height: 1.02;
+  margin: 40px 0 25px;
+}
+.one .intro {
+  justify-content: space-between;
+  margin: 5vw 0 4vw;
+  align-items: end;
+}
+.one .intro h1 {
+  margin: 0;
+  font-size: clamp(44px, 6.35vw, 123px);
+  text-transform: none;
+}
+.one :is(h1 span, small, .bar > span) {
+  color: var(--soft);
+}
+.one .intro div {
+  max-width: 390px;
+}
+.one p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 12px 0 23px;
+}
+.one .bar {
+  margin: 18px 0;
+  gap: 6px;
+}
+.one .bar > span {
+  margin-right: auto;
+}
+.one .strips,
+.one .mini {
+  display: flex;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 64vh;
+}
+.one .compact {
+  min-height: clamp(320px, 42vh, 590px);
+}
+.one .strips section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  transition: background-color 0.48s;
+  container-type: inline-size;
+}
+.one .strips section div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.one .strips button {
+  padding: 10px;
+}
+.one .value {
+  flex-direction: column;
+  font-size: min(14cqw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  animation: vappear 0.32s;
+}
+.one .value small {
+  color: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.one .mini {
+  min-height: 54px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+.one .mini > * {
+  flex: 1;
+  border-radius: 0;
+  min-width: 0;
+  padding: 0;
+  transition: flex 0.24s;
+}
+.one .mini > *:hover {
+  flex: 1.45;
+}
+.one footer,
+.one .grid1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.one footer a {
+  justify-content: start;
+  border-top: 1px solid var(--rule);
+  padding: 23px 6px;
+  border-radius: 0;
+}
+.one footer small {
+  margin-right: 12px;
+  font-family: monospace;
+}
+.one dialog,
+.one article {
+  background: var(--paper);
+  color: var(--text);
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.one dialog {
+  margin: auto;
+  width: min(95vw, 470px);
+}
+.one dialog::backdrop {
+  background: #0007;
+}
+.one pre {
+  overflow: auto;
+  max-height: 480px;
+  font-size: 14px;
+  padding: 14px;
+  background: var(--rule);
+  border-radius: 14px;
+}
+.one h2 {
+  font-size: clamp(22px, 3vw, 42px);
+  letter-spacing: -0.045em;
+  font-weight: 550;
+}
+.one :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+.one .show {
+  min-height: 290px;
+  padding: 28px;
+  border-radius: 20px;
+  display: grid;
+  align-content: center;
+  gap: 15px;
+}
+.one .show :is(button, input) {
+  border: 1px solid currentColor;
+}
+.one .stage .vx-kit {
+  width: 100%;
+  margin: auto;
+}
+.one .stage .vx-kit .act,
+.demo-root .vx-kit[style] .act {
+  background: var(--primary);
+  color: var(--on);
+}
+.one .stage .vx-kit aside {
+  background: var(--secondary);
+  color: var(--on2);
+}
+.one .stage .vx-kit :is(h2, h3, p, button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+.one .stage .vx-kit h2 {
+  font-size: 32px;
+}
+@keyframes vappear {
+  from {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+}
+@keyframes vflow {
+  50% {
+    background-position: 100% 80%;
+  }
+}
+@media (max-width: 820px) {
+  .one nav {
+    display: none;
+  }
+  .one header {
+    gap: 2px;
+  }
+  .one header :is(button, select) {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .one header select {
+    max-width: 94px;
+  }
+  .one .word {
+    font-size: 18px;
+  }
+  .one .vmark {
+    width: 30px;
+    mask-size: 120px;
+  }
+  .one .strips {
+    flex-direction: column;
+  }
+  .one .strips section {
+    flex-direction: row;
+    container-type: normal;
+    padding: 14px 5px;
+    min-height: 94px;
+  }
+  .one .strips button {
+    padding: 7px;
+  }
+  .one .value {
+    font-size: 19px;
+    gap: 0;
+  }
+  .one .value small {
+    font-size: 11px;
+  }
+  .one .bar {
+    font-size: 13px;
+  }
+  .one .bar > * {
+    padding: 8px;
+  }
+  .one dialog {
+    margin: auto auto 0;
+  }
+  .one .intro {
+    margin-top: 42px;
+  }
+  .one .intro a {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .one * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.one .stage .vx-kit {
+  --ink: inherit;
+  --sheet: inherit;
+  --muted: inherit;
+  --well: inherit;
+  --edge: inherit;
+  --highlight: inherit;
+  --contrast: inherit;
+}
+@media (max-width: 820px) {
+  main.one header nav {
+    display: none !important;
+  }
+  .one .intro h1 {
+    font-size: clamp(32px, 9.6vw, 62px);
+  }
+}
+.one .stage .vx-kit aside small {
+  color: inherit;
+}
+.one .stage .vx-kit button.act {
+  color: var(--on);
+}
+.one .stage .vx-kit :is(button, input, select) {
+  border-radius: 9px;
+}
+.one .stage .vx-kit progress {
+  accent-color: var(--primary);
+}
+.velocity .one{--paper:inherit;--text:var(--ink);--rule:var(--line);--soft:var(--muted);padding:0;min-height:0;background:transparent}
+.one .color-title{display:flex;align-items:center;justify-content:space-between}
+.one .color-title h1{margin:6px 0 18px;text-transform:none;font-size:clamp(32px,3.6vw,54px)}
+.velocity .one .strips{min-height:52vh}

@@ -1,0 +1,16 @@
+{
+  "id": "3d-letter-swap",
+  "description": "Flip grapheme clusters in a staggered 3D face turn.",
+  "usage": "<ThreeDLetterSwap text=\"Turn the page\" direction=\"top\" />",
+  "props": [
+    { "name": "text", "type": "string", "required": true, "description": "Text split into Unicode grapheme clusters." },
+    { "name": "direction", "type": "\"top\" | \"bottom\"", "required": false, "default": "\"top\"", "description": "Direction of the 3D face turn." },
+    { "name": "stagger", "type": "number", "required": false, "default": "35", "description": "Delay in milliseconds between graphemes." },
+    { "name": "duration", "type": "number", "required": false, "default": "600", "description": "Turn duration per grapheme in milliseconds." },
+    { "name": "playOnScroll", "type": "boolean", "required": false, "default": "false", "description": "Play once when the text enters the viewport." },
+    { "name": "onAnimationStart", "type": "() => void", "required": false, "description": "Called when a turn begins." },
+    { "name": "onAnimationComplete", "type": "() => void", "required": false, "description": "Called when the staggered turn completes." }
+  ],
+  "variants": ["Top or bottom turn", "Hover or one-time in-view trigger"],
+  "guidance": ["Use short display phrases for a concise stagger.", "Reduced-motion preferences disable the transform animation."]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "graphql-query-runner",
+  "name": "Graphql Query Runner",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/graphql-query-runner",
+  "variants": [
+    {
+      "id": "graphql-query-runner",
+      "route": "#block/graphql-query-runner",
+      "label": "Graphql Query Runner",
+      "description": "Interactive Graphql Query Runner block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/graphql-query-runner.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GraphqlQueryRunner"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/graphql-query-runner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/graphql-query-runner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/graphql-query-runner",
+        "usage": "<GraphqlQueryRunner />",
+        "version": "0.1.0",
+        "purpose": "Interactive Graphql Query Runner block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/graphql-query-runner.tsx",
+          "url": "/examples/files/components/blocks/examples/graphql-query-runner.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/graphql-query-runner.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/graphql-query-runner.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/graphql-query-runner.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/graphql-query-runner.tsx",
+          "exports": [
+            {
+              "name": "GraphqlQueryRunner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: GraphqlQueryRunnerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GraphqlQueryRunnerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GraphqlQueryRunnerProps",
+              "kind": "type",
+              "signature": "export interface GraphqlQueryRunnerProps {\n  variant?: GraphqlQueryRunnerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GraphqlQueryRunnerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GraphqlQueryRunner"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "GraphqlQueryRunner variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/graphql-query-runner\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "dark-light-split-gallery",
+  "name": "Dark Light Split Gallery",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/dark-light-split-gallery",
+  "variants": [
+    {
+      "id": "dark-light-split-gallery",
+      "route": "#block/dark-light-split-gallery",
+      "label": "Dark Light Split Gallery",
+      "description": "Interactive Dark Light Split Gallery block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/dark-light-split-gallery.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DarkLightSplitGallery"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/dark-light-split-gallery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/dark-light-split-gallery.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/dark-light-split-gallery",
+        "usage": "<DarkLightSplitGallery />",
+        "version": "0.1.0",
+        "purpose": "Interactive Dark Light Split Gallery block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/dark-light-split-gallery.tsx",
+          "url": "/examples/files/components/blocks/examples/dark-light-split-gallery.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/dark-light-split-gallery.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/dark-light-split-gallery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/dark-light-split-gallery.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/dark-light-split-gallery.tsx",
+          "exports": [
+            {
+              "name": "DarkLightSplitGallery",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: DarkLightSplitGalleryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DarkLightSplitGalleryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DarkLightSplitGalleryProps",
+              "kind": "type",
+              "signature": "export interface DarkLightSplitGalleryProps {\n  variant?: DarkLightSplitGalleryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DarkLightSplitGalleryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DarkLightSplitGallery"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DarkLightSplitGallery variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/dark-light-split-gallery\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

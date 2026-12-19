@@ -1,0 +1,315 @@
+{
+  "id": "terminal-rain",
+  "name": "Terminal Rain",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/terminal-rain",
+  "variants": [
+    {
+      "id": "terminal-rain",
+      "route": "#ui/terminal-rain",
+      "label": "Terminal Rain",
+      "description": "Layered ASCII character rain, flowing glyph ribbons and sweeping sonar ping matrix on Canvas2D.",
+      "source": "app/registry/terminal-rain/terminal-rain-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TerminalRain"
+          ],
+          "file": "components/spectrumui/terminal-rain.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/terminal-rain/terminal-rain-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/terminal-rain.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/terminal-rain",
+        "usage": "<TerminalRain mode=\"rain\" speed={1} interactive />",
+        "version": "0.1.0",
+        "purpose": "Layered ASCII character rain, flowing glyph ribbons and sweeping sonar ping matrix on Canvas2D.",
+        "guidance": [
+          "Switch mode between rain, stream and sonar for distinct ASCII backdrop aesthetics.",
+          "Pauses automatically offscreen and renders a static frame under reduced motion."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/terminal-rain/terminal-rain-demo.tsx",
+          "url": "/examples/files/app/registry/terminal-rain/terminal-rain-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/terminal-rain.tsx",
+          "url": "/examples/files/components/spectrumui/terminal-rain.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/terminal-rain/terminal-rain-demo.tsx",
+          "exports": [
+            {
+              "name": "TerminalRainDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/terminal-rain.tsx",
+          "exports": [
+            {
+              "name": "TerminalRain",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"rain\",\n  charset = \"01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%+=*\",\n  color = \"#22c55e\",\n  highlightColor = \"#bbf7d0\",\n  backgroundColor = \"#040806\",\n  fontSize = 13,\n  speed = 1,\n  density = 1,\n  interactive = true,\n  paused = false,\n  dpr = 1.5,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: TerminalRainProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"rain\" | \"stream\" | \"sonar\"",
+                  "required": false,
+                  "default": "\"rain\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%+=*\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#22c55e\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#bbf7d0\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#040806\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TerminalRainProps",
+              "kind": "type",
+              "signature": "export interface TerminalRainProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: \"rain\" | \"stream\" | \"sonar\"\n  charset?: string\n  color?: string\n  highlightColor?: string\n  backgroundColor?: string\n  fontSize?: number\n  speed?: number\n  density?: number\n  interactive?: boolean\n  paused?: boolean\n  dpr?: number\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"rain\" | \"stream\" | \"sonar\"",
+                  "required": false,
+                  "default": "\"rain\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%+=*\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#22c55e\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#bbf7d0\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#040806\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TerminalRain"
+      ],
+      "sampleText": [
+        "Terminal Rain ·",
+        "Glyph telemetry field"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused((v) => !v)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "button onClick={() => setPaused((v) => !v)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        pointer.current = { x: (e.clientX - r.left) / Math.max(1, r.width), y: (e.clientY - r.top) / Math.max(1, r.height), active: true }\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        pointer.current.active = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/terminal-rain/terminal-rain-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

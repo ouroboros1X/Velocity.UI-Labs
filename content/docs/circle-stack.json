@@ -1,0 +1,320 @@
+{
+  "id": "circle-stack",
+  "name": "Circle Stack",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/circle-stack",
+  "variants": [
+    {
+      "id": "circle-stack",
+      "route": "#ui/circle-stack",
+      "label": "Circle Stack",
+      "description": "A tilted stack of circular image discs that lifts and cycles the active disc.",
+      "source": "app/registry/circle-stack/circle-stack-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CircleStack"
+          ],
+          "file": "components/spectrumui/circle-stack.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/circle-stack/circle-stack-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/circle-stack.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/circle-stack",
+        "usage": "<CircleStack items={[{image:\"/disc-a.jpg\",alt:\"First disc\"},{image:\"/disc-b.jpg\",alt:\"Second disc\"}]} interval={4000} tilt={58} />",
+        "version": "0.1.0",
+        "purpose": "A tilted stack of circular image discs that lifts the active item and cycles through an image collection.",
+        "guidance": [
+          "Use square or portrait images for the circular crop.",
+          "Pass alt text for each item; the disc button announces its image and active status.",
+          "Select a visible disc or focus the stack and use arrow keys to change the active disc.",
+          "The stack does not auto-cycle when the page requests reduced motion."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/circle-stack/circle-stack-demo.tsx",
+          "url": "/examples/files/app/registry/circle-stack/circle-stack-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/circle-stack.tsx",
+          "url": "/examples/files/components/spectrumui/circle-stack.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/circle-stack/circle-stack-demo.tsx",
+          "exports": [
+            {
+              "name": "CircleStackDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/circle-stack.tsx",
+          "exports": [
+            {
+              "name": "CircleStackItem",
+              "kind": "type",
+              "signature": "export type CircleStackItem = { id?: string; image: string; alt?: string }",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "image",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "alt",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CircleStack",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items, size = 410, tilt = 60, stackGap = 45, interval = 4000, transitionDuration = .9, paused = false,\n  surfaceColor = \"#f7f6f2\", borderColor = \"#171717\", borderWidth = 1, onActiveChange,\n  className, style, onKeyDown, ...props\n}: CircleStackProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "CircleStackItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "410"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "stackGap",
+                  "type": "number",
+                  "required": false,
+                  "default": "45"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "4000"
+                },
+                {
+                  "name": "transitionDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "surfaceColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f7f6f2\""
+                },
+                {
+                  "name": "borderColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#171717\""
+                },
+                {
+                  "name": "borderWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onActiveChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CircleStackProps",
+              "kind": "type",
+              "signature": "export interface CircleStackProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: CircleStackItem[]; size?: number; tilt?: number; stackGap?: number; interval?: number; transitionDuration?: number; paused?: boolean\n  surfaceColor?: string; borderColor?: string; borderWidth?: number; onActiveChange?: (index: number) => void\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "CircleStackItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "410"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "stackGap",
+                  "type": "number",
+                  "required": false,
+                  "default": "45"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "4000"
+                },
+                {
+                  "name": "transitionDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "surfaceColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f7f6f2\""
+                },
+                {
+                  "name": "borderColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#171717\""
+                },
+                {
+                  "name": "borderWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onActiveChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CircleStack"
+      ],
+      "sampleText": [
+        "cycling",
+        "Disc",
+        "of",
+        "Select a disc or use arrow keys"
+      ],
+      "attributes": [
+        "CircleStack size={340}",
+        "CircleStack onActiveChange={setActive}",
+        "CircleStack aria-label=\"Rotating image discs\"",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}"
+      ],
+      "events": [
+        "CircleStack onActiveChange={setActive}",
+        "button onClick={() => setPaused(value => !value)}",
+        "div onKeyDown={keyDown}",
+        "button onClick={() => change(index)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-[minmax(0,1fr)_160px]",
+        "sm:flex-col",
+        "sm:items-stretch",
+        "sm:pt-5"
+      ],
+      "tokens": [
+        "var(--stack-size)",
+        "var(--stack-border-width)",
+        "var(--stack-border)",
+        "var(--stack-surface)",
+        "var(--disc-top)",
+        "var(--disc-depth)",
+        "var(--stack-tilt)",
+        "var(--stack-duration)",
+        "var(--stack-gap)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/circle-stack/circle-stack-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/circle-stack",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

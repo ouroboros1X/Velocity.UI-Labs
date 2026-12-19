@@ -1,0 +1,241 @@
+{
+  "id": "mentions",
+  "name": "Mentions",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/mentions",
+  "variants": [
+    {
+      "id": "mentions",
+      "route": "#ui/mentions",
+      "label": "Mentions",
+      "description": "Auto-growing text input with inline trigger detection and keyboard-navigable autocomplete mentions.",
+      "source": "app/registry/mentions/mentions-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "Mentions"
+          ],
+          "file": "components/spectrumui/mentions.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/mentions/mentions-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/mentions.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/mentions",
+        "usage": "<Mentions options={[{value:\"ada\",label:\"Ada\",trigger:\"@\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Auto-growing text input with inline trigger detection and keyboard-navigable autocomplete mentions.",
+        "guidance": [
+          "Use ArrowUp, ArrowDown and Enter or Tab to insert suggestions without leaving the keyboard.",
+          "Assign a trigger property per option to separate @people from #channels.",
+          "The second argument to onChange returns extracted tokens automatically."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/mentions/mentions-demo.tsx",
+          "url": "/examples/files/app/registry/mentions/mentions-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/mentions.tsx",
+          "url": "/examples/files/components/spectrumui/mentions.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mentions/mentions-demo.tsx",
+          "exports": [
+            {
+              "name": "MentionsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/mentions.tsx",
+          "exports": [
+            {
+              "name": "MentionOption",
+              "kind": "type",
+              "signature": "export interface MentionOption {\n  value: string\n  label: string\n  subtitle?: string\n  trigger?: string\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "trigger",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Mentions",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  options,\n  value,\n  defaultValue = \"\",\n  triggers = [\"@\", \"#\"],\n  onChange,\n  onMentionSelect,\n  placeholder = \"Type @ to mention someone or # for topics...\",\n  rows = 3,\n  className,\n  ...props\n}: MentionsProps)",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "readonly MentionOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "triggers",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"@\", \"#\"]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string, mentions: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onMentionSelect",
+                  "type": "(option: MentionOption, trigger: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"Type @ to mention someone or # for topics...\""
+                },
+                {
+                  "name": "rows",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "3"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MentionsProps",
+              "kind": "type",
+              "signature": "export interface MentionsProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, \"onChange\"> {\n  options: readonly MentionOption[]\n  value?: string\n  defaultValue?: string\n  triggers?: readonly string[]\n  onChange?: (value: string, mentions: string[]) => void\n  onMentionSelect?: (option: MentionOption, trigger: string) => void\n}",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "readonly MentionOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "triggers",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"@\", \"#\"]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string, mentions: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onMentionSelect",
+                  "type": "(option: MentionOption, trigger: string) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Mentions"
+      ],
+      "sampleText": [
+        "Detected tokens:"
+      ],
+      "attributes": [
+        "Mentions value={value}",
+        "Mentions onChange={(next, extracted) => {\n          setValue(next)\n          setTokens(extracted)\n        }}"
+      ],
+      "events": [
+        "Mentions onChange={(next, extracted) => {\n          setValue(next)\n          setTokens(extracted)\n        }}",
+        "textarea onChange={(e) => {\n          updateText(e.target.value)\n          detectTrigger(e.target.value, e.target.selectionStart ?? e.target.value.length)\n        }}",
+        "textarea onClick={(e) => detectTrigger(e.currentTarget.value, e.currentTarget.selectionStart ?? e.currentTarget.value.length)}",
+        "textarea onKeyDown={onKeyDown}",
+        "button onMouseDown={(e) => {\n                e.preventDefault()\n                insertSuggestion(opt)\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mentions/mentions-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "cart-drawer-summary-block",
+  "name": "Cart Drawer Summary Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/cart-drawer-summary-block",
+  "variants": [
+    {
+      "id": "cart-drawer-summary-block",
+      "route": "#block/cart-drawer-summary-block",
+      "label": "Cart Drawer Summary Block",
+      "description": "E-commerce cart summary with quantity steppers, promo code validation, and live total calculation.",
+      "source": "components/blocks/examples/cart-drawer-summary-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CartDrawerSummaryBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/cart-drawer-summary-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/cart-drawer-summary-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cart-drawer-summary-block",
+        "usage": "import { CartDrawerSummaryBlock } from \"velocity-ui-labs\"\n\n<CartDrawerSummaryBlock />",
+        "version": "0.1.0",
+        "purpose": "E-commerce cart summary with quantity steppers, promo code validation, and live total calculation.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cart-drawer-summary-block.tsx",
+          "url": "/examples/files/components/blocks/examples/cart-drawer-summary-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/cart-drawer-summary-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/cart-drawer-summary-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cart-drawer-summary-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Drawer\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Drawer\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/cart-drawer-summary-block.tsx",
+          "exports": [
+            {
+              "name": "CartDrawerSummaryBlockVariant",
+              "kind": "type",
+              "signature": "export type CartDrawerSummaryBlockVariant = \"Drawer\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "CartDrawerSummaryBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Drawer\",\n  className = \"\",\n}: CartDrawerSummaryBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CartDrawerSummaryBlockVariant",
+                  "required": false,
+                  "default": "\"Drawer\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CartDrawerSummaryBlockProps",
+              "kind": "type",
+              "signature": "export interface CartDrawerSummaryBlockProps {\n  variant?: CartDrawerSummaryBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CartDrawerSummaryBlockVariant",
+                  "required": false,
+                  "default": "\"Drawer\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CartDrawerSummaryBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CartDrawerSummaryBlock variant={variant as CartDrawerSummaryBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => updateQty(item.id, -1)}",
+        "button onClick={() => updateQty(item.id, 1)}",
+        "button onClick={() => updateQty(item.id, -item.qty)}",
+        "form onSubmit={applyCode}",
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "button onClick={() => setCheckedOut(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cart-drawer-summary-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Drawer\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Drawer",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

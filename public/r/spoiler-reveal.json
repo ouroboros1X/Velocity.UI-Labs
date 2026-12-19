@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spoiler-reveal",
+  "type": "registry:component",
+  "title": "Spoiler Reveal",
+  "description": "Smooth height-clamped expandable container with gradient fade mask and accessible Show more / Show less toggle.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/spoiler-reveal/spoiler-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spoiler-reveal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nexport interface SpoilerRevealProps extends React.HTMLAttributes<HTMLDivElement> {\n  maxHeight?: number\n  showLabel?: string\n  hideLabel?: string\n  defaultExpanded?: boolean\n  children: React.ReactNode\n}\n\n/** Smooth height-clamped expandable container with gradient fade mask and accessible Show more / Show less trigger. */\nexport function SpoilerReveal({\n  maxHeight = 96,\n  showLabel = \"Show more\",\n  hideLabel = \"Show less\",\n  defaultExpanded = false,\n  className,\n  children,\n  ...props\n}: SpoilerRevealProps) {\n  const [expanded, setExpanded] = React.useState(defaultExpanded)\n\n  return (\n    <div\n      className={[\n        \"w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div\n        className=\"relative overflow-hidden transition-[max-height] duration-300 ease-out\"\n        style={{ maxHeight: expanded ? 900 : maxHeight }}\n      >\n        <div className=\"text-xs leading-relaxed text-neutral-700 dark:text-neutral-300\">{children}</div>\n        {!expanded ? (\n          <div\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent dark:from-neutral-950\"\n          />\n        ) : null}\n      </div>\n\n      <button\n        type=\"button\"\n        aria-expanded={expanded}\n        onClick={() => setExpanded((e) => !e)}\n        className=\"mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:underline dark:text-sky-400\"\n      >\n        <span>{expanded ? hideLabel : showLabel}</span>\n        <ChevronDown className={`size-3.5 transition-transform duration-200 ${expanded ? \"rotate-180\" : \"\"}`} />\n      </button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

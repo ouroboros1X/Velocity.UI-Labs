@@ -1,0 +1,147 @@
+{
+  "id": "launch-readiness-check",
+  "name": "Launch Readiness Check",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/launch-readiness-check",
+  "variants": [
+    {
+      "id": "launch-readiness-check",
+      "route": "#block/launch-readiness-check",
+      "label": "Launch Readiness Check",
+      "description": "Interactive Launch Readiness Check block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/launch-readiness-check.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LaunchReadinessCheck"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/launch-readiness-check.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/launch-readiness-check.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/launch-readiness-check",
+        "usage": "<LaunchReadinessCheck />",
+        "version": "0.1.0",
+        "purpose": "Interactive Launch Readiness Check block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/launch-readiness-check.tsx",
+          "url": "/examples/files/components/blocks/examples/launch-readiness-check.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/launch-readiness-check.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/launch-readiness-check.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/launch-readiness-check.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/launch-readiness-check.tsx",
+          "exports": [
+            {
+              "name": "LaunchReadinessCheck",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: LaunchReadinessCheckProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LaunchReadinessCheckVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LaunchReadinessCheckProps",
+              "kind": "type",
+              "signature": "export interface LaunchReadinessCheckProps {\n  variant?: LaunchReadinessCheckVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LaunchReadinessCheckVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LaunchReadinessCheck"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "LaunchReadinessCheck variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/launch-readiness-check\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

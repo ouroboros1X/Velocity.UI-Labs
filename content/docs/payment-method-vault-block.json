@@ -1,0 +1,149 @@
+{
+  "id": "payment-method-vault-block",
+  "name": "Payment Method Vault Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/payment-method-vault-block",
+  "variants": [
+    {
+      "id": "payment-method-vault-block",
+      "route": "#block/payment-method-vault-block",
+      "label": "Payment Method Vault Block",
+      "description": "Saved payment cards vault with default badge switcher and card removal.",
+      "source": "components/blocks/examples/payment-method-vault-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PaymentMethodVaultBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/payment-method-vault-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/payment-method-vault-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/payment-method-vault-block",
+        "usage": "import { PaymentMethodVaultBlock } from \"velocity-ui-labs\"\n\n<PaymentMethodVaultBlock />",
+        "version": "0.1.0",
+        "purpose": "Saved payment cards vault with default badge switcher and card removal.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/payment-method-vault-block.tsx",
+          "url": "/examples/files/components/blocks/examples/payment-method-vault-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/payment-method-vault-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/payment-method-vault-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/payment-method-vault-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Cards\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Cards\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/payment-method-vault-block.tsx",
+          "exports": [
+            {
+              "name": "PaymentMethodVaultBlockVariant",
+              "kind": "type",
+              "signature": "export type PaymentMethodVaultBlockVariant = \"Cards\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "PaymentMethodVaultBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Cards\",\n  className = \"\",\n}: PaymentMethodVaultBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PaymentMethodVaultBlockVariant",
+                  "required": false,
+                  "default": "\"Cards\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "PaymentMethodVaultBlockProps",
+              "kind": "type",
+              "signature": "export interface PaymentMethodVaultBlockProps {\n  variant?: PaymentMethodVaultBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PaymentMethodVaultBlockVariant",
+                  "required": false,
+                  "default": "\"Cards\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PaymentMethodVaultBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "PaymentMethodVaultBlock variant={variant as PaymentMethodVaultBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setDefaultId(c.id)}",
+        "button onClick={() => setCards((prev) => prev.filter((x) => x.id !== c.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/payment-method-vault-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Cards\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Cards",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

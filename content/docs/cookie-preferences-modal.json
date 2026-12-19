@@ -1,0 +1,147 @@
+{
+  "id": "cookie-preferences-modal",
+  "name": "Cookie Preferences Modal",
+  "category": "Modals-drawers",
+  "block": true,
+  "route": "#block/cookie-preferences-modal",
+  "variants": [
+    {
+      "id": "cookie-preferences-modal",
+      "route": "#block/cookie-preferences-modal",
+      "label": "Cookie Preferences Modal",
+      "description": "Interactive Cookie Preferences Modal block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cookie-preferences-modal.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CookiePreferencesModal"
+          ],
+          "file": "components/spectrumui/blocks/modals-drawers/cookie-preferences-modal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/cookie-preferences-modal.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cookie-preferences-modal",
+        "usage": "<CookiePreferencesModal />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cookie Preferences Modal block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cookie-preferences-modal.tsx",
+          "url": "/examples/files/components/blocks/examples/cookie-preferences-modal.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/modals-drawers/cookie-preferences-modal.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/modals-drawers/cookie-preferences-modal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cookie-preferences-modal.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/cookie-preferences-modal.tsx",
+          "exports": [
+            {
+              "name": "CookiePreferencesModal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CookiePreferencesModalProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CookiePreferencesModalVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CookiePreferencesModalProps",
+              "kind": "type",
+              "signature": "export interface CookiePreferencesModalProps {\n  variant?: CookiePreferencesModalVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CookiePreferencesModalVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CookiePreferencesModal"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CookiePreferencesModal variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cookie-preferences-modal\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/modals-drawers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

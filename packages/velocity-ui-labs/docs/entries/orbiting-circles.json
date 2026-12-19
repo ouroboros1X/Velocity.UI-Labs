@@ -1,0 +1,188 @@
+{
+  "id": "orbiting-circles",
+  "description": "Multiple concentric image rings orbit one center, each with independent speed, direction and pointer rotation.",
+  "usage": "<OrbitingCircles rows={[[{src:\"/portrait-a.jpg\",alt:\"First portrait\"}],[{src:\"/portrait-b.jpg\",alt:\"Second portrait\"},{src:\"/portrait-c.jpg\",alt:\"Third portrait\"}]]} circleSize={56} draggable />",
+  "props": [
+    {
+      "name": "rows",
+      "type": "OrbitCircleItem[][]",
+      "default": "required",
+      "description": "One ordered array of images for each orbit, innermost ring first."
+    },
+    {
+      "name": "circleSize",
+      "type": "number",
+      "default": "58",
+      "description": "Diameter of each image in pixels before responsive scaling."
+    },
+    {
+      "name": "baseRadius",
+      "type": "number",
+      "default": "100",
+      "description": "Radius of the innermost ring in pixels."
+    },
+    {
+      "name": "orbitGap",
+      "type": "number",
+      "default": "78",
+      "description": "Space between adjacent rings in pixels."
+    },
+    {
+      "name": "staggerScaleFactor",
+      "type": "number",
+      "default": "0",
+      "description": "Relative size increase or decrease per outer ring."
+    },
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "default": "2",
+      "description": "Image border thickness."
+    },
+    {
+      "name": "rotationDuration",
+      "type": "number",
+      "default": "24",
+      "description": "Seconds for the innermost ring to complete a turn."
+    },
+    {
+      "name": "rowDelay",
+      "type": "number",
+      "default": ".7",
+      "description": "Additional full-turn duration for each outer ring."
+    },
+    {
+      "name": "direction",
+      "type": "\"clockwise\" | \"counterclockwise\"",
+      "default": "clockwise",
+      "description": "Rotation direction of the inner ring."
+    },
+    {
+      "name": "alternateDirection",
+      "type": "boolean",
+      "default": "true",
+      "description": "Alternate the direction on every other ring."
+    },
+    {
+      "name": "fadeMode",
+      "type": "\"in\" | \"out\" | \"none\"",
+      "default": "none",
+      "description": "Fade inner or outer rings toward the background."
+    },
+    {
+      "name": "fadeBlur",
+      "type": "boolean",
+      "default": "false",
+      "description": "Apply matching blur to faded rings."
+    },
+    {
+      "name": "fadeOpacity",
+      "type": "number",
+      "default": ".5",
+      "description": "Opacity loss at the most faded ring."
+    },
+    {
+      "name": "blurAmount",
+      "type": "number",
+      "default": "3",
+      "description": "Maximum blur in pixels."
+    },
+    {
+      "name": "showPaths",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show orbit guides behind the images."
+    },
+    {
+      "name": "pathWidth",
+      "type": "number",
+      "default": "1",
+      "description": "Orbit guide stroke width."
+    },
+    {
+      "name": "pathDash",
+      "type": "number",
+      "default": "0",
+      "description": "Use a dashed path when greater than zero; zero renders a solid path."
+    },
+    {
+      "name": "magnify",
+      "type": "number",
+      "default": ".18",
+      "description": "Pointer hover magnification amount."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause automatic rotation while hovered."
+    },
+    {
+      "name": "draggable",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow an individual ring to be spun directly."
+    },
+    {
+      "name": "inertia",
+      "type": "number",
+      "default": ".9",
+      "description": "How much a drag flick continues after release."
+    },
+    {
+      "name": "showLabels",
+      "type": "boolean",
+      "default": "true",
+      "description": "Reveal an image label on hover or keyboard focus."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hold all rings in place."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "default": "true",
+      "description": "Animate rings into place on mount."
+    },
+    {
+      "name": "animationDuration",
+      "type": "number",
+      "default": ".6",
+      "description": "Entrance animation duration in seconds."
+    },
+    {
+      "name": "animationStagger",
+      "type": "number",
+      "default": ".12",
+      "description": "Delay between ring entrance animations."
+    },
+    {
+      "name": "pathColor",
+      "type": "string",
+      "default": "currentColor",
+      "description": "Orbit guide color."
+    },
+    {
+      "name": "borderColor",
+      "type": "string",
+      "default": "currentColor",
+      "description": "Portrait ring color."
+    }
+  ],
+  "variants": [
+    "Multiple orbiting image rows",
+    "Alternating directions and speeds",
+    "Fade/blur depth styling",
+    "Direct ring drag with inertia",
+    "Labeled hover magnification"
+  ],
+  "guidance": [
+    "Pass each orbit as a row; items in a row are distributed evenly around its ring.",
+    "Use object items to supply accessible alt text and optional hover labels.",
+    "Drag an image on a ring to rotate that row; keyboard focus exposes labels without requiring hover.",
+    "Reduced motion stops auto-rotation and entrance animation."
+  ]
+}

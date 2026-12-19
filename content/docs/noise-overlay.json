@@ -1,0 +1,193 @@
+{
+  "id": "noise-overlay",
+  "name": "Noise Overlay",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/noise-overlay",
+  "variants": [
+    {
+      "id": "noise-overlay",
+      "route": "#ui/noise-overlay",
+      "label": "Noise Overlay",
+      "description": "Decorative film, paper and static textures with optional animation.",
+      "source": "app/registry/noise-overlay/noise-overlay-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "NoiseOverlay"
+          ],
+          "file": "components/spectrumui/noise-overlay.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/noise-overlay/noise-overlay-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/noise-overlay.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/noise-overlay/noise-overlay-demo.tsx",
+          "url": "/examples/files/app/registry/noise-overlay/noise-overlay-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/noise-overlay.tsx",
+          "url": "/examples/files/components/spectrumui/noise-overlay.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/noise-overlay/noise-overlay-demo.tsx",
+          "exports": [
+            {
+              "name": "NoiseOverlayDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/noise-overlay.tsx",
+          "exports": [
+            {
+              "name": "NoiseOverlay",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ texture = \"film\", opacity = 0.18, animated = false, seed = 7, blendMode = \"soft-light\", className = \"\" }: NoiseOverlayProps)",
+              "fields": [
+                {
+                  "name": "texture",
+                  "type": "\"film\" | \"paper\" | \"static\"",
+                  "required": false,
+                  "default": "\"film\""
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.18"
+                },
+                {
+                  "name": "animated",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "blendMode",
+                  "type": "React.CSSProperties[\"mixBlendMode\"]",
+                  "required": false,
+                  "default": "\"soft-light\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "NoiseOverlayProps",
+              "kind": "type",
+              "signature": "export interface NoiseOverlayProps {\n  texture?: \"film\" | \"paper\" | \"static\"\n  opacity?: number\n  animated?: boolean\n  seed?: number\n  blendMode?: React.CSSProperties[\"mixBlendMode\"]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "texture",
+                  "type": "\"film\" | \"paper\" | \"static\"",
+                  "required": false,
+                  "default": "\"film\""
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.18"
+                },
+                {
+                  "name": "animated",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "blendMode",
+                  "type": "React.CSSProperties[\"mixBlendMode\"]",
+                  "required": false,
+                  "default": "\"soft-light\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NoiseOverlay"
+      ],
+      "sampleText": [
+        "Analog edition",
+        "Texture",
+        "Film",
+        "Paper",
+        "Static",
+        "Animate grain"
+      ],
+      "attributes": [
+        "select value={texture}",
+        "select onChange={e => setTexture(e.target.value as typeof texture)}",
+        "option value=\"film\"",
+        "option value=\"paper\"",
+        "option value=\"static\"",
+        "input type=\"checkbox\"",
+        "input checked={animated}",
+        "input onChange={e => setAnimated(e.target.checked)}"
+      ],
+      "events": [
+        "select onChange={e => setTexture(e.target.value as typeof texture)}",
+        "input onChange={e => setAnimated(e.target.checked)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/noise-overlay/noise-overlay-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

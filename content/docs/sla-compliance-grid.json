@@ -1,0 +1,147 @@
+{
+  "id": "sla-compliance-grid",
+  "name": "Sla Compliance Grid",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/sla-compliance-grid",
+  "variants": [
+    {
+      "id": "sla-compliance-grid",
+      "route": "#block/sla-compliance-grid",
+      "label": "Sla Compliance Grid",
+      "description": "Interactive Sla Compliance Grid block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/sla-compliance-grid.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SlaComplianceGrid"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/sla-compliance-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/sla-compliance-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/sla-compliance-grid",
+        "usage": "<SlaComplianceGrid />",
+        "version": "0.1.0",
+        "purpose": "Interactive Sla Compliance Grid block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sla-compliance-grid.tsx",
+          "url": "/examples/files/components/blocks/examples/sla-compliance-grid.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/sla-compliance-grid.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/sla-compliance-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sla-compliance-grid.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/sla-compliance-grid.tsx",
+          "exports": [
+            {
+              "name": "SlaComplianceGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SlaComplianceGridProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlaComplianceGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SlaComplianceGridProps",
+              "kind": "type",
+              "signature": "export interface SlaComplianceGridProps {\n  variant?: SlaComplianceGridVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlaComplianceGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SlaComplianceGrid"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SlaComplianceGrid variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sla-compliance-grid\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

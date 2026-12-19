@@ -1,0 +1,211 @@
+{
+  "id": "price",
+  "name": "Price Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/price-chart",
+  "variants": [
+    {
+      "id": "price",
+      "route": "#block/price-chart",
+      "label": "Price Chart",
+      "description": "Ticker chrome with last price and signed delta — for tokens, equities or protocol TVL.",
+      "source": "components/blocks/examples/price.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ComparePriceChart",
+            "DefaultPriceChart",
+            "StockPriceChart",
+            "TvlPriceChart"
+          ],
+          "file": "app/registry/charts/price-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/price-chart.tsx",
+          "facts": [
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/price",
+        "usage": "\"use client\"\n\nimport { DefaultPriceChart } from \"velocity-ui-labs/blocks/price\"\n\nexport default function Example() {\n  return (<DefaultPriceChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Ticker chrome with last price and signed delta — for tokens, equities or protocol TVL.",
+        "guidance": [
+          "The DefaultPriceChart example uses sample data. Use PriceChart to supply your own series and settings. Preset exports include DefaultPriceChart, StockPriceChart, TvlPriceChart, ComparePriceChart, GlowingPriceChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/price.tsx",
+          "url": "/examples/files/components/blocks/examples/price.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/price-chart.tsx",
+          "url": "/examples/files/app/registry/charts/price-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/price.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/price-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultPriceChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPriceChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StockPriceChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPriceChartProps)",
+              "fields": []
+            },
+            {
+              "name": "TvlPriceChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPriceChartProps)",
+              "fields": []
+            },
+            {
+              "name": "ComparePriceChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPriceChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumPriceChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumPriceChartProps {\n  className?: string;\n  data?: PricePoint[];\n  symbol?: string;\n  name?: string;\n  compact?: boolean;\n  format?: 'usd' | 'compact' | 'index';\n  compare?: { label: string; data: PricePoint[] };\n  glowing?: boolean;\n  isLoading?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "PricePoint[]",
+                  "required": false,
+                  "default": "SOL_PRICE"
+                },
+                {
+                  "name": "symbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "'SOL'"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Solana'"
+                },
+                {
+                  "name": "compact",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "format",
+                  "type": "'usd' | 'compact' | 'index'",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "compare",
+                  "type": "{ label: string; data: PricePoint[] }",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StockPriceChart",
+        "TvlPriceChart",
+        "ComparePriceChart",
+        "DefaultPriceChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-chart-up)",
+        "var(--spectrum-chart-down)",
+        "var(--spectrum-chart-2)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/price\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Stock",
+        "TVL",
+        "Compare"
+      ],
+      "control": null
+    }
+  ]
+}

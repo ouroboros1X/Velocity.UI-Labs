@@ -1,0 +1,253 @@
+{
+  "id": "data-table",
+  "description": "Render a configurable data table.",
+  "usage": "\"use client\"\n\nimport { DataTable } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DataTable data={[{id: \"1\", name: \"Draft\"}]} columns={[{id: \"name\", header: \"Name\"}]} rowId={row => row.id} />)\n}",
+  "guidance": [
+    "Provide stable row IDs and column definitions.",
+    "Enable search and selection with the corresponding props."
+  ],
+  "props": [
+    {
+      "name": "DataTable",
+      "signature": "DataTable<T>({ data, columns, rowId, rowLabel, variant, density, caption, title, toolbar, searchable, searchPlaceholder, searchText, quickFilter, defaultSort, sort: sortProp, onSortChange, selectable, defaultSelectedIds, selectedIds, onSelectedChange, bulkActions, renderDetail, rowActions, onDelete, pageSize, loading, skeletonRows, emptyState, onRowClick, keyboardNavigation, clipboard, totals, resizableColumns, pinFirstColumn, stickyHeader, maxHeight, animate, className, }: DataTableProps<T>): React.JSX.Element",
+      "fields": [
+        {
+          "name": "data",
+          "type": "readonly T[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "columns",
+          "type": "DataTableColumn<T>[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "rowId",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "rowLabel",
+          "type": "((row: T) => string) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "DataTableVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "density",
+          "type": "DataTableDensity | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "caption",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "toolbar",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "searchable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "searchText",
+          "type": "((row: T) => string) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "quickFilter",
+          "type": "DataTableQuickFilter<T> | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataTableSort | null | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "sort",
+          "type": "DataTableSort | null | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onSortChange",
+          "type": "((sort: DataTableSort | null) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "defaultSelectedIds",
+          "type": "string[] | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "selectedIds",
+          "type": "string[] | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "((ids: string[]) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "bulkActions",
+          "type": "((context: DataTableSelectionContext<T>) => React.ReactNode) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "renderDetail",
+          "type": "((row: T) => React.ReactNode) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "rowActions",
+          "type": "((row: T, actions: DataTableRowActionContext) => React.ReactNode) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onDelete",
+          "type": "((ids: string[]) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "pageSize",
+          "type": "number | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "skeletonRows",
+          "type": "number | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "emptyState",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onRowClick",
+          "type": "((row: T) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "keyboardNavigation",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "clipboard",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "totals",
+          "type": "string[] | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "resizableColumns",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "pinFirstColumn",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | number | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "animate",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'default', 'bordered', 'striped', 'minimal', 'panel'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ecom-wishlist-panel",
+  "name": "Saved Wishlist Grid",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/saved-wishlist-grid",
+  "variants": [
+    {
+      "id": "ecom-wishlist-panel",
+      "route": "#block/saved-wishlist-grid",
+      "label": "Saved Wishlist Grid",
+      "description": "Saved-for-later items board with one-click move-to-bag.",
+      "source": "components/blocks/examples/ecom-wishlist-panel.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomWishlistPanel"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-wishlist-panel.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-wishlist-panel.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-wishlist-panel",
+        "usage": "<EcomWishlistPanel />",
+        "version": "0.1.0",
+        "purpose": "Saved-for-later items board with one-click move-to-bag.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-wishlist-panel.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-wishlist-panel.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-wishlist-panel.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-wishlist-panel.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-wishlist-panel.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-wishlist-panel.tsx",
+          "exports": [
+            {
+              "name": "EcomWishlistPanel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: EcomWishlistPanelProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomWishlistPanelVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomWishlistPanelProps",
+              "kind": "type",
+              "signature": "export interface EcomWishlistPanelProps {\n  variant?: EcomWishlistPanelVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomWishlistPanelVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomWishlistPanel"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomWishlistPanel variant={variant as 'Grid' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-wishlist-panel\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Grid",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

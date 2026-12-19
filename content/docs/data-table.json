@@ -1,0 +1,1342 @@
+{
+  "id": "data-table",
+  "name": "Data Table",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/data-table",
+  "variants": [
+    {
+      "id": "data-table",
+      "route": "#ui/data-table",
+      "label": "Interactive",
+      "description": "A typed data table with sorting, search and row selection, where rows glide into their new order.",
+      "source": "app/registry/data-table/data-table-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DataTable"
+          ],
+          "file": "components/spectrumui/data-table.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/data-table/data-table-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/data-table.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/data-table",
+        "usage": "\"use client\"\n\nimport { DataTable } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DataTable data={[{id: \"1\", name: \"Draft\"}]} columns={[{id: \"name\", header: \"Name\"}]} rowId={row => row.id} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Render a configurable data table.",
+        "guidance": [
+          "Provide stable row IDs and column definitions.",
+          "Enable search and selection with the corresponding props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/data-table/data-table-demo.tsx",
+          "url": "/examples/files/app/registry/data-table/data-table-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/data-table.tsx",
+          "url": "/examples/files/components/spectrumui/data-table.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/data-table/data-table-demo.tsx",
+          "exports": [
+            {
+              "name": "DataTableDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/data-table.tsx",
+          "exports": [
+            {
+              "name": "DataTableColumn",
+              "kind": "type",
+              "signature": "export interface DataTableColumn<T> {\n  /** Stable key. Doubles as the property read off the row when `value` is absent. */\n  id: string;\n  header: React.ReactNode;\n  /** Rendered cell. Falls back to the column's value, printed as text. */\n  cell?: (row: T, index: number) => React.ReactNode;\n  /** The comparable, searchable value behind a cell that renders markup. */\n  value?: (row: T) => DataTableValue;\n  align?: DataTableAlign;\n  width?: number | string;\n  sortable?: boolean;\n  /** End-aligns the column and switches it to tabular figures so digits line up. */\n  numeric?: boolean;\n  /** Drop the column below this breakpoint instead of letting the table scroll. */\n  hideBelow?: 'sm' | 'md' | 'lg';\n  /** Renders this column's footer sum. Defaults to a grouped integer. */\n  formatTotal?: (sum: number) => string;\n  className?: string;\n  headerClassName?: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "header",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "cell",
+                  "type": "(row: T, index: number) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "(row: T) => DataTableValue",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "align",
+                  "type": "DataTableAlign",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "sortable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "numeric",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "hideBelow",
+                  "type": "'sm' | 'md' | 'lg'",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "formatTotal",
+                  "type": "(sum: number) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "headerClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DataTable",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "<T>({\n  data,\n  columns,\n  rowId,\n  rowLabel,\n  variant = 'default',\n  density = 'default',\n  caption,\n  title,\n  toolbar,\n  searchable = false,\n  searchPlaceholder = 'Search',\n  searchText,\n  quickFilter,\n  defaultSort = null,\n  sort: sortProp,\n  onSortChange,\n  selectable = false,\n  defaultSelectedIds,\n  selectedIds,\n  onSelectedChange,\n  bulkActions,\n  renderDetail,\n  rowActions,\n  onDelete,\n  pageSize,\n  loading = false,\n  skeletonRows = 5,\n  emptyState,\n  onRowClick,\n  keyboardNavigation = true,\n  clipboard = true,\n  totals,\n  resizableColumns = false,\n  pinFirstColumn = false,\n  stickyHeader = false,\n  maxHeight,\n  animate = true,\n  className,\n}: DataTableProps<T>)",
+              "fields": [
+                {
+                  "name": "data",
+                  "type": "readonly T[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "columns",
+                  "type": "DataTableColumn<T>[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rowId",
+                  "type": "(row: T) => string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rowLabel",
+                  "type": "(row: T) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "DataTableVariant",
+                  "required": false,
+                  "default": "'default'"
+                },
+                {
+                  "name": "density",
+                  "type": "DataTableDensity",
+                  "required": false,
+                  "default": "'default'"
+                },
+                {
+                  "name": "caption",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "toolbar",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "searchPlaceholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search'"
+                },
+                {
+                  "name": "searchText",
+                  "type": "(row: T) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "quickFilter",
+                  "type": "DataTableQuickFilter<T>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultSort",
+                  "type": "DataTableSort | null",
+                  "required": false,
+                  "default": "null"
+                },
+                {
+                  "name": "sort",
+                  "type": "DataTableSort | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSortChange",
+                  "type": "(sort: DataTableSort | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "selectable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "defaultSelectedIds",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "selectedIds",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectedChange",
+                  "type": "(ids: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "bulkActions",
+                  "type": "(context: DataTableSelectionContext<T>) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderDetail",
+                  "type": "(row: T) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rowActions",
+                  "type": "(row: T, actions: DataTableRowActionContext) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDelete",
+                  "type": "(ids: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "pageSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "loading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "skeletonRows",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "emptyState",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRowClick",
+                  "type": "(row: T) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "keyboardNavigation",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clipboard",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "totals",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "resizableColumns",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pinFirstColumn",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "stickyHeader",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "maxHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "animate",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DataTableAlign",
+              "kind": "type",
+              "signature": "export type DataTableAlign = 'start' | 'center' | 'end';",
+              "fields": []
+            },
+            {
+              "name": "DataTableValue",
+              "kind": "type",
+              "signature": "export type DataTableValue = string | number | boolean | Date | null | undefined;",
+              "fields": []
+            },
+            {
+              "name": "DataTableProps",
+              "kind": "type",
+              "signature": "export interface DataTableProps<T> {\n  data: readonly T[];\n  columns: DataTableColumn<T>[];\n  /** Stable identity per row. Selection and disclosure are keyed on it. */\n  rowId: (row: T) => string;\n  /** Names a row for screen readers, e.g. on its checkbox. Defaults to the first cell. */\n  rowLabel?: (row: T) => string;\n\n  variant?: DataTableVariant;\n  density?: DataTableDensity;\n\n  /** Sentence describing the table for screen readers. Never painted. */\n  caption?: string;\n  /** Heading at the start of the toolbar. */\n  title?: React.ReactNode;\n  /** Controls parked at the end of the toolbar. */\n  toolbar?: React.ReactNode;\n\n  searchable?: boolean;\n  searchPlaceholder?: string;\n  /** Override the haystack a query runs against. */\n  searchText?: (row: T) => string;\n\n  /** One-tap value pills at the end of the toolbar, with live counts. */\n  quickFilter?: DataTableQuickFilter<T>;\n\n  defaultSort?: DataTableSort | null;\n  sort?: DataTableSort | null;\n  onSortChange?: (sort: DataTableSort | null) => void;\n\n  selectable?: boolean;\n  defaultSelectedIds?: string[];\n  selectedIds?: string[];\n  onSelectedChange?: (ids: string[]) => void;\n  /** Actions for the bar that rises over the rows once something is selected. */\n  bulkActions?: (context: DataTableSelectionContext<T>) => React.ReactNode;\n\n  /** Panel revealed under a row by a leading disclosure button. One at a time. */\n  renderDetail?: (row: T) => React.ReactNode;\n  /** Trailing cell, revealed on row hover and on keyboard focus. */\n  rowActions?: (row: T, actions: DataTableRowActionContext) => React.ReactNode;\n\n  /**\n   * Fires once the removal animation has finished, with the ids that left.\n   * Delete them from your own data here — the table has already cleared them\n   * from the screen, so nothing flashes back in.\n   */\n  onDelete?: (ids: string[]) => void;\n\n  /** Rows per page. Omit to render every row. */\n  pageSize?: number;\n\n  loading?: boolean;\n  skeletonRows?: number;\n  emptyState?: React.ReactNode;\n\n  onRowClick?: (row: T) => void;\n\n  /**\n   * Arrow-key row cursor, Shift range selection and the ⌘A / ⌘C / Space\n   * shortcuts. The grid takes one Tab stop and moves a ring instead of focus.\n   */\n  keyboardNavigation?: boolean;\n  /** Copy the selected rows to the clipboard as TSV, ready to paste into a sheet. */\n  clipboard?: boolean;\n  /** Column ids to sum in a footer row that recounts as you filter. */\n  totals?: string[];\n  /** Drag a header's trailing edge to resize it; arrow keys do it too. */\n  resizableColumns?: boolean;\n  /** Keep the leading cells in place while the table scrolls sideways. */\n  pinFirstColumn?: boolean;\n\n  stickyHeader?: boolean;\n  /** Caps the scroll area, e.g. `360` or `\"60vh\"`. Pairs with `stickyHeader`. */\n  maxHeight?: number | string;\n  /** Set false to drop the reorder, disclosure and selection motion. */\n  animate?: boolean;\n\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "data",
+                  "type": "readonly T[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "columns",
+                  "type": "DataTableColumn<T>[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rowId",
+                  "type": "(row: T) => string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rowLabel",
+                  "type": "(row: T) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "DataTableVariant",
+                  "required": false,
+                  "default": "'default'"
+                },
+                {
+                  "name": "density",
+                  "type": "DataTableDensity",
+                  "required": false,
+                  "default": "'default'"
+                },
+                {
+                  "name": "caption",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "toolbar",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "searchPlaceholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search'"
+                },
+                {
+                  "name": "searchText",
+                  "type": "(row: T) => string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "quickFilter",
+                  "type": "DataTableQuickFilter<T>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultSort",
+                  "type": "DataTableSort | null",
+                  "required": false,
+                  "default": "null"
+                },
+                {
+                  "name": "sort",
+                  "type": "DataTableSort | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSortChange",
+                  "type": "(sort: DataTableSort | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "selectable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "defaultSelectedIds",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "selectedIds",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectedChange",
+                  "type": "(ids: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "bulkActions",
+                  "type": "(context: DataTableSelectionContext<T>) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderDetail",
+                  "type": "(row: T) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "rowActions",
+                  "type": "(row: T, actions: DataTableRowActionContext) => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDelete",
+                  "type": "(ids: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "pageSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "loading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "skeletonRows",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "emptyState",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRowClick",
+                  "type": "(row: T) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "keyboardNavigation",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clipboard",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "totals",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "resizableColumns",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pinFirstColumn",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "stickyHeader",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "maxHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "animate",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Glyph",
+        "StatusPill",
+        "DataTable",
+        "IconDownload",
+        "IconMore",
+        "IconDelete"
+      ],
+      "sampleText": [
+        "Restore",
+        "Export",
+        "Delete"
+      ],
+      "attributes": [
+        "DataTable onDelete={(ids) => setRows((current) => current.filter((row) => !ids.includes(row.id)))}",
+        "DataTable defaultSort={{ columnId: 'date', direction: 'desc' }}",
+        "button type=\"button\"",
+        "button onClick={() => setRows(PAYMENTS)}",
+        "button type=\"button\"",
+        "button type=\"button\"",
+        "button aria-label={`Open actions for ${row.customer}`}",
+        "button type=\"button\"",
+        "button onClick={clear}",
+        "button aria-label={`Export ${ids.length} payments`}",
+        "button type=\"button\"",
+        "button onClick={remove}",
+        "button aria-label={`Delete ${ids.length} payments`}"
+      ],
+      "events": [
+        "DataTable onDelete={(ids) => setRows((current) => current.filter((row) => !ids.includes(row.id)))}",
+        "button onClick={() => setRows(PAYMENTS)}",
+        "button onClick={clear}",
+        "button onClick={remove}",
+        "button onClick={onClick}",
+        "motion.button onClick={onClear}",
+        "input onClick={(event) => {\n          if (!onShiftPick || !event.shiftKey) return;\n          // The change event would toggle one row; the range wants the whole run.\n          event.preventDefault();\n          onShiftPick();\n        }}",
+        "input onChange={(event) => onChange(event.currentTarget.checked)}",
+        "FilterPill onClick={() => changeQuickValue(null)}",
+        "FilterPill onClick={() =>\n                          changeQuickValue(quickValue === option.value ? null : option.value)\n                        }",
+        "input onChange={(event) => changeQuery(event.currentTarget.value)}",
+        "motion.button onClick={() => changeQuery('')}",
+        "button onClick={() => setSelected(sorted.map(rowId))}",
+        "table onKeyDown={onGridKeyDown}",
+        "table onFocus={(event) => {\n                if (event.target === event.currentTarget) setGridFocused(true);\n              }}",
+        "table onBlur={(event) => {\n                if (!event.currentTarget.contains(event.relatedTarget as Node))\n                  setGridFocused(false);\n              }}",
+        "SelectBox onChange={toggleAll}",
+        "button onClick={() => toggleSort(column)}",
+        "span onPointerDown={(event) => {\n                              event.preventDefault();\n                              startResize(column.id, event.clientX);\n                            }}",
+        "motion.tr onAnimationComplete={() => {\n                            if (isLeaving) onRowLeft(id);\n                          }}",
+        "motion.tr onPointerDown={() => setCursor(index)}",
+        "button onClick={() => setExpanded(isExpanded ? null : id)}",
+        "SelectBox onChange={() => selectRow(index)}",
+        "SelectBox onShiftPick={() => {\n                                  setCursor(index);\n                                  selectRow(index, { shiftKey: true });\n                                }}"
+      ],
+      "responsive": [
+        "sm:grid-cols-4",
+        "sm:inline",
+        "sm:table-cell",
+        "md:table-cell",
+        "lg:table-cell",
+        "sm:w-56",
+        "sm:focus-within:w-72",
+        "sm:text-sm"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/data-table/data-table-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/data-table",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-data-table",
+      "route": "#ui/data-table/payments",
+      "label": "Payments",
+      "description": null,
+      "source": "components/shadcn/data-table-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@tanstack/react-table",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "radix-ui",
+        "tailwind-merge"
+      ],
+      "install": "npm install @tanstack/react-table@^9.3.1 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 radix-ui@^1.8.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Button"
+          ],
+          "file": "components/shadcn/button.tsx"
+        },
+        {
+          "names": [
+            "Checkbox"
+          ],
+          "file": "components/shadcn/checkbox.tsx"
+        },
+        {
+          "names": [
+            "DropdownMenu",
+            "DropdownMenuCheckboxItem",
+            "DropdownMenuContent",
+            "DropdownMenuItem",
+            "DropdownMenuLabel",
+            "DropdownMenuSeparator",
+            "DropdownMenuTrigger"
+          ],
+          "file": "components/shadcn/dropdown-menu.tsx"
+        },
+        {
+          "names": [
+            "Input"
+          ],
+          "file": "components/shadcn/input.tsx"
+        },
+        {
+          "names": [
+            "Table",
+            "TableBody",
+            "TableCell",
+            "TableHead",
+            "TableHeader",
+            "TableRow"
+          ],
+          "file": "components/shadcn/table.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/shadcn/data-table-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/shadcn/dropdown-menu.tsx",
+          "facts": [
+            "Portals"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/shadcn/data-table-demo.tsx",
+          "url": "/examples/files/components/shadcn/data-table-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/button.tsx",
+          "url": "/examples/files/components/shadcn/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/shadcn/checkbox.tsx",
+          "url": "/examples/files/components/shadcn/checkbox.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/dropdown-menu.tsx",
+          "url": "/examples/files/components/shadcn/dropdown-menu.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/input.tsx",
+          "url": "/examples/files/components/shadcn/input.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/table.tsx",
+          "url": "/examples/files/components/shadcn/table.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/data-table-demo.tsx",
+          "exports": [
+            {
+              "name": "Payment",
+              "kind": "type",
+              "signature": "export type Payment = {\n  id: string\n  amount: number\n  status: \"pending\" | \"processing\" | \"success\" | \"failed\"\n  email: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "amount",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "\"pending\" | \"processing\" | \"success\" | \"failed\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "email",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "columns",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "DataTableDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/button.tsx",
+          "exports": [
+            {
+              "name": "Button",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n  })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                },
+                {
+                  "name": "size",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                },
+                {
+                  "name": "asChild",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/checkbox.tsx",
+          "exports": [
+            {
+              "name": "Checkbox",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/dropdown-menu.tsx",
+          "exports": [
+            {
+              "name": "DropdownMenu",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Root>)",
+              "fields": []
+            },
+            {
+              "name": "DropdownMenuTrigger",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>)",
+              "fields": []
+            },
+            {
+              "name": "DropdownMenuContent",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  sideOffset = 4,\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "sideOffset",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "4"
+                }
+              ]
+            },
+            {
+              "name": "DropdownMenuItem",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  inset,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {\n  inset?: boolean\n  variant?: \"default\" | \"destructive\"\n})",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "inset",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                }
+              ]
+            },
+            {
+              "name": "DropdownMenuCheckboxItem",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  children,\n  checked,\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "checked",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DropdownMenuLabel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  inset,\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {\n  inset?: boolean\n})",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "inset",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DropdownMenuSeparator",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  ...props\n}: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/input.tsx",
+          "exports": [
+            {
+              "name": "Input",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, type, ...props }: React.ComponentProps<\"input\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/table.tsx",
+          "exports": [
+            {
+              "name": "Table",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"table\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableHeader",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"thead\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableBody",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"tbody\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableRow",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"tr\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableHead",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"th\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TableCell",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"td\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Checkbox",
+        "Button",
+        "ArrowUpDown",
+        "DropdownMenu",
+        "DropdownMenuTrigger",
+        "MoreHorizontal",
+        "DropdownMenuContent",
+        "DropdownMenuLabel",
+        "DropdownMenuItem",
+        "DropdownMenuSeparator",
+        "Input",
+        "ChevronDown",
+        "DropdownMenuCheckboxItem",
+        "Table",
+        "TableHeader",
+        "TableRow",
+        "TableHead",
+        "TableBody",
+        "TableCell"
+      ],
+      "sampleText": [
+        "Email",
+        "Amount",
+        "Open menu",
+        "Actions",
+        "Copy payment ID",
+        "View customer",
+        "View payment details",
+        "Columns",
+        "No results.",
+        "of",
+        "row(s) selected.",
+        "Previous"
+      ],
+      "attributes": [
+        "Checkbox onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}",
+        "Checkbox aria-label=\"Select all\"",
+        "Checkbox checked={row.getIsSelected()}",
+        "Checkbox onCheckedChange={(value) => row.toggleSelected(!!value)}",
+        "Checkbox aria-label=\"Select row\"",
+        "Button variant=\"ghost\"",
+        "Button onClick={() => column.toggleSorting(column.getIsSorted() === \"asc\")}",
+        "Button variant=\"ghost\"",
+        "DropdownMenuItem onClick={() => navigator.clipboard.writeText(payment.id)}",
+        "Input value={(table.getColumn(\"email\")?.getFilterValue() as string) ?? \"\"}",
+        "Input onChange={(event) =>\n            table.getColumn(\"email\")?.setFilterValue(event.target.value)\n          }",
+        "Button variant=\"outline\"",
+        "DropdownMenuCheckboxItem checked={column.getIsVisible()}",
+        "DropdownMenuCheckboxItem onCheckedChange={(value) =>\n                      column.toggleVisibility(!!value)\n                    }",
+        "Button variant=\"outline\"",
+        "Button size=\"sm\"",
+        "Button onClick={() => table.previousPage()}",
+        "Button disabled={!table.getCanPreviousPage()}",
+        "Button variant=\"outline\"",
+        "Button size=\"sm\"",
+        "Button onClick={() => table.nextPage()}",
+        "Button disabled={!table.getCanNextPage()}"
+      ],
+      "events": [
+        "Checkbox onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}",
+        "Checkbox onCheckedChange={(value) => row.toggleSelected(!!value)}",
+        "Button onClick={() => column.toggleSorting(column.getIsSorted() === \"asc\")}",
+        "DropdownMenuItem onClick={() => navigator.clipboard.writeText(payment.id)}",
+        "Input onChange={(event) =>\n            table.getColumn(\"email\")?.setFilterValue(event.target.value)\n          }",
+        "DropdownMenuCheckboxItem onCheckedChange={(value) =>\n                      column.toggleVisibility(!!value)\n                    }",
+        "Button onClick={() => table.previousPage()}",
+        "Button onClick={() => table.nextPage()}"
+      ],
+      "responsive": [
+        "md:text-sm"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/data-table-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/data-table",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "vx-data-grid",
+      "route": "#ui/data-table/editable-grid",
+      "label": "Editable grid",
+      "description": "Edit status, allocation, availability and color in a keyboard-accessible table.",
+      "source": "components/velocity/kit/data-grid.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/data-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/data-grid.tsx",
+          "url": "/examples/files/components/velocity/kit/data-grid.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/data-grid.tsx",
+          "exports": [
+            {
+              "name": "DataGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Editable grid\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Editable grid\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Project allocation",
+        "Draft",
+        "Ready",
+        "%",
+        "Live"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input aria-label={r.name + \" color\"}",
+        "input type=\"color\"",
+        "input value={r.color}",
+        "input onChange={(e) => patch({ color: e.target.value })}",
+        "select aria-label={r.name + \" status\"}",
+        "select value={r.status}",
+        "select onChange={(e) => patch({ status: e.target.value })}",
+        "input type=\"range\"",
+        "input value={r.percent}",
+        "input onChange={(e) => patch({ percent: +e.target.value })}",
+        "input type=\"checkbox\"",
+        "input checked={r.live}",
+        "input onChange={(e) => patch({ live: e.target.checked })}"
+      ],
+      "events": [
+        "input onChange={(e) => patch({ color: e.target.value })}",
+        "select onChange={(e) => patch({ status: e.target.value })}",
+        "input onChange={(e) => patch({ percent: +e.target.value })}",
+        "input onChange={(e) => patch({ live: e.target.checked })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/data-grid\"\n\nexport default function Example() {\n  return <Demo title={\"Editable grid\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

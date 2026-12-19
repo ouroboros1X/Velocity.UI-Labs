@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-preview",
+  "type": "registry:component",
+  "title": "Link Preview",
+  "description": "Accessible inline link trigger revealing an elevated preview card on hover or keyboard focus.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/link-preview/link-preview.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/link-preview.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowUpRight } from \"lucide-react\"\n\nexport interface LinkPreviewProps extends React.HTMLAttributes<HTMLSpanElement> {\n  href: string\n  title: string\n  description?: string\n  domain?: string\n  previewImageSrc?: string\n  children: React.ReactNode\n}\n\n/** Accessible inline link trigger revealing an elevated preview card on hover or keyboard focus. */\nexport function LinkPreview({\n  href,\n  title,\n  description,\n  domain,\n  previewImageSrc,\n  className,\n  children,\n  ...props\n}: LinkPreviewProps) {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <span\n      className={[\"relative inline-block\", className].filter(Boolean).join(\" \")}\n      onMouseEnter={() => setOpen(true)}\n      onMouseLeave={() => setOpen(false)}\n      onFocus={() => setOpen(true)}\n      onBlur={() => setOpen(false)}\n      {...props}\n    >\n      <a\n        href={href}\n        target=\"_blank\"\n        rel=\"noreferrer\"\n        className=\"inline-flex items-center gap-0.5 font-medium underline decoration-neutral-400 underline-offset-4 hover:decoration-neutral-900 dark:hover:decoration-white\"\n      >\n        {children}\n        <ArrowUpRight className=\"size-3 opacity-70\" aria-hidden=\"true\" />\n      </a>\n\n      {open ? (\n        <div\n          role=\"tooltip\"\n          className=\"absolute bottom-full left-1/2 z-40 mb-2 w-64 -translate-x-1/2 overflow-hidden rounded-xl border border-neutral-200 bg-white p-2.5 text-left text-neutral-900 shadow-xl dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100\"\n        >\n          {previewImageSrc ? (\n            <img src={previewImageSrc} alt={title} className=\"mb-2 h-28 w-full rounded-lg object-cover\" />\n          ) : (\n            <div className=\"mb-2 flex h-20 w-full items-center justify-center rounded-lg bg-gradient-to-br from-sky-500/20 via-violet-500/20 to-fuchsia-500/20 text-[11px] font-medium text-neutral-600 dark:text-neutral-300\">\n              {domain ?? new URL(href, \"https://velocityui.dev\").hostname}\n            </div>\n          )}\n          <p className=\"truncate text-xs font-semibold\">{title}</p>\n          {description ? <p className=\"mt-0.5 line-clamp-2 text-[11px] text-neutral-500\">{description}</p> : null}\n        </div>\n      ) : null}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

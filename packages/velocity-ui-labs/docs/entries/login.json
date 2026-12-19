@@ -1,0 +1,42 @@
+{
+  "id": "login",
+  "description": "Collect email and password or delegate sign-in to a provider callback.",
+  "usage": "\"use client\"\n\nimport { SignInCard } from \"velocity-ui-labs/catalog/login\"\n\nexport default function Example() {\n  return (<SignInCard onSubmit={({email})=>{console.log(\"Submitted\");}} />)\n}",
+  "guidance": [
+    "Native validation runs before onSubmit. The form disables controls while awaiting the callback and announces a rejection. Connect a real authentication service in the host.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "SignInCard",
+      "signature": "SignInCard({ title, onSubmit, providers, signUpHref }: { title?: string; onSubmit: (values: { email: string; password: string; }) => void | Promise<void>; providers?: { id: string; label: string; onSelect: () => void; }[]; signUpHref?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Sign in\""
+        },
+        {
+          "name": "onSubmit",
+          "type": "(values: { email: string; password: string; }) => void | Promise<void>",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "providers",
+          "type": "{ id: string; label: string; onSelect: () => void; }[] | undefined",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "signUpHref",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

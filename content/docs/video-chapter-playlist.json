@@ -1,0 +1,147 @@
+{
+  "id": "video-chapter-playlist",
+  "name": "Video Chapter Playlist",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/video-chapter-playlist",
+  "variants": [
+    {
+      "id": "video-chapter-playlist",
+      "route": "#block/video-chapter-playlist",
+      "label": "Video Chapter Playlist",
+      "description": "Interactive Video Chapter Playlist block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/video-chapter-playlist.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "VideoChapterPlaylist"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/video-chapter-playlist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/video-chapter-playlist.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/video-chapter-playlist",
+        "usage": "<VideoChapterPlaylist />",
+        "version": "0.1.0",
+        "purpose": "Interactive Video Chapter Playlist block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/video-chapter-playlist.tsx",
+          "url": "/examples/files/components/blocks/examples/video-chapter-playlist.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/video-chapter-playlist.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/video-chapter-playlist.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/video-chapter-playlist.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/video-chapter-playlist.tsx",
+          "exports": [
+            {
+              "name": "VideoChapterPlaylist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: VideoChapterPlaylistProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "VideoChapterPlaylistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VideoChapterPlaylistProps",
+              "kind": "type",
+              "signature": "export interface VideoChapterPlaylistProps {\n  variant?: VideoChapterPlaylistVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "VideoChapterPlaylistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VideoChapterPlaylist"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "VideoChapterPlaylist variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/video-chapter-playlist\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

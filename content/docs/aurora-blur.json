@@ -1,0 +1,435 @@
+{
+  "id": "aurora-blur",
+  "name": "Aurora Blur",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/aurora-blur",
+  "variants": [
+    {
+      "id": "aurora-blur",
+      "route": "#ui/aurora-blur",
+      "label": "Aurora Blur",
+      "description": "A blurred aurora sky with drifting light bands, layered sky tints and optional cursor stirring.",
+      "source": "app/registry/aurora-blur/aurora-blur-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AuroraBlur"
+          ],
+          "file": "components/spectrumui/aurora-blur.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/aurora-blur.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/aurora-blur",
+        "usage": "<AuroraBlur layers={[{color:\"#18c88c\",speed:1.2,intensity:.56}]} cursorInteraction />",
+        "version": "0.1.0",
+        "purpose": "A blurred aurora sky with drifting light bands, layered sky tints and optional cursor stirring.",
+        "guidance": [
+          "Limit to four visible bands for a balanced sky.",
+          "Use transparent background when layering over hero content."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/aurora-blur/aurora-blur-demo.tsx",
+          "url": "/examples/files/app/registry/aurora-blur/aurora-blur-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/aurora-blur.tsx",
+          "url": "/examples/files/components/spectrumui/aurora-blur.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/aurora-blur/aurora-blur-demo.tsx",
+          "exports": [
+            {
+              "name": "AuroraBlurDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/aurora-blur.tsx",
+          "exports": [
+            {
+              "name": "AuroraBlur",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  layers = defaultBands, skyLayers = [{ color: \"#17152b\", blend: .55 }, { color: \"#123b3a\", blend: .3 }],\n  speed = .3, noiseScale = 3.5, movementX = -2, movementY = -3, verticalFade = .75,\n  bloomIntensity = 2, brightness = .8, saturation = 1, theme = \"auto\", backgroundColor = \"transparent\",\n  curtains = 0, stars = 0, grain = 0, opacity = 1, cursorInteraction = true, cursorGlow = .5,\n  cursorWarp = .5, cursorRadius = .3, paused = false, dpr = 2, width = \"100%\", height = \"100%\",\n  className, style, children, onPointerMove, onPointerLeave, ...props\n}: AuroraBlurProps)",
+              "fields": [
+                {
+                  "name": "layers",
+                  "type": "readonly AuroraBand[]",
+                  "required": false,
+                  "default": "defaultBands"
+                },
+                {
+                  "name": "skyLayers",
+                  "type": "readonly AuroraSkyLayer[]",
+                  "required": false,
+                  "default": "[{ color: \"#17152b\", blend: .55 }, { color: \"#123b3a\", blend: .3 }]"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "noiseScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "3.5"
+                },
+                {
+                  "name": "movementX",
+                  "type": "number",
+                  "required": false,
+                  "default": "-2"
+                },
+                {
+                  "name": "movementY",
+                  "type": "number",
+                  "required": false,
+                  "default": "-3"
+                },
+                {
+                  "name": "verticalFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".75"
+                },
+                {
+                  "name": "bloomIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "saturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "curtains",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "stars",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "cursorWarp",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AuroraBlurProps",
+              "kind": "type",
+              "signature": "export interface AuroraBlurProps extends React.HTMLAttributes<HTMLDivElement> {\n  layers?: readonly AuroraBand[]\n  skyLayers?: readonly AuroraSkyLayer[]\n  speed?: number\n  noiseScale?: number\n  movementX?: number\n  movementY?: number\n  verticalFade?: number\n  bloomIntensity?: number\n  brightness?: number\n  saturation?: number\n  theme?: \"auto\" | \"light\" | \"dark\"\n  backgroundColor?: string\n  curtains?: number\n  stars?: number\n  grain?: number\n  opacity?: number\n  cursorInteraction?: boolean\n  cursorGlow?: number\n  cursorWarp?: number\n  cursorRadius?: number\n  paused?: boolean\n  dpr?: number\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "layers",
+                  "type": "readonly AuroraBand[]",
+                  "required": false,
+                  "default": "defaultBands"
+                },
+                {
+                  "name": "skyLayers",
+                  "type": "readonly AuroraSkyLayer[]",
+                  "required": false,
+                  "default": "[{ color: \"#17152b\", blend: .55 }, { color: \"#123b3a\", blend: .3 }]"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "noiseScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "3.5"
+                },
+                {
+                  "name": "movementX",
+                  "type": "number",
+                  "required": false,
+                  "default": "-2"
+                },
+                {
+                  "name": "movementY",
+                  "type": "number",
+                  "required": false,
+                  "default": "-3"
+                },
+                {
+                  "name": "verticalFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".75"
+                },
+                {
+                  "name": "bloomIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "saturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "curtains",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "stars",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorGlow",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "cursorWarp",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuroraBlur"
+      ],
+      "sampleText": [
+        "Velocity Sound",
+        "Find your frequency."
+      ],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/aurora-blur/aurora-blur-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "momentum-swirl",
+  "description": "A responsive multi-arm spiral light sculpture with adjustable layered glow and pointer-driven momentum.",
+  "usage": "<MomentumSwirl arms={5} speed={0.8} interactive layers={22} />",
+  "props": [
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage height."
+    },
+    {
+      "name": "swirlColor",
+      "type": "string",
+      "default": "\"#ff6b35\"",
+      "description": "Primary spiral tint."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "default": "\"#ffe2b0\"",
+      "description": "Highlight and center-glow tint."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"transparent\"",
+      "description": "Background fill behind the spiral."
+    },
+    {
+      "name": "arms",
+      "type": "number",
+      "default": "4",
+      "description": "Number of spiral arms, clamped to 3–8."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Idle spin speed multiplier."
+    },
+    {
+      "name": "direction",
+      "type": "1 | -1",
+      "default": "1",
+      "description": "Idle rotation direction."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": ".32",
+      "description": "Controls how far the spiral reaches toward the edges."
+    },
+    {
+      "name": "layers",
+      "type": "number",
+      "default": "20",
+      "description": "Number of stacked spiral traces, clamped to 1–30."
+    },
+    {
+      "name": "layerStep",
+      "type": "number",
+      "default": ".13",
+      "description": "Spacing and twist between successive layers."
+    },
+    {
+      "name": "twist",
+      "type": "number",
+      "default": ".05",
+      "description": "Amount of radial turn through each arm."
+    },
+    {
+      "name": "lineWeight",
+      "type": "number",
+      "default": "1",
+      "description": "Spiral stroke weight."
+    },
+    {
+      "name": "gamma",
+      "type": "number",
+      "default": "1",
+      "description": "Density falloff across spiral layers."
+    },
+    {
+      "name": "armContrast",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the spiral arm contrast."
+    },
+    {
+      "name": "softness",
+      "type": "number",
+      "default": ".5",
+      "description": "Soft halo around each stroke."
+    },
+    {
+      "name": "brightness",
+      "type": "number",
+      "default": "1",
+      "description": "Overall light output."
+    },
+    {
+      "name": "bloom",
+      "type": "number",
+      "default": ".6",
+      "description": "Outer glow strength."
+    },
+    {
+      "name": "glowStrength",
+      "type": "number",
+      "default": ".05",
+      "description": "Center glow strength."
+    },
+    {
+      "name": "glowRadius",
+      "type": "number",
+      "default": ".05",
+      "description": "Center glow radius relative to the canvas."
+    },
+    {
+      "name": "vignetteStart",
+      "type": "number",
+      "default": "0",
+      "description": "Normalized radius where the edge fade begins."
+    },
+    {
+      "name": "vignetteEnd",
+      "type": "number",
+      "default": ".47",
+      "description": "Normalized radius where the edge fade reaches its strongest point."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Overall effect opacity."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow pointer drag and click spin gestures."
+    },
+    {
+      "name": "spinStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Drag and click spin gain."
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "default": "1",
+      "description": "Rate at which the throw settles back to the idle speed."
+    },
+    {
+      "name": "windup",
+      "type": "number",
+      "default": "1",
+      "description": "How much momentum tightens the spiral twist."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Fade in the spiral on mount or replay."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause animation. Reduced-motion users receive a still frame."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "2",
+      "description": "Maximum device pixel ratio."
+    },
+    {
+      "name": "ref",
+      "type": "MomentumSwirlHandle",
+      "default": "—",
+      "description": "spin(strength?) adds a spin impulse; replay() restarts the intro."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "—",
+      "description": "Content rendered above the spiral."
+    }
+  ],
+  "variants": [
+    "Three to eight spiral arms",
+    "Pointer drag with inertial continuation and click impulse",
+    "Adjustable palette, layers, twist, bloom, center glow and vignette",
+    "Imperative spin and replay controls",
+    "Responsive Canvas2D rendering with reduced-motion and visibility pausing"
+  ],
+  "guidance": [
+    "Use a transparent background to layer the spiral over page content.",
+    "Drag horizontally to spin; use the imperative spin method for a programmatic impulse.",
+    "Use a lower layer count and DPR on dense mobile screens.",
+    "The children slot remains above the effect and interactive.",
+    "Reduced-motion preferences render a still composition."
+  ]
+}

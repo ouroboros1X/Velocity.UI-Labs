@@ -1,0 +1,147 @@
+{
+  "id": "build-log-streamer",
+  "name": "Build Log Streamer",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/build-log-streamer",
+  "variants": [
+    {
+      "id": "build-log-streamer",
+      "route": "#block/build-log-streamer",
+      "label": "Build Log Streamer",
+      "description": "Interactive Build Log Streamer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/build-log-streamer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BuildLogStreamer"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/build-log-streamer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/build-log-streamer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/build-log-streamer",
+        "usage": "<BuildLogStreamer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Build Log Streamer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/build-log-streamer.tsx",
+          "url": "/examples/files/components/blocks/examples/build-log-streamer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/build-log-streamer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/build-log-streamer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/build-log-streamer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/build-log-streamer.tsx",
+          "exports": [
+            {
+              "name": "BuildLogStreamer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BuildLogStreamerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BuildLogStreamerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BuildLogStreamerProps",
+              "kind": "type",
+              "signature": "export interface BuildLogStreamerProps {\n  variant?: BuildLogStreamerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BuildLogStreamerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BuildLogStreamer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BuildLogStreamer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/build-log-streamer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

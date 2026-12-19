@@ -1,0 +1,281 @@
+{
+  "id": "number-ticker",
+  "name": "Number Ticker",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/number-ticker",
+  "variants": [
+    {
+      "id": "number-ticker",
+      "route": "#ui/number-ticker",
+      "label": "Number Ticker",
+      "description": "A rolling digit ticker that counts to a value with per-digit stagger, padding and blur.",
+      "source": "app/registry/number-ticker/number-ticker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "NumberTicker"
+          ],
+          "file": "components/motion/number-ticker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/number-ticker/number-ticker-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/motion/number-ticker.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/number-ticker/number-ticker-demo.tsx",
+          "url": "/examples/files/app/registry/number-ticker/number-ticker-demo.tsx.txt"
+        },
+        {
+          "path": "components/motion/number-ticker.tsx",
+          "url": "/examples/files/components/motion/number-ticker.tsx.txt"
+        },
+        {
+          "path": "lib/ease.ts",
+          "url": "/examples/files/lib/ease.ts.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/number-ticker/number-ticker-demo.tsx",
+          "exports": [
+            {
+              "name": "NumberTickerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/motion/number-ticker.tsx",
+          "exports": [
+            {
+              "name": "NumberTicker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  pad,\n  duration = 0.9,\n  stagger = 0.04,\n  startOnView = true,\n  prefix,\n  suffix,\n  blur = false,\n  className,\n  digitClassName,\n  locale,\n  format,\n}: NumberTickerProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pad",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "startOnView",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "blur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "digitClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "format",
+                  "type": "(value: number) => string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NumberTickerProps",
+              "kind": "type",
+              "signature": "export interface NumberTickerProps {\n  value: number;\n  /** Digits to pad to (left). */\n  pad?: number;\n  /** Per-digit roll duration in seconds. */\n  duration?: number;\n  /** Stagger between digits. */\n  stagger?: number;\n  /** Render only after the element enters the viewport. */\n  startOnView?: boolean;\n  prefix?: string;\n  suffix?: string;\n  /** Add a small blur during digit rolls. */\n  blur?: boolean;\n  className?: string;\n  digitClassName?: string;\n  /** Insert locale group separators (commas). Server-component safe. */\n  locale?: boolean;\n  /** Custom formatter. Client-only — server components must use `locale` instead. */\n  format?: (value: number) => string;\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pad",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "startOnView",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "blur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "digitClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "format",
+                  "type": "(value: number) => string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NumberTicker",
+        "RoundButton",
+        "Minus",
+        "Shuffle",
+        "Plus"
+      ],
+      "sampleText": [
+        "Monthly revenue",
+        "Each digit rolls to its new value."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label={label}",
+        "button onClick={onClick}",
+        "NumberTicker value={value}",
+        "RoundButton onClick={() => setValue((v) => Math.max(0, v - STEP))}",
+        "RoundButton onClick={() => setValue(Math.round(10000 + Math.random() * 990000))}",
+        "RoundButton onClick={() => setValue((v) => v + STEP)}"
+      ],
+      "events": [
+        "button onClick={onClick}",
+        "RoundButton onClick={() => setValue((v) => Math.max(0, v - STEP))}",
+        "RoundButton onClick={() => setValue(Math.round(10000 + Math.random() * 990000))}",
+        "RoundButton onClick={() => setValue((v) => v + STEP)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/number-ticker/number-ticker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/number-ticker",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

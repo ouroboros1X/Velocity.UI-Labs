@@ -1,0 +1,42 @@
+{
+  "id": "profile",
+  "description": "Open an account menu with optional avatar and application actions.",
+  "usage": "\"use client\"\n\nimport { ProfileMenu } from \"velocity-ui-labs/catalog/profile\"\n\nexport default function Example() {\n  return (<ProfileMenu name=\"Robin\" actions={[{id:\"settings\",label:\"Settings\",onSelect:()=>console.log(\"Settings selected\")},{id:\"exit\",label:\"Sign out\",onSelect:()=>console.log(\"Exit selected\")}]} />)\n}",
+  "guidance": [
+    "Arrow keys navigate enabled actions. Enter runs onSelect. The initial substitutes for an omitted avatar.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ProfileMenu",
+      "signature": "ProfileMenu({ name, detail, avatar, actions }: { name: string; detail?: string; avatar?: string; actions: { id: string; label: string; onSelect: () => void; disabled?: boolean; }[]; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "detail",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "avatar",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "actions",
+          "type": "{ id: string; label: string; onSelect: () => void; disabled?: boolean; }[]",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

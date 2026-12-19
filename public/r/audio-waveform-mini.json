@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-waveform-mini",
+  "type": "registry:component",
+  "title": "Audio Waveform Mini",
+  "description": "Interactive mini voice memo waveform player with play/pause and scrubber.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/audio-waveform-mini/audio-waveform-mini.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/audio-waveform-mini.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Pause, Play } from \"lucide-react\";\n\nexport interface AudioWaveformMiniProps {\n  className?: string;\n}\n\nconst BARS = [35, 68, 52, 85, 92, 60, 44, 78, 95, 50, 38, 72, 62, 40];\n\nexport function AudioWaveformMini({ className = \"\" }: AudioWaveformMiniProps) {\n  const [playing, setPlaying] = useState(false);\n  const [progress, setProgress] = useState(6);\n\n  return (\n    <div\n      className={`inline-flex w-full max-w-xs items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setPlaying((p) => !p)}\n        aria-label={playing ? \"Pause voice note\" : \"Play voice note\"}\n        className=\"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white hover:bg-indigo-500\"\n      >\n        {playing ? <Pause className=\"h-3.5 w-3.5\" /> : <Play className=\"h-3.5 w-3.5\" />}\n      </button>\n\n      <div className=\"flex h-7 flex-1 items-center gap-1\">\n        {BARS.map((h, i) => (\n          <button\n            key={i}\n            type=\"button\"\n            onClick={() => setProgress(i)}\n            className={`flex-1 rounded-full transition-all ${\n              i <= progress ? \"bg-indigo-500\" : \"bg-zinc-200 dark:bg-zinc-800\"\n            }`}\n            style={{ height: `${h}%` }}\n          />\n        ))}\n      </div>\n\n      <span className=\"font-mono text-[11px] text-zinc-500\">0:14</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

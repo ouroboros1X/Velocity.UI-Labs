@@ -1,0 +1,147 @@
+{
+  "id": "cloud-spend-breakdown",
+  "name": "Cloud Spend Breakdown",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/cloud-spend-breakdown",
+  "variants": [
+    {
+      "id": "cloud-spend-breakdown",
+      "route": "#block/cloud-spend-breakdown",
+      "label": "Cloud Spend Breakdown",
+      "description": "Interactive Cloud Spend Breakdown block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cloud-spend-breakdown.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CloudSpendBreakdown"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/cloud-spend-breakdown.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/cloud-spend-breakdown.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cloud-spend-breakdown",
+        "usage": "<CloudSpendBreakdown />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cloud Spend Breakdown block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cloud-spend-breakdown.tsx",
+          "url": "/examples/files/components/blocks/examples/cloud-spend-breakdown.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/cloud-spend-breakdown.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/cloud-spend-breakdown.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cloud-spend-breakdown.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/cloud-spend-breakdown.tsx",
+          "exports": [
+            {
+              "name": "CloudSpendBreakdown",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CloudSpendBreakdownProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CloudSpendBreakdownVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CloudSpendBreakdownProps",
+              "kind": "type",
+              "signature": "export interface CloudSpendBreakdownProps {\n  variant?: CloudSpendBreakdownVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CloudSpendBreakdownVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CloudSpendBreakdown"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CloudSpendBreakdown variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cloud-spend-breakdown\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

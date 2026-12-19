@@ -1,0 +1,147 @@
+{
+  "id": "bug-report-capture",
+  "name": "Bug Report Capture",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/bug-report-capture",
+  "variants": [
+    {
+      "id": "bug-report-capture",
+      "route": "#block/bug-report-capture",
+      "label": "Bug Report Capture",
+      "description": "Interactive Bug Report Capture block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/bug-report-capture.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BugReportCapture"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/bug-report-capture.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/bug-report-capture.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/bug-report-capture",
+        "usage": "<BugReportCapture />",
+        "version": "0.1.0",
+        "purpose": "Interactive Bug Report Capture block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/bug-report-capture.tsx",
+          "url": "/examples/files/components/blocks/examples/bug-report-capture.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/bug-report-capture.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/bug-report-capture.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/bug-report-capture.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/bug-report-capture.tsx",
+          "exports": [
+            {
+              "name": "BugReportCapture",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BugReportCaptureProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BugReportCaptureVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BugReportCaptureProps",
+              "kind": "type",
+              "signature": "export interface BugReportCaptureProps {\n  variant?: BugReportCaptureVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BugReportCaptureVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BugReportCapture"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BugReportCapture variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/bug-report-capture\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

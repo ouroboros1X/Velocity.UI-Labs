@@ -1,0 +1,14 @@
+{
+  "name": "shuffle-reveal",
+  "type": "registry:component",
+  "title": "Shuffle Reveal",
+  "description": "Characters cycle through random glyphs before settling into the target text.",
+  "files": [
+    {
+      "path": "components/spectrumui/shuffle-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/shuffle-reveal.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nconst GLYPHS=\"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"\nexport interface ShuffleRevealProps extends React.HTMLAttributes<HTMLSpanElement>{text:string;duration?:number;stagger?:number;trigger?:number}\nexport function ShuffleReveal({text,duration=700,stagger=24,trigger=0,className=\"\",...props}:ShuffleRevealProps){\n const [shown,setShown]=React.useState(text), timers=React.useRef<number[]>([])\n React.useEffect(()=>{timers.current.forEach(clearInterval);timers.current=[];const chars=Array.from(text);setShown(chars.map(c=>c===\" \"?\" \":GLYPHS[Math.random()*GLYPHS.length|0]).join(\"\"))\n chars.forEach((target,i)=>{if(target===\" \")return;let ticks=0;const start=window.setTimeout(()=>{const timer=window.setInterval(()=>{ticks++;setShown(prev=>{const a=Array.from(prev);a[i]=ticks>Math.max(1,duration/42)?target:GLYPHS[Math.random()*GLYPHS.length|0];return a.join(\"\")});if(ticks>Math.max(1,duration/42))window.clearInterval(timer)},42);timers.current.push(timer)},i*stagger);timers.current.push(start)})\n return()=>timers.current.forEach(clearInterval)\n },[text,duration,stagger,trigger])\n return <span {...props} className={`font-mono tabular-nums ${className}`} aria-label={text}>{shown}</span>\n}\n"
+    }
+  ]
+}

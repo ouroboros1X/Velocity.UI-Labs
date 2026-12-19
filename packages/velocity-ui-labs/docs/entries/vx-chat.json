@@ -1,0 +1,30 @@
+{
+  "id": "vx-chat",
+  "description": "Switch conversations and test a composer with scripted responses.",
+  "usage": "\"use client\"\n\nimport { ConversationPanel } from \"velocity-ui-labs/blocks/vx-chat\"\n\nexport default function Example() {\n  return (<ConversationPanel threads={[{name:\"Nora\",messages:[\"Hello\"]},{name:\"Eli\",messages:[\"Ready\"]}]} reply={()=>\"Received\"} />)\n}",
+  "guidance": [
+    "Each thread keeps local history. The optional reply function supplies a synchronous response in the live log.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ConversationPanel",
+      "signature": "ConversationPanel({ threads, reply }: { threads: { name: string; messages: string[]; }[]; reply?: (message: string, recipient: string) => string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "threads",
+          "type": "{ name: string; messages: string[]; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "reply",
+          "type": "((message: string, recipient: string) => string) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

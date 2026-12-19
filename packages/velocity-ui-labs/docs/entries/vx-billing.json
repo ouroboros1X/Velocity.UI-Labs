@@ -1,0 +1,42 @@
+{
+  "id": "vx-billing",
+  "description": "Preview plan changes, choose a payment method and review history.",
+  "usage": "\"use client\"\n\nimport { BillingPanel } from \"velocity-ui-labs/blocks/vx-billing\"\n\nexport default function Example() {\n  return (<BillingPanel plans={[{name:\"Basic\",cost:5},{name:\"Plus\",cost:8}]} methods={[\"Card\",\"Bank\"]} history={[\"May invoice\"]} onConfirm={()=>console.log(\"Confirmed\")} />)\n}",
+  "guidance": [
+    "Preview the next bill using named payment methods. The host handles confirmation. Use display labels only.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "BillingPanel",
+      "signature": "BillingPanel({ plans, methods, history, onConfirm }: { plans: { name: string; cost: number; }[]; methods: string[]; history: string[]; onConfirm: (plan: string, method: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "plans",
+          "type": "{ name: string; cost: number; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "methods",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "history",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onConfirm",
+          "type": "(plan: string, method: string) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,147 @@
+{
+  "id": "storage-iops-summary",
+  "name": "Storage Iops Summary",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/storage-iops-summary",
+  "variants": [
+    {
+      "id": "storage-iops-summary",
+      "route": "#block/storage-iops-summary",
+      "label": "Storage Iops Summary",
+      "description": "Interactive Storage Iops Summary block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/storage-iops-summary.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StorageIopsSummary"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/storage-iops-summary.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/storage-iops-summary.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/storage-iops-summary",
+        "usage": "<StorageIopsSummary />",
+        "version": "0.1.0",
+        "purpose": "Interactive Storage Iops Summary block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/storage-iops-summary.tsx",
+          "url": "/examples/files/components/blocks/examples/storage-iops-summary.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/storage-iops-summary.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/storage-iops-summary.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/storage-iops-summary.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/storage-iops-summary.tsx",
+          "exports": [
+            {
+              "name": "StorageIopsSummary",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: StorageIopsSummaryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StorageIopsSummaryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StorageIopsSummaryProps",
+              "kind": "type",
+              "signature": "export interface StorageIopsSummaryProps {\n  variant?: StorageIopsSummaryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StorageIopsSummaryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StorageIopsSummary"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StorageIopsSummary variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/storage-iops-summary\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

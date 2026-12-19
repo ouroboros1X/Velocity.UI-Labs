@@ -1,0 +1,36 @@
+{
+  "id": "vx-authentication",
+  "description": "Switch between sign in, registration, recovery and a simulated verification step.",
+  "usage": "\"use client\"\n\nimport { AuthenticationPanel } from \"velocity-ui-labs/blocks/vx-authentication\"\n\nexport default function Example() {\n  return (<AuthenticationPanel onCredentials={async()=>{}} onRecovery={()=>console.log(\"Recovery\")} onVerify={()=>console.log(\"Verify\")} />)\n}",
+  "guidance": [
+    "This UI delegates every account operation to the host. Sign-in and registration wait for onCredentials before showing verification.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AuthenticationPanel",
+      "signature": "AuthenticationPanel({ onCredentials, onRecovery, onVerify }: { onCredentials: (action: \"login\" | \"register\", email: string, password: string, name?: string) => Promise<void>; onRecovery: (email: string) => void; onVerify: (code: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "onCredentials",
+          "type": "(action: \"login\" | \"register\", email: string, password: string, name?: string) => Promise<void>",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onRecovery",
+          "type": "(email: string) => void",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onVerify",
+          "type": "(code: string) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,157 @@
+{
+  "id": "thinking-dots",
+  "name": "Thinking Dots",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/thinking-dots",
+  "variants": [
+    {
+      "id": "thinking-dots",
+      "route": "#block/thinking-dots",
+      "label": "Thinking Dots",
+      "description": "A minimal typing indicator — bouncing dots or a sliding bar.",
+      "source": "components/blocks/examples/thinking-dots.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ThinkingDots"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/thinking-dots.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/thinking-dots.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/thinking-dots",
+        "usage": "\"use client\"\n\nimport { ThinkingDots } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ThinkingDots label=\"Thinking\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Show a short activity indicator.",
+        "guidance": [
+          "Use while a response is pending.",
+          "Choose Dots or Bar for the indicator."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/thinking-dots.tsx",
+          "url": "/examples/files/components/blocks/examples/thinking-dots.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/thinking-dots.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/thinking-dots.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/thinking-dots.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Dots\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Dots\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/thinking-dots.tsx",
+          "exports": [
+            {
+              "name": "ThinkingDots",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  label = 'Assistant is thinking',\n  variant = 'Dots',\n  className,\n}: ThinkingDotsProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Assistant is thinking'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ThinkingDotsVariant",
+                  "required": false,
+                  "default": "'Dots'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThinkingDotsProps",
+              "kind": "type",
+              "signature": "export interface ThinkingDotsProps {\n  label?: string;\n  variant?: ThinkingDotsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Assistant is thinking'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ThinkingDotsVariant",
+                  "required": false,
+                  "default": "'Dots'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThinkingDots"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ThinkingDots variant={variant as 'Dots' | 'Bar'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/thinking-dots\"\n\nexport default function Example() {\n  return <Demo variant={\"Dots\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Dots",
+        "Bar"
+      ],
+      "control": null
+    }
+  ]
+}

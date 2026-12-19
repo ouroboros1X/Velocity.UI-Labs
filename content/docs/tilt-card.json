@@ -1,0 +1,440 @@
+{
+  "id": "tilt-card",
+  "name": "3D Tilt Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/3d-tilt-card",
+  "variants": [
+    {
+      "id": "tilt-card",
+      "route": "#ui/3d-tilt-card",
+      "label": "Pointer tilt",
+      "description": "A 3D card that tilts toward the pointer with parallax depth and glare.",
+      "source": "app/registry/tilt-card/tilt-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TiltCard",
+            "TiltCardItem"
+          ],
+          "file": "components/spectrumui/tilt-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/tilt-card/tilt-card-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/tilt-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/tilt-card",
+        "usage": "\"use client\"\n\nimport { TiltCard, TiltCardItem } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TiltCard><TiltCardItem depth={40}>Project details</TiltCardItem></TiltCard>)\n}",
+        "version": "0.1.0",
+        "purpose": "Tilt a card toward the pointer with optional depth.",
+        "guidance": [
+          "Pointer tilt is disabled for reduced motion.",
+          "Adjust maxTilt, glare and item depth."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/tilt-card/tilt-card-demo.tsx",
+          "url": "/examples/files/app/registry/tilt-card/tilt-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tilt-card.tsx",
+          "url": "/examples/files/components/spectrumui/tilt-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tilt-card/tilt-card-demo.tsx",
+          "exports": [
+            {
+              "name": "TiltCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tilt-card.tsx",
+          "exports": [
+            {
+              "name": "TiltCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  maxTilt = 12,\n  tiltReverse = false,\n  scale = 1.02,\n  perspective = 1000,\n  glare = true,\n  glareColor = \"rgba(255, 255, 255, 0.35)\",\n  foil = false,\n  containerClassName,\n  className,\n}: TiltCardProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "maxTilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "tiltReverse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.02"
+                },
+                {
+                  "name": "perspective",
+                  "type": "number",
+                  "required": false,
+                  "default": "1000"
+                },
+                {
+                  "name": "glare",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "glareColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(255, 255, 255, 0.35)\""
+                },
+                {
+                  "name": "foil",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "containerClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TiltCardItem",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  depth = 0,\n  className,\n}: TiltCardItemProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TiltCardProps",
+              "kind": "type",
+              "signature": "export interface TiltCardProps {\n  children: React.ReactNode\n  /** Maximum rotation toward the pointer in degrees. Default 12 */\n  maxTilt?: number\n  /** Invert the tilt so the card leans away from the pointer. Default false */\n  tiltReverse?: boolean\n  /** Scale applied while hovered. Default 1.02 */\n  scale?: number\n  /** CSS perspective distance in pixels. Default 1000 */\n  perspective?: number\n  /** Show the pointer-following glare highlight. Default true */\n  glare?: boolean\n  /** Color at the center of the glare gradient */\n  glareColor?: string\n  /** Add a prismatic foil and fine reflective texture to the glare. */\n  foil?: boolean\n  /** Classes for the outer perspective wrapper */\n  containerClassName?: string\n  /** Classes for the card surface */\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "maxTilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "tiltReverse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.02"
+                },
+                {
+                  "name": "perspective",
+                  "type": "number",
+                  "required": false,
+                  "default": "1000"
+                },
+                {
+                  "name": "glare",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "glareColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(255, 255, 255, 0.35)\""
+                },
+                {
+                  "name": "foil",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "containerClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TiltCardItemProps",
+              "kind": "type",
+              "signature": "export interface TiltCardItemProps {\n  children: React.ReactNode\n  /** Lift toward the viewer in pixels while the card is hovered. Default 0 */\n  depth?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TiltCard",
+        "TiltCardItem",
+        "Image"
+      ],
+      "sampleText": [
+        "Prismatic foil",
+        "Aurora Headphones",
+        "Studio sound with adaptive noise cancellation.",
+        "$249",
+        "Buy now →",
+        "Move the pointer across the card — layers lift at different depths"
+      ],
+      "attributes": [
+        "input type=\"checkbox\"",
+        "input checked={foil}",
+        "input onChange={event => setFoil(event.target.checked)}",
+        "button type=\"button\""
+      ],
+      "events": [
+        "input onChange={event => setFoil(event.target.checked)}",
+        "motion.div onPointerMove={handlePointerMove}",
+        "motion.div onPointerEnter={handlePointerEnter}",
+        "motion.div onPointerLeave={handlePointerLeave}",
+        "motion.div onPointerDown={handlePointerDown}",
+        "motion.div onPointerUp={handlePointerUp}",
+        "motion.div onPointerCancel={handlePointerUp}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tilt-card/tilt-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/tilt-card",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-3d-card-effect",
+      "route": "#ui/3d-tilt-card/layered",
+      "label": "Layered",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/3d-card-effect",
+      "external": true,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-wobble-card",
+      "route": "#ui/3d-tilt-card/wobble",
+      "label": "Wobble",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/wobble-card",
+      "external": true,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "vx-holo-card",
+      "route": "#ui/3d-tilt-card/foil",
+      "label": "Foil",
+      "description": "Reveal a reflective finish as the pointer moves across a pass.",
+      "source": "components/velocity/kit/holo-card.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/holo-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/holo-card.tsx",
+          "url": "/examples/files/components/velocity/kit/holo-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/holo-card.tsx",
+          "exports": [
+            {
+              "name": "HoloCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Foil\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Foil\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "STUDIO",
+        "MEMBER",
+        "✳ 018"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input type=\"range\"",
+        "input aria-label=\"Reflection angle\"",
+        "input value={x}",
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "events": [
+        "div onPointerMove={(e) => {\n          const r = e.currentTarget.getBoundingClientRect()\n          set((100 * (e.clientX - r.left)) / r.width)\n        }}",
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/holo-card\"\n\nexport default function Example() {\n  return <Demo title={\"Foil\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "floating-pill-nav",
+  "name": "Floating Pill Nav",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/floating-pill-nav",
+  "variants": [
+    {
+      "id": "floating-pill-nav",
+      "route": "#ui/floating-pill-nav",
+      "label": "Floating Pill Nav",
+      "description": "Floating pill navigation bar with active item highlight, optional count badges and primary CTA button.",
+      "source": "app/registry/floating-pill-nav/floating-pill-nav-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "FloatingPillNav"
+          ],
+          "file": "components/spectrumui/floating-pill-nav.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/floating-pill-nav.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/floating-pill-nav",
+        "usage": "<FloatingPillNav items={[{ id: \"docs\", label: \"Docs\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Floating pill navigation bar with active item highlight, optional count badges and primary CTA button.",
+        "guidance": [
+          "Supports controlled activeId/onSelectItem or uncontrolled internal selection.",
+          "Configure items array, ctaLabel and onCtaClick handler."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/floating-pill-nav/floating-pill-nav-demo.tsx",
+          "url": "/examples/files/app/registry/floating-pill-nav/floating-pill-nav-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/floating-pill-nav.tsx",
+          "url": "/examples/files/components/spectrumui/floating-pill-nav.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/floating-pill-nav/floating-pill-nav-demo.tsx",
+          "exports": [
+            {
+              "name": "FloatingPillNavDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/floating-pill-nav.tsx",
+          "exports": [
+            {
+              "name": "FloatingPillNav",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  activeId,\n  onSelectItem,\n  ctaLabel = \"Get Started\",\n  onCtaClick,\n  className,\n  ...props\n}: FloatingPillNavProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "FloatingPillNavItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectItem",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Get Started\""
+                },
+                {
+                  "name": "onCtaClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FloatingPillNavProps",
+              "kind": "type",
+              "signature": "export interface FloatingPillNavProps extends React.HTMLAttributes<HTMLElement> {\n  items: FloatingPillNavItem[]\n  activeId?: string\n  onSelectItem?: (id: string) => void\n  ctaLabel?: string\n  onCtaClick?: () => void\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "FloatingPillNavItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectItem",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Get Started\""
+                },
+                {
+                  "name": "onCtaClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FloatingPillNav"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n              if (!activeId) setInternal(item.id)\n              onSelectItem?.(item.id)\n            }}",
+        "button onClick={onCtaClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/floating-pill-nav/floating-pill-nav-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/floating-pill-nav",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

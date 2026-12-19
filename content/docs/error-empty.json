@@ -1,0 +1,263 @@
+{
+  "id": "error-empty",
+  "name": "Failed to Load",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/failed-to-load",
+  "variants": [
+    {
+      "id": "error-empty",
+      "route": "#block/failed-to-load",
+      "label": "Failed to Load",
+      "description": "A load failure with a copyable request id and a details panel that opens to fit.",
+      "source": "components/blocks/examples/error-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ErrorEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/error-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/error-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/error-empty",
+        "usage": "\"use client\"\n\nimport { ErrorEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ErrorEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Failed to Load block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/error-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/error-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/error-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/error-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/error-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Error\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Error\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/error-empty.tsx",
+          "exports": [
+            {
+              "name": "ErrorEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Usage',\n  title = 'This did not load',\n  description = 'The request came back with a 503 from the metrics service. It is not something you did, and retrying is usually enough.',\n  errorId = 'req_8c21fa04e7',\n  detail = 'UpstreamTimeout: metrics.read exceeded 10s budget (attempt 3 of 3)',\n  retryLabel = 'Try again',\n  reportLabel = 'Report this',\n  onRetry,\n  variant = 'Error',\n  className,\n}: ErrorEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Usage'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'This did not load'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The request came back with a 503 from the metrics service. It is not something you did, and retrying is usually enough.'"
+                },
+                {
+                  "name": "errorId",
+                  "type": "string",
+                  "required": false,
+                  "default": "'req_8c21fa04e7'"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "'UpstreamTimeout: metrics.read exceeded 10s budget (attempt 3 of 3)'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try again'"
+                },
+                {
+                  "name": "reportLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Report this'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ErrorEmptyVariant",
+                  "required": false,
+                  "default": "'Error'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ErrorEmptyProps",
+              "kind": "type",
+              "signature": "export interface ErrorEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  /** The one string support will ask for. Make it copyable, always. */\n  errorId?: string;\n  detail?: string;\n  retryLabel?: string;\n  reportLabel?: string;\n  onRetry?: () => void;\n  variant?: ErrorEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Usage'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'This did not load'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The request came back with a 503 from the metrics service. It is not something you did, and retrying is usually enough.'"
+                },
+                {
+                  "name": "errorId",
+                  "type": "string",
+                  "required": false,
+                  "default": "'req_8c21fa04e7'"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "'UpstreamTimeout: metrics.read exceeded 10s budget (attempt 3 of 3)'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try again'"
+                },
+                {
+                  "name": "reportLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Report this'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ErrorEmptyVariant",
+                  "required": false,
+                  "default": "'Error'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ErrorEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ErrorEmpty variant={variant as 'Error' | 'Details' | 'Recovered'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => setState('error')}",
+        "EmptyAction onClick={retry}",
+        "button onClick={() => setOpen((value) => !value)}",
+        "motion.button onClick={copyId}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/error-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Error\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Error",
+        "Details",
+        "Recovered"
+      ],
+      "control": null
+    }
+  ]
+}

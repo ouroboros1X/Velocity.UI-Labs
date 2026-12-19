@@ -1,0 +1,186 @@
+{
+  "id": "order-book",
+  "name": "Order Book",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/order-book",
+  "variants": [
+    {
+      "id": "order-book",
+      "route": "#block/order-book",
+      "label": "Order Book",
+      "description": "A trading ladder with cumulative depth bars, a spread row and flashing updates in live mode.",
+      "source": "components/blocks/examples/order-book.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultOrderBook",
+            "EthereumOrderBook",
+            "LiveOrderBook"
+          ],
+          "file": "app/registry/charts/order-book.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/order-book.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/order-book",
+        "usage": "\"use client\"\n\nimport { DefaultOrderBook } from \"velocity-ui-labs/blocks/order-book\"\n\nexport default function Example() {\n  return (<DefaultOrderBook />)\n}",
+        "version": "0.1.0",
+        "purpose": "A trading ladder with cumulative depth bars, a spread row and flashing updates in live mode.",
+        "guidance": [
+          "The DefaultOrderBook example uses sample data. Use OrderBookLadder to supply your own series and settings. Preset exports include DefaultOrderBook, LiveOrderBook, EthereumOrderBook.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/order-book.tsx",
+          "url": "/examples/files/components/blocks/examples/order-book.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/order-book.tsx",
+          "url": "/examples/files/app/registry/charts/order-book.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/order-book.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/order-book.tsx",
+          "exports": [
+            {
+              "name": "DefaultOrderBook",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: OrderBookProps)",
+              "fields": []
+            },
+            {
+              "name": "LiveOrderBook",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: OrderBookProps)",
+              "fields": []
+            },
+            {
+              "name": "EthereumOrderBook",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: OrderBookProps)",
+              "fields": []
+            },
+            {
+              "name": "OrderBookProps",
+              "kind": "type",
+              "signature": "export interface OrderBookProps {\n  className?: string;\n  book?: OrderBook;\n  symbol?: string;\n  live?: boolean;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "book",
+                  "type": "OrderBook",
+                  "required": false,
+                  "default": "SOL_LADDER"
+                },
+                {
+                  "name": "symbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "'SOL'"
+                },
+                {
+                  "name": "live",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LiveOrderBook",
+        "EthereumOrderBook",
+        "DefaultOrderBook"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "li onPointerEnter={onEnter}",
+        "div onPointerLeave={() => setHovered(null)}",
+        "ChartState onRetry={onRetry}",
+        "BookRow onEnter={() => setHovered({ side: 'ask', index: row.index })}",
+        "BookRow onEnter={() => setHovered({ side: 'bid', index: row.index })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/order-book\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Live",
+        "Ethereum"
+      ],
+      "control": null
+    }
+  ]
+}

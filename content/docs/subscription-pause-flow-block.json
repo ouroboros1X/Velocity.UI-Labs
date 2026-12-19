@@ -1,0 +1,149 @@
+{
+  "id": "subscription-pause-flow-block",
+  "name": "Subscription Pause Flow Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/subscription-pause-flow-block",
+  "variants": [
+    {
+      "id": "subscription-pause-flow-block",
+      "route": "#block/subscription-pause-flow-block",
+      "label": "Subscription Pause Flow Block",
+      "description": "Retention-friendly subscription pause and downgrade flow.",
+      "source": "components/blocks/examples/subscription-pause-flow-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SubscriptionPauseFlowBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/subscription-pause-flow-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/subscription-pause-flow-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/subscription-pause-flow-block",
+        "usage": "import { SubscriptionPauseFlowBlock } from \"velocity-ui-labs\"\n\n<SubscriptionPauseFlowBlock />",
+        "version": "0.1.0",
+        "purpose": "Retention-friendly subscription pause and downgrade flow.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/subscription-pause-flow-block.tsx",
+          "url": "/examples/files/components/blocks/examples/subscription-pause-flow-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/subscription-pause-flow-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/subscription-pause-flow-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/subscription-pause-flow-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Options\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Options\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/subscription-pause-flow-block.tsx",
+          "exports": [
+            {
+              "name": "SubscriptionPauseFlowBlockVariant",
+              "kind": "type",
+              "signature": "export type SubscriptionPauseFlowBlockVariant = \"Options\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "SubscriptionPauseFlowBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Options\",\n  className = \"\",\n}: SubscriptionPauseFlowBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SubscriptionPauseFlowBlockVariant",
+                  "required": false,
+                  "default": "\"Options\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SubscriptionPauseFlowBlockProps",
+              "kind": "type",
+              "signature": "export interface SubscriptionPauseFlowBlockProps {\n  variant?: SubscriptionPauseFlowBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SubscriptionPauseFlowBlockVariant",
+                  "required": false,
+                  "default": "\"Options\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SubscriptionPauseFlowBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SubscriptionPauseFlowBlock variant={variant as SubscriptionPauseFlowBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n              setChoice(opt.id);\n              setConfirmed(false);\n            }}",
+        "button onClick={() => setConfirmed(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/subscription-pause-flow-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Options\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Options",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

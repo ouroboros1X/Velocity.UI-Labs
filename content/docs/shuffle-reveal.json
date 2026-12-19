@@ -1,0 +1,162 @@
+{
+  "id": "shuffle-reveal",
+  "name": "Shuffle Reveal",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/shuffle-reveal",
+  "variants": [
+    {
+      "id": "shuffle-reveal",
+      "route": "#ui/shuffle-reveal",
+      "label": "Shuffle Reveal",
+      "description": "Characters cycle through random glyphs before settling into the target text.",
+      "source": "app/registry/shuffle-reveal/shuffle-reveal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ShuffleReveal"
+          ],
+          "file": "components/spectrumui/shuffle-reveal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/shuffle-reveal/shuffle-reveal-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/shuffle-reveal.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/shuffle-reveal/shuffle-reveal-demo.tsx",
+          "url": "/examples/files/app/registry/shuffle-reveal/shuffle-reveal-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/shuffle-reveal.tsx",
+          "url": "/examples/files/components/spectrumui/shuffle-reveal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shuffle-reveal/shuffle-reveal-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/shuffle-reveal.tsx",
+          "exports": [
+            {
+              "name": "ShuffleReveal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({text,duration=700,stagger=24,trigger=0,className=\"\",...props}:ShuffleRevealProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "trigger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ShuffleRevealProps",
+              "kind": "type",
+              "signature": "export interface ShuffleRevealProps extends React.HTMLAttributes<HTMLSpanElement>{text:string;duration?:number;stagger?:number;trigger?:number}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "trigger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShuffleReveal"
+      ],
+      "sampleText": [
+        "Shuffle again"
+      ],
+      "attributes": [
+        "button onClick={()=>setN(x=>x+1)}"
+      ],
+      "events": [
+        "button onClick={()=>setN(x=>x+1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shuffle-reveal/shuffle-reveal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

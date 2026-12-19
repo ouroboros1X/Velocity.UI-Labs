@@ -1,0 +1,149 @@
+{
+  "id": "app-shell-sidebar",
+  "name": "Workspace Sidebar Shell",
+  "category": "Application-ui",
+  "block": true,
+  "route": "#block/workspace-sidebar-shell",
+  "variants": [
+    {
+      "id": "app-shell-sidebar",
+      "route": "#block/workspace-sidebar-shell",
+      "label": "Workspace Sidebar Shell",
+      "description": "Responsive workspace navigation toggle controls.",
+      "source": "components/blocks/examples/app-shell-sidebar.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AppShellSidebar"
+          ],
+          "file": "components/spectrumui/blocks/application-ui/app-shell-sidebar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-shell-sidebar.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/app-shell-sidebar",
+        "usage": "<AppShellSidebar />",
+        "version": "0.1.0",
+        "purpose": "Responsive workspace navigation toggle controls.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/app-shell-sidebar.tsx",
+          "url": "/examples/files/components/blocks/examples/app-shell-sidebar.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/application-ui/app-shell-sidebar.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/application-ui/app-shell-sidebar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/app-shell-sidebar.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rows\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-shell-sidebar.tsx",
+          "exports": [
+            {
+              "name": "AppShellSidebar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\", className }: AppShellSidebarProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppShellSidebarVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AppShellSidebarProps",
+              "kind": "type",
+              "signature": "export interface AppShellSidebarProps {\n  variant?: AppShellSidebarVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppShellSidebarVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AppShellSidebar"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AppShellSidebar variant={variant as 'Rows' | 'Split' | 'Cards'}"
+      ],
+      "events": [
+        "button onClick={handleCopy}",
+        "button onClick={() => toggle(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/app-shell-sidebar\"\n\nexport default function Example() {\n  return <Demo variant={\"Rows\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/application-ui",
+      "external": false,
+      "options": [
+        "Rows",
+        "Split",
+        "Cards"
+      ],
+      "control": null
+    }
+  ]
+}

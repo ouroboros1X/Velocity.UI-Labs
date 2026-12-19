@@ -1,0 +1,14 @@
+{
+  "name": "scroll-float-text",
+  "type": "registry:component",
+  "title": "Scroll Float Text",
+  "description": "Scroll progress reveals text with float, blur, flip and wave effects.",
+  "files": [
+    {
+      "path": "components/spectrumui/scroll-float-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/scroll-float-text.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport interface ScrollFloatTextProps extends React.HTMLAttributes<HTMLSpanElement>{\n text:string\n unit?:\"word\"|\"letter\"\n effect?:\"float\"|\"blur\"|\"flip\"|\"wave\"\n distance?:number\n accentColor?:string\n}\nexport function ScrollFloatText({text,unit=\"word\",effect=\"float\",distance=24,accentColor=\"#f97316\",className=\"\",...props}:ScrollFloatTextProps){\n const root=React.useRef<HTMLSpanElement>(null)\n const [progress,setProgress]=React.useState(0)\n React.useEffect(()=>{const el=root.current;if(!el)return\n let frame=0\n const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),vh=innerHeight;setProgress(Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height))))})}\n update();addEventListener(\"scroll\",update,{passive:true});addEventListener(\"resize\",update)\n return()=>{cancelAnimationFrame(frame);removeEventListener(\"scroll\",update);removeEventListener(\"resize\",update)}\n },[])\n const chunks=unit===\"letter\"?Array.from(text):text.split(/(\\s+)/)\n return <span {...props} ref={root} className={`inline-block ${className}`} aria-label={text}>{chunks.map((part,i)=>{const stagger=Math.max(0,Math.min(1,(progress*chunks.length-i*.22)/(chunks.length*.45)));const style:React.CSSProperties={display:\"inline-block\",whiteSpace:/^\\s+$/.test(part)?\"pre\":\"normal\",opacity:.45+.55*stagger,transform:effect===\"flip\"?`perspective(400px) rotateX(${(1-stagger)*70}deg) translateY(${(1-stagger)*distance}px)`:`translateY(${(1-stagger)*distance}px)`,filter:effect===\"blur\"?`blur(${(1-stagger)*8}px)`:undefined,color:stagger>.85?accentColor:undefined,transition:\"opacity 100ms linear,color 180ms,filter 100ms,transform 100ms\",transitionDelay:effect===\"wave\"?`${i*18}ms`:\"0ms\"};return <span key={i} aria-hidden=\"true\" style={style}>{part}</span>})}</span>\n}\n"
+    }
+  ]
+}

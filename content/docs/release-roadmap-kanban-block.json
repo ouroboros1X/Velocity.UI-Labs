@@ -1,0 +1,150 @@
+{
+  "id": "release-roadmap-kanban-block",
+  "name": "Release Roadmap Kanban Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/release-roadmap-kanban-block",
+  "variants": [
+    {
+      "id": "release-roadmap-kanban-block",
+      "route": "#block/release-roadmap-kanban-block",
+      "label": "Release Roadmap Kanban Block",
+      "description": "Product roadmap board across Planned, In Progress, and Shipped with upvote toggles.",
+      "source": "components/blocks/examples/release-roadmap-kanban-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ReleaseRoadmapKanbanBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/release-roadmap-kanban-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/release-roadmap-kanban-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/release-roadmap-kanban-block",
+        "usage": "import { ReleaseRoadmapKanbanBlock } from \"velocity-ui-labs\"\n\n<ReleaseRoadmapKanbanBlock />",
+        "version": "0.1.0",
+        "purpose": "Product roadmap board across Planned, In Progress, and Shipped with upvote toggles.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/release-roadmap-kanban-block.tsx",
+          "url": "/examples/files/components/blocks/examples/release-roadmap-kanban-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/release-roadmap-kanban-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/release-roadmap-kanban-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/release-roadmap-kanban-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Board\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Board\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/release-roadmap-kanban-block.tsx",
+          "exports": [
+            {
+              "name": "ReleaseRoadmapKanbanBlockVariant",
+              "kind": "type",
+              "signature": "export type ReleaseRoadmapKanbanBlockVariant = \"Board\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ReleaseRoadmapKanbanBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Board\",\n  className = \"\",\n}: ReleaseRoadmapKanbanBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ReleaseRoadmapKanbanBlockVariant",
+                  "required": false,
+                  "default": "\"Board\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ReleaseRoadmapKanbanBlockProps",
+              "kind": "type",
+              "signature": "export interface ReleaseRoadmapKanbanBlockProps {\n  variant?: ReleaseRoadmapKanbanBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ReleaseRoadmapKanbanBlockVariant",
+                  "required": false,
+                  "default": "\"Board\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReleaseRoadmapKanbanBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ReleaseRoadmapKanbanBlock variant={variant as ReleaseRoadmapKanbanBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggleVote(item.id)}"
+      ],
+      "responsive": [
+        "md:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/release-roadmap-kanban-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Board\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Board",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

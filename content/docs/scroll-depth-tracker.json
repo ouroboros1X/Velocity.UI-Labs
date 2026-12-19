@@ -1,0 +1,109 @@
+{
+  "id": "scroll-depth-tracker",
+  "name": "Scroll Depth Tracker",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/scroll-depth-tracker",
+  "variants": [
+    {
+      "id": "scroll-depth-tracker",
+      "route": "#ui/scroll-depth-tracker",
+      "label": "Scroll Depth Tracker",
+      "description": "Interactive reading progress and section milestone tracker with jump-to-section controls.",
+      "source": "app/registry/scroll-depth-tracker/scroll-depth-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ScrollDepthTracker"
+          ],
+          "file": "components/spectrumui/scroll-depth-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/scroll-depth-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/scroll-depth-tracker",
+        "usage": "import { ScrollDepthTracker } from \"velocity-ui-labs\"\n\n<ScrollDepthTracker />",
+        "version": "0.1.0",
+        "purpose": "Interactive reading progress and section milestone tracker with jump-to-section controls.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/scroll-depth-tracker/scroll-depth-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/scroll-depth-tracker/scroll-depth-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/scroll-depth-tracker.tsx",
+          "url": "/examples/files/components/spectrumui/scroll-depth-tracker.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/scroll-depth-tracker/scroll-depth-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "ScrollDepthTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/scroll-depth-tracker.tsx",
+          "exports": [
+            {
+              "name": "ScrollDepthTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: ScrollDepthTrackerProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ScrollDepthTrackerProps",
+              "kind": "type",
+              "signature": "export interface ScrollDepthTrackerProps extends React.HTMLAttributes<HTMLDivElement> {}",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScrollDepthTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onScroll={(e) => {\n          const el = e.currentTarget\n          const max = Math.max(1, el.scrollHeight - el.clientHeight)\n          setPct(Math.round((el.scrollTop / max) * 100))\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/scroll-depth-tracker/scroll-depth-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

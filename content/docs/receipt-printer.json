@@ -1,0 +1,192 @@
+{
+  "id": "receipt-printer",
+  "name": "Receipt Printer",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/receipt-printer",
+  "variants": [
+    {
+      "id": "receipt-printer",
+      "route": "#ui/receipt-printer",
+      "label": "Receipt Printer",
+      "description": "Tactile thermal printer card with staggered receipt printing and drag-or-click tear perforation.",
+      "source": "app/registry/receipt-printer/receipt-printer-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ReceiptPrinter"
+          ],
+          "file": "components/spectrumui/receipt-printer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/receipt-printer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/receipt-printer",
+        "usage": "<ReceiptPrinter items={[{ label: \"UI Kit\", amount: \"$0\" }]} total=\"$0\" />",
+        "version": "0.1.0",
+        "purpose": "Tactile thermal printer card with staggered receipt printing and drag-or-click tear perforation.",
+        "guidance": [
+          "Drag distance clamped cleanly inside card container; keyboard accessible tear button.",
+          "Customize merchant header, receiptId, line items, total, footerNote and onTear callback."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/receipt-printer/receipt-printer-demo.tsx",
+          "url": "/examples/files/app/registry/receipt-printer/receipt-printer-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/receipt-printer.tsx",
+          "url": "/examples/files/components/spectrumui/receipt-printer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/receipt-printer/receipt-printer-demo.tsx",
+          "exports": [
+            {
+              "name": "ReceiptPrinterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/receipt-printer.tsx",
+          "exports": [
+            {
+              "name": "ReceiptPrinter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  merchant = \"VELOCITY LABS\",\n  receiptId = \"#VX-4092\",\n  items,\n  total,\n  footerNote = \"THANK YOU FOR BUILDING\",\n  onTear,\n  className,\n  ...props\n}: ReceiptPrinterProps)",
+              "fields": [
+                {
+                  "name": "merchant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY LABS\""
+                },
+                {
+                  "name": "receiptId",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#VX-4092\""
+                },
+                {
+                  "name": "items",
+                  "type": "ReceiptLineItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "total",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "footerNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"THANK YOU FOR BUILDING\""
+                },
+                {
+                  "name": "onTear",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReceiptPrinterProps",
+              "kind": "type",
+              "signature": "export interface ReceiptPrinterProps extends React.HTMLAttributes<HTMLDivElement> {\n  merchant?: string\n  receiptId?: string\n  items: ReceiptLineItem[]\n  total: string\n  footerNote?: string\n  onTear?: () => void\n}",
+              "fields": [
+                {
+                  "name": "merchant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY LABS\""
+                },
+                {
+                  "name": "receiptId",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#VX-4092\""
+                },
+                {
+                  "name": "items",
+                  "type": "ReceiptLineItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "total",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "footerNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"THANK YOU FOR BUILDING\""
+                },
+                {
+                  "name": "onTear",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReceiptPrinter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={reprint}",
+        "div onPointerDown={(e) => {\n            dragStart.current = e.clientY\n          }}",
+        "div onPointerMove={(e) => {\n            if (dragStart.current == null) return\n            const delta = Math.max(0, Math.min(72, e.clientY - dragStart.current))\n            setDragY(delta)\n          }}",
+        "div onPointerUp={() => {\n            if (dragY > 44) tear()\n            else setDragY(0)\n            dragStart.current = null\n          }}",
+        "div onPointerCancel={() => {\n            setDragY(0)\n            dragStart.current = null\n          }}",
+        "button onClick={tear}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/receipt-printer/receipt-printer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/receipt-printer",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

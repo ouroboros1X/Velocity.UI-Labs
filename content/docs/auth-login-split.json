@@ -1,0 +1,147 @@
+{
+  "id": "auth-login-split",
+  "name": "Sign In Card",
+  "category": "Authentication",
+  "block": true,
+  "route": "#block/sign-in-card",
+  "variants": [
+    {
+      "id": "auth-login-split",
+      "route": "#block/sign-in-card",
+      "label": "Sign In Card",
+      "description": "Email sign-in form with workspace validation and security assurances.",
+      "source": "components/blocks/examples/auth-login-split.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuthLoginSplit"
+          ],
+          "file": "components/spectrumui/blocks/authentication/auth-login-split.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-login-split.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/auth-login-split",
+        "usage": "<AuthLoginSplit />",
+        "version": "0.1.0",
+        "purpose": "Email sign-in form with workspace validation and security assurances.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/auth-login-split.tsx",
+          "url": "/examples/files/components/blocks/examples/auth-login-split.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/authentication/auth-login-split.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/authentication/auth-login-split.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/auth-login-split.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Card\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Card\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-login-split.tsx",
+          "exports": [
+            {
+              "name": "AuthLoginSplit",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Card\", className }: AuthLoginSplitProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthLoginSplitVariant",
+                  "required": false,
+                  "default": "\"Card\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AuthLoginSplitProps",
+              "kind": "type",
+              "signature": "export interface AuthLoginSplitProps {\n  variant?: AuthLoginSplitVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthLoginSplitVariant",
+                  "required": false,
+                  "default": "\"Card\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuthLoginSplit"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuthLoginSplit variant={variant as 'Card' | 'Split' | 'Minimal'}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          setSubmitted(true)\n        }}",
+        "input onChange={(e) => {\n              setEmail(e.target.value)\n              setSubmitted(false)\n            }}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/auth-login-split\"\n\nexport default function Example() {\n  return <Demo variant={\"Card\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/authentication",
+      "external": false,
+      "options": [
+        "Card",
+        "Split",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

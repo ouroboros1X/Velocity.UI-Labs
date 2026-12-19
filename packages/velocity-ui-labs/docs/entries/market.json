@@ -1,0 +1,691 @@
+{
+  "id": "market",
+  "description": "A trading-desk chart in pure SVG: OHLC candles, a volume pane, a snapping crosshair and a live tape.",
+  "usage": "\"use client\"\n\nimport { DefaultMarketChart } from \"velocity-ui-labs/blocks/market\"\n\nexport default function Example() {\n  return (<DefaultMarketChart />)\n}",
+  "guidance": [
+    "The DefaultMarketChart example uses sample data. Use MarketChart to supply your own series and settings. Preset exports include DefaultMarketChart, StockMarketChart, BitcoinMarketChart, AreaMarketChart, LiveMarketChart, CompactMarketChart.",
+    "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+  ],
+  "props": [
+    {
+      "name": "MarketChart",
+      "signature": "MarketChart({ className, data, symbol, name, variant, showVolume, hollowUp, ranges, defaultRange, showRangeSelector, live, height, compactPrice, status, onRetry, }: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "SOL_MARKET"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "'SOL'"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "'Solana'"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "'candles'"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "MARKET_RANGES"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "'3M'"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "380"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "'ready'"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "DefaultMarketChart",
+      "signature": "DefaultMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "StockMarketChart",
+      "signature": "StockMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "BitcoinMarketChart",
+      "signature": "BitcoinMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "AreaMarketChart",
+      "signature": "AreaMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "LiveMarketChart",
+      "signature": "LiveMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "CompactMarketChart",
+      "signature": "CompactMarketChart(props: MarketChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "Candle[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "symbol",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "name",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"area\" | \"candles\" | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showVolume",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "hollowUp",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "ranges",
+          "type": "MarketRange[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "defaultRange",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showRangeSelector",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "compactPrice",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "status",
+          "type": "ChartStatus | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "Default",
+    "Area",
+    "Live",
+    "Stock",
+    "Bitcoin",
+    "Compact"
+  ]
+}

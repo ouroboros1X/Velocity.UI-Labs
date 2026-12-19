@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "priority-selector-pill",
+  "type": "registry:component",
+  "title": "Priority Selector Pill",
+  "description": "Issue tracker priority picker with colored signal indicator.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/priority-selector-pill/priority-selector-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/priority-selector-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Signal } from \"lucide-react\";\n\nexport interface PrioritySelectorPillProps {\n  className?: string;\n}\n\nconst LEVELS = [\n  { label: \"Urgent\", color: \"text-rose-500\" },\n  { label: \"High\", color: \"text-amber-500\" },\n  { label: \"Medium\", color: \"text-sky-500\" },\n  { label: \"Low\", color: \"text-zinc-400\" },\n] as const;\n\nexport function PrioritySelectorPill({ className = \"\" }: PrioritySelectorPillProps) {\n  const [idx, setIdx] = useState(1);\n  const current = LEVELS[idx];\n\n  return (\n    <div\n      className={`inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <Signal className={`h-3.5 w-3.5 ${current.color}`} />\n      <div className=\"flex gap-1\">\n        {LEVELS.map((lvl, i) => (\n          <button\n            key={lvl.label}\n            type=\"button\"\n            onClick={() => setIdx(i)}\n            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${\n              idx === i\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                : \"text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n            }`}\n          >\n            {lvl.label}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

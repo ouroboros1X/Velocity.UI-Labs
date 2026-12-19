@@ -1,0 +1,47 @@
+{
+  "id": "accordion",
+  "description": "Expand a single section using a heading button.",
+  "usage": "\"use client\"\n\nimport { DisclosureAccordion } from \"velocity-ui-labs/catalog/accordion\"\n\nexport default function Example() {\n  return (<DisclosureAccordion variant=\"card\" items={[{id:\"a\",title:\"Delivery\",content:\"Three days\"},{id:\"b\",title:\"Returns\",content:\"Within 30 days\"}]} />)\n}",
+  "guidance": [
+    "Use stable item IDs and an optional defaultOpen ID. Arrow keys move focus. The default line style uses chevrons.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "DisclosureAccordion",
+      "signature": "DisclosureAccordion({ items, variant, indicator, defaultOpen }: { items: { id: string; title: string; content: ReactNode; disabled?: boolean; }[]; variant?: \"line\" | \"card\" | \"filled\" | \"ghost\"; indicator?: \"chevron\" | \"plus\"; defaultOpen?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "items",
+          "type": "{ id: string; title: string; content: ReactNode; disabled?: boolean; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "variant",
+          "type": "\"line\" | \"card\" | \"filled\" | \"ghost\" | undefined",
+          "required": false,
+          "default": "\"line\""
+        },
+        {
+          "name": "indicator",
+          "type": "\"chevron\" | \"plus\" | undefined",
+          "required": false,
+          "default": "\"chevron\""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "line",
+    "filled",
+    "card",
+    "ghost"
+  ]
+}

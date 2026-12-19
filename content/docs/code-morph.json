@@ -1,0 +1,140 @@
+{
+  "id": "code-morph",
+  "name": "Code Morph",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/code-morph",
+  "variants": [
+    {
+      "id": "code-morph",
+      "route": "#ui/code-morph",
+      "label": "Code Morph",
+      "description": "Multi-step code window that highlights line-level additions cleanly when transitioning between code revisions.",
+      "source": "app/registry/code-morph/code-morph-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react",
+        "velocity-ui-labs"
+      ],
+      "install": "npm install lucide-react@^0.511.0 velocity-ui-labs",
+      "parts": [
+        {
+          "names": [
+            "CodeMorph"
+          ],
+          "file": "components/spectrumui/code-morph.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/code-morph.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/code-morph",
+        "usage": "<CodeMorph steps={[{ id: \"a\", label: \"v1\", code: \"const x = 1\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Multi-step code window that highlights line-level additions cleanly when transitioning between code revisions.",
+        "guidance": [
+          "Clipboard copy degrades silently in non-secure or restricted environments.",
+          "Pass ordered code steps, step labels and initialStep index."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/code-morph/code-morph-demo.tsx",
+          "url": "/examples/files/app/registry/code-morph/code-morph-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/code-morph.tsx",
+          "url": "/examples/files/components/spectrumui/code-morph.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/code-morph/code-morph-demo.tsx",
+          "exports": [
+            {
+              "name": "CodeMorphDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/code-morph.tsx",
+          "exports": [
+            {
+              "name": "CodeMorph",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ steps, initialStep = 0, className, ...props }: CodeMorphProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "CodeMorphStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "initialStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CodeMorphProps",
+              "kind": "type",
+              "signature": "export interface CodeMorphProps extends React.HTMLAttributes<HTMLDivElement> {\n  steps: CodeMorphStep[]\n  initialStep?: number\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "CodeMorphStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "initialStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CodeMorph"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => select(idx)}",
+        "button onClick={handleCopy}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/code-morph/code-morph-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/code-morph",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

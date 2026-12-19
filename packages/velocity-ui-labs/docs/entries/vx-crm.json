@@ -1,0 +1,36 @@
+{
+  "id": "vx-crm",
+  "description": "Filter accounts, inspect opportunities and move deals between stages.",
+  "usage": "\"use client\"\n\nimport { OpportunityList } from \"velocity-ui-labs/blocks/vx-crm\"\n\nexport default function Example() {\n  return (<OpportunityList initialDeals={[{id:\"a\",account:\"Ridge\",details:\"Renewal\",stage:\"New\"}]} stages={[\"New\",\"Won\"]} />)\n}",
+  "guidance": [
+    "Search by account or stage. Open a deal to move it and notify the host via onStage.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "OpportunityList",
+      "signature": "OpportunityList({ initialDeals, stages, onStage }: { initialDeals: { id: string; account: string; details: string; stage: string; }[]; stages: string[]; onStage?: (id: string, stage: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialDeals",
+          "type": "{ id: string; account: string; details: string; stage: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "stages",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onStage",
+          "type": "((id: string, stage: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

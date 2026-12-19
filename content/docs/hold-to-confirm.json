@@ -1,0 +1,255 @@
+{
+  "id": "hold-to-confirm",
+  "name": "Hold to Confirm",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/hold-to-confirm",
+  "variants": [
+    {
+      "id": "hold-to-confirm",
+      "route": "#ui/hold-to-confirm",
+      "label": "Hold to Confirm",
+      "description": "A press-and-hold button that fills a progress ring before confirming destructive actions.",
+      "source": "app/registry/hold-to-confirm/hold-to-confirm-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "HoldToConfirmButton"
+          ],
+          "file": "components/spectrumui/hold-to-confirm.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/hold-to-confirm/hold-to-confirm-demo.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/hold-to-confirm.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/hold-to-confirm",
+        "usage": "\"use client\"\n\nimport { HoldToConfirmButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<HoldToConfirmButton onConfirm={() => alert(\"Confirmed\")} label=\"Hold to confirm\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Confirm an action after a sustained press.",
+        "guidance": [
+          "Connect onConfirm to your own action and provide an alternative when needed.",
+          "Set duration and resetDelay to adjust timing."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/hold-to-confirm/hold-to-confirm-demo.tsx",
+          "url": "/examples/files/app/registry/hold-to-confirm/hold-to-confirm-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/hold-to-confirm.tsx",
+          "url": "/examples/files/components/spectrumui/hold-to-confirm.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/hold-to-confirm/hold-to-confirm-demo.tsx",
+          "exports": [
+            {
+              "name": "HoldToConfirmDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/hold-to-confirm.tsx",
+          "exports": [
+            {
+              "name": "HoldToConfirmButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  onConfirm,\n  duration = 1200,\n  label = \"Hold to delete\",\n  confirmedLabel = \"Deleted\",\n  icon,\n  size = \"md\",\n  resetDelay = 1500,\n  disabled = false,\n  className,\n}: HoldToConfirmButtonProps)",
+              "fields": [
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1200"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hold to delete\""
+                },
+                {
+                  "name": "confirmedLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Deleted\""
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1500"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HoldToConfirmButtonProps",
+              "kind": "type",
+              "signature": "export interface HoldToConfirmButtonProps {\n  /** Fires exactly once when the hold reaches completion */\n  onConfirm: () => void\n  /** How long the button must be held, in milliseconds. Default 1200 */\n  duration?: number\n  /** Idle label. Default \"Hold to delete\" */\n  label?: string\n  /** Label shown after a completed hold. Default \"Deleted\" */\n  confirmedLabel?: string\n  /** Replaces the default trash icon */\n  icon?: React.ReactNode\n  /** Visual size of the button. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Milliseconds before resetting to idle after confirming; 0 stays confirmed. Default 1500 */\n  resetDelay?: number\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1200"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hold to delete\""
+                },
+                {
+                  "name": "confirmedLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Deleted\""
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1500"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnimatePresence",
+        "HoldToConfirmButton"
+      ],
+      "sampleText": [
+        "acme-website",
+        "Production · last deployed 2h ago",
+        "acme-website was deleted.",
+        "Restore",
+        "Press and hold the button — release early to cancel"
+      ],
+      "attributes": [
+        "HoldToConfirmButton size=\"sm\"",
+        "HoldToConfirmButton onConfirm={handleConfirm}",
+        "button type=\"button\"",
+        "button onClick={() => setDeleted(false)}"
+      ],
+      "events": [
+        "HoldToConfirmButton onConfirm={handleConfirm}",
+        "button onClick={() => setDeleted(false)}",
+        "motion.button onPointerDown={handlePointerDown}",
+        "motion.button onPointerUp={cancelPointerHold}",
+        "motion.button onPointerLeave={cancelPointerHold}",
+        "motion.button onPointerCancel={cancelPointerHold}",
+        "motion.button onKeyDown={handleKeyDown}",
+        "motion.button onKeyUp={handleKeyUp}",
+        "motion.button onBlur={cancelAllHolds}",
+        "motion.button onContextMenu={(event) => event.preventDefault()}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/hold-to-confirm/hold-to-confirm-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/hold-to-confirm",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

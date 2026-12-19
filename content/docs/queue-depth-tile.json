@@ -1,0 +1,165 @@
+{
+  "id": "queue-depth-tile",
+  "name": "Queue Depth Tile",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/queue-depth-tile",
+  "variants": [
+    {
+      "id": "queue-depth-tile",
+      "route": "#ui/queue-depth-tile",
+      "label": "Queue Depth Tile",
+      "description": "Worker queue depth readout showing active and pending jobs.",
+      "source": "app/registry/queue-depth-tile/queue-depth-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "QueueDepthTile"
+          ],
+          "file": "components/spectrumui/queue-depth-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/queue-depth-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/queue-depth-tile",
+        "usage": "<QueueDepthTile />",
+        "version": "0.1.0",
+        "purpose": "Worker queue depth readout showing active and pending jobs.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/queue-depth-tile/queue-depth-tile-demo.tsx",
+          "url": "/examples/files/app/registry/queue-depth-tile/queue-depth-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/queue-depth-tile.tsx",
+          "url": "/examples/files/components/spectrumui/queue-depth-tile.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/queue-depth-tile/queue-depth-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "QueueDepthTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/queue-depth-tile.tsx",
+          "exports": [
+            {
+              "name": "QueueDepthTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Queue Depth Tile\",\n  value = \"12\",\n  badge = \"active\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: QueueDepthTileProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Queue Depth Tile\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"12\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"active\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QueueDepthTileProps",
+              "kind": "type",
+              "signature": "export interface QueueDepthTileProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Queue Depth Tile\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"12\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"active\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QueueDepthTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/queue-depth-tile/queue-depth-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

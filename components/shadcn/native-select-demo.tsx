@@ -1,0 +1,17 @@
+// Adapted from shadcn/ui · registry/new-york-v4/examples/native-select-demo.tsx · see licenses/shadcn.md
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/shadcn/native-select"
+
+export default function NativeSelectDemo() {
+  return (
+    <NativeSelect>
+      <NativeSelectOption value="">Select status</NativeSelectOption>
+      <NativeSelectOption value="todo">Todo</NativeSelectOption>
+      <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
+      <NativeSelectOption value="done">Done</NativeSelectOption>
+      <NativeSelectOption value="cancelled">Cancelled</NativeSelectOption>
+    </NativeSelect>
+  )
+}

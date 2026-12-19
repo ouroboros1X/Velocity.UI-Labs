@@ -1,0 +1,151 @@
+{
+  "id": "domain-dns-setup-block",
+  "name": "Domain DNS Setup Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/domain-dns-setup-block",
+  "variants": [
+    {
+      "id": "domain-dns-setup-block",
+      "route": "#block/domain-dns-setup-block",
+      "label": "Domain DNS Setup Block",
+      "description": "Custom domain DNS verification block with A, CNAME, and TXT record copy.",
+      "source": "components/blocks/examples/domain-dns-setup-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DomainDnsSetupBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/domain-dns-setup-block",
+        "usage": "import { DomainDnsSetupBlock } from \"velocity-ui-labs\"\n\n<DomainDnsSetupBlock />",
+        "version": "0.1.0",
+        "purpose": "Custom domain DNS verification block with A, CNAME, and TXT record copy.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/domain-dns-setup-block.tsx",
+          "url": "/examples/files/components/blocks/examples/domain-dns-setup-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/domain-dns-setup-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/domain-dns-setup-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Apex\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Apex\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx",
+          "exports": [
+            {
+              "name": "DomainDnsSetupBlockVariant",
+              "kind": "type",
+              "signature": "export type DomainDnsSetupBlockVariant = \"Apex\" | \"Subdomain\";",
+              "fields": []
+            },
+            {
+              "name": "DomainDnsSetupBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Apex\",\n  className = \"\",\n}: DomainDnsSetupBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DomainDnsSetupBlockVariant",
+                  "required": false,
+                  "default": "\"Apex\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DomainDnsSetupBlockProps",
+              "kind": "type",
+              "signature": "export interface DomainDnsSetupBlockProps {\n  variant?: DomainDnsSetupBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DomainDnsSetupBlockVariant",
+                  "required": false,
+                  "default": "\"Apex\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DomainDnsSetupBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DomainDnsSetupBlock variant={variant as DomainDnsSetupBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setVerified(true)}",
+        "button onClick={() => copyVal(rec.value, idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/domain-dns-setup-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Apex\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Apex",
+        "Subdomain"
+      ],
+      "control": null
+    }
+  ]
+}

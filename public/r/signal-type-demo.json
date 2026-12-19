@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signal-type-demo",
+  "type": "registry:component",
+  "title": "Signal Type Demo",
+  "description": "Interactive preview of Signal Type.",
+  "files": [
+    {
+      "path": "app/registry/signal-type/signal-type-demo.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/signal-type-demo.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { SignalType } from '@/components/spectrumui/signal-type'\n\nexport default function SignalTypeDemo() {\n  const signal = React.useRef<{ ignite: () => void; cycle: () => void; powerDown: () => void }>(null)\n  return <div className=\"flex min-h-64 flex-col items-center justify-center gap-6 px-6 py-10 text-center\">\n    <SignalType signalRef={signal} text=\"Open to possibility\" trigger=\"mount\" className=\"text-4xl font-semibold tracking-tight sm:text-6xl\" />\n    <div className=\"flex flex-wrap justify-center gap-2\"><button type=\"button\" onClick={() => signal.current?.ignite()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Ignite</button><button type=\"button\" onClick={() => signal.current?.cycle()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Power cycle</button><button type=\"button\" onClick={() => signal.current?.powerDown()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Power down</button></div>\n  </div>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/luminous-type"
+  ]
+}

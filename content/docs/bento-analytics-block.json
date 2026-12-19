@@ -1,0 +1,146 @@
+{
+  "id": "bento-analytics-block",
+  "name": "Bento Analytics Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/bento-analytics-block",
+  "variants": [
+    {
+      "id": "bento-analytics-block",
+      "route": "#block/bento-analytics-block",
+      "label": "Bento Analytics Block",
+      "description": "Asymmetric 4-tile telemetry bento combining SVG sparkline chart, regional latency table, uptime strip and throughput readout.",
+      "source": "components/blocks/examples/bento-analytics-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BentoAnalyticsBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/bento-analytics-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/bento-analytics-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/bento-analytics-block",
+        "usage": "<BentoAnalyticsBlock />",
+        "version": "0.1.0",
+        "purpose": "Asymmetric 4-tile telemetry bento combining SVG sparkline chart, regional latency table, uptime strip and throughput readout.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/bento-analytics-block.tsx",
+          "url": "/examples/files/components/blocks/examples/bento-analytics-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/bento-analytics-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/bento-analytics-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/bento-analytics-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/bento-analytics-block.tsx",
+          "exports": [
+            {
+              "name": "BentoAnalyticsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: BentoAnalyticsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BentoAnalyticsBlockVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BentoAnalyticsBlockProps",
+              "kind": "type",
+              "signature": "export interface BentoAnalyticsBlockProps {\n  variant?: BentoAnalyticsBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BentoAnalyticsBlockVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BentoAnalyticsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BentoAnalyticsBlock variant={variant as 'Grid' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setRegion(r.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "md:grid-cols-3",
+        "md:col-span-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/bento-analytics-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Grid",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

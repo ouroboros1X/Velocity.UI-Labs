@@ -1,0 +1,149 @@
+{
+  "id": "oauth-app-permissions-block",
+  "name": "OAuth App Permissions Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/oauth-app-permissions-block",
+  "variants": [
+    {
+      "id": "oauth-app-permissions-block",
+      "route": "#block/oauth-app-permissions-block",
+      "label": "OAuth App Permissions Block",
+      "description": "OAuth consent screen allowing granular scope approval.",
+      "source": "components/blocks/examples/oauth-app-permissions-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "OauthAppPermissionsBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/oauth-app-permissions-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/oauth-app-permissions-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/oauth-app-permissions-block",
+        "usage": "import { OauthAppPermissionsBlock } from \"velocity-ui-labs\"\n\n<OauthAppPermissionsBlock />",
+        "version": "0.1.0",
+        "purpose": "OAuth consent screen allowing granular scope approval.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/oauth-app-permissions-block.tsx",
+          "url": "/examples/files/components/blocks/examples/oauth-app-permissions-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/oauth-app-permissions-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/oauth-app-permissions-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/oauth-app-permissions-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Consent\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Consent\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/oauth-app-permissions-block.tsx",
+          "exports": [
+            {
+              "name": "OauthAppPermissionsBlockVariant",
+              "kind": "type",
+              "signature": "export type OauthAppPermissionsBlockVariant = \"Consent\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "OauthAppPermissionsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Consent\",\n  className = \"\",\n}: OauthAppPermissionsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OauthAppPermissionsBlockVariant",
+                  "required": false,
+                  "default": "\"Consent\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "OauthAppPermissionsBlockProps",
+              "kind": "type",
+              "signature": "export interface OauthAppPermissionsBlockProps {\n  variant?: OauthAppPermissionsBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OauthAppPermissionsBlockVariant",
+                  "required": false,
+                  "default": "\"Consent\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OauthAppPermissionsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "OauthAppPermissionsBlock variant={variant as OauthAppPermissionsBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggle(s.id, s.required)}",
+        "button onClick={() => setApproved(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/oauth-app-permissions-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Consent\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Consent",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "http-header-debugger",
+  "name": "Http Header Debugger",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/http-header-debugger",
+  "variants": [
+    {
+      "id": "http-header-debugger",
+      "route": "#block/http-header-debugger",
+      "label": "Http Header Debugger",
+      "description": "Interactive Http Header Debugger block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/http-header-debugger.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "HttpHeaderDebugger"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/http-header-debugger.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/http-header-debugger.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/http-header-debugger",
+        "usage": "<HttpHeaderDebugger />",
+        "version": "0.1.0",
+        "purpose": "Interactive Http Header Debugger block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/http-header-debugger.tsx",
+          "url": "/examples/files/components/blocks/examples/http-header-debugger.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/http-header-debugger.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/http-header-debugger.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/http-header-debugger.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/http-header-debugger.tsx",
+          "exports": [
+            {
+              "name": "HttpHeaderDebugger",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: HttpHeaderDebuggerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "HttpHeaderDebuggerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HttpHeaderDebuggerProps",
+              "kind": "type",
+              "signature": "export interface HttpHeaderDebuggerProps {\n  variant?: HttpHeaderDebuggerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "HttpHeaderDebuggerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HttpHeaderDebugger"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "HttpHeaderDebugger variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/http-header-debugger\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

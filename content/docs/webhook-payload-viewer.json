@@ -1,0 +1,147 @@
+{
+  "id": "webhook-payload-viewer",
+  "name": "Webhook Payload Viewer",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/webhook-payload-viewer",
+  "variants": [
+    {
+      "id": "webhook-payload-viewer",
+      "route": "#block/webhook-payload-viewer",
+      "label": "Webhook Payload Viewer",
+      "description": "Interactive Webhook Payload Viewer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/webhook-payload-viewer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WebhookPayloadViewer"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/webhook-payload-viewer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/webhook-payload-viewer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/webhook-payload-viewer",
+        "usage": "<WebhookPayloadViewer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Webhook Payload Viewer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-payload-viewer.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-payload-viewer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/webhook-payload-viewer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/webhook-payload-viewer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-payload-viewer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/webhook-payload-viewer.tsx",
+          "exports": [
+            {
+              "name": "WebhookPayloadViewer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: WebhookPayloadViewerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookPayloadViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebhookPayloadViewerProps",
+              "kind": "type",
+              "signature": "export interface WebhookPayloadViewerProps {\n  variant?: WebhookPayloadViewerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookPayloadViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebhookPayloadViewer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebhookPayloadViewer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-payload-viewer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

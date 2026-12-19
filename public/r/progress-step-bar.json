@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-step-bar",
+  "type": "registry:component",
+  "title": "Progress Step Bar",
+  "description": "Clickable 4-step progress stepper with completed check icons.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/progress-step-bar/progress-step-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/progress-step-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check } from \"lucide-react\";\n\nexport interface ProgressStepBarProps {\n  className?: string;\n}\n\nconst STEPS = [\"Details\", \"Permissions\", \"Review\", \"Publish\"];\n\nexport function ProgressStepBar({ className = \"\" }: ProgressStepBarProps) {\n  const [current, setCurrent] = useState(1);\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        {STEPS.map((label, idx) => {\n          const done = idx < current;\n          const active = idx === current;\n          return (\n            <button\n              key={label}\n              type=\"button\"\n              onClick={() => setCurrent(idx)}\n              className=\"flex flex-1 flex-col items-center gap-1.5\"\n            >\n              <span\n                className={`flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-bold transition ${\n                  done\n                    ? \"border-emerald-500 bg-emerald-500 text-white\"\n                    : active\n                    ? \"border-indigo-500 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400\"\n                    : \"border-zinc-200 text-zinc-400 dark:border-zinc-800\"\n                }`}\n              >\n                {done ? <Check className=\"h-3.5 w-3.5\" /> : idx + 1}\n              </span>\n              <span className={active ? \"font-semibold\" : \"text-zinc-500\"}>{label}</span>\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

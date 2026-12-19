@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-input",
+  "type": "registry:component",
+  "title": "Color Input",
+  "description": "Hex color input field paired with a live color swatch preview and quick-pick preset palette.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/color-input/color-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/color-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ColorInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string\n  defaultValue?: string\n  onChange?: (hex: string) => void\n  swatches?: string[]\n  label?: string\n}\n\nconst DEFAULT_SWATCHES = [\"#38bdf8\", \"#8b5cf6\", \"#10b981\", \"#f59e0b\", \"#f43f5e\", \"#0f172a\"]\n\n/** Hex color input field paired with a live color swatch preview and quick-pick preset palette. */\nexport function ColorInput({\n  value,\n  defaultValue = \"#38bdf8\",\n  onChange,\n  swatches = DEFAULT_SWATCHES,\n  label = \"Accent Color\",\n  className,\n  ...props\n}: ColorInputProps) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const hex = value ?? internal\n  const validHex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : \"#38bdf8\"\n\n  const commit = (next: string) => {\n    if (!value) setInternal(next)\n    onChange?.(next)\n  }\n\n  return (\n    <div className={[\"w-full max-w-xs space-y-2\", className].filter(Boolean).join(\" \")} {...props}>\n      {label ? <span className=\"block text-xs font-medium text-neutral-700 dark:text-neutral-300\">{label}</span> : null}\n      <div className=\"flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-950\">\n        <input\n          type=\"color\"\n          aria-label=\"Color picker\"\n          value={validHex}\n          onChange={(e) => commit(e.target.value)}\n          className=\"size-6 cursor-pointer rounded border-0 bg-transparent p-0\"\n        />\n        <input\n          type=\"text\"\n          aria-label=\"Hex value\"\n          value={hex}\n          onChange={(e) => commit(e.target.value)}\n          className=\"w-full bg-transparent font-mono text-xs text-neutral-900 outline-none dark:text-neutral-100\"\n        />\n      </div>\n      <div className=\"flex flex-wrap gap-1.5\">\n        {swatches.map((sw) => (\n          <button\n            key={sw}\n            type=\"button\"\n            aria-label={`Select ${sw}`}\n            onClick={() => commit(sw)}\n            className={`size-5 rounded-md border transition ${\n              hex.toLowerCase() === sw.toLowerCase()\n                ? \"scale-110 border-neutral-900 dark:border-white\"\n                : \"border-black/10 dark:border-white/10\"\n            }`}\n            style={{ backgroundColor: sw }}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

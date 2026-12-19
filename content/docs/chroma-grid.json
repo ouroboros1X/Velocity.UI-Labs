@@ -1,0 +1,176 @@
+{
+  "id": "chroma-grid",
+  "name": "Chroma Grid",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/chroma-grid",
+  "variants": [
+    {
+      "id": "chroma-grid",
+      "route": "#ui/chroma-grid",
+      "label": "Chroma Grid",
+      "description": "Reveal color in a grid of muted images with a pointer spotlight.",
+      "source": "app/registry/chroma-grid/chroma-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ChromaGrid"
+          ],
+          "file": "components/spectrumui/chroma-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/chroma-grid.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/chroma-grid/chroma-grid-demo.tsx",
+          "url": "/examples/files/app/registry/chroma-grid/chroma-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/chroma-grid.tsx",
+          "url": "/examples/files/components/spectrumui/chroma-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/chroma-grid/chroma-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "ChromaGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/chroma-grid.tsx",
+          "exports": [
+            {
+              "name": "ChromaGridItem",
+              "kind": "type",
+              "signature": "export interface ChromaGridItem {\n  id: string\n  title: string\n  image: string\n  alt: string\n  caption?: string\n  href?: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "image",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "alt",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "caption",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChromaGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ items, radius = 110, className = \"\" }: ChromaGridProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ChromaGridItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ChromaGridProps",
+              "kind": "type",
+              "signature": "export interface ChromaGridProps {\n  items: ChromaGridItem[]\n  radius?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ChromaGridItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChromaGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [
+        "sm:grid-cols-2",
+        "lg:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/chroma-grid/chroma-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

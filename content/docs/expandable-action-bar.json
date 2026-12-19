@@ -1,0 +1,305 @@
+{
+  "id": "expandable-action-bar",
+  "name": "Expandable Action Bar",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/expandable-action-bar",
+  "variants": [
+    {
+      "id": "expandable-action-bar",
+      "route": "#ui/expandable-action-bar",
+      "label": "Expandable Action Bar",
+      "description": "Compact icon actions that expand into labeled controls on hover or focus with shared layout motion.",
+      "source": "app/registry/expandable-action-bar/expandable-action-bar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ExpandableActionBar"
+          ],
+          "file": "components/motion/expandable-action-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/expandable-action-bar/expandable-action-bar-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/motion/expandable-action-bar.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/expandable-action-bar/expandable-action-bar-demo.tsx",
+          "url": "/examples/files/app/registry/expandable-action-bar/expandable-action-bar-demo.tsx.txt"
+        },
+        {
+          "path": "components/motion/expandable-action-bar.tsx",
+          "url": "/examples/files/components/motion/expandable-action-bar.tsx.txt"
+        },
+        {
+          "path": "lib/hooks/use-dismiss.ts",
+          "url": "/examples/files/lib/hooks/use-dismiss.ts.txt"
+        },
+        {
+          "path": "lib/hooks/use-hover-gesture.ts",
+          "url": "/examples/files/lib/hooks/use-hover-gesture.ts.txt"
+        },
+        {
+          "path": "lib/touch.ts",
+          "url": "/examples/files/lib/touch.ts.txt"
+        },
+        {
+          "path": "lib/hooks/use-tap-gesture.ts",
+          "url": "/examples/files/lib/hooks/use-tap-gesture.ts.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/expandable-action-bar/expandable-action-bar-demo.tsx",
+          "exports": [
+            {
+              "name": "ExpandableActionBarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/motion/expandable-action-bar.tsx",
+          "exports": [
+            {
+              "name": "ExpandableActionBar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  expanded,\n  defaultExpanded = false,\n  onExpandedChange,\n  activeId,\n  onAction,\n  size = \"md\",\n  expandOnHover = true,\n  expandOnFocus = true,\n  collapseDelay = 90,\n  className,\n  classNames,\n  renderItem,\n}: ExpandableActionBarProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ExpandableActionBarItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "expanded",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultExpanded",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onExpandedChange",
+                  "type": "(expanded: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "(item: ExpandableActionBarItem) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "ExpandableActionBarSize",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "expandOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "expandOnFocus",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "collapseDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "classNames",
+                  "type": "ExpandableActionBarClassNames",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderItem",
+                  "type": "(item: ExpandableActionBarItem, state: { expanded: boolean; active: boolean }) => ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ExpandableActionBarProps",
+              "kind": "type",
+              "signature": "export interface ExpandableActionBarProps {\n  items: ExpandableActionBarItem[];\n  expanded?: boolean;\n  defaultExpanded?: boolean;\n  onExpandedChange?: (expanded: boolean) => void;\n  activeId?: string;\n  onAction?: (item: ExpandableActionBarItem) => void;\n  size?: ExpandableActionBarSize;\n  /**\n   * Expand when a pointer that hovers rests on the bar. Default true. It also\n   * governs the touch equivalent: with no hover to reveal the labels, the\n   * first tap expands the bar and runs no action, and the second one acts.\n   * Set false to make every tap and click act immediately.\n   */\n  expandOnHover?: boolean;\n  expandOnFocus?: boolean;\n  collapseDelay?: number;\n  className?: string;\n  classNames?: ExpandableActionBarClassNames;\n  renderItem?: (item: ExpandableActionBarItem, state: { expanded: boolean; active: boolean }) => ReactNode;\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ExpandableActionBarItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "expanded",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultExpanded",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onExpandedChange",
+                  "type": "(expanded: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "(item: ExpandableActionBarItem) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "ExpandableActionBarSize",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "expandOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "expandOnFocus",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "collapseDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "classNames",
+                  "type": "ExpandableActionBarClassNames",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderItem",
+                  "type": "(item: ExpandableActionBarItem, state: { expanded: boolean; active: boolean }) => ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Pencil",
+        "Copy",
+        "Link2",
+        "Share2",
+        "Bookmark",
+        "Trash2",
+        "ExpandableActionBar"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ExpandableActionBar onAction={(item) => setLast(String(item.label))}"
+      ],
+      "events": [
+        "ExpandableActionBar onAction={(item) => setLast(String(item.label))}",
+        "motion.div onPointerEnter={onRootPointerEnter}",
+        "motion.div onPointerLeave={onRootPointerLeave}",
+        "motion.div onFocus={onRootFocus}",
+        "motion.div onBlur={onRootBlur}",
+        "motion.button onPointerEnter={(event: PointerEvent<HTMLButtonElement>) => {\n                  if (!hover.enter(event)) return;\n                  clearCollapseTimer();\n                  setHoveredId(item.id);\n                }}",
+        "motion.button onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {\n                  tap.start(event, isExpanded);\n                }}",
+        "motion.button onPointerCancel={tap.drop}",
+        "motion.button onKeyDown={tap.drop}"
+      ],
+      "responsive": [
+        "sm:inline-block"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/expandable-action-bar/expandable-action-bar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/expandable-action-bar",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

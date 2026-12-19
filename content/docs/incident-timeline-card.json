@@ -1,0 +1,148 @@
+{
+  "id": "incident-timeline-card",
+  "name": "Incident Timeline Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/incident-timeline-card",
+  "variants": [
+    {
+      "id": "incident-timeline-card",
+      "route": "#ui/incident-timeline-card",
+      "label": "Incident Timeline Card",
+      "description": "Postmortem incident timeline card with severity status badges and expandable update logs.",
+      "source": "app/registry/incident-timeline-card/incident-timeline-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "IncidentTimelineCard"
+          ],
+          "file": "components/spectrumui/incident-timeline-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/incident-timeline-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/incident-timeline-card",
+        "usage": "<IncidentTimelineCard />",
+        "version": "0.1.0",
+        "purpose": "Postmortem incident timeline card with severity status badges and expandable update logs.",
+        "guidance": [
+          "Includes default sample updates when updates prop is omitted.",
+          "Pass incidentTitle, service identifier and custom updates array."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/incident-timeline-card/incident-timeline-card-demo.tsx",
+          "url": "/examples/files/app/registry/incident-timeline-card/incident-timeline-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/incident-timeline-card.tsx",
+          "url": "/examples/files/components/spectrumui/incident-timeline-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/incident-timeline-card/incident-timeline-card-demo.tsx",
+          "exports": [
+            {
+              "name": "IncidentTimelineCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/incident-timeline-card.tsx",
+          "exports": [
+            {
+              "name": "IncidentTimelineCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  incidentTitle = \"Gateway Latency Spike (#INC-412)\",\n  service = \"registry-edge\",\n  updates = DEFAULT_UPDATES,\n  className,\n  ...props\n}: IncidentTimelineCardProps)",
+              "fields": [
+                {
+                  "name": "incidentTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Gateway Latency Spike (#INC-412)\""
+                },
+                {
+                  "name": "service",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"registry-edge\""
+                },
+                {
+                  "name": "updates",
+                  "type": "IncidentUpdate[]",
+                  "required": false,
+                  "default": "DEFAULT_UPDATES"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "IncidentTimelineCardProps",
+              "kind": "type",
+              "signature": "export interface IncidentTimelineCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  incidentTitle?: string\n  service?: string\n  updates?: IncidentUpdate[]\n}",
+              "fields": [
+                {
+                  "name": "incidentTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Gateway Latency Spike (#INC-412)\""
+                },
+                {
+                  "name": "service",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"registry-edge\""
+                },
+                {
+                  "name": "updates",
+                  "type": "IncidentUpdate[]",
+                  "required": false,
+                  "default": "DEFAULT_UPDATES"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IncidentTimelineCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setExpanded(isOpen ? \"\" : u.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/incident-timeline-card/incident-timeline-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/incident-timeline-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

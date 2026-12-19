@@ -1,0 +1,30 @@
+{
+  "id": "vx-dashboard",
+  "description": "Inspect project metrics, filter assignments and update tasks.",
+  "usage": "\"use client\"\n\nimport { ProjectDashboard } from \"velocity-ui-labs/blocks/vx-dashboard\"\n\nexport default function Example() {\n  return (<ProjectDashboard initialTasks={[{id:\"a\",label:\"Review\"},{id:\"b\",label:\"Ship\"}]} />)\n}",
+  "guidance": [
+    "Toggle tasks to recalculate progress. The filter preserves hidden tasks and onChange emits the full list.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ProjectDashboard",
+      "signature": "ProjectDashboard({ initialTasks, onChange }: { initialTasks: Task[]; onChange?: (tasks: Task[]) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialTasks",
+          "type": "Task[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onChange",
+          "type": "((tasks: Task[]) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

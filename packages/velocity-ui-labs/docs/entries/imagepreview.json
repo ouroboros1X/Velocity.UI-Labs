@@ -1,0 +1,30 @@
+{
+  "id": "imagepreview",
+  "description": "Open local or remote images in a keyboard-accessible gallery with zoom.",
+  "usage": "\"use client\"\n\nimport { ImageLightbox } from \"velocity-ui-labs/catalog/imagepreview\"\n\nexport default function Example() {\n  return (<ImageLightbox images={[{src:\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22200%22%3E%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%2316745a%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2290%22%20r%3D%2240%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E\",alt:\"Forest\",width:320,height:200},{src:\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22200%22%3E%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%238c4f23%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2290%22%20r%3D%2240%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E\",alt:\"Dune\",width:320,height:200}]} />)\n}",
+  "guidance": [
+    "Provide dimensions and descriptive alt text for each image. Use arrow keys for adjacent images and Escape to leave the dialog.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ImageLightbox",
+      "signature": "ImageLightbox({ images, title }: { images: { src: string; alt: string; width: number; height: number; }[]; title?: string; }): import(\"react\").JSX.Element | null",
+      "fields": [
+        {
+          "name": "images",
+          "type": "{ src: string; alt: string; width: number; height: number; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Image gallery\""
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

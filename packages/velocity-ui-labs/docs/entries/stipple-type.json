@@ -1,0 +1,78 @@
+{
+  "id": "stipple-type",
+  "description": "A marbled-ink headline whose stipple flows under pointer strokes and ink drops.",
+  "usage": "<StippleType text=\"Made by hand\" colors={[\"#3f3f46\", \"#a1a1aa\"]} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Headline rasterized into a responsive text mask."
+    },
+    {
+      "name": "colors",
+      "type": "readonly [string, string]",
+      "required": false,
+      "description": "Broad marbled veins and finer ink threads."
+    },
+    {
+      "name": "baseColor",
+      "type": "string",
+      "required": false,
+      "default": "\"#f4f4f5\"",
+      "description": "Color of the marbling bath and text mask gaps."
+    },
+    {
+      "name": "bandSize",
+      "type": "number",
+      "required": false,
+      "default": "0.5",
+      "description": "Spacing of broad ink veins relative to type size."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Stipple amount visible at rest."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Speed of the slow procedural marbling current."
+    },
+    {
+      "name": "stirRadius",
+      "type": "number",
+      "required": false,
+      "default": "0.5",
+      "description": "Pointer stir radius relative to the fitted type size."
+    },
+    {
+      "name": "dropInk",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Let click/tap spread an ink drop."
+    },
+    {
+      "name": "stippleRef",
+      "type": "React.Ref<StippleTypeHandle>",
+      "required": false,
+      "description": "Expose drop, stir and replay operations."
+    }
+  ],
+  "variants": [
+    "Slow marbled flow",
+    "Pointer stirring",
+    "Ink drop",
+    "Stippled print",
+    "Reduced-motion still state"
+  ],
+  "guidance": [
+    "Use normalized fractions or local pixels with the imperative drop method.",
+    "Lower quality and increase grainSize to reduce work for dense headlines."
+  ]
+}

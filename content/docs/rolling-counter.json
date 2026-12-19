@@ -1,0 +1,176 @@
+{
+  "id": "rolling-counter",
+  "name": "Rolling Counter",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/rolling-counter",
+  "variants": [
+    {
+      "id": "rolling-counter",
+      "route": "#ui/rolling-counter",
+      "label": "Rolling Counter",
+      "description": "Locale aware odometer digits roll when numeric values change.",
+      "source": "app/registry/rolling-counter/rolling-counter-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "RollingCounter"
+          ],
+          "file": "components/spectrumui/rolling-counter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/rolling-counter/rolling-counter-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/rolling-counter.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/rolling-counter/rolling-counter-demo.tsx",
+          "url": "/examples/files/app/registry/rolling-counter/rolling-counter-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/rolling-counter.tsx",
+          "url": "/examples/files/components/spectrumui/rolling-counter.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/rolling-counter/rolling-counter-demo.tsx",
+          "exports": [
+            {
+              "name": "RollingCounterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/rolling-counter.tsx",
+          "exports": [
+            {
+              "name": "RollingCounter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({value,locale=\"en-US\",currency=\"USD\",format=\"decimal\",duration=650,className=\"\",...props}:RollingCounterProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"USD\""
+                },
+                {
+                  "name": "format",
+                  "type": "\"decimal\"|\"currency\"|\"percent\"",
+                  "required": false,
+                  "default": "\"decimal\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "650"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RollingCounterProps",
+              "kind": "type",
+              "signature": "export interface RollingCounterProps extends React.HTMLAttributes<HTMLSpanElement>{\n value:number\n locale?:string\n currency?:string\n format?:\"decimal\"|\"currency\"|\"percent\"\n duration?:number\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"USD\""
+                },
+                {
+                  "name": "format",
+                  "type": "\"decimal\"|\"currency\"|\"percent\"",
+                  "required": false,
+                  "default": "\"decimal\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "650"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RollingCounter"
+      ],
+      "sampleText": [
+        "Add 137",
+        "Subtract 89"
+      ],
+      "attributes": [
+        "RollingCounter value={value}",
+        "button onClick={()=>setValue(v=>v+137)}",
+        "button onClick={()=>setValue(v=>Math.max(0,v-89))}",
+        "RollingCounter value={value/100}"
+      ],
+      "events": [
+        "button onClick={()=>setValue(v=>v+137)}",
+        "button onClick={()=>setValue(v=>Math.max(0,v-89))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/rolling-counter/rolling-counter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

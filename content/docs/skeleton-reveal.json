@@ -1,0 +1,314 @@
+{
+  "id": "skeleton-reveal",
+  "name": "Skeleton",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/skeleton",
+  "variants": [
+    {
+      "id": "skeleton-reveal",
+      "route": "#ui/skeleton",
+      "label": "Reveal",
+      "description": "A skeleton that pulses while loading, then cross-fades and un-blurs into the real content.",
+      "source": "app/registry/skeleton-reveal/skeleton-reveal-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SkeletonReveal"
+          ],
+          "file": "components/spectrumui/skeleton-reveal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/skeleton-reveal/skeleton-reveal-demo.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/skeleton-reveal.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/skeleton-reveal",
+        "usage": "\"use client\"\n\nimport { SkeletonReveal } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SkeletonReveal loading={true} skeleton={<span>Loading</span>}>Project details</SkeletonReveal>)\n}",
+        "version": "0.1.0",
+        "purpose": "Transition from a placeholder to content.",
+        "guidance": [
+          "Set loading to false when content is ready.",
+          "Supply a skeleton matching the content dimensions."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/skeleton-reveal/skeleton-reveal-demo.tsx",
+          "url": "/examples/files/app/registry/skeleton-reveal/skeleton-reveal-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/skeleton-reveal.tsx",
+          "url": "/examples/files/components/spectrumui/skeleton-reveal.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/skeleton-reveal/skeleton-reveal-demo.tsx",
+          "exports": [
+            {
+              "name": "SkeletonRevealDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/skeleton-reveal.tsx",
+          "exports": [
+            {
+              "name": "SkeletonReveal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  loading,\n  skeleton,\n  children,\n  pulseCount = 1,\n  pulseDuration = 1000,\n  revealDuration = 400,\n  className,\n}: SkeletonRevealProps)",
+              "fields": [
+                {
+                  "name": "loading",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "skeleton",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pulseCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pulseDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1000"
+                },
+                {
+                  "name": "revealDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SkeletonRevealProps",
+              "kind": "type",
+              "signature": "export interface SkeletonRevealProps {\n  /** While true the skeleton shows and pulses; flipping to false reveals the content */\n  loading: boolean;\n  /** Placeholder layer — bring your own bars and avatar */\n  skeleton: React.ReactNode;\n  /** Real content, rendered in the same slot */\n  children: React.ReactNode;\n  /** Pulse cycles before settling. Default 1 */\n  pulseCount?: number;\n  /** One pulse cycle in ms. Default 1000 */\n  pulseDuration?: number;\n  /** Cross-fade duration in ms. Default 400 */\n  revealDuration?: number;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "loading",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "skeleton",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pulseCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pulseDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1000"
+                },
+                {
+                  "name": "revealDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SkeletonReveal",
+        "RotateCcw"
+      ],
+      "sampleText": [
+        "AC",
+        "Ava Chen",
+        "Design review notes — the new empty states look great",
+        "Replay"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setLoading(true)}",
+        "button disabled={loading}"
+      ],
+      "events": [
+        "button onClick={() => setLoading(true)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--reveal-dur)",
+        "var(--reveal-ease)",
+        "var(--reveal-blur)",
+        "var(--pulse-dur)",
+        "var(--pulse-count)",
+        "var(--pulse-min)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/skeleton-reveal/skeleton-reveal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/skeleton-reveal",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-skeleton",
+      "route": "#ui/skeleton/placeholder",
+      "label": "Placeholder",
+      "description": null,
+      "source": "components/shadcn/skeleton-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Skeleton"
+          ],
+          "file": "components/shadcn/skeleton.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/skeleton",
+        "usage": "\"use client\"\n\nimport { Skeleton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Skeleton className=\"h-8 w-32\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Skeleton component.",
+        "guidance": [
+          "Provide accessible names and connect application actions where needed.",
+          "Compose the exported parts and pass their native attributes or component props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/skeleton-demo.tsx",
+          "url": "/examples/files/components/shadcn/skeleton-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/skeleton.tsx",
+          "url": "/examples/files/components/shadcn/skeleton.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/skeleton-demo.tsx",
+          "exports": [
+            {
+              "name": "SkeletonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/skeleton.tsx",
+          "exports": [
+            {
+              "name": "Skeleton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"div\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Skeleton"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/skeleton-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/skeleton",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

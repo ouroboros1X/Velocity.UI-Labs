@@ -1,0 +1,118 @@
+{
+  "id": "release-status-pill",
+  "name": "Release Status Pill",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/release-status-pill",
+  "variants": [
+    {
+      "id": "release-status-pill",
+      "route": "#ui/release-status-pill",
+      "label": "Release Status Pill",
+      "description": "Interactive deployment pipeline status pill cycling Queued, Building, Healthy, and Degraded.",
+      "source": "app/registry/release-status-pill/release-status-pill-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ReleaseStatusPill"
+          ],
+          "file": "components/spectrumui/release-status-pill.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/release-status-pill.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/release-status-pill",
+        "usage": "import { ReleaseStatusPill } from \"velocity-ui-labs\"\n\n<ReleaseStatusPill />",
+        "version": "0.1.0",
+        "purpose": "Interactive deployment pipeline status pill cycling Queued, Building, Healthy, and Degraded.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/release-status-pill/release-status-pill-demo.tsx",
+          "url": "/examples/files/app/registry/release-status-pill/release-status-pill-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/release-status-pill.tsx",
+          "url": "/examples/files/components/spectrumui/release-status-pill.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/release-status-pill/release-status-pill-demo.tsx",
+          "exports": [
+            {
+              "name": "ReleaseStatusPillDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/release-status-pill.tsx",
+          "exports": [
+            {
+              "name": "ReleaseStatusPill",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: ReleaseStatusPillProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ReleaseStatusPillProps",
+              "kind": "type",
+              "signature": "export interface ReleaseStatusPillProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReleaseStatusPill"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % STAGES.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/release-status-pill/release-status-pill-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

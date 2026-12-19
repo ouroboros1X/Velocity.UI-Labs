@@ -1,0 +1,151 @@
+{
+  "id": "ecom-order-history",
+  "name": "Order History List",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/order-history-list",
+  "variants": [
+    {
+      "id": "ecom-order-history",
+      "route": "#block/order-history-list",
+      "label": "Order History List",
+      "description": "Customer past-order directory with fulfillment status and reorder action.",
+      "source": "components/blocks/examples/ecom-order-history.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomOrderHistory"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-history.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-history.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-order-history",
+        "usage": "<EcomOrderHistory />",
+        "version": "0.1.0",
+        "purpose": "Customer past-order directory with fulfillment status and reorder action.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-order-history.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-order-history.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-order-history.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-order-history.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-order-history.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Cards\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Cards\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-history.tsx",
+          "exports": [
+            {
+              "name": "EcomOrderHistory",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Cards\", className }: EcomOrderHistoryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomOrderHistoryVariant",
+                  "required": false,
+                  "default": "\"Cards\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomOrderHistoryProps",
+              "kind": "type",
+              "signature": "export interface EcomOrderHistoryProps {\n  variant?: EcomOrderHistoryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomOrderHistoryVariant",
+                  "required": false,
+                  "default": "\"Cards\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomOrderHistory"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomOrderHistory variant={variant as 'Cards' | 'Split' | 'List'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-order-history\"\n\nexport default function Example() {\n  return <Demo variant={\"Cards\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Cards",
+        "Split",
+        "List"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ace-file-upload",
+  "name": "File Upload",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/file-upload",
+  "variants": [
+    {
+      "id": "ace-file-upload",
+      "route": "#ui/file-upload",
+      "label": "Standard",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/file-upload",
+      "external": true,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "vx-drop-zone",
+      "route": "#ui/file-upload/local-drop-zone",
+      "label": "Local drop zone",
+      "description": "Drop local files or choose them with the file picker. Remove files before submitting.",
+      "source": "components/velocity/kit/drop-zone.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/drop-zone.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/drop-zone.tsx",
+          "url": "/examples/files/components/velocity/kit/drop-zone.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/drop-zone.tsx",
+          "exports": [
+            {
+              "name": "DropZoneDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"File Drop Zone\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"File Drop Zone\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Drop files here or choose files",
+        "Remove"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "label onDragOver={(e) => e.preventDefault()}",
+        "label onDrop={(e) => {\n          e.preventDefault()\n          add(e.dataTransfer.files)\n        }}",
+        "input type=\"file\"",
+        "input onChange={(e) => {\n            add(e.target.files)\n            e.target.value = \"\"\n          }}",
+        "button onClick={() => set(files.filter((_, j) => j !== i))}"
+      ],
+      "events": [
+        "label onDragOver={(e) => e.preventDefault()}",
+        "label onDrop={(e) => {\n          e.preventDefault()\n          add(e.dataTransfer.files)\n        }}",
+        "input onChange={(e) => {\n            add(e.target.files)\n            e.target.value = \"\"\n          }}",
+        "button onClick={() => set(files.filter((_, j) => j !== i))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/drop-zone\"\n\nexport default function Example() {\n  return <Demo title={\"Local drop zone\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

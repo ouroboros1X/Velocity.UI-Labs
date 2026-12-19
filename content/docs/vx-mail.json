@@ -1,0 +1,91 @@
+{
+  "id": "vx-mail",
+  "name": "Mail Desk",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/mail-desk",
+  "variants": [
+    {
+      "id": "vx-mail",
+      "route": "#block/mail-desk",
+      "label": "Mail Desk",
+      "description": "Read, archive and compose messages in a local mailbox.",
+      "source": "components/velocity/kit/mail.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/mail.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/mail.tsx",
+          "url": "/examples/files/components/velocity/kit/mail.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/mail.tsx",
+          "exports": [
+            {
+              "name": "MailDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Mail Desk\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Mail Desk\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Inbox ·",
+        "…",
+        "Compose",
+        "Archive",
+        "Save locally"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "button onClick={() => open(j)}",
+        "button onClick={() => open(-1)}",
+        "textarea aria-label=\"Draft\"",
+        "textarea value={draft}",
+        "textarea onChange={(e) => type(e.target.value)}",
+        "button disabled={!draft.trim()}"
+      ],
+      "events": [
+        "button onClick={() => open(j)}",
+        "button onClick={() => open(-1)}",
+        "button onClick={() => {\n                  set(mail.filter((_, j) => i !== j))\n                  open(0)\n                }}",
+        "textarea onChange={(e) => type(e.target.value)}",
+        "button onClick={() => {\n                  set([draft, ...mail])\n                  open(0)\n                  type(\"\")\n                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/mail\"\n\nexport default function Example() {\n  return <Demo title={\"Mail Desk\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

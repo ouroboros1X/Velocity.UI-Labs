@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "viewport-breakpoint-pill",
+  "type": "registry:component",
+  "title": "Viewport Breakpoint Pill",
+  "description": "Tailwind responsive breakpoint preview pill displaying min-width rules.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/viewport-breakpoint-pill/viewport-breakpoint-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/viewport-breakpoint-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { MonitorSmartphone } from \"lucide-react\";\n\nexport interface ViewportBreakpointPillProps {\n  className?: string;\n}\n\nconst BREAKPOINTS = [\n  { key: \"sm\", min: \"640px\" },\n  { key: \"md\", min: \"768px\" },\n  { key: \"lg\", min: \"1024px\" },\n  { key: \"xl\", min: \"1280px\" },\n  { key: \"2xl\", min: \"1536px\" },\n] as const;\n\nexport function ViewportBreakpointPill({ className = \"\" }: ViewportBreakpointPillProps) {\n  const [selected, setSelected] = useState<(typeof BREAKPOINTS)[number]>(BREAKPOINTS[2]);\n\n  return (\n    <div\n      className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <MonitorSmartphone className=\"h-3.5 w-3.5 text-sky-500\" />\n      <div className=\"flex gap-1\">\n        {BREAKPOINTS.map((bp) => (\n          <button\n            key={bp.key}\n            type=\"button\"\n            onClick={() => setSelected(bp)}\n            className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${\n              selected.key === bp.key\n                ? \"bg-sky-600 text-white\"\n                : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n            }`}\n          >\n            {bp.key}\n          </button>\n        ))}\n      </div>\n      <span className=\"font-mono text-[11px] text-zinc-500\">@media (min-width: {selected.min})</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

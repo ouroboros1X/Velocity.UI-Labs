@@ -1,0 +1,147 @@
+{
+  "id": "synthetic-dataset-gen",
+  "name": "Synthetic Dataset Gen",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/synthetic-dataset-gen",
+  "variants": [
+    {
+      "id": "synthetic-dataset-gen",
+      "route": "#block/synthetic-dataset-gen",
+      "label": "Synthetic Dataset Gen",
+      "description": "Interactive Synthetic Dataset Gen block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/synthetic-dataset-gen.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SyntheticDatasetGen"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/synthetic-dataset-gen.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/synthetic-dataset-gen.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/synthetic-dataset-gen",
+        "usage": "<SyntheticDatasetGen />",
+        "version": "0.1.0",
+        "purpose": "Interactive Synthetic Dataset Gen block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/synthetic-dataset-gen.tsx",
+          "url": "/examples/files/components/blocks/examples/synthetic-dataset-gen.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/synthetic-dataset-gen.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/synthetic-dataset-gen.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/synthetic-dataset-gen.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/synthetic-dataset-gen.tsx",
+          "exports": [
+            {
+              "name": "SyntheticDatasetGen",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SyntheticDatasetGenProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SyntheticDatasetGenVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SyntheticDatasetGenProps",
+              "kind": "type",
+              "signature": "export interface SyntheticDatasetGenProps {\n  variant?: SyntheticDatasetGenVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SyntheticDatasetGenVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SyntheticDatasetGen"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SyntheticDatasetGen variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/synthetic-dataset-gen\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

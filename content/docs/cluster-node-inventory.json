@@ -1,0 +1,147 @@
+{
+  "id": "cluster-node-inventory",
+  "name": "Cluster Node Inventory",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/cluster-node-inventory",
+  "variants": [
+    {
+      "id": "cluster-node-inventory",
+      "route": "#block/cluster-node-inventory",
+      "label": "Cluster Node Inventory",
+      "description": "Interactive Cluster Node Inventory block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cluster-node-inventory.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ClusterNodeInventory"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/cluster-node-inventory.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/cluster-node-inventory.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cluster-node-inventory",
+        "usage": "<ClusterNodeInventory />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cluster Node Inventory block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cluster-node-inventory.tsx",
+          "url": "/examples/files/components/blocks/examples/cluster-node-inventory.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/cluster-node-inventory.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/cluster-node-inventory.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cluster-node-inventory.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/cluster-node-inventory.tsx",
+          "exports": [
+            {
+              "name": "ClusterNodeInventory",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ClusterNodeInventoryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ClusterNodeInventoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ClusterNodeInventoryProps",
+              "kind": "type",
+              "signature": "export interface ClusterNodeInventoryProps {\n  variant?: ClusterNodeInventoryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ClusterNodeInventoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ClusterNodeInventory"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ClusterNodeInventory variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cluster-node-inventory\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

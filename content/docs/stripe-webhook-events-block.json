@@ -1,0 +1,148 @@
+{
+  "id": "stripe-webhook-events-block",
+  "name": "Stripe Webhook Events Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/stripe-webhook-events-block",
+  "variants": [
+    {
+      "id": "stripe-webhook-events-block",
+      "route": "#block/stripe-webhook-events-block",
+      "label": "Stripe Webhook Events Block",
+      "description": "Billing webhook event stream with selectable delivery rows.",
+      "source": "components/blocks/examples/stripe-webhook-events-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StripeWebhookEventsBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/stripe-webhook-events-block",
+        "usage": "import { StripeWebhookEventsBlock } from \"velocity-ui-labs\"\n\n<StripeWebhookEventsBlock />",
+        "version": "0.1.0",
+        "purpose": "Billing webhook event stream with selectable delivery rows.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/stripe-webhook-events-block.tsx",
+          "url": "/examples/files/components/blocks/examples/stripe-webhook-events-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/stripe-webhook-events-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Stream\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Stream\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx",
+          "exports": [
+            {
+              "name": "StripeWebhookEventsBlockVariant",
+              "kind": "type",
+              "signature": "export type StripeWebhookEventsBlockVariant = \"Stream\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "StripeWebhookEventsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Stream\",\n  className = \"\",\n}: StripeWebhookEventsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StripeWebhookEventsBlockVariant",
+                  "required": false,
+                  "default": "\"Stream\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "StripeWebhookEventsBlockProps",
+              "kind": "type",
+              "signature": "export interface StripeWebhookEventsBlockProps {\n  variant?: StripeWebhookEventsBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StripeWebhookEventsBlockVariant",
+                  "required": false,
+                  "default": "\"Stream\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StripeWebhookEventsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StripeWebhookEventsBlock variant={variant as StripeWebhookEventsBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSelectedId(ev.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/stripe-webhook-events-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Stream\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Stream",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

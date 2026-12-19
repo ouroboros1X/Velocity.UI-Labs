@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cron-next-runs",
+  "type": "registry:component",
+  "title": "Cron Next Runs",
+  "description": "Displays upcoming execution timestamps for selectable cron schedules.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/cron-next-runs/cron-next-runs.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/cron-next-runs.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { CalendarClock } from \"lucide-react\";\n\nexport interface CronNextRunsProps {\n  className?: string;\n}\n\nconst SCHEDULES = {\n  Hourly: { expr: \"0 * * * *\", runs: [\"22:00 UTC\", \"23:00 UTC\", \"00:00 UTC\", \"01:00 UTC\"] },\n  Daily: { expr: \"0 9 * * *\", runs: [\"Dec 19, 09:00\", \"Dec 20, 09:00\", \"Dec 21, 09:00\", \"Dec 22, 09:00\"] },\n  Weekly: { expr: \"0 9 * * 1\", runs: [\"Mon Dec 21\", \"Mon Dec 28\", \"Mon Jan 04\", \"Mon Jan 11\"] },\n} as const;\n\ntype ScheduleKey = keyof typeof SCHEDULES;\n\nexport function CronNextRuns({ className = \"\" }: CronNextRunsProps) {\n  const [key, setKey] = useState<ScheduleKey>(\"Hourly\");\n  const current = SCHEDULES[key];\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <CalendarClock className=\"h-4 w-4 text-indigo-500\" />\n          <span>Upcoming Cron Runs</span>\n        </div>\n        <code className=\"rounded bg-zinc-100 px-2 py-0.5 font-mono text-[11px] dark:bg-zinc-900\">\n          {current.expr}\n        </code>\n      </div>\n\n      <div className=\"flex gap-1 pb-3\">\n        {(Object.keys(SCHEDULES) as ScheduleKey[]).map((k) => (\n          <button\n            key={k}\n            type=\"button\"\n            onClick={() => setKey(k)}\n            className={`flex-1 rounded-lg py-1 text-xs font-medium ${\n              key === k\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n            }`}\n          >\n            {k}\n          </button>\n        ))}\n      </div>\n\n      <div className=\"space-y-1.5\">\n        {current.runs.map((r, i) => (\n          <div\n            key={r}\n            className=\"flex items-center justify-between rounded-lg bg-zinc-50 px-3 py-1.5 text-xs dark:bg-zinc-900\"\n          >\n            <span className=\"text-zinc-400\">Run #{i + 1}</span>\n            <span className=\"font-mono font-medium\">{r}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "stack-trace",
+  "name": "Stack Trace",
+  "description": "Collapsible error stack-trace viewer separating project frames from muted internal dependency frames.",
+  "usage": "<StackTrace errorName=\"TypeError\" message=\"Invalid payload\" frames={[{fn:\"parse\",file:\"src/index.ts\",line:12}]} />",
+  "props": [
+    { "name": "errorName", "type": "string", "description": "Error constructor or type name." },
+    { "name": "message", "type": "string", "description": "Error message string." },
+    { "name": "frames", "type": "readonly StackFrame[]", "description": "Structured call-stack frame entries." },
+    { "name": "timestamp", "type": "string", "description": "Optional timestamp label." },
+    { "name": "defaultShowInternal", "type": "boolean", "description": "Include muted internal frames on mount." }
+  ],
+  "guidance": [
+    "Mark third-party frames with internal: true so users can toggle noise cleanly.",
+    "Attach snippet strings to relevant frames to allow inline code inspection.",
+    "Copy button exports the complete formatted trace including internal frames."
+  ]
+}

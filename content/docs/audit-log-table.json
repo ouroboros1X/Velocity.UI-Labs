@@ -1,0 +1,120 @@
+{
+  "id": "audit-log-table",
+  "name": "Audit Log Table",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/audit-log-table",
+  "variants": [
+    {
+      "id": "audit-log-table",
+      "route": "#block/audit-log-table",
+      "label": "Audit Log Table",
+      "description": "A dense, pinned-header event log with actors, mono action names, IPs and severity levels.",
+      "source": "components/blocks/examples/audit-log-table.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AuditLogTable"
+          ],
+          "file": "components/spectrumui/blocks/tables/audit-log-table.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/audit-log-table",
+        "usage": "\"use client\"\n\nimport { AuditLogTable } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AuditLogTable />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Audit Log Table block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/audit-log-table.tsx",
+          "url": "/examples/files/components/blocks/examples/audit-log-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/audit-log-table.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/audit-log-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/data-table.tsx",
+          "url": "/examples/files/components/spectrumui/data-table.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/audit-log-table.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Pinned\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Pinned\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/audit-log-table.tsx",
+          "exports": [
+            {
+              "name": "AuditLogTable",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = 'Pinned' }: { variant?: 'Pinned' | 'Paged' })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "'Pinned' | 'Paged'",
+                  "required": false,
+                  "default": "'Pinned'"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuditLogTable"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuditLogTable variant={variant as 'Pinned' | 'Paged'}"
+      ],
+      "events": [],
+      "responsive": [
+        "sm:px-6"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/audit-log-table\"\n\nexport default function Example() {\n  return <Demo variant={\"Pinned\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Pinned",
+        "Paged"
+      ],
+      "control": null
+    }
+  ]
+}

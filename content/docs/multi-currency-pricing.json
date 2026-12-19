@@ -1,0 +1,147 @@
+{
+  "id": "multi-currency-pricing",
+  "name": "Multi Currency Pricing",
+  "category": "Pricing-comparisons",
+  "block": true,
+  "route": "#block/multi-currency-pricing",
+  "variants": [
+    {
+      "id": "multi-currency-pricing",
+      "route": "#block/multi-currency-pricing",
+      "label": "Multi Currency Pricing",
+      "description": "Interactive Multi Currency Pricing block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/multi-currency-pricing.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MultiCurrencyPricing"
+          ],
+          "file": "components/spectrumui/blocks/pricing-comparisons/multi-currency-pricing.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/multi-currency-pricing.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/multi-currency-pricing",
+        "usage": "<MultiCurrencyPricing />",
+        "version": "0.1.0",
+        "purpose": "Interactive Multi Currency Pricing block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/multi-currency-pricing.tsx",
+          "url": "/examples/files/components/blocks/examples/multi-currency-pricing.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing-comparisons/multi-currency-pricing.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing-comparisons/multi-currency-pricing.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/multi-currency-pricing.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/multi-currency-pricing.tsx",
+          "exports": [
+            {
+              "name": "MultiCurrencyPricing",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: MultiCurrencyPricingProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiCurrencyPricingVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MultiCurrencyPricingProps",
+              "kind": "type",
+              "signature": "export interface MultiCurrencyPricingProps {\n  variant?: MultiCurrencyPricingVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiCurrencyPricingVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MultiCurrencyPricing"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MultiCurrencyPricing variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/multi-currency-pricing\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing-comparisons",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

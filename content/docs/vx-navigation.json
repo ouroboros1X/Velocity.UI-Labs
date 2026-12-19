@@ -1,0 +1,90 @@
+{
+  "id": "vx-navigation",
+  "name": "Workspace Navigation",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/workspace-navigation",
+  "variants": [
+    {
+      "id": "vx-navigation",
+      "route": "#block/workspace-navigation",
+      "label": "Workspace Navigation",
+      "description": "Search nested links and switch workspaces in a collapsible shell.",
+      "source": "components/velocity/kit/navigation.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/navigation.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/navigation.tsx",
+          "url": "/examples/files/components/velocity/kit/navigation.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/navigation.tsx",
+          "exports": [
+            {
+              "name": "NavigationDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Workspace Navigation\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Workspace Navigation\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Design",
+        "Accounts",
+        "navigation"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select aria-label=\"Workspace\"",
+        "select onChange={(e) => set(e.target.value)}",
+        "button onClick={() => toggle(!compact)}",
+        "input type=\"search\"",
+        "input aria-label=\"Filter navigation\"",
+        "input onChange={(e) => type(e.target.value)}",
+        "input value={filter}",
+        "button onClick={() => go(x)}"
+      ],
+      "events": [
+        "select onChange={(e) => set(e.target.value)}",
+        "button onClick={() => toggle(!compact)}",
+        "input onChange={(e) => type(e.target.value)}",
+        "button onClick={() => go(x)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/navigation\"\n\nexport default function Example() {\n  return <Demo title={\"Workspace Navigation\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

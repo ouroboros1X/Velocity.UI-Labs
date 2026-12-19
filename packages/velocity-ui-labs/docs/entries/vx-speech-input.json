@@ -1,0 +1,30 @@
+{
+  "id": "vx-speech-input",
+  "description": "Dictate text with supported browser speech recognition or edit it manually.",
+  "usage": "\"use client\"\n\nimport { SpeechInput } from \"velocity-ui-labs/catalog/vx-speech-input\"\n\nexport default function Example() {\n  return (<SpeechInput />)\n}",
+  "guidance": [
+    "Speech support and remote processing depend on the browser. Permission is requested only on activation. Typing remains available. Recognition is aborted on unmount.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "SpeechInput",
+      "signature": "SpeechInput({ language, onTranscript }: { language?: string; onTranscript?: (text: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "language",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"en-US\""
+        },
+        {
+          "name": "onTranscript",
+          "type": "((text: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

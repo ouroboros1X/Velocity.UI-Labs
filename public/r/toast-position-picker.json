@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-position-picker",
+  "type": "registry:component",
+  "title": "Toast Position Picker",
+  "description": "Interactive 3x2 viewport toast placement selector.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/toast-position-picker/toast-position-picker.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/toast-position-picker.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface ToastPositionPickerProps {\n  className?: string;\n}\n\nconst POSITIONS = [\n  \"top-left\",\n  \"top-center\",\n  \"top-right\",\n  \"bottom-left\",\n  \"bottom-center\",\n  \"bottom-right\",\n] as const;\n\nexport function ToastPositionPicker({ className = \"\" }: ToastPositionPickerProps) {\n  const [pos, setPos] = useState<(typeof POSITIONS)[number]>(\"bottom-right\");\n\n  return (\n    <div\n      className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"font-semibold\">Toast Placement</span>\n        <code className=\"font-mono text-[11px] text-indigo-600 dark:text-indigo-400\">{pos}</code>\n      </div>\n\n      <div className=\"grid grid-cols-3 gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900\">\n        {POSITIONS.map((p) => (\n          <button\n            key={p}\n            type=\"button\"\n            onClick={() => setPos(p)}\n            className={`rounded-lg py-2 text-[10px] font-medium transition ${\n              pos === p\n                ? \"bg-indigo-600 text-white shadow-sm\"\n                : \"bg-white text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-950 dark:text-zinc-400\"\n            }`}\n          >\n            {p.replace(\"-\", \" \")}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

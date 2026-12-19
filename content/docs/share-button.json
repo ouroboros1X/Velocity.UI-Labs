@@ -1,0 +1,245 @@
+{
+  "id": "share-button",
+  "name": "Share Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/share-button",
+  "variants": [
+    {
+      "id": "share-button",
+      "route": "#ui/share-button",
+      "label": "Share Button",
+      "description": "A share button that fans out into copy-link and custom share actions.",
+      "source": "app/registry/share-button/share-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ShareButton"
+          ],
+          "file": "components/spectrumui/share-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/share-button.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/share-button",
+        "usage": "\"use client\"\n\nimport { ShareButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ShareButton copyValue=\"https://example.com\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Share Button component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/share-button/share-button-demo.tsx",
+          "url": "/examples/files/app/registry/share-button/share-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/share-button.tsx",
+          "url": "/examples/files/components/spectrumui/share-button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/share-button/share-button-demo.tsx",
+          "exports": [
+            {
+              "name": "ShareButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/share-button.tsx",
+          "exports": [
+            {
+              "name": "ShareAction",
+              "kind": "type",
+              "signature": "export interface ShareAction {\n  /** Icon rendered inside the action button, e.g. a lucide icon element */\n  icon: React.ReactNode\n  /** Tooltip text and accessible name of the action */\n  label: string\n  /** Fires when the action is clicked */\n  onSelect: () => void\n}",
+              "fields": [
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShareButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  actions = [],\n  copyValue,\n  direction = \"right\",\n  size = \"md\",\n  label = \"Share\",\n  closeOnSelect = true,\n  className,\n}: ShareButtonProps)",
+              "fields": [
+                {
+                  "name": "actions",
+                  "type": "ShareAction[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "copyValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"right\""
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Share\""
+                },
+                {
+                  "name": "closeOnSelect",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShareButtonProps",
+              "kind": "type",
+              "signature": "export interface ShareButtonProps {\n  /** Custom actions fanned out after the built-in copy action. Default [] */\n  actions?: ShareAction[]\n  /** URL or text for the built-in copy-link first action; omit to hide it */\n  copyValue?: string\n  /** Side the actions fan out toward. Default \"right\" */\n  direction?: \"left\" | \"right\"\n  /** Visual size of the trigger; actions are one step smaller. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Accessible name of the trigger. Default \"Share\" */\n  label?: string\n  /** Collapse the row shortly after a custom action is selected. Default true */\n  closeOnSelect?: boolean\n  /** Additional classes merged onto the root element */\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "actions",
+                  "type": "ShareAction[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "copyValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"right\""
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Share\""
+                },
+                {
+                  "name": "closeOnSelect",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Twitter",
+        "Mail",
+        "MessageCircle",
+        "ShareButton"
+      ],
+      "sampleText": [
+        "Designing calmer micro-interactions",
+        "128 likes",
+        "Click share — try the copy-link action"
+      ],
+      "attributes": [
+        "Twitter size={15}",
+        "Mail size={15}",
+        "MessageCircle size={15}"
+      ],
+      "events": [
+        "motion.button onClick={onClick}",
+        "motion.button onMouseEnter={() => setHoveredIndex(index)}",
+        "motion.button onMouseLeave={() =>\n          setHoveredIndex((current) => (current === index ? null : current))\n        }",
+        "motion.button onFocus={() => setFocusedIndex(index)}",
+        "motion.button onBlur={() =>\n          setFocusedIndex((current) => (current === index ? null : current))\n        }",
+        "span onKeyDown={handleRootKeyDown}",
+        "motion.button onClick={handleTriggerClick}",
+        "motion.div onKeyDown={handleMenuKeyDown}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/share-button/share-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/share-button",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

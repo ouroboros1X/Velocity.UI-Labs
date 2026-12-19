@@ -1,0 +1,147 @@
+{
+  "id": "multi-tenant-topbar",
+  "name": "Multi Tenant Topbar",
+  "category": "Navbars-headers",
+  "block": true,
+  "route": "#block/multi-tenant-topbar",
+  "variants": [
+    {
+      "id": "multi-tenant-topbar",
+      "route": "#block/multi-tenant-topbar",
+      "label": "Multi Tenant Topbar",
+      "description": "Interactive Multi Tenant Topbar block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/multi-tenant-topbar.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MultiTenantTopbar"
+          ],
+          "file": "components/spectrumui/blocks/navbars-headers/multi-tenant-topbar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/navbars-headers/multi-tenant-topbar.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/multi-tenant-topbar",
+        "usage": "<MultiTenantTopbar />",
+        "version": "0.1.0",
+        "purpose": "Interactive Multi Tenant Topbar block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/multi-tenant-topbar.tsx",
+          "url": "/examples/files/components/blocks/examples/multi-tenant-topbar.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/navbars-headers/multi-tenant-topbar.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/navbars-headers/multi-tenant-topbar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/multi-tenant-topbar.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/navbars-headers/multi-tenant-topbar.tsx",
+          "exports": [
+            {
+              "name": "MultiTenantTopbar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: MultiTenantTopbarProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiTenantTopbarVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MultiTenantTopbarProps",
+              "kind": "type",
+              "signature": "export interface MultiTenantTopbarProps {\n  variant?: MultiTenantTopbarVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiTenantTopbarVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MultiTenantTopbar"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MultiTenantTopbar variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/multi-tenant-topbar\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/navbars-headers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

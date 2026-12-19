@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-toolbar",
+  "type": "registry:component",
+  "title": "Toggle Group Toolbar",
+  "description": "Rich-text alignment and formatting toggle group with live preview.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/toggle-group-toolbar/toggle-group-toolbar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/toggle-group-toolbar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AlignCenter, AlignLeft, AlignRight, Bold, Italic } from \"lucide-react\";\n\nexport interface ToggleGroupToolbarProps {\n  className?: string;\n}\n\nexport function ToggleGroupToolbar({ className = \"\" }: ToggleGroupToolbarProps) {\n  const [align, setAlign] = useState<\"left\" | \"center\" | \"right\">(\"left\");\n  const [bold, setBold] = useState(true);\n  const [italic, setItalic] = useState(false);\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-3.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-1 border-b border-zinc-200 pb-2.5 dark:border-zinc-800\">\n        {(\n          [\n            { key: \"left\", icon: AlignLeft },\n            { key: \"center\", icon: AlignCenter },\n            { key: \"right\", icon: AlignRight },\n          ] as const\n        ).map((item) => {\n          const Icon = item.icon;\n          return (\n            <button\n              key={item.key}\n              type=\"button\"\n              aria-label={`Align ${item.key}`}\n              onClick={() => setAlign(item.key)}\n              className={`rounded-md p-1.5 ${\n                align === item.key\n                  ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                  : \"text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n              }`}\n            >\n              <Icon className=\"h-3.5 w-3.5\" />\n            </button>\n          );\n        })}\n        <span className=\"mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-800\" />\n        <button\n          type=\"button\"\n          aria-label=\"Bold\"\n          onClick={() => setBold((b) => !b)}\n          className={`rounded-md p-1.5 ${\n            bold ? \"bg-indigo-600 text-white\" : \"text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n          }`}\n        >\n          <Bold className=\"h-3.5 w-3.5\" />\n        </button>\n        <button\n          type=\"button\"\n          aria-label=\"Italic\"\n          onClick={() => setItalic((i) => !i)}\n          className={`rounded-md p-1.5 ${\n            italic ? \"bg-indigo-600 text-white\" : \"text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n          }`}\n        >\n          <Italic className=\"h-3.5 w-3.5\" />\n        </button>\n      </div>\n\n      <p\n        className={`pt-2.5 ${bold ? \"font-bold\" : \"\"} ${italic ? \"italic\" : \"\"}`}\n        style={{ textAlign: align }}\n      >\n        Formatted preview paragraph\n      </p>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

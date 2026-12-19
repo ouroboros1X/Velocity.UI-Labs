@@ -1,0 +1,147 @@
+{
+  "id": "customer-video-wall",
+  "name": "Customer Video Wall",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/customer-video-wall",
+  "variants": [
+    {
+      "id": "customer-video-wall",
+      "route": "#block/customer-video-wall",
+      "label": "Customer Video Wall",
+      "description": "Interactive Customer Video Wall block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/customer-video-wall.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CustomerVideoWall"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/customer-video-wall.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/customer-video-wall.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/customer-video-wall",
+        "usage": "<CustomerVideoWall />",
+        "version": "0.1.0",
+        "purpose": "Interactive Customer Video Wall block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/customer-video-wall.tsx",
+          "url": "/examples/files/components/blocks/examples/customer-video-wall.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/customer-video-wall.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/customer-video-wall.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/customer-video-wall.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/customer-video-wall.tsx",
+          "exports": [
+            {
+              "name": "CustomerVideoWall",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CustomerVideoWallProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CustomerVideoWallVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CustomerVideoWallProps",
+              "kind": "type",
+              "signature": "export interface CustomerVideoWallProps {\n  variant?: CustomerVideoWallVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CustomerVideoWallVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CustomerVideoWall"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CustomerVideoWall variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/customer-video-wall\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

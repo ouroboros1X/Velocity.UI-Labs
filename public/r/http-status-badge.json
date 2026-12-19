@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "http-status-badge",
+  "type": "registry:component",
+  "title": "HTTP Status Badge",
+  "description": "Interactive HTTP status code explorer badge with category color and meaning.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/http-status-badge/http-status-badge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/http-status-badge.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface HttpStatusBadgeProps {\n  className?: string;\n}\n\nconst CODES = [\n  { code: 200, text: \"OK\", tone: \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\" },\n  { code: 201, text: \"Created\", tone: \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\" },\n  { code: 304, text: \"Not Modified\", tone: \"bg-sky-500/15 text-sky-600 dark:text-sky-400\" },\n  { code: 401, text: \"Unauthorized\", tone: \"bg-amber-500/15 text-amber-600 dark:text-amber-400\" },\n  { code: 429, text: \"Too Many Requests\", tone: \"bg-amber-500/15 text-amber-600 dark:text-amber-400\" },\n  { code: 502, text: \"Bad Gateway\", tone: \"bg-rose-500/15 text-rose-600 dark:text-rose-400\" },\n] as const;\n\nexport function HttpStatusBadge({ className = \"\" }: HttpStatusBadgeProps) {\n  const [idx, setIdx] = useState(0);\n  const current = CODES[idx];\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setIdx((i) => (i + 1) % CODES.length)}\n      className={`inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-900 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 ${className}`}\n    >\n      <span className={`rounded-full px-2 py-0.5 font-mono font-bold ${current.tone}`}>\n        {current.code}\n      </span>\n      <span className=\"font-medium\">{current.text}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

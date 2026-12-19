@@ -1,0 +1,30 @@
+{
+  "id": "ace-keyboard",
+  "description": "Highlight physical keys and provide clickable keycaps.",
+  "usage": "\"use client\"\n\nimport { KeyDisplay } from \"velocity-ui-labs/catalog/ace-keyboard\"\n\nexport default function Example() {\n  return (<KeyDisplay keys={[\"a\",\"b\",\"c\"]} onKey={k=>console.log(k)} />)\n}",
+  "guidance": [
+    "Only matching keys change the highlight. onKey runs on button activation. Listeners detach on unmount.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "KeyDisplay",
+      "signature": "KeyDisplay({ keys, onKey }: { keys: string[]; onKey?: (key: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "keys",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onKey",
+          "type": "((key: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

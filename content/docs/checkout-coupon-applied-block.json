@@ -1,0 +1,149 @@
+{
+  "id": "checkout-coupon-applied-block",
+  "name": "Checkout Coupon Applied Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/checkout-coupon-applied-block",
+  "variants": [
+    {
+      "id": "checkout-coupon-applied-block",
+      "route": "#block/checkout-coupon-applied-block",
+      "label": "Checkout Coupon Applied Block",
+      "description": "Checkout summary card with live coupon validation and discount line item.",
+      "source": "components/blocks/examples/checkout-coupon-applied-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CheckoutCouponAppliedBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/checkout-coupon-applied-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-coupon-applied-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/checkout-coupon-applied-block",
+        "usage": "import { CheckoutCouponAppliedBlock } from \"velocity-ui-labs\"\n\n<CheckoutCouponAppliedBlock />",
+        "version": "0.1.0",
+        "purpose": "Checkout summary card with live coupon validation and discount line item.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/checkout-coupon-applied-block.tsx",
+          "url": "/examples/files/components/blocks/examples/checkout-coupon-applied-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/checkout-coupon-applied-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/checkout-coupon-applied-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/checkout-coupon-applied-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Summary\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Summary\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-coupon-applied-block.tsx",
+          "exports": [
+            {
+              "name": "CheckoutCouponAppliedBlockVariant",
+              "kind": "type",
+              "signature": "export type CheckoutCouponAppliedBlockVariant = \"Summary\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "CheckoutCouponAppliedBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Summary\",\n  className = \"\",\n}: CheckoutCouponAppliedBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutCouponAppliedBlockVariant",
+                  "required": false,
+                  "default": "\"Summary\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CheckoutCouponAppliedBlockProps",
+              "kind": "type",
+              "signature": "export interface CheckoutCouponAppliedBlockProps {\n  variant?: CheckoutCouponAppliedBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutCouponAppliedBlockVariant",
+                  "required": false,
+                  "default": "\"Summary\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CheckoutCouponAppliedBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CheckoutCouponAppliedBlock variant={variant as CheckoutCouponAppliedBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n            setCoupon(e.target.value);\n            setApplied(false);\n          }}",
+        "button onClick={() => setApplied(coupon.trim().toUpperCase() === \"LAUNCH20\")}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/checkout-coupon-applied-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Summary\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Summary",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

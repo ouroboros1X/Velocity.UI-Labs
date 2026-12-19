@@ -1,0 +1,24 @@
+{
+  "id": "vx-finances",
+  "description": "Review balances, filter transactions and inspect spending by category.",
+  "usage": "\"use client\"\n\nimport { TransactionSummary } from \"velocity-ui-labs/blocks/vx-finances\"\n\nexport default function Example() {\n  return (<TransactionSummary entries={[{name:\"Deposit\",amount:900,category:\"Income\"},{name:\"Printer\",amount:-75,category:\"Office\"}]} />)\n}",
+  "guidance": [
+    "Negative values count as expenses. Filtering changes spending and preserves the overall balance.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "TransactionSummary",
+      "signature": "TransactionSummary({ entries }: { entries: { name: string; category: string; amount: number; }[]; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "entries",
+          "type": "{ name: string; category: string; amount: number; }[]",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

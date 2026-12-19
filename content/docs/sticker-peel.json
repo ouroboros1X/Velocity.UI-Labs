@@ -1,0 +1,171 @@
+{
+  "id": "sticker-peel",
+  "name": "Sticker Peel",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/sticker-peel",
+  "variants": [
+    {
+      "id": "sticker-peel",
+      "route": "#ui/sticker-peel",
+      "label": "Sticker Peel",
+      "description": "Peel a sticker from a corner to reveal content underneath.",
+      "source": "app/registry/sticker-peel/sticker-peel-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StickerPeel"
+          ],
+          "file": "components/spectrumui/sticker-peel.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/sticker-peel/sticker-peel-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/sticker-peel.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/sticker-peel/sticker-peel-demo.tsx",
+          "url": "/examples/files/app/registry/sticker-peel/sticker-peel-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/sticker-peel.tsx",
+          "url": "/examples/files/components/spectrumui/sticker-peel.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/sticker-peel/sticker-peel-demo.tsx",
+          "exports": [
+            {
+              "name": "StickerPeelDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/sticker-peel.tsx",
+          "exports": [
+            {
+              "name": "StickerPeel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ children, revealed, finish = \"gloss\", className = \"\", onPeelChange }: StickerPeelProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "revealed",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "finish",
+                  "type": "\"matte\" | \"gloss\" | \"foil\"",
+                  "required": false,
+                  "default": "\"gloss\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onPeelChange",
+                  "type": "(peeled: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StickerPeelProps",
+              "kind": "type",
+              "signature": "export interface StickerPeelProps {\n  children: React.ReactNode\n  revealed: React.ReactNode\n  finish?: \"matte\" | \"gloss\" | \"foil\"\n  className?: string\n  onPeelChange?: (peeled: boolean) => void\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "revealed",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "finish",
+                  "type": "\"matte\" | \"gloss\" | \"foil\"",
+                  "required": false,
+                  "default": "\"gloss\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onPeelChange",
+                  "type": "(peeled: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StickerPeel"
+      ],
+      "sampleText": [
+        "Release notes unlocked",
+        "VELOCITY / 01"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setFinish(f)}"
+      ],
+      "events": [
+        "button onClick={() => setFinish(f)}",
+        "div onPointerMove={e => {\n            const d = drag.current\n            if (!d || d.id !== e.pointerId) return\n            const dx = (e.clientX - d.x) / d.width * (corner.endsWith(\"r\") ? -1 : 1)\n            const dy = (e.clientY - d.y) / d.height * (corner.startsWith(\"b\") ? -1 : 1)\n            setAmount(Math.max(0, Math.min(1, (dx + dy) * 0.85)))\n          }}",
+        "div onPointerUp={e => {\n            if (drag.current?.id !== e.pointerId) return\n            drag.current = null\n            setDragging(false)\n            commit(amount > 0.45)\n          }}",
+        "div onPointerCancel={() => { drag.current = null; setDragging(false); commit(false) }}",
+        "button onClick={() => commit(!peeled)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/sticker-peel/sticker-peel-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

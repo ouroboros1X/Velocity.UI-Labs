@@ -1,0 +1,50 @@
+{
+  "id": "glyph-lottery",
+  "description": "Animated individual glyph reels that spin and settle into a headline.",
+  "usage": "<GlyphLottery text=\"Your lucky number\" trigger=\"mount\" direction=\"center\" />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "default": "\"Your lucky number\"",
+      "description": "Headline to render and spin."
+    },
+    {
+      "name": "trigger",
+      "type": "\"view\" | \"mount\" | \"manual\"",
+      "required": false,
+      "default": "\"view\"",
+      "description": "Start spinning on viewport entry, mount, or only on imperative request."
+    },
+    {
+      "name": "direction",
+      "type": "\"left\" | \"right\" | \"center\" | \"edges\" | \"random\"",
+      "required": false,
+      "default": "\"left\"",
+      "description": "Order in which the reels settle."
+    },
+    {
+      "name": "spinRef",
+      "type": "React.Ref<{ spin: () => void }>",
+      "required": false,
+      "default": "—",
+      "description": "Imperative handle for starting a spin."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "default": "—",
+      "description": "Called when all character reels have settled."
+    }
+  ],
+  "variants": [
+    "left, right, center, edges or random settling order",
+    "view, mount or manual trigger"
+  ],
+  "guidance": [
+    "Set clickToSpin to false when the heading is not an action.",
+    "Flick individual letters vertically when flickable is enabled."
+  ]
+}

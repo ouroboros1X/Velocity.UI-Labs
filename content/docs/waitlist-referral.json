@@ -1,0 +1,148 @@
+{
+  "id": "waitlist-referral",
+  "name": "Priority Referral Tier",
+  "category": "Social-proof",
+  "block": true,
+  "route": "#block/priority-referral-tier",
+  "variants": [
+    {
+      "id": "waitlist-referral",
+      "route": "#block/priority-referral-tier",
+      "label": "Priority Referral Tier",
+      "description": "Rewarded early-access queue unlocking bonus templates.",
+      "source": "components/blocks/examples/waitlist-referral.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WaitlistReferral"
+          ],
+          "file": "components/spectrumui/blocks/social-proof/waitlist-referral.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/social-proof/waitlist-referral.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/waitlist-referral",
+        "usage": "<WaitlistReferral />",
+        "version": "0.1.0",
+        "purpose": "Rewarded early-access queue unlocking bonus templates.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/waitlist-referral.tsx",
+          "url": "/examples/files/components/blocks/examples/waitlist-referral.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/social-proof/waitlist-referral.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/social-proof/waitlist-referral.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/waitlist-referral.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/social-proof/waitlist-referral.tsx",
+          "exports": [
+            {
+              "name": "WaitlistReferral",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: WaitlistReferralProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WaitlistReferralVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WaitlistReferralProps",
+              "kind": "type",
+              "signature": "export interface WaitlistReferralProps {\n  variant?: WaitlistReferralVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WaitlistReferralVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WaitlistReferral"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WaitlistReferral variant={variant as 'Grid' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenIdx((i) => (i + 1) % ENTRIES.length)}",
+        "button onClick={() => setOpenIdx(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/waitlist-referral\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/social-proof",
+      "external": false,
+      "options": [
+        "Grid",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

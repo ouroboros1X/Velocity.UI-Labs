@@ -1,0 +1,19 @@
+{
+  "id": "angle-dial",
+  "name": "Angle Dial",
+  "description": "Accessible rotary angle and instrument dial supporting pointer drag, snap marks and arrow-key control.",
+  "usage": "<AngleDial defaultValue={90} label=\"Rotation\" />",
+  "props": [
+    { "name": "value", "type": "number", "description": "Controlled angle value in degrees (0-359)." },
+    { "name": "defaultValue", "type": "number", "description": "Initial angle value when uncontrolled." },
+    { "name": "step", "type": "number", "description": "Degree increment for pointer and keyboard changes." },
+    { "name": "marks", "type": "readonly AngleDialMark[]", "description": "Optional tick marks around the dial perimeter." },
+    { "name": "restrictToMarks", "type": "boolean", "description": "Snap values exclusively to provided marks." },
+    { "name": "formatLabel", "type": "(value: number) => string", "description": "Custom formatter for the center readout." }
+  ],
+  "guidance": [
+    "Hold Shift while pressing arrow keys to step in 15-degree increments.",
+    "Exposes standard ARIA slider semantics and keyboard navigation.",
+    "Provide formatLabel to repurpose the dial for percentages or audio frequencies."
+  ]
+}

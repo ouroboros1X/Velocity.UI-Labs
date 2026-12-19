@@ -1,0 +1,139 @@
+{
+  "id": "text-pressure",
+  "name": "Text Pressure",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/text-pressure",
+  "variants": [
+    {
+      "id": "text-pressure",
+      "route": "#ui/text-pressure",
+      "label": "Text Pressure",
+      "description": "Letters scale and rise under pointer pressure and ripple when clicked.",
+      "source": "app/registry/text-pressure/text-pressure-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TextPressure"
+          ],
+          "file": "components/spectrumui/text-pressure.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/text-pressure.tsx",
+          "facts": [
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/text-pressure/text-pressure-demo.tsx",
+          "url": "/examples/files/app/registry/text-pressure/text-pressure-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/text-pressure.tsx",
+          "url": "/examples/files/components/spectrumui/text-pressure.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/text-pressure/text-pressure-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-pressure.tsx",
+          "exports": [
+            {
+              "name": "TextPressure",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({text,strength=1,accentColor=\"#f97316\",className=\"\",...props}:TextPressureProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TextPressureProps",
+              "kind": "type",
+              "signature": "export interface TextPressureProps extends React.HTMLAttributes<HTMLSpanElement>{text:string;strength?:number;accentColor?:string}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TextPressure"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "span onPointerMove={update}",
+        "span onPointerLeave={reset}",
+        "span onClick={e=>{props.onClick?.(e);chars.current.forEach((n,i)=>{n.style.setProperty(\"--wave\",\"1\");setTimeout(()=>n.style.setProperty(\"--wave\",\"0\"),450+i*16)})}}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/text-pressure/text-pressure-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

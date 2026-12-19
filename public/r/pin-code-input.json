@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pin-code-input",
+  "type": "registry:component",
+  "title": "PIN Code Input",
+  "description": "Masked or visible 4-digit security PIN input with clear action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/pin-code-input/pin-code-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pin-code-input.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Eye, EyeOff, Lock } from \"lucide-react\";\n\nexport interface PinCodeInputProps {\n  className?: string;\n}\n\nexport function PinCodeInput({ className = \"\" }: PinCodeInputProps) {\n  const [digits, setDigits] = useState([\"4\", \"2\", \"9\", \"0\"]);\n  const [masked, setMasked] = useState(true);\n\n  const setDigit = (idx: number, val: string) => {\n    const clean = val.replace(/\\D/g, \"\").slice(-1);\n    setDigits((prev) => prev.map((d, i) => (i === idx ? clean : d)));\n  };\n\n  return (\n    <div\n      className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"inline-flex items-center gap-1.5 font-semibold\">\n          <Lock className=\"h-3.5 w-3.5 text-emerald-500\" />\n          Security PIN\n        </span>\n        <button\n          type=\"button\"\n          onClick={() => setMasked((m) => !m)}\n          aria-label={masked ? \"Show PIN\" : \"Hide PIN\"}\n          className=\"text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200\"\n        >\n          {masked ? <Eye className=\"h-4 w-4\" /> : <EyeOff className=\"h-4 w-4\" />}\n        </button>\n      </div>\n\n      <div className=\"grid grid-cols-4 gap-2\">\n        {digits.map((d, idx) => (\n          <input\n            key={idx}\n            type={masked ? \"password\" : \"text\"}\n            inputMode=\"numeric\"\n            maxLength={1}\n            aria-label={`PIN digit ${idx + 1}`}\n            value={d}\n            onChange={(e) => setDigit(idx, e.target.value)}\n            className=\"h-11 rounded-xl border border-zinc-200 bg-zinc-50 text-center font-mono text-base font-bold outline-none focus:border-emerald-500 dark:border-zinc-800 dark:bg-zinc-900\"\n          />\n        ))}\n      </div>\n\n      <div className=\"mt-3 flex justify-between text-[11px] text-zinc-500\">\n        <span>{digits.every(Boolean) ? \"4 digits entered\" : \"Enter 4 digits\"}</span>\n        <button\n          type=\"button\"\n          onClick={() => setDigits([\"\", \"\", \"\", \"\"])}\n          className=\"font-medium text-emerald-600 hover:underline dark:text-emerald-400\"\n        >\n          Clear\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

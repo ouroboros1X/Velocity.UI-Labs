@@ -1,0 +1,148 @@
+{
+  "id": "cohort-retention-table-block",
+  "name": "Cohort Retention Table Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/cohort-retention-table-block",
+  "variants": [
+    {
+      "id": "cohort-retention-table-block",
+      "route": "#block/cohort-retention-table-block",
+      "label": "Cohort Retention Table Block",
+      "description": "Monthly user retention heatmap matrix with segment toggle.",
+      "source": "components/blocks/examples/cohort-retention-table-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CohortRetentionTableBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/cohort-retention-table-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/cohort-retention-table-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cohort-retention-table-block",
+        "usage": "import { CohortRetentionTableBlock } from \"velocity-ui-labs\"\n\n<CohortRetentionTableBlock />",
+        "version": "0.1.0",
+        "purpose": "Monthly user retention heatmap matrix with segment toggle.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cohort-retention-table-block.tsx",
+          "url": "/examples/files/components/blocks/examples/cohort-retention-table-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/cohort-retention-table-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/cohort-retention-table-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cohort-retention-table-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"All\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"All\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/cohort-retention-table-block.tsx",
+          "exports": [
+            {
+              "name": "CohortRetentionTableBlockVariant",
+              "kind": "type",
+              "signature": "export type CohortRetentionTableBlockVariant = \"All\" | \"Enterprise\";",
+              "fields": []
+            },
+            {
+              "name": "CohortRetentionTableBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"All\",\n  className = \"\",\n}: CohortRetentionTableBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CohortRetentionTableBlockVariant",
+                  "required": false,
+                  "default": "\"All\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CohortRetentionTableBlockProps",
+              "kind": "type",
+              "signature": "export interface CohortRetentionTableBlockProps {\n  variant?: CohortRetentionTableBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CohortRetentionTableBlockVariant",
+                  "required": false,
+                  "default": "\"All\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CohortRetentionTableBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CohortRetentionTableBlock variant={variant as CohortRetentionTableBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSegment(s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cohort-retention-table-block\"\n\nexport default function Example() {\n  return <Demo variant={\"All\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "All",
+        "Enterprise"
+      ],
+      "control": null
+    }
+  ]
+}

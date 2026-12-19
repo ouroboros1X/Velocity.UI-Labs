@@ -1,0 +1,156 @@
+{
+  "id": "newsletter-digest-block",
+  "name": "Newsletter Digest Block",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/newsletter-digest-block",
+  "variants": [
+    {
+      "id": "newsletter-digest-block",
+      "route": "#block/newsletter-digest-block",
+      "label": "Newsletter Digest Block",
+      "description": "Developer newsletter footer block with topic chips, cadence toggle, and subscription confirmation.",
+      "source": "components/blocks/examples/newsletter-digest-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "NewsletterDigestBlock"
+          ],
+          "file": "components/spectrumui/blocks/footers/newsletter-digest-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/newsletter-digest-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/newsletter-digest-block",
+        "usage": "import { NewsletterDigestBlock } from \"velocity-ui-labs\"\n\n<NewsletterDigestBlock />",
+        "version": "0.1.0",
+        "purpose": "Developer newsletter footer block with topic chips, cadence toggle, and subscription confirmation.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/newsletter-digest-block.tsx",
+          "url": "/examples/files/components/blocks/examples/newsletter-digest-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/newsletter-digest-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/newsletter-digest-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/newsletter-digest-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Split\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Split\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/newsletter-digest-block.tsx",
+          "exports": [
+            {
+              "name": "NewsletterDigestBlockVariant",
+              "kind": "type",
+              "signature": "export type NewsletterDigestBlockVariant = \"Split\" | \"Centered\";",
+              "fields": []
+            },
+            {
+              "name": "NewsletterDigestBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Split\",\n  className = \"\",\n}: NewsletterDigestBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NewsletterDigestBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "NewsletterDigestBlockProps",
+              "kind": "type",
+              "signature": "export interface NewsletterDigestBlockProps {\n  variant?: NewsletterDigestBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NewsletterDigestBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NewsletterDigestBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "NewsletterDigestBlock variant={variant as NewsletterDigestBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggleTopic(topic)}",
+        "form onSubmit={handleSubmit}",
+        "button onClick={() => setFrequency(item)}",
+        "input onChange={(e) => setEmail(e.target.value)}"
+      ],
+      "responsive": [
+        "lg:grid-cols-2",
+        "lg:items-center",
+        "sm:flex-row"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/newsletter-digest-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Split\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Split",
+        "Centered"
+      ],
+      "control": null
+    }
+  ]
+}

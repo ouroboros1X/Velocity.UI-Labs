@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-indicator",
+  "type": "registry:component",
+  "title": "Floating Indicator",
+  "description": "Animated sliding highlight indicator that tracks an active target element inside an arbitrary container.",
+  "files": [
+    {
+      "path": "app/registry/floating-indicator/floating-indicator.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/floating-indicator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface FloatingIndicatorProps extends React.HTMLAttributes<HTMLDivElement> {\n  target: HTMLElement | null\n  parent: HTMLElement | null\n  transitionDuration?: number\n}\n\n/** Animated sliding highlight indicator that tracks an active target element inside an arbitrary container. */\nexport function FloatingIndicator({\n  target,\n  parent,\n  transitionDuration = 200,\n  className,\n  style,\n  ...props\n}: FloatingIndicatorProps) {\n  const [box, setBox] = React.useState<{ left: number; top: number; width: number; height: number } | null>(null)\n  const [ready, setReady] = React.useState(false)\n\n  const update = React.useCallback(() => {\n    if (!target || !parent) {\n      setBox(null)\n      return\n    }\n    const pr = parent.getBoundingClientRect()\n    const tr = target.getBoundingClientRect()\n    setBox({\n      left: tr.left - pr.left + parent.scrollLeft,\n      top: tr.top - pr.top + parent.scrollTop,\n      width: tr.width,\n      height: tr.height,\n    })\n    requestAnimationFrame(() => setReady(true))\n  }, [target, parent])\n\n  React.useEffect(() => {\n    update()\n    if (!target || !parent) return\n    const ro = new ResizeObserver(update)\n    ro.observe(parent)\n    ro.observe(target)\n    window.addEventListener(\"resize\", update)\n    return () => {\n      ro.disconnect()\n      window.removeEventListener(\"resize\", update)\n    }\n  }, [update, target, parent])\n\n  if (!box) return null\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={[\n        \"pointer-events-none absolute rounded-lg bg-neutral-900 shadow-xs dark:bg-white\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      style={{\n        transform: `translate3d(${box.left}px, ${box.top}px, 0)`,\n        width: box.width,\n        height: box.height,\n        left: 0,\n        top: 0,\n        transition: ready ? `transform ${transitionDuration}ms cubic-bezier(0.22, 1, 0.36, 1), width ${transitionDuration}ms ease, height ${transitionDuration}ms ease` : \"none\",\n        ...style,\n      }}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

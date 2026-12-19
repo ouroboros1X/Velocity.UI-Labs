@@ -1,0 +1,187 @@
+{
+  "id": "citation-sources",
+  "name": "Citation Sources",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/citation-sources",
+  "variants": [
+    {
+      "id": "citation-sources",
+      "route": "#block/citation-sources",
+      "label": "Citation Sources",
+      "description": "Inline citation markers with hover previews or a footnote list.",
+      "source": "components/blocks/examples/citation-sources.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CitationSources"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/citation-sources.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/citation-sources",
+        "usage": "\"use client\"\n\nimport { CitationSources } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<CitationSources text=\"See the guide.\" citations={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Citation Sources block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/citation-sources.tsx",
+          "url": "/examples/files/components/blocks/examples/citation-sources.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/citation-sources.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/citation-sources.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/citation-sources.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Inline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Inline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/citation-sources.tsx",
+          "exports": [
+            {
+              "name": "CitationSources",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  text,\n  citations,\n  variant = 'Inline',\n  className,\n}: CitationSourcesProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "citations",
+                  "type": "Citation[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "CitationSourcesVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CitationSourcesProps",
+              "kind": "type",
+              "signature": "export interface CitationSourcesProps {\n  text: string;\n  citations: Citation[];\n  variant?: CitationSourcesVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "citations",
+                  "type": "Citation[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "CitationSourcesVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_CITATIONS",
+              "kind": "export",
+              "signature": "Citation[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CitationSources"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CitationSources variant={variant as 'Inline' | 'Footnotes'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/citation-sources\"\n\nexport default function Example() {\n  return <Demo variant={\"Inline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Inline",
+        "Footnotes"
+      ],
+      "control": null
+    }
+  ]
+}

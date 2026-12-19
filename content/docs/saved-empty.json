@@ -1,0 +1,232 @@
+{
+  "id": "saved-empty",
+  "name": "Nothing Saved",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/nothing-saved",
+  "variants": [
+    {
+      "id": "saved-empty",
+      "route": "#block/nothing-saved",
+      "label": "Nothing Saved",
+      "description": "An empty saved list that teaches the gesture on three real rows.",
+      "source": "components/blocks/examples/saved-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SavedEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/saved-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/saved-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/saved-empty",
+        "usage": "\"use client\"\n\nimport { SavedEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SavedEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Nothing Saved block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/saved-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/saved-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/saved-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/saved-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/saved-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Teach\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Teach\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/saved-empty.tsx",
+          "exports": [
+            {
+              "name": "SavedEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Saved',\n  title = 'Nothing saved yet',\n  description = 'Saving keeps a page one keystroke away instead of one search away. Try it on any of these — the bookmark is the whole gesture.',\n  items = ITEMS,\n  browseLabel = 'Browse the library',\n  onSave,\n  variant = 'Teach',\n  className,\n}: SavedEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Saved'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing saved yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Saving keeps a page one keystroke away instead of one search away. Try it on any of these — the bookmark is the whole gesture.'"
+                },
+                {
+                  "name": "items",
+                  "type": "SavableItem[]",
+                  "required": false,
+                  "default": "ITEMS"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Browse the library'"
+                },
+                {
+                  "name": "onSave",
+                  "type": "(id: string, saved: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SavedEmptyVariant",
+                  "required": false,
+                  "default": "'Teach'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SavedEmptyProps",
+              "kind": "type",
+              "signature": "export interface SavedEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  /** Rows the reader can actually save, so the gesture is taught by doing it. */\n  items?: SavableItem[];\n  browseLabel?: string;\n  onSave?: (id: string, saved: boolean) => void;\n  variant?: SavedEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Saved'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing saved yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Saving keeps a page one keystroke away instead of one search away. Try it on any of these — the bookmark is the whole gesture.'"
+                },
+                {
+                  "name": "items",
+                  "type": "SavableItem[]",
+                  "required": false,
+                  "default": "ITEMS"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Browse the library'"
+                },
+                {
+                  "name": "onSave",
+                  "type": "(id: string, saved: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SavedEmptyVariant",
+                  "required": false,
+                  "default": "'Teach'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SavedEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SavedEmpty variant={variant as 'Teach' | 'Minimal'}"
+      ],
+      "events": [
+        "motion.button onClick={() => toggle(item.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/saved-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Teach\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Teach",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

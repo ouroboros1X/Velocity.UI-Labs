@@ -1,0 +1,447 @@
+{
+  "id": "typographic-wall",
+  "name": "Typographic Wall",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/typographic-wall",
+  "variants": [
+    {
+      "id": "typographic-wall",
+      "route": "#ui/typographic-wall",
+      "label": "Typographic Wall",
+      "description": "A randomized glyph field with a directional scan that reveals interactive word links.",
+      "source": "app/registry/typographic-wall/typographic-wall-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TypographicWall"
+          ],
+          "file": "components/spectrumui/typographic-wall.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/typographic-wall.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/typographic-wall",
+        "usage": "<TypographicWall words=\"Work|Studio|Journal\" layout=\"scatter\" />",
+        "version": "0.1.0",
+        "purpose": "A canvas glyph field reveals interactive words as a directional scan crosses them.",
+        "guidance": [
+          "Use hrefs for navigation words and provide a real destination.",
+          "Reduced-motion users see a still word field."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/typographic-wall/typographic-wall-demo.tsx",
+          "url": "/examples/files/app/registry/typographic-wall/typographic-wall-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/typographic-wall.tsx",
+          "url": "/examples/files/components/spectrumui/typographic-wall.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/typographic-wall/typographic-wall-demo.tsx",
+          "exports": [
+            {
+              "name": "TypographicWallDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/typographic-wall.tsx",
+          "exports": [
+            {
+              "name": "TypographicWall",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  words = \"Work|Studio|Journal|Archive|Careers|Press|Contact|Newsletter\",\n  colors = [\"#f4f1ff\", \"#fb923c\"], charset = \"letters\", layout = \"scatter\", direction = \"down\",\n  fontSize = 13, fontWeight = 500, lineHeight = 1.8, letterSpacing = .12,\n  density = .62, wallOpacity = .15, shimmer = .35, scrambleRate = 12,\n  scanDuration = 2.6, holdDuration = 4.5, restDuration = .8, stagger = .45,\n  bandWidth = .1, loop = true, shuffle = true, edgeFade = .08,\n  interactive = true, clickToShuffle = true, paused = false, wallRef, onWordClick,\n  className, style, ...props\n}: TypographicWallProps)",
+              "fields": [
+                {
+                  "name": "words",
+                  "type": "TypographicWallWord[] | string",
+                  "required": false,
+                  "default": "\"Work|Studio|Journal|Archive|Careers|Press|Contact|Newsletter\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#f4f1ff\", \"#fb923c\"]"
+                },
+                {
+                  "name": "charset",
+                  "type": "\"letters\" | \"upper\" | \"lower\" | \"digits\" | \"binary\" | \"hex\" | \"symbols\" | string",
+                  "required": false,
+                  "default": "\"letters\""
+                },
+                {
+                  "name": "layout",
+                  "type": "\"scatter\" | \"diagonal\" | \"list\" | \"center\"",
+                  "required": false,
+                  "default": "\"scatter\""
+                },
+                {
+                  "name": "direction",
+                  "type": "\"down\" | \"up\" | \"right\" | \"left\" | \"diagonal\"",
+                  "required": false,
+                  "default": "\"down\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": ".62"
+                },
+                {
+                  "name": "wallOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "shimmer",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "scrambleRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "scanDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.6"
+                },
+                {
+                  "name": "holdDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "4.5"
+                },
+                {
+                  "name": "restDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".45"
+                },
+                {
+                  "name": "bandWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "shuffle",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "edgeFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clickToShuffle",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "wallRef",
+                  "type": "React.Ref<{ shuffle: () => void; replay: () => void; focus: (index: number | null) => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onWordClick",
+                  "type": "(word: string, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TypographicWallProps",
+              "kind": "type",
+              "signature": "export interface TypographicWallProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"children\"> {\n  words?: TypographicWallWord[] | string\n  colors?: [string, string]\n  charset?: \"letters\" | \"upper\" | \"lower\" | \"digits\" | \"binary\" | \"hex\" | \"symbols\" | string\n  layout?: \"scatter\" | \"diagonal\" | \"list\" | \"center\"\n  direction?: \"down\" | \"up\" | \"right\" | \"left\" | \"diagonal\"\n  fontSize?: number\n  fontWeight?: number\n  lineHeight?: number\n  letterSpacing?: number\n  density?: number\n  wallOpacity?: number\n  shimmer?: number\n  scrambleRate?: number\n  scanDuration?: number\n  holdDuration?: number\n  restDuration?: number\n  stagger?: number\n  bandWidth?: number\n  loop?: boolean\n  shuffle?: boolean\n  edgeFade?: number\n  interactive?: boolean\n  clickToShuffle?: boolean\n  paused?: boolean\n  wallRef?: React.Ref<{ shuffle: () => void; replay: () => void; focus: (index: number | null) => void }>\n  onWordClick?: (word: string, index: number) => void\n}",
+              "fields": [
+                {
+                  "name": "words",
+                  "type": "TypographicWallWord[] | string",
+                  "required": false,
+                  "default": "\"Work|Studio|Journal|Archive|Careers|Press|Contact|Newsletter\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#f4f1ff\", \"#fb923c\"]"
+                },
+                {
+                  "name": "charset",
+                  "type": "\"letters\" | \"upper\" | \"lower\" | \"digits\" | \"binary\" | \"hex\" | \"symbols\" | string",
+                  "required": false,
+                  "default": "\"letters\""
+                },
+                {
+                  "name": "layout",
+                  "type": "\"scatter\" | \"diagonal\" | \"list\" | \"center\"",
+                  "required": false,
+                  "default": "\"scatter\""
+                },
+                {
+                  "name": "direction",
+                  "type": "\"down\" | \"up\" | \"right\" | \"left\" | \"diagonal\"",
+                  "required": false,
+                  "default": "\"down\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": ".62"
+                },
+                {
+                  "name": "wallOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "shimmer",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "scrambleRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "scanDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.6"
+                },
+                {
+                  "name": "holdDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "4.5"
+                },
+                {
+                  "name": "restDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".45"
+                },
+                {
+                  "name": "bandWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "shuffle",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "edgeFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clickToShuffle",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "wallRef",
+                  "type": "React.Ref<{ shuffle: () => void; replay: () => void; focus: (index: number | null) => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onWordClick",
+                  "type": "(word: string, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TypographicWall"
+      ],
+      "sampleText": [
+        "Shuffle words",
+        "Replay scan"
+      ],
+      "attributes": [
+        "TypographicWall onWordClick={(word)=>{if(word==='Studio')wall.current?.replay()}}",
+        "button type=\"button\"",
+        "button onClick={()=>wall.current?.shuffle()}",
+        "button type=\"button\"",
+        "button onClick={()=>wall.current?.replay()}"
+      ],
+      "events": [
+        "TypographicWall onWordClick={(word)=>{if(word==='Studio')wall.current?.replay()}}",
+        "button onClick={()=>wall.current?.shuffle()}",
+        "button onClick={()=>wall.current?.replay()}",
+        "div onClick={event=>{props.onClick?.(event);if(!event.defaultPrevented&&clickToShuffle&&event.target===root.current)remix()}}",
+        "Component onPointerEnter={()=>interactive&&setFocused(i)}",
+        "Component onPointerLeave={()=>setFocused(null)}",
+        "Component onFocus={()=>interactive&&setFocused(i)}",
+        "Component onBlur={()=>setFocused(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/typographic-wall/typographic-wall-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/typographic-wall",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

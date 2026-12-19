@@ -1,0 +1,128 @@
+{
+  "id": "laser-flow",
+  "name": "Laser Flow",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/laser-flow",
+  "variants": [
+    {
+      "id": "laser-flow",
+      "route": "#ui/laser-flow",
+      "label": "Laser Flow",
+      "description": "Pointer light splashes across content and spills over the frame edges.",
+      "source": "app/registry/laser-flow/laser-flow-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "LaserFlow"
+          ],
+          "file": "components/spectrumui/laser-flow.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/laser-flow.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/laser-flow/laser-flow-demo.tsx",
+          "url": "/examples/files/app/registry/laser-flow/laser-flow-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/laser-flow.tsx",
+          "url": "/examples/files/components/spectrumui/laser-flow.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/laser-flow/laser-flow-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/laser-flow.tsx",
+          "exports": [
+            {
+              "name": "LaserFlow",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({color=\"#fb7185\",children,className=\"\",...props}:LaserFlowProps)",
+              "fields": [
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#fb7185\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LaserFlowProps",
+              "kind": "type",
+              "signature": "export interface LaserFlowProps extends React.HTMLAttributes<HTMLDivElement>{color?:string;children:React.ReactNode}",
+              "fields": [
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#fb7185\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LaserFlow"
+      ],
+      "sampleText": [
+        "Move light across the frame"
+      ],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();setP({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100,on:true})}}",
+        "div onPointerLeave={()=>setP(v=>({...v,on:false}))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/laser-flow/laser-flow-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

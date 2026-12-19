@@ -1,0 +1,257 @@
+{
+  "id": "access-empty",
+  "name": "No Access",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/no-access",
+  "variants": [
+    {
+      "id": "access-empty",
+      "route": "#block/no-access",
+      "label": "No Access",
+      "description": "A permission wall that names the owner and turns request into requested.",
+      "source": "components/blocks/examples/access-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AccessEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/access-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/access-empty.tsx",
+          "facts": [
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/access-empty",
+        "usage": "\"use client\"\n\nimport { AccessEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AccessEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the No Access block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/access-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/access-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/access-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/access-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/access-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Request\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Request\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/access-empty.tsx",
+          "exports": [
+            {
+              "name": "AccessEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Production metrics',\n  resource = 'metrics / production',\n  title = 'You do not have access to this',\n  description = 'Production metrics are restricted to the platform group. Asking takes one click and tells the admin exactly what you tried to open.',\n  owner = OWNER,\n  requestLabel = 'Request access',\n  switchLabel = 'Switch account',\n  onRequest,\n  variant = 'Request',\n  className,\n}: AccessEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Production metrics'"
+                },
+                {
+                  "name": "resource",
+                  "type": "string",
+                  "required": false,
+                  "default": "'metrics / production'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You do not have access to this'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Production metrics are restricted to the platform group. Asking takes one click and tells the admin exactly what you tried to open.'"
+                },
+                {
+                  "name": "owner",
+                  "type": "AccessOwner",
+                  "required": false,
+                  "default": "OWNER"
+                },
+                {
+                  "name": "requestLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request access'"
+                },
+                {
+                  "name": "switchLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Switch account'"
+                },
+                {
+                  "name": "onRequest",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AccessEmptyVariant",
+                  "required": false,
+                  "default": "'Request'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AccessEmptyProps",
+              "kind": "type",
+              "signature": "export interface AccessEmptyProps {\n  panelTitle?: string;\n  resource?: string;\n  title?: string;\n  description?: string;\n  owner?: AccessOwner;\n  requestLabel?: string;\n  switchLabel?: string;\n  onRequest?: () => void;\n  variant?: AccessEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Production metrics'"
+                },
+                {
+                  "name": "resource",
+                  "type": "string",
+                  "required": false,
+                  "default": "'metrics / production'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You do not have access to this'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Production metrics are restricted to the platform group. Asking takes one click and tells the admin exactly what you tried to open.'"
+                },
+                {
+                  "name": "owner",
+                  "type": "AccessOwner",
+                  "required": false,
+                  "default": "OWNER"
+                },
+                {
+                  "name": "requestLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request access'"
+                },
+                {
+                  "name": "switchLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Switch account'"
+                },
+                {
+                  "name": "onRequest",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AccessEmptyVariant",
+                  "required": false,
+                  "default": "'Request'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AccessEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AccessEmpty variant={variant as 'Request' | 'Requested' | 'Admin'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => setRequested(false)}",
+        "EmptyAction onClick={() => {\n                  setRequested(true);\n                  onRequest?.();\n                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/access-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Request\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Request",
+        "Requested",
+        "Admin"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-overflow-trail",
+  "type": "registry:component",
+  "title": "Breadcrumb Overflow Trail",
+  "description": "Breadcrumb trail that collapses middle segments into an expandable ellipsis.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/breadcrumb-overflow-trail/breadcrumb-overflow-trail.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/breadcrumb-overflow-trail.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronRight, MoreHorizontal } from \"lucide-react\";\n\nexport interface BreadcrumbOverflowTrailProps {\n  className?: string;\n}\n\nexport function BreadcrumbOverflowTrail({ className = \"\" }: BreadcrumbOverflowTrailProps) {\n  const [expanded, setExpanded] = useState(false);\n\n  return (\n    <nav\n      aria-label=\"Breadcrumb\"\n      className={`inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2 text-xs text-zinc-600 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 ${className}`}\n    >\n      <span className=\"hover:text-zinc-900 dark:hover:text-zinc-100\">Workspace</span>\n      <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n      {expanded ? (\n        <>\n          <span>Engineering</span>\n          <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n          <span>Design Systems</span>\n          <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n        </>\n      ) : (\n        <>\n          <button\n            type=\"button\"\n            onClick={() => setExpanded(true)}\n            aria-label=\"Expand collapsed breadcrumbs\"\n            className=\"rounded-md bg-zinc-100 px-1.5 py-0.5 hover:bg-zinc-200 dark:bg-zinc-900\"\n          >\n            <MoreHorizontal className=\"h-3.5 w-3.5\" />\n          </button>\n          <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n        </>\n      )}\n      <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Components</span>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

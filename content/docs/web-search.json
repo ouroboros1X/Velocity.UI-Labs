@@ -1,0 +1,225 @@
+{
+  "id": "web-search",
+  "name": "Web Search",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/web-search",
+  "variants": [
+    {
+      "id": "web-search",
+      "route": "#block/web-search",
+      "label": "Web Search",
+      "description": "Agent search results with a live reading indicator.",
+      "source": "components/blocks/examples/web-search.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WebSearch"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/web-search.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/web-search.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/web-search",
+        "usage": "\"use client\"\n\nimport { WebSearch } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<WebSearch query=\"Project guide\" results={[{id: \"1\", title: \"Guide\", domain: \"example.com\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display web search results.",
+        "guidance": [
+          "Supply results from your search service.",
+          "Use Compact to reduce the result presentation."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/web-search.tsx",
+          "url": "/examples/files/components/blocks/examples/web-search.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/web-search.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/web-search.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/web-search.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/web-search.tsx",
+          "exports": [
+            {
+              "name": "SearchResult",
+              "kind": "type",
+              "signature": "export interface SearchResult {\n  id: string;\n  title: string;\n  domain: string;\n  snippet?: string;\n  state?: 'reading' | 'read' | 'idle';\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "domain",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "snippet",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "state",
+                  "type": "'reading' | 'read' | 'idle'",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebSearch",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  query,\n  results,\n  moreCount = 0,\n  variant = 'Default',\n  className,\n}: WebSearchProps)",
+              "fields": [
+                {
+                  "name": "query",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "results",
+                  "type": "SearchResult[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "moreCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "variant",
+                  "type": "WebSearchVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebSearchProps",
+              "kind": "type",
+              "signature": "export interface WebSearchProps {\n  query: string;\n  results: SearchResult[];\n  moreCount?: number;\n  variant?: WebSearchVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "query",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "results",
+                  "type": "SearchResult[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "moreCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "variant",
+                  "type": "WebSearchVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebSearch",
+        "WebSearchDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebSearch variant={variant}",
+        "WebSearchDemo variant={variant as 'Default' | 'Compact'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/web-search\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

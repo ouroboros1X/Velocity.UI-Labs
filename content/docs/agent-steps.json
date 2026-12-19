@@ -1,0 +1,198 @@
+{
+  "id": "agent-steps",
+  "name": "Agent Steps",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/agent-steps",
+  "variants": [
+    {
+      "id": "agent-steps",
+      "route": "#block/agent-steps",
+      "label": "Agent Steps",
+      "description": "A timeline of tool calls with status, arguments, results, and parallel sub-steps.",
+      "source": "components/blocks/examples/agent-steps.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AgentSteps"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/agent-steps.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/agent-steps.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/agent-steps.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/agent-steps",
+        "usage": "\"use client\"\n\nimport { AgentSteps } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AgentSteps steps={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Agent Steps block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/agent-steps.tsx",
+          "url": "/examples/files/components/blocks/examples/agent-steps.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/agent-steps.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/agent-steps.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/agent-steps.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/agent-steps.tsx",
+          "exports": [
+            {
+              "name": "AgentSteps",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ steps, variant = 'Default', className }: AgentStepsProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ToolCall[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AgentStepsVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AgentStepsProps",
+              "kind": "type",
+              "signature": "export interface AgentStepsProps {\n  steps: ToolCall[];\n  variant?: AgentStepsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ToolCall[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AgentStepsVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_TOOL_CALLS",
+              "kind": "export",
+              "signature": "ToolCall[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AgentSteps",
+        "AgentStepsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AgentSteps variant={variant}",
+        "AgentStepsDemo variant={variant as 'Default' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={expandable ? () => setOpen((o) => !o) : undefined}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/agent-steps\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

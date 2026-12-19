@@ -1,0 +1,147 @@
+{
+  "id": "deployment-history-list",
+  "name": "Deployment History List",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/deployment-history-list",
+  "variants": [
+    {
+      "id": "deployment-history-list",
+      "route": "#block/deployment-history-list",
+      "label": "Deployment History List",
+      "description": "Interactive Deployment History List block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/deployment-history-list.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DeploymentHistoryList"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/deployment-history-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/deployment-history-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/deployment-history-list",
+        "usage": "<DeploymentHistoryList />",
+        "version": "0.1.0",
+        "purpose": "Interactive Deployment History List block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/deployment-history-list.tsx",
+          "url": "/examples/files/components/blocks/examples/deployment-history-list.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/deployment-history-list.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/deployment-history-list.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/deployment-history-list.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/deployment-history-list.tsx",
+          "exports": [
+            {
+              "name": "DeploymentHistoryList",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: DeploymentHistoryListProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DeploymentHistoryListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DeploymentHistoryListProps",
+              "kind": "type",
+              "signature": "export interface DeploymentHistoryListProps {\n  variant?: DeploymentHistoryListVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DeploymentHistoryListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DeploymentHistoryList"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DeploymentHistoryList variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/deployment-history-list\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

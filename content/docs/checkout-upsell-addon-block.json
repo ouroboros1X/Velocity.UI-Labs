@@ -1,0 +1,148 @@
+{
+  "id": "checkout-upsell-addon-block",
+  "name": "Checkout Upsell Addon Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/checkout-upsell-addon-block",
+  "variants": [
+    {
+      "id": "checkout-upsell-addon-block",
+      "route": "#block/checkout-upsell-addon-block",
+      "label": "Checkout Upsell Addon Block",
+      "description": "Interactive checkout add-on selector updating live monthly total.",
+      "source": "components/blocks/examples/checkout-upsell-addon-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CheckoutUpsellAddonBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/checkout-upsell-addon-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-upsell-addon-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/checkout-upsell-addon-block",
+        "usage": "import { CheckoutUpsellAddonBlock } from \"velocity-ui-labs\"\n\n<CheckoutUpsellAddonBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive checkout add-on selector updating live monthly total.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/checkout-upsell-addon-block.tsx",
+          "url": "/examples/files/components/blocks/examples/checkout-upsell-addon-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/checkout-upsell-addon-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/checkout-upsell-addon-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/checkout-upsell-addon-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Checklist\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Checklist\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-upsell-addon-block.tsx",
+          "exports": [
+            {
+              "name": "CheckoutUpsellAddonBlockVariant",
+              "kind": "type",
+              "signature": "export type CheckoutUpsellAddonBlockVariant = \"Checklist\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "CheckoutUpsellAddonBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Checklist\",\n  className = \"\",\n}: CheckoutUpsellAddonBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutUpsellAddonBlockVariant",
+                  "required": false,
+                  "default": "\"Checklist\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CheckoutUpsellAddonBlockProps",
+              "kind": "type",
+              "signature": "export interface CheckoutUpsellAddonBlockProps {\n  variant?: CheckoutUpsellAddonBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutUpsellAddonBlockVariant",
+                  "required": false,
+                  "default": "\"Checklist\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CheckoutUpsellAddonBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CheckoutUpsellAddonBlock variant={variant as CheckoutUpsellAddonBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggle(addon.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/checkout-upsell-addon-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Checklist\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Checklist",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

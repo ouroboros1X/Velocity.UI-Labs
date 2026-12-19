@@ -1,0 +1,19 @@
+{
+  "id": "guided-tour",
+  "name": "Guided Tour",
+  "description": "Interactive spotlight coachmark tour highlighting target DOM elements with step controls and keyboard navigation.",
+  "usage": "<GuidedTour open={false} steps={[{id:\"s1\",targetId:\"hero\",title:\"Welcome\",description:\"Start here.\"}]} />",
+  "props": [
+    { "name": "steps", "type": "readonly TourStep[]", "description": "Ordered tour steps referencing target element IDs." },
+    { "name": "open", "type": "boolean", "description": "Whether the coachmark overlay is visible." },
+    { "name": "currentStep", "type": "number", "description": "Controlled zero-based active step index." },
+    { "name": "containerRef", "type": "React.RefObject<HTMLElement | null>", "description": "Optional parent container for scoped positioning instead of fixed viewport." },
+    { "name": "onClose", "type": "() => void", "description": "Called when Escape or Close is pressed." },
+    { "name": "onFinish", "type": "() => void", "description": "Called when Done is clicked on the final step." }
+  ],
+  "guidance": [
+    "Pass containerRef when embedding tours inside bounded demo cards or panels.",
+    "Supports ArrowLeft, ArrowRight and Escape keyboard controls.",
+    "Automatically recalculates target bounds on window resize and scroll."
+  ]
+}

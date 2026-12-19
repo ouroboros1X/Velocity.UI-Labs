@@ -1,0 +1,183 @@
+{
+  "id": "morphing-dock",
+  "name": "Morphing Dock",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/morphing-dock",
+  "variants": [
+    {
+      "id": "morphing-dock",
+      "route": "#ui/morphing-dock",
+      "label": "Morphing Dock",
+      "description": "Magnifying interactive icon dock that smoothly expands into contextual panels when an item is selected.",
+      "source": "app/registry/morphing-dock/morphing-dock-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MorphingDock"
+          ],
+          "file": "components/spectrumui/morphing-dock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/morphing-dock.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/morphing-dock",
+        "usage": "<MorphingDock items={[{id:\"home\",label:\"Home\",icon:<span>H</span>}]} />",
+        "version": "0.1.0",
+        "purpose": "Magnifying interactive icon dock that smoothly expands into contextual panels when an item is selected.",
+        "guidance": [
+          "Supply panel ReactNode entries to morph items into interactive command or settings drawers.",
+          "Includes keyboard focus rings and accessible aria-expanded attributes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/morphing-dock/morphing-dock-demo.tsx",
+          "url": "/examples/files/app/registry/morphing-dock/morphing-dock-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/morphing-dock.tsx",
+          "url": "/examples/files/components/spectrumui/morphing-dock.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/morphing-dock/morphing-dock-demo.tsx",
+          "exports": [
+            {
+              "name": "MorphingDockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/morphing-dock.tsx",
+          "exports": [
+            {
+              "name": "MorphingDockItem",
+              "kind": "type",
+              "signature": "export interface MorphingDockItem {\n  id: string\n  label: string\n  icon: React.ReactNode\n  panel?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "panel",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MorphingDock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  defaultActiveId = null,\n  className,\n  ...props\n}: MorphingDockProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "readonly MorphingDockItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultActiveId",
+                  "type": "string | null",
+                  "required": false,
+                  "default": "null"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MorphingDockProps",
+              "kind": "type",
+              "signature": "export interface MorphingDockProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: readonly MorphingDockItem[]\n  defaultActiveId?: string | null\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "readonly MorphingDockItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultActiveId",
+                  "type": "string | null",
+                  "required": false,
+                  "default": "null"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Search",
+        "Folder",
+        "Terminal",
+        "Bell",
+        "Settings",
+        "MorphingDock"
+      ],
+      "sampleText": [
+        "Jump to any component, block or registry path.",
+        "Browse local registry templates and source modules.",
+        "Run npx shadcn add @spectrumui/morphing-dock",
+        "All 10 ecosystem audits synchronized cleanly.",
+        "Light, dark and reduced-motion preferences active."
+      ],
+      "attributes": [
+        "MorphingDock defaultActiveId=\"search\""
+      ],
+      "events": [
+        "button onClick={() => setActiveId(null)}",
+        "nav onMouseLeave={() => setHoveredIdx(null)}",
+        "button onMouseEnter={() => setHoveredIdx(idx)}",
+        "button onClick={() => setActiveId((prev) => (prev === item.id ? null : item.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/morphing-dock/morphing-dock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

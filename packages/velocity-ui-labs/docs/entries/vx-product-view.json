@@ -1,0 +1,48 @@
+{
+  "id": "vx-product-view",
+  "description": "Select a finish, quantity and size to configure a purchase.",
+  "usage": "\"use client\"\n\nimport { ProductConfigurator } from \"velocity-ui-labs/blocks/vx-product-view\"\n\nexport default function Example() {\n  return (<ProductConfigurator name=\"Cap\" finishes={[\"Sand\",\"Ink\"]} sizes={[\"S\",\"M\"]} price={15} onAdd={()=>console.log(\"Added\")} />)\n}",
+  "guidance": [
+    "Choose finish, size and quantity. Prices use decimal units and the callback receives the selected configuration.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ProductConfigurator",
+      "signature": "ProductConfigurator({ name, finishes, sizes, price, onAdd }: { name: string; finishes: string[]; sizes: string[]; price: number; onAdd: (finish: string, size: string, quantity: number) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "finishes",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "sizes",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onAdd",
+          "type": "(finish: string, size: string, quantity: number) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,235 @@
+{
+  "id": "tweet-card",
+  "name": "Tweet Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/tweet-card",
+  "variants": [
+    {
+      "id": "tweet-card",
+      "route": "#ui/tweet-card",
+      "label": "Tweet Card",
+      "description": "Interactive social post embed card with verified badge, optional media slot and live like/repost counters.",
+      "source": "app/registry/tweet-card/tweet-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TweetCard"
+          ],
+          "file": "components/spectrumui/tweet-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/tweet-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/tweet-card",
+        "usage": "<TweetCard authorName=\"Velocity\" handle=\"velocityui\" body=\"Composable React primitives.\" />",
+        "version": "0.1.0",
+        "purpose": "Interactive social post embed card with verified badge, optional media slot and live like/repost counters.",
+        "guidance": [
+          "Client-side like and repost state toggles visually without network persistence.",
+          "Provide authorName, handle, avatarInitials, timestamp, body and optional media node."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/tweet-card/tweet-card-demo.tsx",
+          "url": "/examples/files/app/registry/tweet-card/tweet-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tweet-card.tsx",
+          "url": "/examples/files/components/spectrumui/tweet-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tweet-card/tweet-card-demo.tsx",
+          "exports": [
+            {
+              "name": "TweetCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tweet-card.tsx",
+          "exports": [
+            {
+              "name": "TweetCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  authorName,\n  handle,\n  avatarInitials = \"VL\",\n  verified = true,\n  timestamp = \"2h\",\n  body,\n  media,\n  likes = 128,\n  reposts = 24,\n  replies = 11,\n  className,\n  ...props\n}: TweetCardProps)",
+              "fields": [
+                {
+                  "name": "authorName",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "handle",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "avatarInitials",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VL\""
+                },
+                {
+                  "name": "verified",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"2h\""
+                },
+                {
+                  "name": "body",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "media",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "likes",
+                  "type": "number",
+                  "required": false,
+                  "default": "128"
+                },
+                {
+                  "name": "reposts",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "replies",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TweetCardProps",
+              "kind": "type",
+              "signature": "export interface TweetCardProps extends React.HTMLAttributes<HTMLElement> {\n  authorName: string\n  handle: string\n  avatarInitials?: string\n  verified?: boolean\n  timestamp?: string\n  body: string\n  media?: React.ReactNode\n  likes?: number\n  reposts?: number\n  replies?: number\n}",
+              "fields": [
+                {
+                  "name": "authorName",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "handle",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "avatarInitials",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VL\""
+                },
+                {
+                  "name": "verified",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"2h\""
+                },
+                {
+                  "name": "body",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "media",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "likes",
+                  "type": "number",
+                  "required": false,
+                  "default": "128"
+                },
+                {
+                  "name": "reposts",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "replies",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TweetCard"
+      ],
+      "sampleText": [
+        "npx shadcn@latest add @spectrumui/globe-3d"
+      ],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setReposted((r) => !r)}",
+        "button onClick={() => setLiked((l) => !l)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tweet-card/tweet-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "animatedcard",
+  "description": "Cycle a layered collection of cards with Enter, Space or click.",
+  "usage": "\"use client\"\n\nimport { CyclingCardDeck } from \"velocity-ui-labs/catalog/animatedcard\"\n\nexport default function Example() {\n  return (<CyclingCardDeck cards={[{id:\"a\",title:\"Quartz\"},{id:\"b\",title:\"Slate\"},{id:\"c\",title:\"Linen\"}]} />)\n}",
+  "guidance": [
+    "The deck announces the current title and emits the next ID through onCardChange. Use noninteractive artwork.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "CyclingCardDeck",
+      "signature": "CyclingCardDeck({ cards, label, onCardChange }: { cards: { id: string; title: string; detail?: string; artwork?: ReactNode; }[]; label?: string; onCardChange?: (id: string) => void; }): import(\"react\").JSX.Element | null",
+      "fields": [
+        {
+          "name": "cards",
+          "type": "{ id: string; title: string; detail?: string; artwork?: ReactNode; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Card deck\""
+        },
+        {
+          "name": "onCardChange",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,260 @@
+{
+  "id": "chart-empty",
+  "name": "No Chart Data",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/no-chart-data",
+  "variants": [
+    {
+      "id": "chart-empty",
+      "route": "#block/no-chart-data",
+      "label": "No Chart Data",
+      "description": "Ghost axes with a sample series that springs up on request.",
+      "source": "components/blocks/examples/chart-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ChartEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/chart-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/chart-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/chart-empty",
+        "usage": "\"use client\"\n\nimport { ChartEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ChartEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the No Chart Data block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/chart-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/chart-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/chart-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/chart-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/chart-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Bars\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bars\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/chart-empty.tsx",
+          "exports": [
+            {
+              "name": "ChartEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Weekly active users',\n  meta = 'Last 7 days · no events',\n  title = 'No data for this range',\n  description = 'Wired up and waiting. Drop in a sample week to see the shape it takes.',\n  sample = SAMPLE,\n  labels = LABELS,\n  loadLabel = 'Load sample data',\n  onLoad,\n  variant = 'Bars',\n  className,\n}: ChartEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Weekly active users'"
+                },
+                {
+                  "name": "meta",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Last 7 days · no events'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No data for this range'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Wired up and waiting. Drop in a sample week to see the shape it takes.'"
+                },
+                {
+                  "name": "sample",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "SAMPLE"
+                },
+                {
+                  "name": "labels",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "LABELS"
+                },
+                {
+                  "name": "loadLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Load sample data'"
+                },
+                {
+                  "name": "onLoad",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ChartEmptyVariant",
+                  "required": false,
+                  "default": "'Bars'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChartEmptyProps",
+              "kind": "type",
+              "signature": "export interface ChartEmptyProps {\n  panelTitle?: string;\n  meta?: string;\n  title?: string;\n  description?: string;\n  /** Seven values, 0 to 1. The demo springs them up when the reader asks for them. */\n  sample?: number[];\n  labels?: string[];\n  loadLabel?: string;\n  onLoad?: () => void;\n  variant?: ChartEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Weekly active users'"
+                },
+                {
+                  "name": "meta",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Last 7 days · no events'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No data for this range'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Wired up and waiting. Drop in a sample week to see the shape it takes.'"
+                },
+                {
+                  "name": "sample",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "SAMPLE"
+                },
+                {
+                  "name": "labels",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "LABELS"
+                },
+                {
+                  "name": "loadLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Load sample data'"
+                },
+                {
+                  "name": "onLoad",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ChartEmptyVariant",
+                  "required": false,
+                  "default": "'Bars'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChartEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChartEmpty variant={variant as 'Bars' | 'Line'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => setLoaded(false)}",
+        "EmptyAction onClick={() => {\n                      setLoaded(true);\n                      onLoad?.();\n                    }}"
+      ],
+      "responsive": [
+        "sm:px-8",
+        "sm:py-9"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/chart-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Bars\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Bars",
+        "Line"
+      ],
+      "control": null
+    }
+  ]
+}

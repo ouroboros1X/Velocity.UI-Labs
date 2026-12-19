@@ -1,0 +1,276 @@
+{
+  "id": "market",
+  "name": "Market Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/market-chart",
+  "variants": [
+    {
+      "id": "market",
+      "route": "#block/market-chart",
+      "label": "Market Chart",
+      "description": "A trading-desk chart in pure SVG: OHLC candles, a volume pane, a snapping crosshair and a live tape.",
+      "source": "components/blocks/examples/market.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AreaMarketChart",
+            "BitcoinMarketChart",
+            "CompactMarketChart",
+            "DefaultMarketChart",
+            "LiveMarketChart",
+            "StockMarketChart"
+          ],
+          "file": "app/registry/charts/market-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/market-chart.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/market",
+        "usage": "\"use client\"\n\nimport { DefaultMarketChart } from \"velocity-ui-labs/blocks/market\"\n\nexport default function Example() {\n  return (<DefaultMarketChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "A trading-desk chart in pure SVG: OHLC candles, a volume pane, a snapping crosshair and a live tape.",
+        "guidance": [
+          "The DefaultMarketChart example uses sample data. Use MarketChart to supply your own series and settings. Preset exports include DefaultMarketChart, StockMarketChart, BitcoinMarketChart, AreaMarketChart, LiveMarketChart, CompactMarketChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/market.tsx",
+          "url": "/examples/files/components/blocks/examples/market.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/market-chart.tsx",
+          "url": "/examples/files/app/registry/charts/market-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/market.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/market-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StockMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "BitcoinMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "AreaMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "LiveMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "CompactMarketChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: MarketChartProps)",
+              "fields": []
+            },
+            {
+              "name": "MarketChartProps",
+              "kind": "type",
+              "signature": "export interface MarketChartProps {\n  className?: string;\n  data?: Candle[];\n  symbol?: string;\n  name?: string;\n  variant?: 'candles' | 'area';\n  showVolume?: boolean;\n  hollowUp?: boolean;\n  ranges?: MarketRange[];\n  defaultRange?: string;\n  showRangeSelector?: boolean;\n  live?: boolean;\n  height?: number;\n  compactPrice?: boolean;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "Candle[]",
+                  "required": false,
+                  "default": "SOL_MARKET"
+                },
+                {
+                  "name": "symbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "'SOL'"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Solana'"
+                },
+                {
+                  "name": "variant",
+                  "type": "'candles' | 'area'",
+                  "required": false,
+                  "default": "'candles'"
+                },
+                {
+                  "name": "showVolume",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "hollowUp",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "ranges",
+                  "type": "MarketRange[]",
+                  "required": false,
+                  "default": "MARKET_RANGES"
+                },
+                {
+                  "name": "defaultRange",
+                  "type": "string",
+                  "required": false,
+                  "default": "'3M'"
+                },
+                {
+                  "name": "showRangeSelector",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "live",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "380"
+                },
+                {
+                  "name": "compactPrice",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AreaMarketChart",
+        "LiveMarketChart",
+        "StockMarketChart",
+        "BitcoinMarketChart",
+        "CompactMarketChart",
+        "DefaultMarketChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RangeSelector onChange={setRangeLabel}",
+        "ChartState onRetry={onRetry}",
+        "svg onKeyDown={onKeyDown}",
+        "svg onPointerMove={(e) => pointerToIndex(e.clientX, e.clientY)}",
+        "svg onPointerDown={(e) => pointerToIndex(e.clientX, e.clientY)}",
+        "svg onPointerLeave={clearHover}",
+        "svg onBlur={clearHover}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-chart-up)",
+        "var(--spectrum-chart-down)",
+        "var(--spectrum-chart-surface)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/market\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Area",
+        "Live",
+        "Stock",
+        "Bitcoin",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

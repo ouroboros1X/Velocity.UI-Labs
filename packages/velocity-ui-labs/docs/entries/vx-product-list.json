@@ -1,0 +1,30 @@
+{
+  "id": "vx-product-list",
+  "description": "Filter merchandise by price and type and build a cart.",
+  "usage": "\"use client\"\n\nimport { ProductBrowser } from \"velocity-ui-labs/blocks/vx-product-list\"\n\nexport default function Example() {\n  return (<ProductBrowser products={[{id:\"a\",name:\"Book\",price:24,category:\"Print\"},{id:\"b\",name:\"Pen\",price:8,category:\"Tools\"}]} />)\n}",
+  "guidance": [
+    "Combine category and maximum price filters. Each Add increments the local total and calls onAdd.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ProductBrowser",
+      "signature": "ProductBrowser({ products, onAdd }: { products: Product[]; onAdd?: (product: Product) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "products",
+          "type": "Product[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onAdd",
+          "type": "((product: Product) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

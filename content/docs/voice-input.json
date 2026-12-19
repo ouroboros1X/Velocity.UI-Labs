@@ -1,0 +1,206 @@
+{
+  "id": "voice-input",
+  "name": "Voice Input",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/voice-input",
+  "variants": [
+    {
+      "id": "voice-input",
+      "route": "#block/voice-input",
+      "label": "Voice Input",
+      "description": "A voice recorder pill with animated level bars and a live timer.",
+      "source": "components/blocks/examples/voice-input.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "VoiceInput"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/voice-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/voice-input.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/voice-input.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/voice-input",
+        "usage": "\"use client\"\n\nimport { VoiceInput } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<VoiceInput state=\"idle\" onStart={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present voice-input controls.",
+        "guidance": [
+          "Connect callbacks to your recording implementation.",
+          "Set state to idle, recording or processing."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/voice-input.tsx",
+          "url": "/examples/files/components/blocks/examples/voice-input.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/voice-input.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/voice-input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/voice-input.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/voice-input.tsx",
+          "exports": [
+            {
+              "name": "VoiceInput",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  state: stateProp,\n  onStart,\n  onConfirm,\n  onCancel,\n  className,\n}: VoiceInputProps)",
+              "fields": [
+                {
+                  "name": "state",
+                  "type": "VoiceInputState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCancel",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VoiceInputProps",
+              "kind": "type",
+              "signature": "export interface VoiceInputProps {\n  state?: VoiceInputState;\n  onStart?: () => void;\n  onConfirm?: () => void;\n  onCancel?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "state",
+                  "type": "VoiceInputState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCancel",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VoiceInput",
+        "VoiceInputDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "VoiceInput onStart={() => {}}",
+        "VoiceInput onStart={() => setManual(true)}",
+        "VoiceInput onConfirm={() => setManual(true)}",
+        "VoiceInput onCancel={() => setManual(true)}"
+      ],
+      "events": [
+        "VoiceInput onStart={() => {}}",
+        "VoiceInput onStart={() => setManual(true)}",
+        "VoiceInput onConfirm={() => setManual(true)}",
+        "VoiceInput onCancel={() => setManual(true)}",
+        "button onClick={start}",
+        "button onClick={cancel}",
+        "button onClick={confirm}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/voice-input\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

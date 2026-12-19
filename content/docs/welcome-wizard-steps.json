@@ -1,0 +1,147 @@
+{
+  "id": "welcome-wizard-steps",
+  "name": "Welcome Wizard Steps",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/welcome-wizard-steps",
+  "variants": [
+    {
+      "id": "welcome-wizard-steps",
+      "route": "#block/welcome-wizard-steps",
+      "label": "Welcome Wizard Steps",
+      "description": "Interactive Welcome Wizard Steps block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/welcome-wizard-steps.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WelcomeWizardSteps"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/welcome-wizard-steps.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/welcome-wizard-steps.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/welcome-wizard-steps",
+        "usage": "<WelcomeWizardSteps />",
+        "version": "0.1.0",
+        "purpose": "Interactive Welcome Wizard Steps block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/welcome-wizard-steps.tsx",
+          "url": "/examples/files/components/blocks/examples/welcome-wizard-steps.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/welcome-wizard-steps.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/welcome-wizard-steps.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/welcome-wizard-steps.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/welcome-wizard-steps.tsx",
+          "exports": [
+            {
+              "name": "WelcomeWizardSteps",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: WelcomeWizardStepsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WelcomeWizardStepsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WelcomeWizardStepsProps",
+              "kind": "type",
+              "signature": "export interface WelcomeWizardStepsProps {\n  variant?: WelcomeWizardStepsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WelcomeWizardStepsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WelcomeWizardSteps"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WelcomeWizardSteps variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/welcome-wizard-steps\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "staggered-text",
+  "description": "Reveal copy in a configurable character, word, or line sequence.",
+  "usage": "<StaggeredText text=\"Build faster than ever\" segmentBy=\"words\" />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "default": "\"Build faster than ever\"",
+      "description": "Text content to animate."
+    },
+    {
+      "name": "segmentBy",
+      "type": "\"chars\" | \"words\" | \"lines\"",
+      "required": false,
+      "default": "\"words\"",
+      "description": "How the text is split for its reveal."
+    },
+    {
+      "name": "direction",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "required": false,
+      "default": "\"top\"",
+      "description": "Direction each segment moves into place."
+    },
+    {
+      "name": "staggerDirection",
+      "type": "\"forward\" | \"reverse\" | \"center\"",
+      "required": false,
+      "default": "\"forward\"",
+      "description": "Order in which segments enter."
+    },
+    {
+      "name": "exitOnScrollOut",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Animate back out when it leaves the viewport."
+    },
+    {
+      "name": "onAnimationComplete",
+      "type": "() => void",
+      "required": false,
+      "default": "—",
+      "description": "Called after the last segment finishes."
+    }
+  ],
+  "variants": [
+    "Character, word, or line splitting",
+    "Top, bottom, left or right movement"
+  ],
+  "guidance": [
+    "Use whitespace carefully when splitting by characters.",
+    "Reduced-motion users receive the complete unanimated text."
+  ]
+}

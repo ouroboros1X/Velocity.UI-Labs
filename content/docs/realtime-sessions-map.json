@@ -1,0 +1,147 @@
+{
+  "id": "realtime-sessions-map",
+  "name": "Realtime Sessions Map",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/realtime-sessions-map",
+  "variants": [
+    {
+      "id": "realtime-sessions-map",
+      "route": "#block/realtime-sessions-map",
+      "label": "Realtime Sessions Map",
+      "description": "Interactive Realtime Sessions Map block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/realtime-sessions-map.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RealtimeSessionsMap"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/realtime-sessions-map.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/realtime-sessions-map.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/realtime-sessions-map",
+        "usage": "<RealtimeSessionsMap />",
+        "version": "0.1.0",
+        "purpose": "Interactive Realtime Sessions Map block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/realtime-sessions-map.tsx",
+          "url": "/examples/files/components/blocks/examples/realtime-sessions-map.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/realtime-sessions-map.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/realtime-sessions-map.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/realtime-sessions-map.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/realtime-sessions-map.tsx",
+          "exports": [
+            {
+              "name": "RealtimeSessionsMap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: RealtimeSessionsMapProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeSessionsMapVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RealtimeSessionsMapProps",
+              "kind": "type",
+              "signature": "export interface RealtimeSessionsMapProps {\n  variant?: RealtimeSessionsMapVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeSessionsMapVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RealtimeSessionsMap"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RealtimeSessionsMap variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/realtime-sessions-map\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

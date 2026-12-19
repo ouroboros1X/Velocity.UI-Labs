@@ -1,0 +1,316 @@
+{
+  "id": "prompt-composer",
+  "name": "Prompt Composer",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/prompt-composer",
+  "variants": [
+    {
+      "id": "prompt-composer",
+      "route": "#block/prompt-composer",
+      "label": "Prompt Composer",
+      "description": "A prompt input with attachments, a model picker, and a stop state.",
+      "source": "components/blocks/examples/prompt-composer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PromptComposer"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/prompt-composer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/prompt-composer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/prompt-composer.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/prompt-composer",
+        "usage": "\"use client\"\n\nimport { PromptComposer } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<PromptComposer />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Prompt Composer block.",
+        "guidance": [
+          "Provide data and callbacks for application behavior.",
+          "Configure the component with its exported props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/prompt-composer.tsx",
+          "url": "/examples/files/components/blocks/examples/prompt-composer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/prompt-composer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/prompt-composer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/prompt-composer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/prompt-composer.tsx",
+          "exports": [
+            {
+              "name": "PromptComposer",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  placeholder = 'Ask anything…',\n  models = [],\n  defaultModelId,\n  attachments = [],\n  onRemoveAttachment,\n  onAttach,\n  onSend,\n  onStop,\n  isGenerating = false,\n  maxLength = 2000,\n  variant = 'Default',\n  className,\n}: PromptComposerProps)",
+              "fields": [
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask anything…'"
+                },
+                {
+                  "name": "models",
+                  "type": "ModelOption[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "defaultModelId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "attachments",
+                  "type": "Attachment[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onRemoveAttachment",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAttach",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSend",
+                  "type": "(text: string, modelId?: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onStop",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "isGenerating",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "maxLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                },
+                {
+                  "name": "variant",
+                  "type": "PromptComposerVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PromptComposerProps",
+              "kind": "type",
+              "signature": "export interface PromptComposerProps {\n  placeholder?: string;\n  models?: ModelOption[];\n  defaultModelId?: string;\n  attachments?: Attachment[];\n  onRemoveAttachment?: (id: string) => void;\n  onAttach?: () => void;\n  onSend?: (text: string, modelId?: string) => void;\n  onStop?: () => void;\n  isGenerating?: boolean;\n  maxLength?: number;\n  variant?: PromptComposerVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask anything…'"
+                },
+                {
+                  "name": "models",
+                  "type": "ModelOption[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "defaultModelId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "attachments",
+                  "type": "Attachment[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onRemoveAttachment",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAttach",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSend",
+                  "type": "(text: string, modelId?: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onStop",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "isGenerating",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "maxLength",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                },
+                {
+                  "name": "variant",
+                  "type": "PromptComposerVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_MODELS",
+              "kind": "export",
+              "signature": "ModelOption[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PromptComposer",
+        "PromptComposerDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "PromptComposer onSend={() => setGenerating(true)}",
+        "PromptComposer onStop={() => setGenerating(false)}",
+        "PromptComposer variant={variant}",
+        "PromptComposerDemo variant={variant as 'Default' | 'Minimal'}"
+      ],
+      "events": [
+        "PromptComposer onRemoveAttachment={(id) =>\n        setAttachments((previous) => previous.filter((attachment) => attachment.id !== id))\n      }",
+        "PromptComposer onAttach={() =>\n        setAttachments((previous) =>\n          previous.some((attachment) => attachment.id === 'a2')\n            ? previous\n            : [\n                ...previous,\n                { id: 'a2', name: 'berth-schedule.csv', size: 61_000, type: 'text/csv' },\n              ],\n        )\n      }",
+        "PromptComposer onSend={() => setGenerating(true)}",
+        "PromptComposer onStop={() => setGenerating(false)}",
+        "form onSubmit={(event) => {\n        event.preventDefault();\n        submit();\n      }}",
+        "button onClick={() => onRemoveAttachment?.(attachment.id)}",
+        "textarea onChange={(event) => {\n            setValue(event.target.value);\n            event.target.style.height = 'auto';\n            event.target.style.height = `${Math.min(event.target.scrollHeight, 132)}px`;\n          }}",
+        "textarea onKeyDown={(event) => {\n            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {\n              event.preventDefault();\n              submit();\n            }\n          }}",
+        "button onClick={onAttach}",
+        "button onClick={() => setPickerOpen((open) => !open)}",
+        "button onClick={() => {\n                            setModelId(model.id);\n                            setPickerOpen(false);\n                          }}",
+        "button onClick={isGenerating ? onStop : undefined}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/prompt-composer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

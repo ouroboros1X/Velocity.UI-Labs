@@ -1,0 +1,128 @@
+{
+  "id": "image-trail",
+  "name": "Image Trail",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/image-trail",
+  "variants": [
+    {
+      "id": "image-trail",
+      "route": "#ui/image-trail",
+      "label": "Image Trail",
+      "description": "Pointer-spawned decaying card trail leaving rotated visual snapshots along cursor movement.",
+      "source": "app/registry/image-trail/image-trail-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ImageTrail"
+          ],
+          "file": "components/spectrumui/image-trail.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/image-trail.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/image-trail",
+        "usage": "<ImageTrail />",
+        "version": "0.1.0",
+        "purpose": "Pointer-spawned decaying card trail leaving rotated visual snapshots along cursor movement.",
+        "guidance": [
+          "Caps concurrent trail cards at 8 items for smooth rendering.",
+          "Provide custom trail cards array with labels and gradients."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/image-trail/image-trail-demo.tsx",
+          "url": "/examples/files/app/registry/image-trail/image-trail-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/image-trail.tsx",
+          "url": "/examples/files/components/spectrumui/image-trail.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/image-trail/image-trail-demo.tsx",
+          "exports": [
+            {
+              "name": "ImageTrailDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/image-trail.tsx",
+          "exports": [
+            {
+              "name": "ImageTrail",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ cards = DEFAULT_TRAIL, className, onPointerMove, ...props }: ImageTrailProps)",
+              "fields": [
+                {
+                  "name": "cards",
+                  "type": "{ label: string; gradient: string }[]",
+                  "required": false,
+                  "default": "DEFAULT_TRAIL"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ImageTrailProps",
+              "kind": "type",
+              "signature": "export interface ImageTrailProps extends React.HTMLAttributes<HTMLDivElement> {\n  cards?: { label: string; gradient: string }[]\n}",
+              "fields": [
+                {
+                  "name": "cards",
+                  "type": "{ label: string; gradient: string }[]",
+                  "required": false,
+                  "default": "DEFAULT_TRAIL"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ImageTrail"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const rect = e.currentTarget.getBoundingClientRect()\n        const x = e.clientX - rect.left\n        const y = e.clientY - rect.top\n        if (Math.hypot(x - ref.current.lastX, y - ref.current.lastY) < 36) return\n        ref.current.lastX = x\n        ref.current.lastY = y\n        const id = ++ref.current.id\n        const rot = ((id % 5) - 2) * 7\n        setStamps((prev) => [...prev.slice(-7), { id, x, y, rot, cardIdx: id % cards.length }])\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/image-trail/image-trail-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

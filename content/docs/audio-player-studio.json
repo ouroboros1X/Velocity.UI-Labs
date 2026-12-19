@@ -1,0 +1,154 @@
+{
+  "id": "audio-player-studio",
+  "name": "Audio Player Studio",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/audio-player-studio",
+  "variants": [
+    {
+      "id": "audio-player-studio",
+      "route": "#ui/audio-player-studio",
+      "label": "Audio Player Studio",
+      "description": "Studio waveform audio player with scrubbable equalizer bars, playback speed selector and mute toggle.",
+      "source": "app/registry/audio-player-studio/audio-player-studio-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AudioPlayerStudio"
+          ],
+          "file": "components/spectrumui/audio-player-studio.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/audio-player-studio.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/audio-player-studio",
+        "usage": "<AudioPlayerStudio />",
+        "version": "0.1.0",
+        "purpose": "Studio waveform audio player with scrubbable equalizer bars, playback speed selector and mute toggle.",
+        "guidance": [
+          "Simulates playback progression locally for UI preview without audio file dependencies.",
+          "Pass title, artist and durationSeconds."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/audio-player-studio/audio-player-studio-demo.tsx",
+          "url": "/examples/files/app/registry/audio-player-studio/audio-player-studio-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/audio-player-studio.tsx",
+          "url": "/examples/files/components/spectrumui/audio-player-studio.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/audio-player-studio/audio-player-studio-demo.tsx",
+          "exports": [
+            {
+              "name": "AudioPlayerStudioDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/audio-player-studio.tsx",
+          "exports": [
+            {
+              "name": "AudioPlayerStudio",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Ambient Synthesis 04\",\n  artist = \"Velocity Sound Lab\",\n  durationSeconds = 184,\n  className,\n  ...props\n}: AudioPlayerStudioProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ambient Synthesis 04\""
+                },
+                {
+                  "name": "artist",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Sound Lab\""
+                },
+                {
+                  "name": "durationSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "184"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AudioPlayerStudioProps",
+              "kind": "type",
+              "signature": "export interface AudioPlayerStudioProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string\n  artist?: string\n  durationSeconds?: number\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ambient Synthesis 04\""
+                },
+                {
+                  "name": "artist",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Sound Lab\""
+                },
+                {
+                  "name": "durationSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "184"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AudioPlayerStudio"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSpeed((s) => (s === 1 ? 1.5 : s === 1.5 ? 2 : 1))}",
+        "button onClick={() => setProgress(barPct)}",
+        "button onClick={() => setPlaying((p) => !p)}",
+        "button onClick={() => setMuted((m) => !m)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/audio-player-studio/audio-player-studio-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/audio-player-studio",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-trail",
+  "type": "registry:component",
+  "title": "Image Trail",
+  "description": "Pointer-spawned decaying card trail leaving rotated visual snapshots along cursor movement.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/image-trail/image-trail.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/image-trail.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ImageTrailProps extends React.HTMLAttributes<HTMLDivElement> {\n  cards?: { label: string; gradient: string }[]\n}\n\nconst DEFAULT_TRAIL = [\n  { label: \"01\", gradient: \"linear-gradient(135deg,#0ea5e9,#2563eb)\" },\n  { label: \"02\", gradient: \"linear-gradient(135deg,#8b5cf6,#d946ef)\" },\n  { label: \"03\", gradient: \"linear-gradient(135deg,#10b981,#059669)\" },\n  { label: \"04\", gradient: \"linear-gradient(135deg,#f59e0b,#ea580c)\" },\n]\n\n/** Pointer-spawned decaying card trail leaving rotated visual snapshots along cursor movement. */\nexport function ImageTrail({ cards = DEFAULT_TRAIL, className, onPointerMove, ...props }: ImageTrailProps) {\n  const [stamps, setStamps] = React.useState<{ id: number; x: number; y: number; rot: number; cardIdx: number }[]>([])\n  const ref = React.useRef({ lastX: 0, lastY: 0, id: 0 })\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const rect = e.currentTarget.getBoundingClientRect()\n        const x = e.clientX - rect.left\n        const y = e.clientY - rect.top\n        if (Math.hypot(x - ref.current.lastX, y - ref.current.lastY) < 36) return\n        ref.current.lastX = x\n        ref.current.lastY = y\n        const id = ++ref.current.id\n        const rot = ((id % 5) - 2) * 7\n        setStamps((prev) => [...prev.slice(-7), { id, x, y, rot, cardIdx: id % cards.length }])\n      }}\n      className={[\n        \"relative flex h-60 w-full select-none items-center justify-center overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <p className=\"pointer-events-none text-xs font-medium text-neutral-500\">\n        Move cursor across the surface to spawn trail snapshots\n      </p>\n      {stamps.map((s) => {\n        const card = cards[s.cardIdx]\n        return (\n          <div\n            key={s.id}\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute flex h-20 w-16 -translate-x-1/2 -translate-y-1/2 items-end rounded-xl border border-white/25 p-2 text-[10px] font-bold text-white shadow-lg transition-all duration-300\"\n            style={{\n              left: s.x,\n              top: s.y,\n              background: card.gradient,\n              transform: `translate(-50%, -50%) rotate(${s.rot}deg)`,\n            }}\n          >\n            {card.label}\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

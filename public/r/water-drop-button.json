@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "water-drop-button",
+  "type": "registry:component",
+  "title": "Water Drop Button",
+  "description": "Organic liquid-pill button featuring glossy specular top sheen and elastic hover/press curves.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/water-drop-button/water-drop-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/water-drop-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface WaterDropButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  children: React.ReactNode\n}\n\n/** Organic liquid-pill button featuring glossy specular top sheen and tactile elastic hover/press curves. */\nexport function WaterDropButton({ className, children, ...props }: WaterDropButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      className={[\n        \"group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-sky-400 to-sky-600 px-6 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-6px_rgba(14,165,233,0.65),inset_0_1px_1px_rgba(255,255,255,0.75)] transition-all duration-300 hover:scale-x-105 hover:scale-y-95 active:scale-95\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-x-3 top-1 h-2 rounded-full bg-white/40 blur-[1px]\"\n      />\n      <span className=\"relative z-10\">{children}</span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "auth-passkey-prompt",
+  "name": "Passkey Enrollment",
+  "category": "Authentication",
+  "block": true,
+  "route": "#block/passkey-enrollment",
+  "variants": [
+    {
+      "id": "auth-passkey-prompt",
+      "route": "#block/passkey-enrollment",
+      "label": "Passkey Enrollment",
+      "description": "Biometric WebAuthn passkey registration prompt for faster sign-in.",
+      "source": "components/blocks/examples/auth-passkey-prompt.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuthPasskeyPrompt"
+          ],
+          "file": "components/spectrumui/blocks/authentication/auth-passkey-prompt.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-passkey-prompt.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/auth-passkey-prompt",
+        "usage": "<AuthPasskeyPrompt />",
+        "version": "0.1.0",
+        "purpose": "Biometric WebAuthn passkey registration prompt for faster sign-in.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/auth-passkey-prompt.tsx",
+          "url": "/examples/files/components/blocks/examples/auth-passkey-prompt.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/authentication/auth-passkey-prompt.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/authentication/auth-passkey-prompt.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/auth-passkey-prompt.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Centered\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-passkey-prompt.tsx",
+          "exports": [
+            {
+              "name": "AuthPasskeyPrompt",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\", className }: AuthPasskeyPromptProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthPasskeyPromptVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AuthPasskeyPromptProps",
+              "kind": "type",
+              "signature": "export interface AuthPasskeyPromptProps {\n  variant?: AuthPasskeyPromptVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthPasskeyPromptVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuthPasskeyPrompt"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuthPasskeyPrompt variant={variant as 'Centered' | 'Split' | 'Minimal'}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          setSubmitted(true)\n        }}",
+        "input onChange={(e) => {\n              setEmail(e.target.value)\n              setSubmitted(false)\n            }}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/auth-passkey-prompt\"\n\nexport default function Example() {\n  return <Demo variant={\"Centered\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/authentication",
+      "external": false,
+      "options": [
+        "Centered",
+        "Split",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

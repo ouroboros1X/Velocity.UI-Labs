@@ -1,0 +1,89 @@
+{
+  "id": "vx-tag-group",
+  "name": "Tag Group",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/tag-group",
+  "variants": [
+    {
+      "id": "vx-tag-group",
+      "route": "#ui/tag-group",
+      "label": "Tag Group",
+      "description": "Remove and restore topic tags with keyboard controls.",
+      "source": "components/velocity/kit/tag-group.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@heroui/react"
+      ],
+      "install": "npm install @heroui/react@3.2.9",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/tag-group.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/tag-group.tsx",
+          "url": "/examples/files/components/velocity/kit/tag-group.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/tag-group.tsx",
+          "exports": [
+            {
+              "name": "TagGroupDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Tag Group\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tag Group\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TagGroup",
+        "Label",
+        "TagGroup.List",
+        "Tag",
+        "Tag.RemoveButton"
+      ],
+      "sampleText": [
+        "Topics",
+        "Restore"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "TagGroup onRemove={(keys) => set(tags.filter((t) => !keys.has(t)))}",
+        "button onClick={() => set(initial)}"
+      ],
+      "events": [
+        "TagGroup onRemove={(keys) => set(tags.filter((t) => !keys.has(t)))}",
+        "button onClick={() => set(initial)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/tag-group\"\n\nexport default function Example() {\n  return <Demo title={\"Tag Group\"} />\n}",
+      "url": "https://heroui.com/en/docs/react/components/tag-group",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

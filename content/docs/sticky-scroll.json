@@ -1,0 +1,129 @@
+{
+  "id": "sticky-scroll",
+  "name": "Sticky Scroll",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/sticky-scroll",
+  "variants": [
+    {
+      "id": "sticky-scroll",
+      "route": "#ui/sticky-scroll",
+      "label": "Sticky Scroll",
+      "description": "Synchronized two-column narrative showcase pairing scrollable step triggers with a sticky visual preview stage.",
+      "source": "app/registry/sticky-scroll/sticky-scroll-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StickyScroll"
+          ],
+          "file": "components/spectrumui/sticky-scroll.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/sticky-scroll.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/sticky-scroll",
+        "usage": "<StickyScroll chapters={[{ id: \"1\", title: \"Step\", description: \"Details\", preview: <span>Preview</span> }]} />",
+        "version": "0.1.0",
+        "purpose": "Synchronized two-column narrative showcase pairing scrollable step triggers with a sticky visual preview stage.",
+        "guidance": [
+          "Interactive click and hover selection across chapter items.",
+          "Provide chapters with title, description and rich preview JSX."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/sticky-scroll/sticky-scroll-demo.tsx",
+          "url": "/examples/files/app/registry/sticky-scroll/sticky-scroll-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/sticky-scroll.tsx",
+          "url": "/examples/files/components/spectrumui/sticky-scroll.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/sticky-scroll/sticky-scroll-demo.tsx",
+          "exports": [
+            {
+              "name": "StickyScrollDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/sticky-scroll.tsx",
+          "exports": [
+            {
+              "name": "StickyScroll",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ chapters, className, ...props }: StickyScrollProps)",
+              "fields": [
+                {
+                  "name": "chapters",
+                  "type": "StickyScrollChapter[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StickyScrollProps",
+              "kind": "type",
+              "signature": "export interface StickyScrollProps extends React.HTMLAttributes<HTMLDivElement> {\n  chapters: StickyScrollChapter[]\n}",
+              "fields": [
+                {
+                  "name": "chapters",
+                  "type": "StickyScrollChapter[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StickyScroll"
+      ],
+      "sampleText": [
+        "npx shadcn@latest add @spectrumui/bento-grid",
+        "Dark &amp; Light Verified",
+        "500+ MCP Entries Resolved"
+      ],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setActive(idx)}",
+        "button onMouseEnter={() => setActive(idx)}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/sticky-scroll/sticky-scroll-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/sticky-scroll",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

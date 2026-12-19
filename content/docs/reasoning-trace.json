@@ -1,0 +1,238 @@
+{
+  "id": "reasoning-trace",
+  "name": "Reasoning Trace",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/reasoning-trace",
+  "variants": [
+    {
+      "id": "reasoning-trace",
+      "route": "#block/reasoning-trace",
+      "label": "Reasoning Trace",
+      "description": "An expandable chain-of-thought trace with a live thinking timer.",
+      "source": "components/blocks/examples/reasoning-trace.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ReasoningTrace"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/reasoning-trace.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/reasoning-trace.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/reasoning-trace.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/reasoning-trace",
+        "usage": "\"use client\"\n\nimport { ReasoningTrace } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ReasoningTrace steps={[]} status=\"complete\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Reasoning Trace block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/reasoning-trace.tsx",
+          "url": "/examples/files/components/blocks/examples/reasoning-trace.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/reasoning-trace.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/reasoning-trace.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/reasoning-trace.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Steps\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Steps\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/reasoning-trace.tsx",
+          "exports": [
+            {
+              "name": "ReasoningTrace",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  steps,\n  status,\n  durationMs,\n  variant = \"Steps\",\n  defaultOpen = false,\n  className,\n}: ReasoningTraceProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ReasoningStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "\"thinking\" | \"complete\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReasoningTraceVariant",
+                  "required": false,
+                  "default": "\"Steps\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReasoningTraceProps",
+              "kind": "type",
+              "signature": "export interface ReasoningTraceProps {\n  steps: ReasoningStep[];\n  status: \"thinking\" | \"complete\";\n  durationMs?: number;\n  variant?: ReasoningTraceVariant;\n  defaultOpen?: boolean;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "ReasoningStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "\"thinking\" | \"complete\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReasoningTraceVariant",
+                  "required": false,
+                  "default": "\"Steps\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_REASONING_STEPS",
+              "kind": "export",
+              "signature": "ReasoningStep[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReasoningTrace",
+        "ReasoningTraceDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ReasoningTrace variant={variant}",
+        "ReasoningTrace defaultOpen=true",
+        "ReasoningTrace variant={variant}",
+        "ReasoningTrace defaultOpen=true",
+        "ReasoningTraceDemo variant={variant as 'Steps' | 'Reasoning'}"
+      ],
+      "events": [
+        "button onClick={() => setOpen((o) => !o)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/reasoning-trace\"\n\nexport default function Example() {\n  return <Demo variant={\"Steps\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Steps",
+        "Reasoning"
+      ],
+      "control": null
+    }
+  ]
+}

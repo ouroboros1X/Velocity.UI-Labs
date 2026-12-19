@@ -1,0 +1,140 @@
+{
+  "id": "stipple-gradient",
+  "name": "Stipple Gradient",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/stipple-gradient",
+  "variants": [
+    {
+      "id": "stipple-gradient",
+      "route": "#ui/stipple-gradient",
+      "label": "Stipple Gradient",
+      "description": "A folded four-corner gradient rendered as a quantized stipple field with pointer stirring and color tides.",
+      "source": "app/registry/stipple-gradient/stipple-gradient-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StippleGradient"
+          ],
+          "file": "components/spectrumui/stipple-gradient.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/stipple-gradient/stipple-gradient-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/stipple-gradient.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/stipple-gradient",
+        "usage": "<StippleGradient colors={[\"#5227ff\", \"#ff6b4a\"]} layers={10} pixelSize={1} interactive />",
+        "version": "0.1.0",
+        "purpose": "A folded four-corner gradient rendered as a quantized stipple field with palette breathing, pointer stirring and color tides.",
+        "guidance": [
+          "A transparent background lets the page show through the bottom-left corner.",
+          "Increase pixelSize or lower quality on large canvases to reduce raster work.",
+          "Set levels to two or three for a bold, posterized print texture.",
+          "The children slot stays above the canvas and remains interactive.",
+          "Touch movement is left to normal page scrolling."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/stipple-gradient/stipple-gradient-demo.tsx",
+          "url": "/examples/files/app/registry/stipple-gradient/stipple-gradient-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/stipple-gradient.tsx",
+          "url": "/examples/files/components/spectrumui/stipple-gradient.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/stipple-gradient/stipple-gradient-demo.tsx",
+          "exports": [
+            {
+              "name": "StippleGradientDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/stipple-gradient.tsx",
+          "exports": [
+            {
+              "name": "StippleGradientHandle",
+              "kind": "type",
+              "signature": "export interface StippleGradientHandle { replay():void; tide(x?:number,y?:number):void }",
+              "fields": []
+            },
+            {
+              "name": "StippleGradient",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StippleGradient"
+      ],
+      "sampleText": [
+        "Stipple Gradient",
+        "Printed in light",
+        "Move to stir the folds. Click to send a color tide.",
+        "Replay",
+        "Warp",
+        "Pixel size"
+      ],
+      "attributes": [
+        "StippleGradient aria-label=\"Animated dithered gradient field\"",
+        "button type=\"button\"",
+        "button onClick={()=>setPaused(value=>!value)}",
+        "button type=\"button\"",
+        "button onClick={()=>effect.current?.replay()}",
+        "input aria-label=\"Gradient warp\"",
+        "input type=\"range\"",
+        "input value={warp}",
+        "input onChange={event=>setWarp(Number(event.target.value))}",
+        "input aria-label=\"Stipple pixel size\"",
+        "input type=\"range\"",
+        "input value={pixelSize}",
+        "input onChange={event=>setPixelSize(Number(event.target.value))}"
+      ],
+      "events": [
+        "button onClick={()=>setPaused(value=>!value)}",
+        "button onClick={()=>effect.current?.replay()}",
+        "input onChange={event=>setWarp(Number(event.target.value))}",
+        "input onChange={event=>setPixelSize(Number(event.target.value))}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "div onClick={click}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/stipple-gradient/stipple-gradient-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

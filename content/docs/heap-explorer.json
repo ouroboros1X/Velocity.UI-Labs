@@ -1,0 +1,122 @@
+{
+  "id": "heap-explorer",
+  "name": "Heap Explorer",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/heap-explorer",
+  "variants": [
+    {
+      "id": "heap-explorer",
+      "route": "#ui/heap-explorer",
+      "label": "Heap Explorer",
+      "description": "Insert and remove values from a visual min heap.",
+      "source": "app/registry/heap-explorer/heap-explorer-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "HeapExplorer"
+          ],
+          "file": "components/spectrumui/heap-explorer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/heap-explorer.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/heap-explorer/heap-explorer-demo.tsx",
+          "url": "/examples/files/app/registry/heap-explorer/heap-explorer-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/heap-explorer.tsx",
+          "url": "/examples/files/components/spectrumui/heap-explorer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/heap-explorer/heap-explorer-demo.tsx",
+          "exports": [
+            {
+              "name": "HeapExplorerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/heap-explorer.tsx",
+          "exports": [
+            {
+              "name": "HeapExplorer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({initialValues=[4,9,2,7,5],className=\"\"}:HeapExplorerProps)",
+              "fields": [
+                {
+                  "name": "initialValues",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "[4,9,2,7,5]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "HeapExplorerProps",
+              "kind": "type",
+              "signature": "export interface HeapExplorerProps { initialValues?: number[]; className?: string }",
+              "fields": [
+                {
+                  "name": "initialValues",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "[4,9,2,7,5]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HeapExplorer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "form onSubmit={e=>{e.preventDefault();const n=Number(value);if(!value.trim()||!Number.isFinite(n))return;setHeap(prev=>{const a=[...prev];insert(a,n);return a});setValue(\"\")}}",
+        "input onChange={e=>setValue(e.target.value)}",
+        "button onClick={remove}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/heap-explorer/heap-explorer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

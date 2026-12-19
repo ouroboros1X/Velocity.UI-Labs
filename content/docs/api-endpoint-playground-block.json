@@ -1,0 +1,159 @@
+{
+  "id": "api-endpoint-playground-block",
+  "name": "API Endpoint Playground Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/api-endpoint-playground-block",
+  "variants": [
+    {
+      "id": "api-endpoint-playground-block",
+      "route": "#block/api-endpoint-playground-block",
+      "label": "API Endpoint Playground Block",
+      "description": "Interactive REST endpoint runner with bearer token input, cURL export, and JSON response inspector.",
+      "source": "components/blocks/examples/api-endpoint-playground-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiEndpointPlaygroundBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/api-endpoint-playground-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/api-endpoint-playground-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/api-endpoint-playground-block",
+        "usage": "import { ApiEndpointPlaygroundBlock } from \"velocity-ui-labs\"\n\n<ApiEndpointPlaygroundBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive REST endpoint runner with bearer token input, cURL export, and JSON response inspector.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-endpoint-playground-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-endpoint-playground-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/api-endpoint-playground-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/api-endpoint-playground-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-endpoint-playground-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"REST\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"REST\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/api-endpoint-playground-block.tsx",
+          "exports": [
+            {
+              "name": "ApiEndpointPlaygroundBlockVariant",
+              "kind": "type",
+              "signature": "export type ApiEndpointPlaygroundBlockVariant = \"REST\" | \"Streaming\";",
+              "fields": []
+            },
+            {
+              "name": "ApiEndpointPlaygroundBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"REST\",\n  className = \"\",\n}: ApiEndpointPlaygroundBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiEndpointPlaygroundBlockVariant",
+                  "required": false,
+                  "default": "\"REST\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ApiEndpointPlaygroundBlockProps",
+              "kind": "type",
+              "signature": "export interface ApiEndpointPlaygroundBlockProps {\n  variant?: ApiEndpointPlaygroundBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiEndpointPlaygroundBlockVariant",
+                  "required": false,
+                  "default": "\"REST\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiEndpointPlaygroundBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiEndpointPlaygroundBlock variant={variant as ApiEndpointPlaygroundBlockVariant}"
+      ],
+      "events": [
+        "button onClick={copyCurl}",
+        "button onClick={() => {\n                setSelectedId(item.id);\n                setLastRun({ status: item.status, latencyMs: item.latencyMs, body: item.response });\n              }}",
+        "input onChange={(e) => setBearerToken(e.target.value)}",
+        "button onClick={sendRequest}"
+      ],
+      "responsive": [
+        "lg:grid-cols-5",
+        "lg:col-span-2",
+        "lg:border-b-0",
+        "lg:border-r",
+        "lg:col-span-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-endpoint-playground-block\"\n\nexport default function Example() {\n  return <Demo variant={\"REST\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "REST",
+        "Streaming"
+      ],
+      "control": null
+    }
+  ]
+}

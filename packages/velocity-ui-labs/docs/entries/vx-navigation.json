@@ -1,0 +1,36 @@
+{
+  "id": "vx-navigation",
+  "description": "Search nested links and switch workspaces in a collapsible shell.",
+  "usage": "\"use client\"\n\nimport { WorkspaceMenu } from \"velocity-ui-labs/blocks/vx-navigation\"\n\nexport default function Example() {\n  return (<WorkspaceMenu workspaces={[\"North\",\"South\"]} groups={[{title:\"Library\",links:[{label:\"Notes\",href:\"/notes\"}]}]} />)\n}",
+  "guidance": [
+    "Filter nested link labels, toggle navigation and use onSwitch for workspace changes.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "WorkspaceMenu",
+      "signature": "WorkspaceMenu({ workspaces, groups, onSwitch }: { workspaces: string[]; groups: { title: string; links: { label: string; href: string; }[]; }[]; onSwitch?: (workspace: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "workspaces",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "groups",
+          "type": "{ title: string; links: { label: string; href: string; }[]; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onSwitch",
+          "type": "((workspace: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

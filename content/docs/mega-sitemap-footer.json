@@ -1,0 +1,381 @@
+{
+  "id": "mega-sitemap-footer",
+  "name": "Mega Sitemap Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/mega-sitemap-footer",
+  "variants": [
+    {
+      "id": "mega-sitemap-footer",
+      "route": "#block/mega-sitemap-footer",
+      "label": "Mega Sitemap Footer",
+      "description": "A 54-link enterprise sitemap with stacked sub-groups, a newsletter block and a locale bar.",
+      "source": "components/blocks/examples/mega-sitemap-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MegaSitemapFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/mega-sitemap-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/mega-sitemap-footer.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/mega-sitemap-footer",
+        "usage": "\"use client\"\n\nimport { MegaSitemapFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MegaSitemapFooter brand=\"Northstar\" columns={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Mega Sitemap Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/mega-sitemap-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/mega-sitemap-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/mega-sitemap-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/mega-sitemap-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/mega-sitemap-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Expanded\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Expanded\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/mega-sitemap-footer.tsx",
+          "exports": [
+            {
+              "name": "MegaSitemapFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  brand,\n  tagline,\n  columns,\n  legal = [],\n  socials,\n  regions = ['United States'],\n  languages = ['English'],\n  newsletter,\n  onSubscribe,\n  copyright,\n  variant = 'Expanded',\n  className,\n}: MegaSitemapFooterProps)",
+              "fields": [
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "tagline",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "columns",
+                  "type": "MegaSitemapColumn[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legal",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "regions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['United States']"
+                },
+                {
+                  "name": "languages",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['English']"
+                },
+                {
+                  "name": "newsletter",
+                  "type": "{ eyebrow: string; blurb: string; cta: string }",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubscribe",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MegaSitemapFooterVariant",
+                  "required": false,
+                  "default": "'Expanded'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MegaSitemapFooterProps",
+              "kind": "type",
+              "signature": "export interface MegaSitemapFooterProps {\n  brand: string;\n  tagline?: string;\n  columns: MegaSitemapColumn[];\n  legal?: { label: string; href: string }[];\n  socials?: FooterSocial[];\n  regions?: string[];\n  languages?: string[];\n  newsletter?: { eyebrow: string; blurb: string; cta: string };\n  onSubscribe?: () => void;\n  copyright?: string;\n  variant?: MegaSitemapFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "tagline",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "columns",
+                  "type": "MegaSitemapColumn[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legal",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "regions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['United States']"
+                },
+                {
+                  "name": "languages",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['English']"
+                },
+                {
+                  "name": "newsletter",
+                  "type": "{ eyebrow: string; blurb: string; cta: string }",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubscribe",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MegaSitemapFooterVariant",
+                  "required": false,
+                  "default": "'Expanded'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_COLUMNS",
+              "kind": "export",
+              "signature": "{ groups: FooterLinkGroup[] }[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_REGIONS",
+              "kind": "export",
+              "signature": "FooterRegion[]"
+            },
+            {
+              "name": "FooterRegion",
+              "kind": "type",
+              "signature": "export interface FooterRegion {\n  id: string;\n  name: string;\n  flag: string;\n  locale: string;\n  currency: string;\n  residency: string;\n  utcOffset: number;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "flag",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "residency",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "utcOffset",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "MegaSitemapFooter",
+        "MegaSitemapDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MegaSitemapFooter variant={variant}",
+        "MegaSitemapDemo variant={variant as 'Expanded' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpen((value) => !value)}",
+        "Button onClick={onSubscribe}"
+      ],
+      "responsive": [
+        "lg:flex-row",
+        "lg:items-end",
+        "lg:justify-between",
+        "lg:max-w-[360px]",
+        "lg:block",
+        "lg:hidden",
+        "lg:items-center",
+        "lg:gap-8",
+        "sm:flex-row",
+        "sm:flex-wrap",
+        "sm:items-center",
+        "sm:gap-x-6",
+        "sm:gap-y-3"
+      ],
+      "tokens": [
+        "var(--su-from)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/mega-sitemap-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Expanded\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Expanded",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

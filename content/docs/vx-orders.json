@@ -1,0 +1,93 @@
+{
+  "id": "vx-orders",
+  "name": "Shopping Bag",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/shopping-bag",
+  "variants": [
+    {
+      "id": "vx-orders",
+      "route": "#block/shopping-bag",
+      "label": "Shopping Bag",
+      "description": "Adjust quantities and review a local order history.",
+      "source": "components/velocity/kit/orders.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/orders.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/orders.tsx",
+          "url": "/examples/files/components/velocity/kit/orders.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/orders.tsx",
+          "exports": [
+            {
+              "name": "OrdersDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Shopping Bag\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Shopping Bag\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Shopping bag",
+        "−",
+        "+",
+        "Simulate order · $",
+        "ORDER HISTORY",
+        "Order",
+        "· $",
+        "No orders yet"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "button aria-label={\"Decrease item \" + (i + 1)}",
+        "button disabled={!n}",
+        "button onClick={() => set(cart.map((x, j) => (i === j ? x - 1 : x)))}",
+        "button aria-label={\"Increase item \" + (i + 1)}",
+        "button onClick={() => set(cart.map((x, j) => (i === j ? x + 1 : x)))}",
+        "button disabled={!total}",
+        "button onClick={() => {\n              update([...history, total])\n              set([0, 0])\n            }}"
+      ],
+      "events": [
+        "button onClick={() => set(cart.map((x, j) => (i === j ? x - 1 : x)))}",
+        "button onClick={() => set(cart.map((x, j) => (i === j ? x + 1 : x)))}",
+        "button onClick={() => {\n              update([...history, total])\n              set([0, 0])\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/orders\"\n\nexport default function Example() {\n  return <Demo title={\"Shopping Bag\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

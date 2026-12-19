@@ -1,0 +1,147 @@
+{
+  "id": "contribution-graph",
+  "name": "Contribution Graph",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/contribution-graph",
+  "variants": [
+    {
+      "id": "contribution-graph",
+      "route": "#ui/contribution-graph",
+      "label": "Contribution Graph",
+      "description": "Compact GitHub-style contribution heatmap grid with interactive cell hover readout.",
+      "source": "app/registry/contribution-graph/contribution-graph-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ContributionGraph"
+          ],
+          "file": "components/spectrumui/contribution-graph.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/contribution-graph.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/contribution-graph",
+        "usage": "<ContributionGraph weeks={18} />",
+        "version": "0.1.0",
+        "purpose": "Compact GitHub-style contribution heatmap grid with interactive cell hover readout.",
+        "guidance": [
+          "Generates deterministic activity sample values when values array is omitted.",
+          "Configure weeks count, values array and accentColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/contribution-graph/contribution-graph-demo.tsx",
+          "url": "/examples/files/app/registry/contribution-graph/contribution-graph-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/contribution-graph.tsx",
+          "url": "/examples/files/components/spectrumui/contribution-graph.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/contribution-graph/contribution-graph-demo.tsx",
+          "exports": [
+            {
+              "name": "ContributionGraphDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/contribution-graph.tsx",
+          "exports": [
+            {
+              "name": "ContributionGraph",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  weeks = 18,\n  values,\n  accentColor = \"#10b981\",\n  className,\n  ...props\n}: ContributionGraphProps)",
+              "fields": [
+                {
+                  "name": "weeks",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "values",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#10b981\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ContributionGraphProps",
+              "kind": "type",
+              "signature": "export interface ContributionGraphProps extends React.HTMLAttributes<HTMLDivElement> {\n  weeks?: number\n  values?: number[]\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "weeks",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "values",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#10b981\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ContributionGraph"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseEnter={() => setHovered({ idx, val })}",
+        "div onMouseLeave={() => setHovered(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/contribution-graph/contribution-graph-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

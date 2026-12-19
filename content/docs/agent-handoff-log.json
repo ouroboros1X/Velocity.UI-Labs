@@ -1,0 +1,147 @@
+{
+  "id": "agent-handoff-log",
+  "name": "Agent Handoff Log",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/agent-handoff-log",
+  "variants": [
+    {
+      "id": "agent-handoff-log",
+      "route": "#block/agent-handoff-log",
+      "label": "Agent Handoff Log",
+      "description": "Interactive Agent Handoff Log block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/agent-handoff-log.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AgentHandoffLog"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/agent-handoff-log.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/agent-handoff-log.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/agent-handoff-log",
+        "usage": "<AgentHandoffLog />",
+        "version": "0.1.0",
+        "purpose": "Interactive Agent Handoff Log block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/agent-handoff-log.tsx",
+          "url": "/examples/files/components/blocks/examples/agent-handoff-log.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/agent-handoff-log.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/agent-handoff-log.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/agent-handoff-log.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/agent-handoff-log.tsx",
+          "exports": [
+            {
+              "name": "AgentHandoffLog",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: AgentHandoffLogProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AgentHandoffLogVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AgentHandoffLogProps",
+              "kind": "type",
+              "signature": "export interface AgentHandoffLogProps {\n  variant?: AgentHandoffLogVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AgentHandoffLogVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AgentHandoffLog"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AgentHandoffLog variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/agent-handoff-log\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

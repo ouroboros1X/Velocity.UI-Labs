@@ -1,0 +1,639 @@
+{
+  "id": "glass-flow",
+  "name": "Glass Flow",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/glass-flow",
+  "variants": [
+    {
+      "id": "glass-flow",
+      "route": "#ui/glass-flow",
+      "label": "Glass Flow",
+      "description": "Animated fluted, reeded or prismatic glass refracts media or a pointer-stirred liquid surface, with adjustable highlights, frost and motion.",
+      "source": "app/registry/glass-flow/glass-flow-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GlassFlow"
+          ],
+          "file": "components/spectrumui/glass-flow.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/glass-flow/glass-flow-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/glass-flow.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/glass-flow",
+        "usage": "<GlassFlow imageSrc=\"/images/scene.jpg\" profile=\"fluted\" stripeCount={6} />",
+        "version": "0.1.0",
+        "purpose": "Animated fluted, reeded or prismatic glass refracts media or a pointer-stirred liquid surface, with adjustable highlights, frost and motion.",
+        "guidance": [
+          "Use your own licensed image or video source.",
+          "The demo uses a local library image and does not need a remote media service.",
+          "Reduced-motion settings stop drift and video autoplay.",
+          "Set mode=\"liquid\" to pour colored strokes under the glass and stir them with mouse or pen movement.",
+          "The liquid mode respects reduced-motion preferences and supports pause; touch is left available for page scrolling."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/glass-flow/glass-flow-demo.tsx",
+          "url": "/examples/files/app/registry/glass-flow/glass-flow-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/glass-flow.tsx",
+          "url": "/examples/files/components/spectrumui/glass-flow.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/glass-flow/glass-flow-demo.tsx",
+          "exports": [
+            {
+              "name": "GlassFlowDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/glass-flow.tsx",
+          "exports": [
+            {
+              "name": "GlassFlow",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"media\",\n  imageSrc, videoSrc, focusY = .5, profile = \"fluted\", stripeCount = 6, angle = -13,\n  speed = .05, lensCurvature = .49, refraction = .07, chromaticAberration = .5,\n  saturation = 1, frostAmount = 0, grain = .04, edgeWidth = .02, edgeBrightness = .05,\n  edgeSharpness = .5, theme = \"auto\", edgeColor, waveSpeed = 1, waveAmount = 0,\n  cursorInteraction = true, cursorIntensity = 1, paused = false,\n  liquidColors = [\"#5227ff\", \"#ff9ffc\"], texture = .6, liquidRadius = 6.5, momentum = 13,\n  swirl = 0, intensity = 1, trail = 1, autoplay = true, interactive = true, liquidSpeed = 1, dpr = 1.5,\n  backgroundColor = \"#050505\",\n  width = \"100%\", height = \"100%\", className, style, children,\n  onPointerMove, onPointerLeave, ...props\n}: GlassFlowProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"media\" | \"liquid\"",
+                  "required": false,
+                  "default": "\"media\""
+                },
+                {
+                  "name": "imageSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "videoSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "focusY",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "profile",
+                  "type": "\"fluted\" | \"reeded\" | \"prism\"",
+                  "required": false,
+                  "default": "\"fluted\""
+                },
+                {
+                  "name": "stripeCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "angle",
+                  "type": "number",
+                  "required": false,
+                  "default": "-13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "lensCurvature",
+                  "type": "number",
+                  "required": false,
+                  "default": ".49"
+                },
+                {
+                  "name": "refraction",
+                  "type": "number",
+                  "required": false,
+                  "default": ".07"
+                },
+                {
+                  "name": "chromaticAberration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "saturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "frostAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".04"
+                },
+                {
+                  "name": "edgeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".02"
+                },
+                {
+                  "name": "edgeBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "edgeSharpness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "edgeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "waveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "waveAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "liquidColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#ff9ffc\"]"
+                },
+                {
+                  "name": "texture",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "liquidRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "6.5"
+                },
+                {
+                  "name": "momentum",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "liquidSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#050505\""
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GlassFlowProps",
+              "kind": "type",
+              "signature": "export interface GlassFlowProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: \"media\" | \"liquid\"\n  imageSrc?: string\n  videoSrc?: string\n  backgroundColor?: string\n  focusY?: number\n  profile?: \"fluted\" | \"reeded\" | \"prism\"\n  stripeCount?: number\n  angle?: number\n  speed?: number\n  lensCurvature?: number\n  refraction?: number\n  chromaticAberration?: number\n  saturation?: number\n  frostAmount?: number\n  grain?: number\n  edgeWidth?: number\n  edgeBrightness?: number\n  edgeSharpness?: number\n  theme?: \"auto\" | \"light\" | \"dark\"\n  edgeColor?: string\n  waveSpeed?: number\n  waveAmount?: number\n  cursorInteraction?: boolean\n  cursorIntensity?: number\n  paused?: boolean\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n  liquidColors?: readonly [string, string]\n  texture?: number\n  liquidRadius?: number\n  momentum?: number\n  swirl?: number\n  intensity?: number\n  trail?: number\n  autoplay?: boolean\n  interactive?: boolean\n  liquidSpeed?: number\n  dpr?: number\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"media\" | \"liquid\"",
+                  "required": false,
+                  "default": "\"media\""
+                },
+                {
+                  "name": "imageSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "videoSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#050505\""
+                },
+                {
+                  "name": "focusY",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "profile",
+                  "type": "\"fluted\" | \"reeded\" | \"prism\"",
+                  "required": false,
+                  "default": "\"fluted\""
+                },
+                {
+                  "name": "stripeCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "angle",
+                  "type": "number",
+                  "required": false,
+                  "default": "-13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "lensCurvature",
+                  "type": "number",
+                  "required": false,
+                  "default": ".49"
+                },
+                {
+                  "name": "refraction",
+                  "type": "number",
+                  "required": false,
+                  "default": ".07"
+                },
+                {
+                  "name": "chromaticAberration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "saturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "frostAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".04"
+                },
+                {
+                  "name": "edgeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".02"
+                },
+                {
+                  "name": "edgeBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "edgeSharpness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "edgeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "waveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "waveAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "liquidColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#ff9ffc\"]"
+                },
+                {
+                  "name": "texture",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "liquidRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "6.5"
+                },
+                {
+                  "name": "momentum",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "liquidSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GlassFlow"
+      ],
+      "sampleText": [
+        "Light through glass",
+        "A softer point of view.",
+        "Move the pointer to catch the light.",
+        "Mode:",
+        "Profile:",
+        "Image, video and motion controls"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(value => value === \"media\" ? \"liquid\" : \"media\")}",
+        "button type=\"button\"",
+        "button onClick={() => setProfile(value => profiles[(profiles.indexOf(value) + 1) % profiles.length])}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(value => value === \"media\" ? \"liquid\" : \"media\")}",
+        "button onClick={() => setProfile(value => profiles[(profiles.indexOf(value) + 1) % profiles.length])}",
+        "button onClick={() => setPaused(value => !value)}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "video onError={event => { event.currentTarget.style.display = \"none\" }}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [
+        "var(--glass-edge-width)",
+        "var(--glass-edge-alpha)",
+        "var(--glass-edge-color)",
+        "var(--glass-aberration)",
+        "var(--glass-edge-blur)",
+        "var(--glass-x)",
+        "var(--glass-y)",
+        "var(--glass-light)",
+        "var(--glass-shift)",
+        "var(--glass-wave)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/glass-flow/glass-flow-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/glass-flow",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

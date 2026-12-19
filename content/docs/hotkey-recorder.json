@@ -1,0 +1,165 @@
+{
+  "id": "hotkey-recorder",
+  "name": "Hotkey Recorder",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/hotkey-recorder",
+  "variants": [
+    {
+      "id": "hotkey-recorder",
+      "route": "#ui/hotkey-recorder",
+      "label": "Hotkey Recorder",
+      "description": "Interactive keybinding capture box displaying pressed modifiers.",
+      "source": "app/registry/hotkey-recorder/hotkey-recorder-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "HotkeyRecorder"
+          ],
+          "file": "components/spectrumui/hotkey-recorder.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/hotkey-recorder.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/hotkey-recorder",
+        "usage": "<HotkeyRecorder />",
+        "version": "0.1.0",
+        "purpose": "Interactive keybinding capture box displaying pressed modifiers.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/hotkey-recorder/hotkey-recorder-demo.tsx",
+          "url": "/examples/files/app/registry/hotkey-recorder/hotkey-recorder-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/hotkey-recorder.tsx",
+          "url": "/examples/files/components/spectrumui/hotkey-recorder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/hotkey-recorder/hotkey-recorder-demo.tsx",
+          "exports": [
+            {
+              "name": "HotkeyRecorderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/hotkey-recorder.tsx",
+          "exports": [
+            {
+              "name": "HotkeyRecorder",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Hotkey Recorder\",\n  value = \"⌘⇧P\",\n  badge = \"Bind\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: HotkeyRecorderProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hotkey Recorder\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"⌘⇧P\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bind\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HotkeyRecorderProps",
+              "kind": "type",
+              "signature": "export interface HotkeyRecorderProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hotkey Recorder\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"⌘⇧P\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bind\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HotkeyRecorder"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/hotkey-recorder/hotkey-recorder-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

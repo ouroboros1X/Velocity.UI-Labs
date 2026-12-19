@@ -1,0 +1,147 @@
+{
+  "id": "add-on-bundle-builder",
+  "name": "Add On Bundle Builder",
+  "category": "Pricing-comparisons",
+  "block": true,
+  "route": "#block/add-on-bundle-builder",
+  "variants": [
+    {
+      "id": "add-on-bundle-builder",
+      "route": "#block/add-on-bundle-builder",
+      "label": "Add On Bundle Builder",
+      "description": "Interactive Add On Bundle Builder block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/add-on-bundle-builder.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AddOnBundleBuilder"
+          ],
+          "file": "components/spectrumui/blocks/pricing-comparisons/add-on-bundle-builder.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/add-on-bundle-builder.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/add-on-bundle-builder",
+        "usage": "<AddOnBundleBuilder />",
+        "version": "0.1.0",
+        "purpose": "Interactive Add On Bundle Builder block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/add-on-bundle-builder.tsx",
+          "url": "/examples/files/components/blocks/examples/add-on-bundle-builder.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing-comparisons/add-on-bundle-builder.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing-comparisons/add-on-bundle-builder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/add-on-bundle-builder.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/add-on-bundle-builder.tsx",
+          "exports": [
+            {
+              "name": "AddOnBundleBuilder",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: AddOnBundleBuilderProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AddOnBundleBuilderVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AddOnBundleBuilderProps",
+              "kind": "type",
+              "signature": "export interface AddOnBundleBuilderProps {\n  variant?: AddOnBundleBuilderVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AddOnBundleBuilderVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AddOnBundleBuilder"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AddOnBundleBuilder variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/add-on-bundle-builder\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing-comparisons",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

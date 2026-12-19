@@ -1,0 +1,151 @@
+{
+  "id": "ecom-cart-drawer",
+  "name": "Shopping Cart Summary",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/shopping-cart-summary",
+  "variants": [
+    {
+      "id": "ecom-cart-drawer",
+      "route": "#block/shopping-cart-summary",
+      "label": "Shopping Cart Summary",
+      "description": "Interactive line-item cart preview with live quantity steppers.",
+      "source": "components/blocks/examples/ecom-cart-drawer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomCartDrawer"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-cart-drawer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-cart-drawer.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-cart-drawer",
+        "usage": "<EcomCartDrawer />",
+        "version": "0.1.0",
+        "purpose": "Interactive line-item cart preview with live quantity steppers.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-cart-drawer.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-cart-drawer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-cart-drawer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-cart-drawer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-cart-drawer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Drawer\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Drawer\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-cart-drawer.tsx",
+          "exports": [
+            {
+              "name": "EcomCartDrawer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Drawer\", className }: EcomCartDrawerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomCartDrawerVariant",
+                  "required": false,
+                  "default": "\"Drawer\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomCartDrawerProps",
+              "kind": "type",
+              "signature": "export interface EcomCartDrawerProps {\n  variant?: EcomCartDrawerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomCartDrawerVariant",
+                  "required": false,
+                  "default": "\"Drawer\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomCartDrawer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomCartDrawer variant={variant as 'Drawer' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-cart-drawer\"\n\nexport default function Example() {\n  return <Demo variant={\"Drawer\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Drawer",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

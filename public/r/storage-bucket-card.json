@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "storage-bucket-card",
+  "type": "registry:component",
+  "title": "Storage Bucket Card",
+  "description": "Cloud object storage breakdown card with segmented bar and log pruning control.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/storage-bucket-card/storage-bucket-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/storage-bucket-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { FolderArchive, Trash2 } from \"lucide-react\";\n\nexport interface StorageBucketCardProps {\n  className?: string;\n}\n\nexport function StorageBucketCard({ className = \"\" }: StorageBucketCardProps) {\n  const [logsGb, setLogsGb] = useState(14);\n  const imagesGb = 36;\n  const backupsGb = 28;\n  const capacityGb = 100;\n  const used = imagesGb + backupsGb + logsGb;\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <FolderArchive className=\"h-4 w-4 text-amber-500\" />\n          <span>prod-assets-s3</span>\n        </div>\n        <span className=\"font-mono text-xs text-zinc-500\">\n          {used} / {capacityGb} GB\n        </span>\n      </div>\n\n      <div className=\"flex h-3 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n        <div className=\"bg-sky-500\" style={{ width: `${imagesGb}%` }} />\n        <div className=\"bg-violet-500\" style={{ width: `${backupsGb}%` }} />\n        <div className=\"bg-amber-500 transition-all\" style={{ width: `${logsGb}%` }} />\n      </div>\n\n      <div className=\"mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-600 dark:text-zinc-400\">\n        <span className=\"inline-flex items-center gap-1\">\n          <span className=\"h-2 w-2 rounded-full bg-sky-500\" /> Media ({imagesGb}GB)\n        </span>\n        <span className=\"inline-flex items-center gap-1\">\n          <span className=\"h-2 w-2 rounded-full bg-violet-500\" /> Backups ({backupsGb}GB)\n        </span>\n        <span className=\"inline-flex items-center gap-1\">\n          <span className=\"h-2 w-2 rounded-full bg-amber-500\" /> Logs ({logsGb}GB)\n        </span>\n      </div>\n\n      <button\n        type=\"button\"\n        onClick={() => setLogsGb((g) => (g > 2 ? 2 : 14))}\n        className=\"mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-200 py-1.5 text-xs font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n      >\n        <Trash2 className=\"h-3.5 w-3.5 text-amber-500\" />\n        {logsGb > 2 ? \"Prune Old Logs (-12 GB)\" : \"Restore Sample Logs\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

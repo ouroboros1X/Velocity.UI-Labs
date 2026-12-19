@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circular-text",
+  "type": "registry:component",
+  "title": "Circular Text",
+  "description": "Continuous circular SVG path typography stamp with hover acceleration and clean center badge slot.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/circular-text/circular-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/circular-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface CircularTextProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  size?: number\n  durationSeconds?: number\n}\n\n/** Continuous circular SVG path typography stamp with hover acceleration and clean center badge slot. */\nexport function CircularText({\n  text = \"VELOCITY UI \u2022 OPEN SOURCE COMPONENTS \u2022 \",\n  size = 164,\n  durationSeconds = 14,\n  className,\n  children,\n  ...props\n}: CircularTextProps) {\n  const pathId = React.useId().replace(/:/g, \"\")\n\n  return (\n    <div\n      className={[\"relative inline-flex items-center justify-center select-none\", className].filter(Boolean).join(\" \")}\n      style={{ width: size, height: size }}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 120 120\"\n        className=\"vui-circ-svg size-full\"\n        style={{ animationDuration: `${Math.max(3, durationSeconds)}s` }}\n      >\n        <defs>\n          <path id={pathId} d=\"M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0\" />\n        </defs>\n        <text className=\"fill-neutral-800 text-[9px] font-bold uppercase tracking-[0.2em] dark:fill-neutral-200\">\n          <textPath href={`#${pathId}`}>{text}</textPath>\n        </text>\n      </svg>\n      {children ? <div className=\"absolute inset-0 flex items-center justify-center\">{children}</div> : null}\n      <style>{`\n        @keyframes vui-circ-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }\n        .vui-circ-svg { animation: vui-circ-spin linear infinite; }\n        .vui-circ-svg:hover { animation-duration: 5s !important; }\n        @media (prefers-reduced-motion: reduce) { .vui-circ-svg { animation: none !important; } }\n      `}</style>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

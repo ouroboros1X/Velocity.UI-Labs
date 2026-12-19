@@ -1,0 +1,51 @@
+{
+  "id": "shadcn-tabs",
+  "description": "Switches between panels in one view.",
+  "usage": "\"use client\"\n\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Tabs defaultValue=\"overview\"><TabsList><TabsTrigger value=\"overview\">Overview</TabsTrigger></TabsList><TabsContent value=\"overview\">Project overview</TabsContent></Tabs>)\n}",
+  "guidance": [
+    "Use matching values on triggers and content. Avoid tabs for unrelated navigation.",
+    "Pass value and onValueChange to control selection, or defaultValue for an initial tab."
+  ],
+  "props": [
+    {
+      "name": "Tabs",
+      "signature": "Tabs({ className, orientation, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TabsList",
+      "signature": "TabsList({ className, variant, ...props }: React.ComponentProps<typeof TabsPrimitive.List> & VariantProps<typeof tabsListVariants>): React.JSX.Element",
+      "fields": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"line\" | null | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    },
+    {
+      "name": "TabsTrigger",
+      "signature": "TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TabsContent",
+      "signature": "TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "tabsListVariants",
+      "signature": "tabsListVariants(props?: ({ variant?: \"default\" | \"line\" | null | undefined; } & import(\"class-variance-authority/types\").ClassProp) | undefined): string",
+      "fields": []
+    }
+  ],
+  "variants": [
+    "variant: default, line"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

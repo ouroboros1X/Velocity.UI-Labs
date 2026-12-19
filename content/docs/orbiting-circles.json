@@ -1,0 +1,514 @@
+{
+  "id": "orbiting-circles",
+  "name": "Orbiting Circles",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/orbiting-circles",
+  "variants": [
+    {
+      "id": "orbiting-circles",
+      "route": "#ui/orbiting-circles",
+      "label": "Orbiting Circles",
+      "description": "Multiple rings of image portraits orbit a shared center, with draggable rotation and labels.",
+      "source": "app/registry/orbiting-circles/orbiting-circles-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "OrbitingCircles"
+          ],
+          "file": "components/spectrumui/orbiting-circles.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/orbiting-circles/orbiting-circles-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/orbiting-circles.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/orbiting-circles",
+        "usage": "<OrbitingCircles rows={[[{src:\"/portrait-a.jpg\",alt:\"First portrait\"}],[{src:\"/portrait-b.jpg\",alt:\"Second portrait\"},{src:\"/portrait-c.jpg\",alt:\"Third portrait\"}]]} circleSize={56} draggable />",
+        "version": "0.1.0",
+        "purpose": "Multiple concentric image rings orbit one center, each with independent speed, direction and pointer rotation.",
+        "guidance": [
+          "Pass each orbit as a row; items in a row are distributed evenly around its ring.",
+          "Use object items to supply accessible alt text and optional hover labels.",
+          "Drag an image on a ring to rotate that row; keyboard focus exposes labels without requiring hover.",
+          "Reduced motion stops auto-rotation and entrance animation."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/orbiting-circles/orbiting-circles-demo.tsx",
+          "url": "/examples/files/app/registry/orbiting-circles/orbiting-circles-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/orbiting-circles.tsx",
+          "url": "/examples/files/components/spectrumui/orbiting-circles.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/orbiting-circles/orbiting-circles-demo.tsx",
+          "exports": [
+            {
+              "name": "OrbitingCirclesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/orbiting-circles.tsx",
+          "exports": [
+            {
+              "name": "OrbitCircleItem",
+              "kind": "type",
+              "signature": "export type OrbitCircleItem = string | { src: string; alt?: string; label?: string }",
+              "fields": []
+            },
+            {
+              "name": "OrbitingCircles",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  rows, circleSize = 58, baseRadius = 100, orbitGap = 78, staggerScaleFactor = 0, borderWidth = 2, rotationDuration = 24, rowDelay = .7,\n  direction = \"clockwise\", alternateDirection = true, fadeMode = \"none\", fadeBlur = false, fadeOpacity = .5, blurAmount = 3, showPaths = true,\n  pathWidth = 1, pathDash = 0, magnify = .18, pauseOnHover = true, draggable = true, inertia = .9, showLabels = true, paused = false, animate = true,\n  animationDuration = .6, animationStagger = .12, pathColor = \"currentColor\", borderColor = \"currentColor\", className, style,\n  onPointerDown, onPointerMove, onPointerUp, ...props\n}: OrbitingCirclesProps)",
+              "fields": [
+                {
+                  "name": "rows",
+                  "type": "OrbitCircleItem[][]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "circleSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "58"
+                },
+                {
+                  "name": "baseRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "orbitGap",
+                  "type": "number",
+                  "required": false,
+                  "default": "78"
+                },
+                {
+                  "name": "staggerScaleFactor",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "borderWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "rotationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "rowDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": ".7"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"clockwise\" | \"counterclockwise\"",
+                  "required": false,
+                  "default": "\"clockwise\""
+                },
+                {
+                  "name": "alternateDirection",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fadeMode",
+                  "type": "\"in\" | \"out\" | \"none\"",
+                  "required": false,
+                  "default": "\"none\""
+                },
+                {
+                  "name": "fadeBlur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fadeOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "blurAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "showPaths",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "pathWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pathDash",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "magnify",
+                  "type": "number",
+                  "required": false,
+                  "default": ".18"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "inertia",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "showLabels",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "animate",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "animationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "animationStagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "pathColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "borderColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OrbitingCirclesProps",
+              "kind": "type",
+              "signature": "export interface OrbitingCirclesProps extends React.HTMLAttributes<HTMLDivElement> {\n  rows: OrbitCircleItem[][]; circleSize?: number; baseRadius?: number; orbitGap?: number; staggerScaleFactor?: number; borderWidth?: number\n  rotationDuration?: number; rowDelay?: number; direction?: \"clockwise\" | \"counterclockwise\"; alternateDirection?: boolean\n  fadeMode?: \"in\" | \"out\" | \"none\"; fadeBlur?: boolean; fadeOpacity?: number; blurAmount?: number; showPaths?: boolean; pathWidth?: number; pathDash?: number\n  magnify?: number; pauseOnHover?: boolean; draggable?: boolean; inertia?: number; showLabels?: boolean; paused?: boolean; animate?: boolean\n  animationDuration?: number; animationStagger?: number; pathColor?: string; borderColor?: string\n}",
+              "fields": [
+                {
+                  "name": "rows",
+                  "type": "OrbitCircleItem[][]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "circleSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "58"
+                },
+                {
+                  "name": "baseRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "orbitGap",
+                  "type": "number",
+                  "required": false,
+                  "default": "78"
+                },
+                {
+                  "name": "staggerScaleFactor",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "borderWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "rotationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "rowDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": ".7"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"clockwise\" | \"counterclockwise\"",
+                  "required": false,
+                  "default": "\"clockwise\""
+                },
+                {
+                  "name": "alternateDirection",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fadeMode",
+                  "type": "\"in\" | \"out\" | \"none\"",
+                  "required": false,
+                  "default": "\"none\""
+                },
+                {
+                  "name": "fadeBlur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fadeOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "blurAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "showPaths",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "pathWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pathDash",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "magnify",
+                  "type": "number",
+                  "required": false,
+                  "default": ".18"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "draggable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "inertia",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "showLabels",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "animate",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "animationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "animationStagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "pathColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "borderColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OrbitingCircles"
+      ],
+      "sampleText": [
+        "Orbit paths",
+        "Hover an image for its label; drag a ring to spin it"
+      ],
+      "attributes": [
+        "OrbitingCircles aria-label=\"Orbiting team portraits\"",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}",
+        "button type=\"button\"",
+        "button onClick={() => setShowPaths(value => !value)}"
+      ],
+      "events": [
+        "button onClick={() => setPaused(value => !value)}",
+        "button onClick={() => setShowPaths(value => !value)}",
+        "div onPointerDown={down}",
+        "div onPointerMove={move}",
+        "div onPointerUp={up}",
+        "div onPointerCancel={up}",
+        "div onPointerEnter={() => setHover(true)}",
+        "div onPointerLeave={() => setHover(false)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--orbit-stage)",
+        "var(--orbit-path-width)",
+        "var(--ring-dash)",
+        "var(--orbit-path)",
+        "var(--orbit-border-width)",
+        "var(--orbit-border)",
+        "var(--orbit-mag)",
+        "var(--orbit-duration)",
+        "var(--ring-index)",
+        "var(--orbit-stagger)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/orbiting-circles/orbiting-circles-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/orbiting-circles",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

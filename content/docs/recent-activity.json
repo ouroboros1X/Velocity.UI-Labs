@@ -1,0 +1,165 @@
+{
+  "id": "recent-activity",
+  "name": "Recent Activity",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/recent-activity",
+  "variants": [
+    {
+      "id": "recent-activity",
+      "route": "#ui/recent-activity",
+      "label": "Recent Activity",
+      "description": "An activity feed card that lists agent runs with duration and recency chips.",
+      "source": "app/registry/recent-activity/recent-activity-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "RecentActivity"
+          ],
+          "file": "components/spectrumui/recent-activity.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/recent-activity.tsx",
+          "facts": [
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/recent-activity",
+        "usage": "\"use client\"\n\nimport { RecentActivity } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<RecentActivity items={[{title: \"Review\", description: \"Draft updated\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Show a list of recent activity.",
+        "guidance": [
+          "Supply activity data from your application.",
+          "Set titleIcon and items to customize the card."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/recent-activity/recent-activity-demo.tsx",
+          "url": "/examples/files/app/registry/recent-activity/recent-activity-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/recent-activity.tsx",
+          "url": "/examples/files/components/spectrumui/recent-activity.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/recent-activity/recent-activity-demo.tsx",
+          "exports": [
+            {
+              "name": "RecentActivityDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/recent-activity.tsx",
+          "exports": [
+            {
+              "name": "RecentActivity",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = 'Recent Activity',\n  titleIcon,\n  items = DEFAULT_ITEMS,\n  className,\n}: RecentActivityProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Recent Activity'"
+                },
+                {
+                  "name": "titleIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "items",
+                  "type": "ActivityItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RecentActivityProps",
+              "kind": "type",
+              "signature": "export interface RecentActivityProps {\n  title?: string;\n  titleIcon?: React.ReactNode;\n  items?: ActivityItem[];\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Recent Activity'"
+                },
+                {
+                  "name": "titleIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "items",
+                  "type": "ActivityItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RecentActivity"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [
+        "sm:w-[248px]",
+        "sm:flex-none",
+        "sm:shrink-0",
+        "sm:flex",
+        "xl:inline-flex"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/recent-activity/recent-activity-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/recent-activity",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

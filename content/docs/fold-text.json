@@ -1,0 +1,178 @@
+{
+  "id": "fold-text",
+  "name": "Fold Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/fold-text",
+  "variants": [
+    {
+      "id": "fold-text",
+      "route": "#ui/fold-text",
+      "label": "Fold Text",
+      "description": "Unfolds lines of text with a staggered, paper-like perspective reveal.",
+      "source": "app/registry/fold-text/fold-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "FoldText"
+          ],
+          "file": "components/spectrumui/fold-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/fold-text/fold-text-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/fold-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/fold-text/fold-text-demo.tsx",
+          "url": "/examples/files/app/registry/fold-text/fold-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/fold-text.tsx",
+          "url": "/examples/files/components/spectrumui/fold-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/fold-text/fold-text-demo.tsx",
+          "exports": [
+            {
+              "name": "FoldTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/fold-text.tsx",
+          "exports": [
+            {
+              "name": "FoldText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  duration = 720,\n  stagger = 110,\n  replayKey = 0,\n  className = \"\",\n  ...props\n}: FoldTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "720"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "replayKey",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FoldTextProps",
+              "kind": "type",
+              "signature": "export interface FoldTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  duration?: number\n  stagger?: number\n  replayKey?: number\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "720"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "replayKey",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FoldText"
+      ],
+      "sampleText": [
+        "Replay reveal",
+        "Speed",
+        "Quick",
+        "Balanced",
+        "Slow"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setReplay(value => value + 1)}",
+        "select aria-label=\"Reveal speed\"",
+        "select value={duration}",
+        "select onChange={event => setDuration(Number(event.target.value))}",
+        "option value={420}",
+        "option value={720}",
+        "option value={1100}"
+      ],
+      "events": [
+        "button onClick={() => setReplay(value => value + 1)}",
+        "select onChange={event => setDuration(Number(event.target.value))}"
+      ],
+      "responsive": [
+        "sm:p-9",
+        "sm:text-4xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/fold-text/fold-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

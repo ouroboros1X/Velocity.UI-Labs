@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "onboarding-role-picker-block",
+  "type": "registry:block",
+  "title": "Onboarding Role Picker Block",
+  "description": "Interactive persona picker that tailors workspace starter templates.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/empty-states/onboarding-role-picker-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/empty-states/onboarding-role-picker-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Code2, Layers, Palette, Sparkles } from \"lucide-react\";\n\nexport type OnboardingRolePickerBlockVariant = \"Cards\" | \"Compact\";\n\nexport interface OnboardingRolePickerBlockProps {\n  variant?: OnboardingRolePickerBlockVariant;\n  className?: string;\n}\n\nconst ROLES = [\n  { id: \"frontend\", title: \"Frontend Engineer\", starter: \"Next.js + Tailwind Starter\", icon: Code2 },\n  { id: \"design\", title: \"Design Systems Lead\", starter: \"Tokens + Storybook Kit\", icon: Palette },\n  { id: \"fullstack\", title: \"Product Founder\", starter: \"SaaS Billing + Auth Pack\", icon: Layers },\n] as const;\n\nexport function OnboardingRolePickerBlock({\n  variant = \"Cards\",\n  className = \"\",\n}: OnboardingRolePickerBlockProps) {\n  const [selectedId, setSelectedId] = useState<string>(\"frontend\");\n  const active = ROLES.find((r) => r.id === selectedId) ?? ROLES[0];\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-4 text-xs font-semibold\">\n        <Sparkles className=\"h-4 w-4 text-violet-500\" />\n        <span>Personalize Your Workspace ({variant})</span>\n      </div>\n\n      <div className=\"grid gap-3 sm:grid-cols-3\">\n        {ROLES.map((r) => {\n          const Icon = r.icon;\n          const activeCard = r.id === selectedId;\n          return (\n            <button\n              key={r.id}\n              type=\"button\"\n              onClick={() => setSelectedId(r.id)}\n              className={`rounded-xl border p-3.5 text-left transition ${\n                activeCard\n                  ? \"border-violet-500 bg-violet-500/10\"\n                  : \"border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n              }`}\n            >\n              <Icon className=\"h-4 w-4 text-violet-500\" />\n              <div className=\"mt-2 text-xs font-semibold\">{r.title}</div>\n              <div className=\"mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400\">{r.starter}</div>\n            </button>\n          );\n        })}\n      </div>\n\n      <div className=\"mt-4 rounded-xl bg-zinc-50 px-3.5 py-2.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300\">\n        Selected starter kit: <span className=\"font-semibold text-zinc-900 dark:text-zinc-100\">{active.starter}</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "team-sso-enforcer-block",
+  "name": "Team SSO Enforcer Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/team-sso-enforcer-block",
+  "variants": [
+    {
+      "id": "team-sso-enforcer-block",
+      "route": "#block/team-sso-enforcer-block",
+      "label": "Team SSO Enforcer Block",
+      "description": "Authentication policy block toggling SSO, MFA, and session TTL.",
+      "source": "components/blocks/examples/team-sso-enforcer-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TeamSsoEnforcerBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/team-sso-enforcer-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/team-sso-enforcer-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/team-sso-enforcer-block",
+        "usage": "import { TeamSsoEnforcerBlock } from \"velocity-ui-labs\"\n\n<TeamSsoEnforcerBlock />",
+        "version": "0.1.0",
+        "purpose": "Authentication policy block toggling SSO, MFA, and session TTL.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/team-sso-enforcer-block.tsx",
+          "url": "/examples/files/components/blocks/examples/team-sso-enforcer-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/team-sso-enforcer-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/team-sso-enforcer-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-sso-enforcer-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Policy\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Policy\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/team-sso-enforcer-block.tsx",
+          "exports": [
+            {
+              "name": "TeamSsoEnforcerBlockVariant",
+              "kind": "type",
+              "signature": "export type TeamSsoEnforcerBlockVariant = \"Policy\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "TeamSsoEnforcerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Policy\",\n  className = \"\",\n}: TeamSsoEnforcerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamSsoEnforcerBlockVariant",
+                  "required": false,
+                  "default": "\"Policy\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TeamSsoEnforcerBlockProps",
+              "kind": "type",
+              "signature": "export interface TeamSsoEnforcerBlockProps {\n  variant?: TeamSsoEnforcerBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamSsoEnforcerBlockVariant",
+                  "required": false,
+                  "default": "\"Policy\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TeamSsoEnforcerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TeamSsoEnforcerBlock variant={variant as TeamSsoEnforcerBlockVariant}"
+      ],
+      "events": [
+        "select onChange={(e) => setTtl(e.target.value)}",
+        "button onClick={() => setEnforceSso((v) => !v)}",
+        "button onClick={() => setRequireMfa((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-sso-enforcer-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Policy\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Policy",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "incident-postmortem-block",
+  "name": "Incident Postmortem Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/incident-postmortem-block",
+  "variants": [
+    {
+      "id": "incident-postmortem-block",
+      "route": "#block/incident-postmortem-block",
+      "label": "Incident Postmortem Block",
+      "description": "Structured incident postmortem timeline with impact metrics and action-item checklist.",
+      "source": "components/blocks/examples/incident-postmortem-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "IncidentPostmortemBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/incident-postmortem-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/incident-postmortem-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/incident-postmortem-block",
+        "usage": "import { IncidentPostmortemBlock } from \"velocity-ui-labs\"\n\n<IncidentPostmortemBlock />",
+        "version": "0.1.0",
+        "purpose": "Structured incident postmortem timeline with impact metrics and action-item checklist.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/incident-postmortem-block.tsx",
+          "url": "/examples/files/components/blocks/examples/incident-postmortem-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/incident-postmortem-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/incident-postmortem-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/incident-postmortem-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Full\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Full\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/incident-postmortem-block.tsx",
+          "exports": [
+            {
+              "name": "IncidentPostmortemBlockVariant",
+              "kind": "type",
+              "signature": "export type IncidentPostmortemBlockVariant = \"Full\" | \"Summary\";",
+              "fields": []
+            },
+            {
+              "name": "IncidentPostmortemBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Full\",\n  className = \"\",\n}: IncidentPostmortemBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "IncidentPostmortemBlockVariant",
+                  "required": false,
+                  "default": "\"Full\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "IncidentPostmortemBlockProps",
+              "kind": "type",
+              "signature": "export interface IncidentPostmortemBlockProps {\n  variant?: IncidentPostmortemBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "IncidentPostmortemBlockVariant",
+                  "required": false,
+                  "default": "\"Full\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IncidentPostmortemBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "IncidentPostmortemBlock variant={variant as IncidentPostmortemBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggleItem(item.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/incident-postmortem-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Full\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Full",
+        "Summary"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "vx-notifications",
+  "name": "Notification Center",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/notification-center",
+  "variants": [
+    {
+      "id": "vx-notifications",
+      "route": "#block/notification-center",
+      "label": "Notification Center",
+      "description": "Manage read status, filter updates and change summary settings.",
+      "source": "components/velocity/kit/notifications.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/notifications.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/notifications.tsx",
+          "url": "/examples/files/components/velocity/kit/notifications.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/notifications.tsx",
+          "exports": [
+            {
+              "name": "NotificationsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Notification Center\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Notification Center\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Notifications ·",
+        "Mark all read",
+        "Email summary",
+        "Unread only",
+        "All caught up."
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "button onClick={() => set(items.map((x) => ({ ...x, read: true })))}",
+        "input type=\"checkbox\"",
+        "input checked={email}",
+        "input onChange={() => toggle(!email)}",
+        "input type=\"checkbox\"",
+        "input checked={hide}",
+        "input onChange={() => filter(!hide)}",
+        "button onClick={() => set(items.map((t, j) => (i === j ? { ...t, read: !t.read } : t)))}"
+      ],
+      "events": [
+        "button onClick={() => set(items.map((x) => ({ ...x, read: true })))}",
+        "input onChange={() => toggle(!email)}",
+        "input onChange={() => filter(!hide)}",
+        "button onClick={() => set(items.map((t, j) => (i === j ? { ...t, read: !t.read } : t)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/notifications\"\n\nexport default function Example() {\n  return <Demo title={\"Notification Center\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "churn-risk-watchlist",
+  "name": "Churn Risk Watchlist",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/churn-risk-watchlist",
+  "variants": [
+    {
+      "id": "churn-risk-watchlist",
+      "route": "#block/churn-risk-watchlist",
+      "label": "Churn Risk Watchlist",
+      "description": "Interactive Churn Risk Watchlist block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/churn-risk-watchlist.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChurnRiskWatchlist"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/churn-risk-watchlist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/churn-risk-watchlist.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/churn-risk-watchlist",
+        "usage": "<ChurnRiskWatchlist />",
+        "version": "0.1.0",
+        "purpose": "Interactive Churn Risk Watchlist block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/churn-risk-watchlist.tsx",
+          "url": "/examples/files/components/blocks/examples/churn-risk-watchlist.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/churn-risk-watchlist.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/churn-risk-watchlist.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/churn-risk-watchlist.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/churn-risk-watchlist.tsx",
+          "exports": [
+            {
+              "name": "ChurnRiskWatchlist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ChurnRiskWatchlistProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChurnRiskWatchlistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChurnRiskWatchlistProps",
+              "kind": "type",
+              "signature": "export interface ChurnRiskWatchlistProps {\n  variant?: ChurnRiskWatchlistVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChurnRiskWatchlistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChurnRiskWatchlist"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChurnRiskWatchlist variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/churn-risk-watchlist\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

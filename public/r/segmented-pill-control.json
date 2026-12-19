@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-pill-control",
+  "type": "registry:component",
+  "title": "Segmented Pill Control",
+  "description": "Sliding-pill segmented selector with icon and accessible tab semantics.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/segmented-pill-control/segmented-pill-control.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/segmented-pill-control.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Code2, Eye, Layers } from \"lucide-react\";\n\nexport interface SegmentedPillControlProps {\n  className?: string;\n}\n\nconst ITEMS = [\n  { id: \"preview\", label: \"Preview\", icon: Eye },\n  { id: \"code\", label: \"Code\", icon: Code2 },\n  { id: \"tokens\", label: \"Tokens\", icon: Layers },\n] as const;\n\nexport function SegmentedPillControl({ className = \"\" }: SegmentedPillControlProps) {\n  const [active, setActive] = useState<string>(\"preview\");\n\n  return (\n    <div\n      role=\"tablist\"\n      className={`inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-100 p-1 text-xs dark:border-zinc-800 dark:bg-zinc-900 ${className}`}\n    >\n      {ITEMS.map((item) => {\n        const Icon = item.icon;\n        const selected = active === item.id;\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={selected}\n            onClick={() => setActive(item.id)}\n            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition ${\n              selected\n                ? \"bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100\"\n                : \"text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200\"\n            }`}\n          >\n            <Icon className=\"h-3.5 w-3.5\" />\n            {item.label}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "grain-wave",
+  "description": "A grainy ribbon of color waves through the surface, with pointer-bent threads and configurable film texture.",
+  "usage": "<GrainWave waveCount={25} cursorPull={-.6} cursorInteraction />",
+  "props": [
+    {
+      "name": "waveCount",
+      "type": "number",
+      "default": "25",
+      "description": "Number of colored threads, clamped to 2–64."
+    },
+    {
+      "name": "waveAmplitude",
+      "type": "number",
+      "default": "0.85",
+      "description": "Height of the line oscillations."
+    },
+    {
+      "name": "waveFrequency",
+      "type": "number",
+      "default": "4",
+      "description": "Number of folds along each thread."
+    },
+    {
+      "name": "waveWidth",
+      "type": "number",
+      "default": "3.5",
+      "description": "Vertical spread of the ribbon."
+    },
+    {
+      "name": "lineThickness",
+      "type": "number",
+      "default": "0.2",
+      "description": "Stroke width of each thread."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": "0.6",
+      "description": "Overall ribbon height."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.4",
+      "description": "Animation speed."
+    },
+    {
+      "name": "speedVariation",
+      "type": "number",
+      "default": "0.006",
+      "description": "Speed difference between neighboring threads."
+    },
+    {
+      "name": "brightness",
+      "type": "number",
+      "default": "1",
+      "description": "Overall line brightness."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "0.5",
+      "description": "Soft light around the threads."
+    },
+    {
+      "name": "grainIntensity",
+      "type": "number",
+      "default": "50",
+      "description": "Film grain amount from zero to one hundred."
+    },
+    {
+      "name": "grainSize",
+      "type": "number",
+      "default": "1",
+      "description": "Grain cell size in pixels."
+    },
+    {
+      "name": "grainRate",
+      "type": "number",
+      "default": "0",
+      "description": "Grain refresh rate; zero keeps a stable grain."
+    },
+    {
+      "name": "theme",
+      "type": "\"auto\" | \"light\" | \"dark\"",
+      "default": "\"auto\"",
+      "description": "Select the matching default thread colors and background."
+    },
+    {
+      "name": "startColor",
+      "type": "string",
+      "default": "theme-dependent",
+      "description": "Color of the first thread."
+    },
+    {
+      "name": "endColor",
+      "type": "string",
+      "default": "theme-dependent",
+      "description": "Color of the final thread."
+    },
+    {
+      "name": "lightBackground",
+      "type": "string",
+      "default": "\"#fff\"",
+      "description": "Background used in light theme; use transparent to reveal what is behind."
+    },
+    {
+      "name": "darkBackground",
+      "type": "string",
+      "default": "\"#0a0a0a\"",
+      "description": "Background used in dark theme; use transparent to reveal what is behind."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Effect opacity."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow pointer movement to bend nearby threads."
+    },
+    {
+      "name": "cursorPull",
+      "type": "number",
+      "default": "-0.6",
+      "description": "Negative values part lines away from the pointer; positive values draw them in."
+    },
+    {
+      "name": "cursorRadius",
+      "type": "number",
+      "default": "0.2",
+      "description": "Pointer reach as a fraction of element height."
+    },
+    {
+      "name": "cursorLight",
+      "type": "number",
+      "default": "0.3",
+      "description": "Extra illumination around pointer-bent lines."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Freeze motion."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "2",
+      "description": "Maximum device pixel ratio."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Container width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Container height."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "—",
+      "description": "Content layered over the ribbon."
+    }
+  ],
+  "variants": [
+    "Grainy color ribbon",
+    "Pointer-bent folds",
+    "Light and dark themes",
+    "Pause and reduced-motion still frame"
+  ],
+  "guidance": [
+    "Use a dark background for the saturated default palette, or supply startColor and endColor for your own theme.",
+    "Set lightBackground or darkBackground to transparent when layering over another surface.",
+    "Lower waveCount and DPR on large canvases to reduce drawing work."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "dotted-map",
+  "name": "Dotted Map",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/dotted-map",
+  "variants": [
+    {
+      "id": "dotted-map",
+      "route": "#ui/dotted-map",
+      "label": "Dotted Map",
+      "description": "Dotted SVG world map with animated great-circle signal arcs and interactive city pins.",
+      "source": "app/registry/dotted-map/dotted-map-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DottedMap"
+          ],
+          "file": "components/spectrumui/dotted-map.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/dotted-map.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/dotted-map",
+        "usage": "<DottedMap />",
+        "version": "0.1.0",
+        "purpose": "Dotted SVG world map with animated great-circle signal arcs and interactive city pins.",
+        "guidance": [
+          "Hover or click any city pin to inspect its active region label.",
+          "Respects prefers-reduced-motion by rendering static connection arcs."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/dotted-map/dotted-map-demo.tsx",
+          "url": "/examples/files/app/registry/dotted-map/dotted-map-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dotted-map.tsx",
+          "url": "/examples/files/components/spectrumui/dotted-map.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dotted-map/dotted-map-demo.tsx",
+          "exports": [
+            {
+              "name": "DottedMapDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dotted-map.tsx",
+          "exports": [
+            {
+              "name": "DottedMap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  hubs = DEFAULT_HUBS,\n  connections = DEFAULT_CONNECTIONS,\n  dotColor = \"currentColor\",\n  arcColor = \"#38bdf8\",\n  activeColor = \"#a855f7\",\n  className,\n  ...props\n}: DottedMapProps)",
+              "fields": [
+                {
+                  "name": "hubs",
+                  "type": "readonly MapHub[]",
+                  "required": false,
+                  "default": "DEFAULT_HUBS"
+                },
+                {
+                  "name": "connections",
+                  "type": "readonly MapConnection[]",
+                  "required": false,
+                  "default": "DEFAULT_CONNECTIONS"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "arcColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "activeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DottedMapProps",
+              "kind": "type",
+              "signature": "export interface DottedMapProps extends React.HTMLAttributes<HTMLDivElement> {\n  hubs?: readonly MapHub[]\n  connections?: readonly MapConnection[]\n  dotColor?: string\n  arcColor?: string\n  activeColor?: string\n}",
+              "fields": [
+                {
+                  "name": "hubs",
+                  "type": "readonly MapHub[]",
+                  "required": false,
+                  "default": "DEFAULT_HUBS"
+                },
+                {
+                  "name": "connections",
+                  "type": "readonly MapConnection[]",
+                  "required": false,
+                  "default": "DEFAULT_CONNECTIONS"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "arcColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "activeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DottedMap"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "g onClick={() => setActiveHub(hub.id)}",
+        "g onMouseEnter={() => setActiveHub(hub.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dotted-map/dotted-map-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

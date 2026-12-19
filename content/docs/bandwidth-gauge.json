@@ -1,0 +1,165 @@
+{
+  "id": "bandwidth-gauge",
+  "name": "Bandwidth Gauge",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/bandwidth-gauge",
+  "variants": [
+    {
+      "id": "bandwidth-gauge",
+      "route": "#ui/bandwidth-gauge",
+      "label": "Bandwidth Gauge",
+      "description": "Network throughput meter displaying ingress and egress rates.",
+      "source": "app/registry/bandwidth-gauge/bandwidth-gauge-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "BandwidthGauge"
+          ],
+          "file": "components/spectrumui/bandwidth-gauge.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/bandwidth-gauge.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/bandwidth-gauge",
+        "usage": "<BandwidthGauge />",
+        "version": "0.1.0",
+        "purpose": "Network throughput meter displaying ingress and egress rates.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/bandwidth-gauge/bandwidth-gauge-demo.tsx",
+          "url": "/examples/files/app/registry/bandwidth-gauge/bandwidth-gauge-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/bandwidth-gauge.tsx",
+          "url": "/examples/files/components/spectrumui/bandwidth-gauge.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/bandwidth-gauge/bandwidth-gauge-demo.tsx",
+          "exports": [
+            {
+              "name": "BandwidthGaugeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/bandwidth-gauge.tsx",
+          "exports": [
+            {
+              "name": "BandwidthGauge",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Bandwidth Gauge\",\n  value = \"1.8 GB/s\",\n  badge = \"net\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: BandwidthGaugeProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bandwidth Gauge\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"1.8 GB/s\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"net\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BandwidthGaugeProps",
+              "kind": "type",
+              "signature": "export interface BandwidthGaugeProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bandwidth Gauge\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"1.8 GB/s\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"net\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BandwidthGauge"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/bandwidth-gauge/bandwidth-gauge-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

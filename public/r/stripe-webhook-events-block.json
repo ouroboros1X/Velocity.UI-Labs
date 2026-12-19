@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stripe-webhook-events-block",
+  "type": "registry:block",
+  "title": "Stripe Webhook Events Block",
+  "description": "Billing webhook event stream with selectable delivery rows.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/tables/stripe-webhook-events-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Webhook } from \"lucide-react\";\n\nexport type StripeWebhookEventsBlockVariant = \"Stream\" | \"Compact\";\n\nexport interface StripeWebhookEventsBlockProps {\n  variant?: StripeWebhookEventsBlockVariant;\n  className?: string;\n}\n\nconst EVENTS = [\n  { id: \"evt_1\", type: \"checkout.session.completed\", amount: \"$290.00\", time: \"2m ago\" },\n  { id: \"evt_2\", type: \"invoice.paid\", amount: \"$49.00\", time: \"14m ago\" },\n  { id: \"evt_3\", type: \"customer.subscription.updated\", amount: \"Pro (10 seats)\", time: \"1h ago\" },\n];\n\nexport function StripeWebhookEventsBlock({\n  variant = \"Stream\",\n  className = \"\",\n}: StripeWebhookEventsBlockProps) {\n  const [selectedId, setSelectedId] = useState(EVENTS[0].id);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-3.5 text-sm font-semibold\">\n        <Webhook className=\"h-4 w-4 text-indigo-500\" />\n        <span>Billing Webhook Stream ({variant})</span>\n      </div>\n\n      <div className=\"space-y-2\">\n        {EVENTS.map((ev) => (\n          <button\n            key={ev.id}\n            type=\"button\"\n            onClick={() => setSelectedId(ev.id)}\n            className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${\n              selectedId === ev.id\n                ? \"border-indigo-500 bg-indigo-500/10\"\n                : \"border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900\"\n            }`}\n          >\n            <div>\n              <code className=\"font-mono font-semibold\">{ev.type}</code>\n              <div className=\"text-[11px] text-zinc-500\">{ev.time}</div>\n            </div>\n            <span className=\"font-mono font-semibold\">{ev.amount}</span>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

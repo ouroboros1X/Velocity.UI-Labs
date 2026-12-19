@@ -1,0 +1,2522 @@
+{
+  "name": "velocity-ui-labs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React UI primitives with portable Tailwind styling",
+  "type": "module",
+  "license": "Apache-2.0 AND MIT",
+  "files": [
+    "dist",
+    "LICENSE.md",
+    "licenses",
+    "README.md",
+    "CHANGELOG.md",
+    "registry.json",
+    "registry.schema.json",
+    "src"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.0",
+    "lucide-react": "^0.511.0",
+    "radix-ui": "^1.8.4",
+    "tailwind-merge": "^2.3.0",
+    "framer-motion": "^12.23.24",
+    "motion": "^12.23.24",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-switch": "^1.4.4",
+    "@hookform/resolvers": "^3.10.0",
+    "@radix-ui/react-avatar": "^1.3.4",
+    "@radix-ui/react-label": "^2.1.20",
+    "@radix-ui/react-popover": "^1.3.4",
+    "@radix-ui/react-tooltip": "^1.4.4",
+    "react-hook-form": "^7.84.0",
+    "zod": "^3.25.76",
+    "cmdk": "^1.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "vaul": "^1.1.2",
+    "resizable-v4": "npm:react-resizable-panels@^4.27.3",
+    "border-beam": "^1.3.0",
+    "metal-fx": "^1.0.4",
+    "date-fns": "^4.4.0",
+    "react-day-picker": "^9.14.0",
+    "input-otp": "^1.5.0",
+    "@base-ui/react": "^1.9.0",
+    "recharts": "^2.15.4",
+    "@shadcn/react": "^0.3.1",
+    "@radix-ui/react-select": "^2.4.4",
+    "@radix-ui/react-slider": "^1.6.4",
+    "react-use-measure": "^2.1.7"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "prepack": "npm run build",
+    "pack:local": "node -e \"require('fs').mkdirSync('../../artifacts',{recursive:true})\" && npm pack --pack-destination ../../artifacts",
+    "validate": "node scripts/validate.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./blocks": {
+      "types": "./dist/blocks.d.ts",
+      "import": "./dist/blocks.js"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.js"
+    },
+    "./3d-letter-swap": {
+      "types": "./dist/3d-letter-swap.d.ts",
+      "import": "./dist/3d-letter-swap.js"
+    },
+    "./3d-text-reveal": {
+      "types": "./dist/3d-text-reveal.d.ts",
+      "import": "./dist/3d-text-reveal.js"
+    },
+    "./blocks/access-empty": {
+      "types": "./dist/access-empty.d.ts",
+      "import": "./dist/access-empty.js"
+    },
+    "./spectrum/account-access-card": {
+      "types": "./dist/spectrum-account-access-card.d.ts",
+      "import": "./dist/spectrum-account-access-card.js"
+    },
+    "./blocks/activity-empty": {
+      "types": "./dist/activity-empty.d.ts",
+      "import": "./dist/activity-empty.js"
+    },
+    "./blocks/agent-plan": {
+      "types": "./dist/agent-plan.d.ts",
+      "import": "./dist/agent-plan.js"
+    },
+    "./blocks/agent-steps": {
+      "types": "./dist/agent-steps.d.ts",
+      "import": "./dist/agent-steps.js"
+    },
+    "./spectrum/ai-chat-card": {
+      "types": "./dist/spectrum-ai-chat-card.d.ts",
+      "import": "./dist/spectrum-ai-chat-card.js"
+    },
+    "./album-rail": {
+      "types": "./dist/album-rail.d.ts",
+      "import": "./dist/album-rail.js"
+    },
+    "./angle-dial": {
+      "types": "./dist/angle-dial.d.ts",
+      "import": "./dist/angle-dial.js"
+    },
+    "./animated-beam": {
+      "types": "./dist/animated-beam.d.ts",
+      "import": "./dist/animated-beam.js"
+    },
+    "./animated-switch": {
+      "types": "./dist/animated-switch.d.ts",
+      "import": "./dist/animated-switch.js"
+    },
+    "./blocks/api-key-empty": {
+      "types": "./dist/api-key-empty.d.ts",
+      "import": "./dist/api-key-empty.js"
+    },
+    "./blocks/api-keys-table": {
+      "types": "./dist/api-keys-table.d.ts",
+      "import": "./dist/api-keys-table.js"
+    },
+    "./blocks/approval-card": {
+      "types": "./dist/approval-card.d.ts",
+      "import": "./dist/approval-card.js"
+    },
+    "./blocks/area": {
+      "types": "./dist/block-area.d.ts",
+      "import": "./dist/block-area.js"
+    },
+    "./ascii-ripple": {
+      "types": "./dist/ascii-ripple.d.ts",
+      "import": "./dist/ascii-ripple.js"
+    },
+    "./blocks/ask-docs-footer": {
+      "types": "./dist/ask-docs-footer.d.ts",
+      "import": "./dist/ask-docs-footer.js"
+    },
+    "./blocks/audit-log-table": {
+      "types": "./dist/audit-log-table.d.ts",
+      "import": "./dist/audit-log-table.js"
+    },
+    "./aura-blob": {
+      "types": "./dist/aura-blob.d.ts",
+      "import": "./dist/aura-blob.js"
+    },
+    "./aurora-beam": {
+      "types": "./dist/aurora-beam.d.ts",
+      "import": "./dist/aurora-beam.js"
+    },
+    "./aurora-blur": {
+      "types": "./dist/aurora-blur.d.ts",
+      "import": "./dist/aurora-blur.js"
+    },
+    "./autosize-textarea": {
+      "types": "./dist/registry-autosize-textarea.d.ts",
+      "import": "./dist/registry-autosize-textarea.js"
+    },
+    "./avatar-stack": {
+      "types": "./dist/avatar-stack.d.ts",
+      "import": "./dist/avatar-stack.js"
+    },
+    "./axial-beam": {
+      "types": "./dist/axial-beam.d.ts",
+      "import": "./dist/axial-beam.js"
+    },
+    "./blocks/banner-tiers": {
+      "types": "./dist/banner-tiers.d.ts",
+      "import": "./dist/banner-tiers.js"
+    },
+    "./blocks/bar": {
+      "types": "./dist/block-bar.d.ts",
+      "import": "./dist/block-bar.js"
+    },
+    "./spectrum/beam-card": {
+      "types": "./dist/spectrum-beam-card.d.ts",
+      "import": "./dist/spectrum-beam-card.js"
+    },
+    "./spectrum/beam-search": {
+      "types": "./dist/spectrum-beam-search.d.ts",
+      "import": "./dist/spectrum-beam-search.js"
+    },
+    "./bend-gallery": {
+      "types": "./dist/bend-gallery.d.ts",
+      "import": "./dist/bend-gallery.js"
+    },
+    "./bending-marquee": {
+      "types": "./dist/bending-marquee.d.ts",
+      "import": "./dist/bending-marquee.js"
+    },
+    "./bento-grid": {
+      "types": "./dist/bento-grid.d.ts",
+      "import": "./dist/bento-grid.js"
+    },
+    "./blocks/blueprint-tiers": {
+      "types": "./dist/blueprint-tiers.d.ts",
+      "import": "./dist/blueprint-tiers.js"
+    },
+    "./blur-highlight": {
+      "types": "./dist/blur-highlight.d.ts",
+      "import": "./dist/blur-highlight.js"
+    },
+    "./blocks/board-empty": {
+      "types": "./dist/board-empty.d.ts",
+      "import": "./dist/board-empty.js"
+    },
+    "./border-beam": {
+      "types": "./dist/border-beam.d.ts",
+      "import": "./dist/border-beam.js"
+    },
+    "./blocks/calendar": {
+      "types": "./dist/block-calendar.d.ts",
+      "import": "./dist/block-calendar.js"
+    },
+    "./blocks/candlestick": {
+      "types": "./dist/block-candlestick.d.ts",
+      "import": "./dist/block-candlestick.js"
+    },
+    "./blocks/careers-footer": {
+      "types": "./dist/careers-footer.d.ts",
+      "import": "./dist/careers-footer.js"
+    },
+    "./blocks/cart-empty": {
+      "types": "./dist/cart-empty.d.ts",
+      "import": "./dist/cart-empty.js"
+    },
+    "./cascader": {
+      "types": "./dist/cascader.d.ts",
+      "import": "./dist/cascader.js"
+    },
+    "./blocks/chart-empty": {
+      "types": "./dist/chart-empty.d.ts",
+      "import": "./dist/chart-empty.js"
+    },
+    "./blocks/chat-empty-state": {
+      "types": "./dist/source-chat-empty-state.d.ts",
+      "import": "./dist/source-chat-empty-state.js"
+    },
+    "./checkpoint-banner": {
+      "types": "./dist/checkpoint-banner.d.ts",
+      "import": "./dist/checkpoint-banner.js"
+    },
+    "./chroma-waves": {
+      "types": "./dist/chroma-waves.d.ts",
+      "import": "./dist/chroma-waves.js"
+    },
+    "./cipher-reveal": {
+      "types": "./dist/cipher-reveal.d.ts",
+      "import": "./dist/cipher-reveal.js"
+    },
+    "./circle-gallery": {
+      "types": "./dist/circle-gallery.d.ts",
+      "import": "./dist/circle-gallery.js"
+    },
+    "./circle-stack": {
+      "types": "./dist/circle-stack.d.ts",
+      "import": "./dist/circle-stack.js"
+    },
+    "./blocks/citation-sources": {
+      "types": "./dist/citation-sources.d.ts",
+      "import": "./dist/citation-sources.js"
+    },
+    "./click-spark": {
+      "types": "./dist/click-spark.d.ts",
+      "import": "./dist/click-spark.js"
+    },
+    "./blocks/code-block": {
+      "types": "./dist/code-block.d.ts",
+      "import": "./dist/code-block.js"
+    },
+    "./code-compare": {
+      "types": "./dist/code-compare.d.ts",
+      "import": "./dist/code-compare.js"
+    },
+    "./blocks/cohort": {
+      "types": "./dist/block-cohort.d.ts",
+      "import": "./dist/block-cohort.js"
+    },
+    "./color-wheel": {
+      "types": "./dist/color-wheel.d.ts",
+      "import": "./dist/color-wheel.js"
+    },
+    "./spectrum/command-search": {
+      "types": "./dist/spectrum-command-search.d.ts",
+      "import": "./dist/spectrum-command-search.js"
+    },
+    "./blocks/composed": {
+      "types": "./dist/block-composed.d.ts",
+      "import": "./dist/block-composed.js"
+    },
+    "./confetti-cannon": {
+      "types": "./dist/confetti-cannon.d.ts",
+      "import": "./dist/confetti-cannon.js"
+    },
+    "./blocks/contact-card-footer": {
+      "types": "./dist/contact-card-footer.d.ts",
+      "import": "./dist/contact-card-footer.js"
+    },
+    "./blocks/conversation-list": {
+      "types": "./dist/conversation-list.d.ts",
+      "import": "./dist/conversation-list.js"
+    },
+    "./cursor-text": {
+      "types": "./dist/cursor-text.d.ts",
+      "import": "./dist/cursor-text.js"
+    },
+    "./blocks/customers-table": {
+      "types": "./dist/customers-table.d.ts",
+      "import": "./dist/customers-table.js"
+    },
+    "./dappled-light": {
+      "types": "./dist/dappled-light.d.ts",
+      "import": "./dist/dappled-light.js"
+    },
+    "./blocks/dark-matrix": {
+      "types": "./dist/dark-matrix.d.ts",
+      "import": "./dist/dark-matrix.js"
+    },
+    "./blocks/data": {
+      "types": "./dist/block-data.d.ts",
+      "import": "./dist/block-data.js"
+    },
+    "./data-table": {
+      "types": "./dist/data-table.d.ts",
+      "import": "./dist/data-table.js"
+    },
+    "./datetime-picker": {
+      "types": "./dist/source-datetime-picker.d.ts",
+      "import": "./dist/source-datetime-picker.js"
+    },
+    "./blocks/deployments-table": {
+      "types": "./dist/deployments-table.d.ts",
+      "import": "./dist/deployments-table.js"
+    },
+    "./blocks/depth": {
+      "types": "./dist/block-depth.d.ts",
+      "import": "./dist/block-depth.js"
+    },
+    "./device-frame": {
+      "types": "./dist/device-frame.d.ts",
+      "import": "./dist/device-frame.js"
+    },
+    "./blocks/diff-view": {
+      "types": "./dist/diff-view.d.ts",
+      "import": "./dist/diff-view.js"
+    },
+    "./domino-lettering": {
+      "types": "./dist/domino-lettering.d.ts",
+      "import": "./dist/domino-lettering.js"
+    },
+    "./dotted-map": {
+      "types": "./dist/dotted-map.d.ts",
+      "import": "./dist/dotted-map.js"
+    },
+    "./dual-range-slider": {
+      "types": "./dist/registry-dual-range-slider.d.ts",
+      "import": "./dist/registry-dual-range-slider.js"
+    },
+    "./eclipse": {
+      "types": "./dist/eclipse.d.ts",
+      "import": "./dist/eclipse.js"
+    },
+    "./elastic-lettering": {
+      "types": "./dist/elastic-lettering.d.ts",
+      "import": "./dist/elastic-lettering.js"
+    },
+    "./blocks/error-empty": {
+      "types": "./dist/error-empty.d.ts",
+      "import": "./dist/error-empty.js"
+    },
+    "./blocks/error-state": {
+      "types": "./dist/error-state.d.ts",
+      "import": "./dist/error-state.js"
+    },
+    "./evervault-card": {
+      "types": "./dist/evervault-card.d.ts",
+      "import": "./dist/evervault-card.js"
+    },
+    "./faq-tabs-card": {
+      "types": "./dist/faq-tabs-card.d.ts",
+      "import": "./dist/faq-tabs-card.js"
+    },
+    "./blocks/feature-flags-table": {
+      "types": "./dist/feature-flags-table.d.ts",
+      "import": "./dist/feature-flags-table.js"
+    },
+    "./file-tree": {
+      "types": "./dist/file-tree.d.ts",
+      "import": "./dist/file-tree.js"
+    },
+    "./blocks/files-table": {
+      "types": "./dist/files-table.d.ts",
+      "import": "./dist/files-table.js"
+    },
+    "./blocks/filter-empty": {
+      "types": "./dist/filter-empty.d.ts",
+      "import": "./dist/filter-empty.js"
+    },
+    "./flame-paths": {
+      "types": "./dist/flame-paths.d.ts",
+      "import": "./dist/flame-paths.js"
+    },
+    "./floating-indicator": {
+      "types": "./dist/floating-indicator.d.ts",
+      "import": "./dist/floating-indicator.js"
+    },
+    "./floating-label-input": {
+      "types": "./dist/source-floating-label-input.d.ts",
+      "import": "./dist/source-floating-label-input.js"
+    },
+    "./follow-button": {
+      "types": "./dist/follow-button.d.ts",
+      "import": "./dist/follow-button.js"
+    },
+    "./ghost-type": {
+      "types": "./dist/ghost-type.d.ts",
+      "import": "./dist/ghost-type.js"
+    },
+    "./glass-flow": {
+      "types": "./dist/glass-flow.d.ts",
+      "import": "./dist/glass-flow.js"
+    },
+    "./glass-keys": {
+      "types": "./dist/glass-keys.d.ts",
+      "import": "./dist/glass-keys.js"
+    },
+    "./glass-tiles": {
+      "types": "./dist/glass-tiles.d.ts",
+      "import": "./dist/glass-tiles.js"
+    },
+    "./glitch-text": {
+      "types": "./dist/glitch-text.d.ts",
+      "import": "./dist/glitch-text.js"
+    },
+    "./glowing-ridges": {
+      "types": "./dist/glowing-ridges.d.ts",
+      "import": "./dist/glowing-ridges.js"
+    },
+    "./glyph-lottery": {
+      "types": "./dist/glyph-lottery.d.ts",
+      "import": "./dist/glyph-lottery.js"
+    },
+    "./gradient-bars": {
+      "types": "./dist/gradient-bars.d.ts",
+      "import": "./dist/gradient-bars.js"
+    },
+    "./blocks/gradient-tiers": {
+      "types": "./dist/gradient-tiers.d.ts",
+      "import": "./dist/gradient-tiers.js"
+    },
+    "./grain-wave": {
+      "types": "./dist/grain-wave.d.ts",
+      "import": "./dist/grain-wave.js"
+    },
+    "./gravity-letters": {
+      "types": "./dist/gravity-letters.d.ts",
+      "import": "./dist/gravity-letters.js"
+    },
+    "./guided-tour": {
+      "types": "./dist/guided-tour.d.ts",
+      "import": "./dist/guided-tour.js"
+    },
+    "./blocks/histogram": {
+      "types": "./dist/block-histogram.d.ts",
+      "import": "./dist/block-histogram.js"
+    },
+    "./hold-to-confirm": {
+      "types": "./dist/hold-to-confirm.d.ts",
+      "import": "./dist/hold-to-confirm.js"
+    },
+    "./horizon-bloom": {
+      "types": "./dist/horizon-bloom.d.ts",
+      "import": "./dist/horizon-bloom.js"
+    },
+    "./icon-cloud": {
+      "types": "./dist/icon-cloud.d.ts",
+      "import": "./dist/icon-cloud.js"
+    },
+    "./blocks/inbox-empty": {
+      "types": "./dist/inbox-empty.d.ts",
+      "import": "./dist/inbox-empty.js"
+    },
+    "./blocks/indicators": {
+      "types": "./dist/block-indicators.d.ts",
+      "import": "./dist/block-indicators.js"
+    },
+    "./infinite-scroll": {
+      "types": "./dist/source-infinite-scroll.d.ts",
+      "import": "./dist/source-infinite-scroll.js"
+    },
+    "./blocks/inline-edit": {
+      "types": "./dist/inline-edit.d.ts",
+      "import": "./dist/inline-edit.js"
+    },
+    "./blocks/insight-cards": {
+      "types": "./dist/insight-cards.d.ts",
+      "import": "./dist/insight-cards.js"
+    },
+    "./blocks/integration-empty": {
+      "types": "./dist/integration-empty.d.ts",
+      "import": "./dist/integration-empty.js"
+    },
+    "./interactive-grid": {
+      "types": "./dist/interactive-grid.d.ts",
+      "import": "./dist/interactive-grid.js"
+    },
+    "./blocks/inventory-table": {
+      "types": "./dist/inventory-table.d.ts",
+      "import": "./dist/inventory-table.js"
+    },
+    "./blocks/invite-empty": {
+      "types": "./dist/invite-empty.d.ts",
+      "import": "./dist/invite-empty.js"
+    },
+    "./blocks/invoices-table": {
+      "types": "./dist/invoices-table.d.ts",
+      "import": "./dist/invoices-table.js"
+    },
+    "./kbd-key": {
+      "types": "./dist/kbd-key.d.ts",
+      "import": "./dist/kbd-key.js"
+    },
+    "./blocks/leaderboard-table": {
+      "types": "./dist/leaderboard-table.d.ts",
+      "import": "./dist/leaderboard-table.js"
+    },
+    "./light-droplets": {
+      "types": "./dist/light-droplets.d.ts",
+      "import": "./dist/light-droplets.js"
+    },
+    "./like-button": {
+      "types": "./dist/like-button.d.ts",
+      "import": "./dist/like-button.js"
+    },
+    "./blocks/line": {
+      "types": "./dist/block-line.d.ts",
+      "import": "./dist/block-line.js"
+    },
+    "./link-preview": {
+      "types": "./dist/link-preview.d.ts",
+      "import": "./dist/link-preview.js"
+    },
+    "./blocks/link-search-footer": {
+      "types": "./dist/link-search-footer.d.ts",
+      "import": "./dist/link-search-footer.js"
+    },
+    "./liquid-bars": {
+      "types": "./dist/liquid-bars.d.ts",
+      "import": "./dist/liquid-bars.js"
+    },
+    "./loading-button": {
+      "types": "./dist/registry-loading-button.d.ts",
+      "import": "./dist/registry-loading-button.js"
+    },
+    "./blocks/loading-state": {
+      "types": "./dist/loading-state.d.ts",
+      "import": "./dist/loading-state.js"
+    },
+    "./blocks/locked-empty": {
+      "types": "./dist/locked-empty.d.ts",
+      "import": "./dist/locked-empty.js"
+    },
+    "./luminous-type": {
+      "types": "./dist/luminous-type.d.ts",
+      "import": "./dist/luminous-type.js"
+    },
+    "./magnetic-button": {
+      "types": "./dist/magnetic-button.d.ts",
+      "import": "./dist/magnetic-button.js"
+    },
+    "./blocks/maintenance-empty": {
+      "types": "./dist/maintenance-empty.d.ts",
+      "import": "./dist/maintenance-empty.js"
+    },
+    "./blocks/market": {
+      "types": "./dist/block-market.d.ts",
+      "import": "./dist/block-market.js"
+    },
+    "./blocks/market-table": {
+      "types": "./dist/market-table.d.ts",
+      "import": "./dist/market-table.js"
+    },
+    "./marquee": {
+      "types": "./dist/marquee.d.ts",
+      "import": "./dist/marquee.js"
+    },
+    "./blocks/mega-sitemap-footer": {
+      "types": "./dist/mega-sitemap-footer.d.ts",
+      "import": "./dist/mega-sitemap-footer.js"
+    },
+    "./blocks/memory-chips": {
+      "types": "./dist/memory-chips.d.ts",
+      "import": "./dist/memory-chips.js"
+    },
+    "./mentions": {
+      "types": "./dist/mentions.d.ts",
+      "import": "./dist/mentions.js"
+    },
+    "./mesh-lettering": {
+      "types": "./dist/mesh-lettering.d.ts",
+      "import": "./dist/mesh-lettering.js"
+    },
+    "./blocks/message-actions": {
+      "types": "./dist/source-message-actions.d.ts",
+      "import": "./dist/source-message-actions.js"
+    },
+    "./spectrum/metal-button": {
+      "types": "./dist/spectrum-metal-button.d.ts",
+      "import": "./dist/spectrum-metal-button.js"
+    },
+    "./spectrum/metal-prompt-bar": {
+      "types": "./dist/spectrum-metal-prompt-bar.d.ts",
+      "import": "./dist/spectrum-metal-prompt-bar.js"
+    },
+    "./metallic-swirl": {
+      "types": "./dist/metallic-swirl.d.ts",
+      "import": "./dist/metallic-swirl.js"
+    },
+    "./blocks/minimal-footer": {
+      "types": "./dist/minimal-footer.d.ts",
+      "import": "./dist/minimal-footer.js"
+    },
+    "./blocks/model-selector": {
+      "types": "./dist/model-selector.d.ts",
+      "import": "./dist/model-selector.js"
+    },
+    "./momentum-swirl": {
+      "types": "./dist/momentum-swirl.d.ts",
+      "import": "./dist/momentum-swirl.js"
+    },
+    "./morph-button": {
+      "types": "./dist/morph-button.d.ts",
+      "import": "./dist/morph-button.js"
+    },
+    "./morphing-dock": {
+      "types": "./dist/morphing-dock.d.ts",
+      "import": "./dist/morphing-dock.js"
+    },
+    "./nav-list-card": {
+      "types": "./dist/nav-list-card.d.ts",
+      "import": "./dist/nav-list-card.js"
+    },
+    "./neon-reveal": {
+      "types": "./dist/neon-reveal.d.ts",
+      "import": "./dist/neon-reveal.js"
+    },
+    "./blocks/neural-grid-footer": {
+      "types": "./dist/neural-grid-footer.d.ts",
+      "import": "./dist/neural-grid-footer.js"
+    },
+    "./blocks/newsletter-footer": {
+      "types": "./dist/newsletter-footer.d.ts",
+      "import": "./dist/newsletter-footer.js"
+    },
+    "./blocks/not-found-empty": {
+      "types": "./dist/not-found-empty.d.ts",
+      "import": "./dist/not-found-empty.js"
+    },
+    "./notification-bell": {
+      "types": "./dist/notification-bell.d.ts",
+      "import": "./dist/notification-bell.js"
+    },
+    "./blocks/notification-empty": {
+      "types": "./dist/notification-empty.d.ts",
+      "import": "./dist/notification-empty.js"
+    },
+    "./blocks/offline-empty": {
+      "types": "./dist/offline-empty.d.ts",
+      "import": "./dist/offline-empty.js"
+    },
+    "./blocks/offset-tiers": {
+      "types": "./dist/offset-tiers.d.ts",
+      "import": "./dist/offset-tiers.js"
+    },
+    "./orbital-type": {
+      "types": "./dist/orbital-type.d.ts",
+      "import": "./dist/orbital-type.js"
+    },
+    "./orbiting-circles": {
+      "types": "./dist/orbiting-circles.d.ts",
+      "import": "./dist/orbiting-circles.js"
+    },
+    "./blocks/order-book": {
+      "types": "./dist/block-order-book.d.ts",
+      "import": "./dist/block-order-book.js"
+    },
+    "./blocks/orders-table": {
+      "types": "./dist/orders-table.d.ts",
+      "import": "./dist/orders-table.js"
+    },
+    "./page-flip": {
+      "types": "./dist/page-flip.d.ts",
+      "import": "./dist/page-flip.js"
+    },
+    "./particle-text": {
+      "types": "./dist/particle-text.d.ts",
+      "import": "./dist/particle-text.js"
+    },
+    "./password-strength": {
+      "types": "./dist/password-strength.d.ts",
+      "import": "./dist/password-strength.js"
+    },
+    "./blocks/payments-table": {
+      "types": "./dist/payments-table.d.ts",
+      "import": "./dist/payments-table.js"
+    },
+    "./blocks/pie": {
+      "types": "./dist/block-pie.d.ts",
+      "import": "./dist/block-pie.js"
+    },
+    "./blocks/policy-footer": {
+      "types": "./dist/policy-footer.d.ts",
+      "import": "./dist/policy-footer.js"
+    },
+    "./blocks/portfolio": {
+      "types": "./dist/block-portfolio.d.ts",
+      "import": "./dist/block-portfolio.js"
+    },
+    "./blocks/price": {
+      "types": "./dist/block-price.d.ts",
+      "import": "./dist/block-price.js"
+    },
+    "./progressive-blur": {
+      "types": "./dist/progressive-blur.d.ts",
+      "import": "./dist/progressive-blur.js"
+    },
+    "./blocks/project-empty": {
+      "types": "./dist/project-empty.d.ts",
+      "import": "./dist/project-empty.js"
+    },
+    "./blocks/prompt-composer": {
+      "types": "./dist/source-prompt-composer.d.ts",
+      "import": "./dist/source-prompt-composer.js"
+    },
+    "./qr-code": {
+      "types": "./dist/qr-code.d.ts",
+      "import": "./dist/qr-code.js"
+    },
+    "./quantity-stepper": {
+      "types": "./dist/quantity-stepper.d.ts",
+      "import": "./dist/quantity-stepper.js"
+    },
+    "./blocks/quota-banner": {
+      "types": "./dist/quota-banner.d.ts",
+      "import": "./dist/quota-banner.js"
+    },
+    "./blocks/quota-empty": {
+      "types": "./dist/quota-empty.d.ts",
+      "import": "./dist/quota-empty.js"
+    },
+    "./blocks/radar": {
+      "types": "./dist/block-radar.d.ts",
+      "import": "./dist/block-radar.js"
+    },
+    "./radar-sweep": {
+      "types": "./dist/radar-sweep.d.ts",
+      "import": "./dist/radar-sweep.js"
+    },
+    "./blocks/radial": {
+      "types": "./dist/block-radial.d.ts",
+      "import": "./dist/block-radial.js"
+    },
+    "./reaction-bar": {
+      "types": "./dist/reaction-bar.d.ts",
+      "import": "./dist/reaction-bar.js"
+    },
+    "./blocks/reasoning-trace": {
+      "types": "./dist/reasoning-trace.d.ts",
+      "import": "./dist/reasoning-trace.js"
+    },
+    "./blocks/receipt-tiers": {
+      "types": "./dist/receipt-tiers.d.ts",
+      "import": "./dist/receipt-tiers.js"
+    },
+    "./recent-activity": {
+      "types": "./dist/recent-activity.d.ts",
+      "import": "./dist/recent-activity.js"
+    },
+    "./blocks/region-picker-footer": {
+      "types": "./dist/region-picker-footer.d.ts",
+      "import": "./dist/region-picker-footer.js"
+    },
+    "./blocks/release-feed-footer": {
+      "types": "./dist/release-feed-footer.d.ts",
+      "import": "./dist/release-feed-footer.js"
+    },
+    "./ribbon-type": {
+      "types": "./dist/ribbon-type.d.ts",
+      "import": "./dist/ribbon-type.js"
+    },
+    "./rising-ink": {
+      "types": "./dist/rising-ink.d.ts",
+      "import": "./dist/rising-ink.js"
+    },
+    "./rubber-fluid": {
+      "types": "./dist/rubber-fluid.d.ts",
+      "import": "./dist/rubber-fluid.js"
+    },
+    "./blocks/sales-cta-footer": {
+      "types": "./dist/sales-cta-footer.d.ts",
+      "import": "./dist/sales-cta-footer.js"
+    },
+    "./blocks/saved-empty": {
+      "types": "./dist/saved-empty.d.ts",
+      "import": "./dist/saved-empty.js"
+    },
+    "./blocks/schedule-empty": {
+      "types": "./dist/schedule-empty.d.ts",
+      "import": "./dist/schedule-empty.js"
+    },
+    "./scheduler": {
+      "types": "./dist/scheduler.d.ts",
+      "import": "./dist/scheduler.js"
+    },
+    "./scratch-card": {
+      "types": "./dist/scratch-card.d.ts",
+      "import": "./dist/scratch-card.js"
+    },
+    "./scroll-progress": {
+      "types": "./dist/scroll-progress.d.ts",
+      "import": "./dist/scroll-progress.js"
+    },
+    "./blocks/search-empty": {
+      "types": "./dist/search-empty.d.ts",
+      "import": "./dist/search-empty.js"
+    },
+    "./blocks/serif-tiers": {
+      "types": "./dist/serif-tiers.d.ts",
+      "import": "./dist/serif-tiers.js"
+    },
+    "./blocks/service-status-footer": {
+      "types": "./dist/service-status-footer.d.ts",
+      "import": "./dist/service-status-footer.js"
+    },
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/alert.d.ts",
+      "import": "./dist/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/alert-dialog.d.ts",
+      "import": "./dist/alert-dialog.js"
+    },
+    "./aspect-ratio": {
+      "types": "./dist/aspect-ratio.d.ts",
+      "import": "./dist/aspect-ratio.js"
+    },
+    "./attachment": {
+      "types": "./dist/attachment.d.ts",
+      "import": "./dist/attachment.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb.d.ts",
+      "import": "./dist/breadcrumb.js"
+    },
+    "./bubble": {
+      "types": "./dist/bubble.d.ts",
+      "import": "./dist/bubble.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./button-group": {
+      "types": "./dist/button-group.d.ts",
+      "import": "./dist/button-group.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "import": "./dist/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "import": "./dist/carousel.js"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./collapsible": {
+      "types": "./dist/collapsible.d.ts",
+      "import": "./dist/collapsible.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "import": "./dist/combobox.js"
+    },
+    "./command": {
+      "types": "./dist/command.d.ts",
+      "import": "./dist/command.js"
+    },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "import": "./dist/context-menu.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js"
+    },
+    "./direction": {
+      "types": "./dist/direction.d.ts",
+      "import": "./dist/direction.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/dropdown-menu.d.ts",
+      "import": "./dist/dropdown-menu.js"
+    },
+    "./empty": {
+      "types": "./dist/empty.d.ts",
+      "import": "./dist/empty.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "import": "./dist/field.js"
+    },
+    "./hover-card": {
+      "types": "./dist/hover-card.d.ts",
+      "import": "./dist/hover-card.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./input-group": {
+      "types": "./dist/input-group.d.ts",
+      "import": "./dist/input-group.js"
+    },
+    "./input-otp": {
+      "types": "./dist/input-otp.d.ts",
+      "import": "./dist/input-otp.js"
+    },
+    "./item": {
+      "types": "./dist/item.d.ts",
+      "import": "./dist/item.js"
+    },
+    "./kbd": {
+      "types": "./dist/kbd.d.ts",
+      "import": "./dist/kbd.js"
+    },
+    "./label": {
+      "types": "./dist/label.d.ts",
+      "import": "./dist/label.js"
+    },
+    "./marker": {
+      "types": "./dist/marker.d.ts",
+      "import": "./dist/marker.js"
+    },
+    "./menubar": {
+      "types": "./dist/menubar.d.ts",
+      "import": "./dist/menubar.js"
+    },
+    "./message": {
+      "types": "./dist/message.d.ts",
+      "import": "./dist/message.js"
+    },
+    "./message-scroller": {
+      "types": "./dist/message-scroller.d.ts",
+      "import": "./dist/message-scroller.js"
+    },
+    "./native-select": {
+      "types": "./dist/native-select.d.ts",
+      "import": "./dist/native-select.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/navigation-menu.d.ts",
+      "import": "./dist/navigation-menu.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "import": "./dist/pagination.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.js"
+    },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "import": "./dist/progress.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group.d.ts",
+      "import": "./dist/radio-group.js"
+    },
+    "./resizable": {
+      "types": "./dist/resizable.d.ts",
+      "import": "./dist/resizable.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "import": "./dist/scroll-area.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./separator": {
+      "types": "./dist/separator.d.ts",
+      "import": "./dist/separator.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "import": "./dist/sheet.js"
+    },
+    "./sidebar": {
+      "types": "./dist/sidebar.d.ts",
+      "import": "./dist/sidebar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "import": "./dist/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner.d.ts",
+      "import": "./dist/spinner.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js"
+    },
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "import": "./dist/table.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "import": "./dist/textarea.js"
+    },
+    "./toggle": {
+      "types": "./dist/toggle.d.ts",
+      "import": "./dist/toggle.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/toggle-group.d.ts",
+      "import": "./dist/toggle-group.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js"
+    },
+    "./spectrum/share-button": {
+      "types": "./dist/spectrum-share-button.d.ts",
+      "import": "./dist/spectrum-share-button.js"
+    },
+    "./shatter-type": {
+      "types": "./dist/shatter-type.d.ts",
+      "import": "./dist/shatter-type.js"
+    },
+    "./signal-type": {
+      "types": "./dist/signal-type.d.ts",
+      "import": "./dist/signal-type.js"
+    },
+    "./signature-pad": {
+      "types": "./dist/signature-pad.d.ts",
+      "import": "./dist/signature-pad.js"
+    },
+    "./skeleton-reveal": {
+      "types": "./dist/skeleton-reveal.d.ts",
+      "import": "./dist/skeleton-reveal.js"
+    },
+    "./smoke-type": {
+      "types": "./dist/smoke-type.d.ts",
+      "import": "./dist/smoke-type.js"
+    },
+    "./blocks/social-proof-footer": {
+      "types": "./dist/social-proof-footer.d.ts",
+      "import": "./dist/social-proof-footer.js"
+    },
+    "./spectral-clouds": {
+      "types": "./dist/spectral-clouds.d.ts",
+      "import": "./dist/spectral-clouds.js"
+    },
+    "./spectral-tiles": {
+      "types": "./dist/spectral-tiles.d.ts",
+      "import": "./dist/spectral-tiles.js"
+    },
+    "./speeding-text": {
+      "types": "./dist/speeding-text.d.ts",
+      "import": "./dist/speeding-text.js"
+    },
+    "./stack-trace": {
+      "types": "./dist/stack-trace.d.ts",
+      "import": "./dist/stack-trace.js"
+    },
+    "./staggered-text": {
+      "types": "./dist/staggered-text.d.ts",
+      "import": "./dist/staggered-text.js"
+    },
+    "./star-rating": {
+      "types": "./dist/star-rating.d.ts",
+      "import": "./dist/star-rating.js"
+    },
+    "./blocks/stat-cards": {
+      "types": "./dist/block-stat-cards.d.ts",
+      "import": "./dist/block-stat-cards.js"
+    },
+    "./blocks/status-tracker": {
+      "types": "./dist/status-tracker.d.ts",
+      "import": "./dist/status-tracker.js"
+    },
+    "./sticker-text": {
+      "types": "./dist/sticker-text.d.ts",
+      "import": "./dist/sticker-text.js"
+    },
+    "./sticky-banner": {
+      "types": "./dist/sticky-banner.d.ts",
+      "import": "./dist/sticky-banner.js"
+    },
+    "./stipple-gradient": {
+      "types": "./dist/stipple-gradient.d.ts",
+      "import": "./dist/stipple-gradient.js"
+    },
+    "./stipple-type": {
+      "types": "./dist/stipple-type.d.ts",
+      "import": "./dist/stipple-type.js"
+    },
+    "./story-player": {
+      "types": "./dist/story-player.d.ts",
+      "import": "./dist/story-player.js"
+    },
+    "./blocks/streaming-text": {
+      "types": "./dist/streaming-text.d.ts",
+      "import": "./dist/streaming-text.js"
+    },
+    "./subagent-card": {
+      "types": "./dist/subagent-card.d.ts",
+      "import": "./dist/subagent-card.js"
+    },
+    "./blocks/suggestion-banner": {
+      "types": "./dist/suggestion-banner.d.ts",
+      "import": "./dist/suggestion-banner.js"
+    },
+    "./swipe-to-delete": {
+      "types": "./dist/swipe-to-delete.d.ts",
+      "import": "./dist/swipe-to-delete.js"
+    },
+    "./blocks/table-empty": {
+      "types": "./dist/table-empty.d.ts",
+      "import": "./dist/table-empty.js"
+    },
+    "./task-checkbox": {
+      "types": "./dist/task-checkbox.d.ts",
+      "import": "./dist/task-checkbox.js"
+    },
+    "./blocks/task-rows": {
+      "types": "./dist/task-rows.d.ts",
+      "import": "./dist/task-rows.js"
+    },
+    "./blocks/team-members-table": {
+      "types": "./dist/team-members-table.d.ts",
+      "import": "./dist/team-members-table.js"
+    },
+    "./terminal-rain": {
+      "types": "./dist/terminal-rain.d.ts",
+      "import": "./dist/terminal-rain.js"
+    },
+    "./tessera-trail": {
+      "types": "./dist/tessera-trail.d.ts",
+      "import": "./dist/tessera-trail.js"
+    },
+    "./test-results": {
+      "types": "./dist/test-results.d.ts",
+      "import": "./dist/test-results.js"
+    },
+    "./text-cube": {
+      "types": "./dist/text-cube.d.ts",
+      "import": "./dist/text-cube.js"
+    },
+    "./text-morph": {
+      "types": "./dist/text-morph.d.ts",
+      "import": "./dist/text-morph.js"
+    },
+    "./text-states": {
+      "types": "./dist/text-states.d.ts",
+      "import": "./dist/text-states.js"
+    },
+    "./blocks/thinking-dots": {
+      "types": "./dist/thinking-dots.d.ts",
+      "import": "./dist/thinking-dots.js"
+    },
+    "./blocks/tickets-table": {
+      "types": "./dist/tickets-table.d.ts",
+      "import": "./dist/tickets-table.js"
+    },
+    "./tilt-card": {
+      "types": "./dist/tilt-card.d.ts",
+      "import": "./dist/tilt-card.js"
+    },
+    "./blocks/token-stream-footer": {
+      "types": "./dist/token-stream-footer.d.ts",
+      "import": "./dist/token-stream-footer.js"
+    },
+    "./blocks/tool-chips": {
+      "types": "./dist/tool-chips.d.ts",
+      "import": "./dist/tool-chips.js"
+    },
+    "./blocks/top-pages-table": {
+      "types": "./dist/top-pages-table.d.ts",
+      "import": "./dist/top-pages-table.js"
+    },
+    "./transfer-funds-card": {
+      "types": "./dist/transfer-funds-card.d.ts",
+      "import": "./dist/transfer-funds-card.js"
+    },
+    "./transfer-list": {
+      "types": "./dist/transfer-list.d.ts",
+      "import": "./dist/transfer-list.js"
+    },
+    "./blocks/trash-empty": {
+      "types": "./dist/trash-empty.d.ts",
+      "import": "./dist/trash-empty.js"
+    },
+    "./spectrum/tree-nav": {
+      "types": "./dist/spectrum-tree-nav.d.ts",
+      "import": "./dist/spectrum-tree-nav.js"
+    },
+    "./tree-select": {
+      "types": "./dist/tree-select.d.ts",
+      "import": "./dist/tree-select.js"
+    },
+    "./blocks/trust-center-footer": {
+      "types": "./dist/trust-center-footer.d.ts",
+      "import": "./dist/trust-center-footer.js"
+    },
+    "./typographic-wall": {
+      "types": "./dist/typographic-wall.d.ts",
+      "import": "./dist/typographic-wall.js"
+    },
+    "./undo-pill": {
+      "types": "./dist/undo-pill.d.ts",
+      "import": "./dist/undo-pill.js"
+    },
+    "./blocks/upload-empty": {
+      "types": "./dist/upload-empty.d.ts",
+      "import": "./dist/upload-empty.js"
+    },
+    "./blocks/usage-meter": {
+      "types": "./dist/source-usage-meter.d.ts",
+      "import": "./dist/source-usage-meter.js"
+    },
+    "./vapor-type": {
+      "types": "./dist/vapor-type.d.ts",
+      "import": "./dist/vapor-type.js"
+    },
+    "./video-dialog": {
+      "types": "./dist/video-dialog.d.ts",
+      "import": "./dist/video-dialog.js"
+    },
+    "./blocks/voice-input": {
+      "types": "./dist/voice-input.d.ts",
+      "import": "./dist/voice-input.js"
+    },
+    "./voice-visualizer": {
+      "types": "./dist/voice-visualizer.d.ts",
+      "import": "./dist/voice-visualizer.js"
+    },
+    "./blocks/waitlist-footer": {
+      "types": "./dist/waitlist-footer.d.ts",
+      "import": "./dist/waitlist-footer.js"
+    },
+    "./watermark": {
+      "types": "./dist/watermark.d.ts",
+      "import": "./dist/watermark.js"
+    },
+    "./wave-lettering": {
+      "types": "./dist/wave-lettering.d.ts",
+      "import": "./dist/wave-lettering.js"
+    },
+    "./blocks/web-search": {
+      "types": "./dist/web-search.d.ts",
+      "import": "./dist/web-search.js"
+    },
+    "./blocks/webhook-empty": {
+      "types": "./dist/webhook-empty.d.ts",
+      "import": "./dist/webhook-empty.js"
+    },
+    "./blocks/wordmark-spotlight-footer": {
+      "types": "./dist/wordmark-spotlight-footer.d.ts",
+      "import": "./dist/wordmark-spotlight-footer.js"
+    },
+    "./neural-web": {
+      "types": "./dist/neural-web.d.ts",
+      "import": "./dist/neural-web.js"
+    },
+    "./pixel-matrix": {
+      "types": "./dist/pixel-matrix.d.ts",
+      "import": "./dist/pixel-matrix.js"
+    },
+    "./warp-tunnel": {
+      "types": "./dist/warp-tunnel.d.ts",
+      "import": "./dist/warp-tunnel.js"
+    },
+    "./starfield-cosmos": {
+      "types": "./dist/starfield-cosmos.d.ts",
+      "import": "./dist/starfield-cosmos.js"
+    },
+    "./glyph-field": {
+      "types": "./dist/glyph-field.d.ts",
+      "import": "./dist/glyph-field.js"
+    },
+    "./glass-coins": {
+      "types": "./dist/glass-coins.d.ts",
+      "import": "./dist/glass-coins.js"
+    },
+    "./cosmic-orb": {
+      "types": "./dist/cosmic-orb.d.ts",
+      "import": "./dist/cosmic-orb.js"
+    },
+    "./pin-screen": {
+      "types": "./dist/pin-screen.d.ts",
+      "import": "./dist/pin-screen.js"
+    },
+    "./receipt-printer": {
+      "types": "./dist/receipt-printer.d.ts",
+      "import": "./dist/receipt-printer.js"
+    },
+    "./cursor-suite": {
+      "types": "./dist/cursor-suite.d.ts",
+      "import": "./dist/cursor-suite.js"
+    },
+    "./shader-reveal": {
+      "types": "./dist/shader-reveal.d.ts",
+      "import": "./dist/shader-reveal.js"
+    },
+    "./tracing-beam": {
+      "types": "./dist/tracing-beam.d.ts",
+      "import": "./dist/tracing-beam.js"
+    },
+    "./globe-3d": {
+      "types": "./dist/globe-3d.d.ts",
+      "import": "./dist/globe-3d.js"
+    },
+    "./animated-list": {
+      "types": "./dist/animated-list.d.ts",
+      "import": "./dist/animated-list.js"
+    },
+    "./card-stack": {
+      "types": "./dist/card-stack.d.ts",
+      "import": "./dist/card-stack.js"
+    },
+    "./code-morph": {
+      "types": "./dist/code-morph.d.ts",
+      "import": "./dist/code-morph.js"
+    },
+    "./descriptions-list": {
+      "types": "./dist/descriptions-list.d.ts",
+      "import": "./dist/descriptions-list.js"
+    },
+    "./result-state": {
+      "types": "./dist/result-state.d.ts",
+      "import": "./dist/result-state.js"
+    },
+    "./speed-dial": {
+      "types": "./dist/speed-dial.d.ts",
+      "import": "./dist/speed-dial.js"
+    },
+    "./masonry-grid": {
+      "types": "./dist/masonry-grid.d.ts",
+      "import": "./dist/masonry-grid.js"
+    },
+    "./tag-input": {
+      "types": "./dist/tag-input.d.ts",
+      "import": "./dist/tag-input.js"
+    },
+    "./text-effects": {
+      "types": "./dist/text-effects.d.ts",
+      "import": "./dist/text-effects.js"
+    },
+    "./spotlight-card": {
+      "types": "./dist/spotlight-card.d.ts",
+      "import": "./dist/spotlight-card.js"
+    },
+    "./instrument-dial": {
+      "types": "./dist/instrument-dial.d.ts",
+      "import": "./dist/instrument-dial.js"
+    },
+    "./shimmer-button": {
+      "types": "./dist/shimmer-button.d.ts",
+      "import": "./dist/shimmer-button.js"
+    },
+    "./tweet-card": {
+      "types": "./dist/tweet-card.d.ts",
+      "import": "./dist/tweet-card.js"
+    },
+    "./blur-fade": {
+      "types": "./dist/blur-fade.d.ts",
+      "import": "./dist/blur-fade.js"
+    },
+    "./scroll-velocity": {
+      "types": "./dist/scroll-velocity.d.ts",
+      "import": "./dist/scroll-velocity.js"
+    },
+    "./macbook-scroll": {
+      "types": "./dist/macbook-scroll.d.ts",
+      "import": "./dist/macbook-scroll.js"
+    },
+    "./hero-parallax": {
+      "types": "./dist/hero-parallax.d.ts",
+      "import": "./dist/hero-parallax.js"
+    },
+    "./testimonial-deck": {
+      "types": "./dist/testimonial-deck.d.ts",
+      "import": "./dist/testimonial-deck.js"
+    },
+    "./sticky-scroll": {
+      "types": "./dist/sticky-scroll.d.ts",
+      "import": "./dist/sticky-scroll.js"
+    },
+    "./floating-pill-nav": {
+      "types": "./dist/floating-pill-nav.d.ts",
+      "import": "./dist/floating-pill-nav.js"
+    },
+    "./flip-words": {
+      "types": "./dist/flip-words.d.ts",
+      "import": "./dist/flip-words.js"
+    },
+    "./compare-slider": {
+      "types": "./dist/compare-slider.d.ts",
+      "import": "./dist/compare-slider.js"
+    },
+    "./json-input": {
+      "types": "./dist/json-input.d.ts",
+      "import": "./dist/json-input.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button.d.ts",
+      "import": "./dist/copy-button.js"
+    },
+    "./spoiler-reveal": {
+      "types": "./dist/spoiler-reveal.d.ts",
+      "import": "./dist/spoiler-reveal.js"
+    },
+    "./dot-matrix-clock": {
+      "types": "./dist/dot-matrix-clock.d.ts",
+      "import": "./dist/dot-matrix-clock.js"
+    },
+    "./constellation-gallery": {
+      "types": "./dist/constellation-gallery.d.ts",
+      "import": "./dist/constellation-gallery.js"
+    },
+    "./draggable-grid": {
+      "types": "./dist/draggable-grid.d.ts",
+      "import": "./dist/draggable-grid.js"
+    },
+    "./elastic-reel": {
+      "types": "./dist/elastic-reel.d.ts",
+      "import": "./dist/elastic-reel.js"
+    },
+    "./luma-cards": {
+      "types": "./dist/luma-cards.d.ts",
+      "import": "./dist/luma-cards.js"
+    },
+    "./arc-list": {
+      "types": "./dist/arc-list.d.ts",
+      "import": "./dist/arc-list.js"
+    },
+    "./parallax-pills": {
+      "types": "./dist/parallax-pills.d.ts",
+      "import": "./dist/parallax-pills.js"
+    },
+    "./preloader-suite": {
+      "types": "./dist/preloader-suite.d.ts",
+      "import": "./dist/preloader-suite.js"
+    },
+    "./electric-border": {
+      "types": "./dist/electric-border.d.ts",
+      "import": "./dist/electric-border.js"
+    },
+    "./true-focus": {
+      "types": "./dist/true-focus.d.ts",
+      "import": "./dist/true-focus.js"
+    },
+    "./falling-text": {
+      "types": "./dist/falling-text.d.ts",
+      "import": "./dist/falling-text.js"
+    },
+    "./circular-text": {
+      "types": "./dist/circular-text.d.ts",
+      "import": "./dist/circular-text.js"
+    },
+    "./pixel-transition": {
+      "types": "./dist/pixel-transition.d.ts",
+      "import": "./dist/pixel-transition.js"
+    },
+    "./number-formatter": {
+      "types": "./dist/number-formatter.d.ts",
+      "import": "./dist/number-formatter.js"
+    },
+    "./loading-overlay": {
+      "types": "./dist/loading-overlay.d.ts",
+      "import": "./dist/loading-overlay.js"
+    },
+    "./overflow-list": {
+      "types": "./dist/overflow-list.d.ts",
+      "import": "./dist/overflow-list.js"
+    },
+    "./phone-input": {
+      "types": "./dist/phone-input.d.ts",
+      "import": "./dist/phone-input.js"
+    },
+    "./mask-input": {
+      "types": "./dist/mask-input.d.ts",
+      "import": "./dist/mask-input.js"
+    },
+    "./color-input": {
+      "types": "./dist/color-input.d.ts",
+      "import": "./dist/color-input.js"
+    },
+    "./theme-toggler": {
+      "types": "./dist/theme-toggler.d.ts",
+      "import": "./dist/theme-toggler.js"
+    },
+    "./anchor-nav": {
+      "types": "./dist/anchor-nav.d.ts",
+      "import": "./dist/anchor-nav.js"
+    },
+    "./segmented-tabs": {
+      "types": "./dist/segmented-tabs.d.ts",
+      "import": "./dist/segmented-tabs.js"
+    },
+    "./split-flap": {
+      "types": "./dist/split-flap.d.ts",
+      "import": "./dist/split-flap.js"
+    },
+    "./liquid-glass-card": {
+      "types": "./dist/liquid-glass-card.d.ts",
+      "import": "./dist/liquid-glass-card.js"
+    },
+    "./metallic-paint": {
+      "types": "./dist/metallic-paint.d.ts",
+      "import": "./dist/metallic-paint.js"
+    },
+    "./scrambled-text": {
+      "types": "./dist/scrambled-text.d.ts",
+      "import": "./dist/scrambled-text.js"
+    },
+    "./fuzzy-text": {
+      "types": "./dist/fuzzy-text.d.ts",
+      "import": "./dist/fuzzy-text.js"
+    },
+    "./image-trail": {
+      "types": "./dist/image-trail.d.ts",
+      "import": "./dist/image-trail.js"
+    },
+    "./water-drop-button": {
+      "types": "./dist/water-drop-button.d.ts",
+      "import": "./dist/water-drop-button.js"
+    },
+    "./ascii-art": {
+      "types": "./dist/ascii-art.d.ts",
+      "import": "./dist/ascii-art.js"
+    },
+    "./contribution-graph": {
+      "types": "./dist/contribution-graph.d.ts",
+      "import": "./dist/contribution-graph.js"
+    },
+    "./stat-card": {
+      "types": "./dist/stat-card.d.ts",
+      "import": "./dist/stat-card.js"
+    },
+    "./dock-magnify": {
+      "types": "./dist/dock-magnify.d.ts",
+      "import": "./dist/dock-magnify.js"
+    },
+    "./cool-mode-burst": {
+      "types": "./dist/cool-mode-burst.d.ts",
+      "import": "./dist/cool-mode-burst.js"
+    },
+    "./highlighter-text": {
+      "types": "./dist/highlighter-text.d.ts",
+      "import": "./dist/highlighter-text.js"
+    },
+    "./otp-delivered-card": {
+      "types": "./dist/otp-delivered-card.d.ts",
+      "import": "./dist/otp-delivered-card.js"
+    },
+    "./incident-timeline-card": {
+      "types": "./dist/incident-timeline-card.d.ts",
+      "import": "./dist/incident-timeline-card.js"
+    },
+    "./pixel-keycap-row": {
+      "types": "./dist/pixel-keycap-row.d.ts",
+      "import": "./dist/pixel-keycap-row.js"
+    },
+    "./usage-meter-card": {
+      "types": "./dist/usage-meter-card.d.ts",
+      "import": "./dist/usage-meter-card.js"
+    },
+    "./blocks/bento-analytics-block": {
+      "types": "./dist/bento-analytics-block.d.ts",
+      "import": "./dist/bento-analytics-block.js"
+    },
+    "./blocks/docker-compose-block": {
+      "types": "./dist/docker-compose-block.d.ts",
+      "import": "./dist/docker-compose-block.js"
+    },
+    "./blocks/dns-records-block": {
+      "types": "./dist/dns-records-block.d.ts",
+      "import": "./dist/dns-records-block.js"
+    },
+    "./blocks/kanban-sprint-board": {
+      "types": "./dist/kanban-sprint-board.d.ts",
+      "import": "./dist/kanban-sprint-board.js"
+    },
+    "./blocks/pricing-calculator-block": {
+      "types": "./dist/pricing-calculator-block.d.ts",
+      "import": "./dist/pricing-calculator-block.js"
+    },
+    "./credit-card-3d": {
+      "types": "./dist/credit-card-3d.d.ts",
+      "import": "./dist/credit-card-3d.js"
+    },
+    "./spin-viewer-3d": {
+      "types": "./dist/spin-viewer-3d.d.ts",
+      "import": "./dist/spin-viewer-3d.js"
+    },
+    "./particle-chart": {
+      "types": "./dist/particle-chart.d.ts",
+      "import": "./dist/particle-chart.js"
+    },
+    "./audio-player-studio": {
+      "types": "./dist/audio-player-studio.d.ts",
+      "import": "./dist/audio-player-studio.js"
+    },
+    "./rich-text-toolbar": {
+      "types": "./dist/rich-text-toolbar.d.ts",
+      "import": "./dist/rich-text-toolbar.js"
+    },
+    "./password-gate-modal": {
+      "types": "./dist/password-gate-modal.d.ts",
+      "import": "./dist/password-gate-modal.js"
+    },
+    "./ai-model-router": {
+      "types": "./dist/ai-model-router.d.ts",
+      "import": "./dist/ai-model-router.js"
+    },
+    "./file-upload-queue": {
+      "types": "./dist/file-upload-queue.d.ts",
+      "import": "./dist/file-upload-queue.js"
+    },
+    "./blocks/graphql-explorer-block": {
+      "types": "./dist/graphql-explorer-block.d.ts",
+      "import": "./dist/graphql-explorer-block.js"
+    },
+    "./blocks/checkout-payment-block": {
+      "types": "./dist/checkout-payment-block.d.ts",
+      "import": "./dist/checkout-payment-block.js"
+    },
+    "./blocks/webhook-tester-block": {
+      "types": "./dist/webhook-tester-block.d.ts",
+      "import": "./dist/webhook-tester-block.js"
+    },
+    "./blocks/invoice-builder-block": {
+      "types": "./dist/invoice-builder-block.d.ts",
+      "import": "./dist/invoice-builder-block.js"
+    },
+    "./blocks/megamenu-header-block": {
+      "types": "./dist/megamenu-header-block.d.ts",
+      "import": "./dist/megamenu-header-block.js"
+    },
+    "./blocks/notification-center-block": {
+      "types": "./dist/notification-center-block.d.ts",
+      "import": "./dist/notification-center-block.js"
+    },
+    "./blocks/cohort-heatmap-block": {
+      "types": "./dist/cohort-heatmap-block.d.ts",
+      "import": "./dist/cohort-heatmap-block.js"
+    },
+    "./blocks/diff-inspector-block": {
+      "types": "./dist/diff-inspector-block.d.ts",
+      "import": "./dist/diff-inspector-block.js"
+    },
+    "./cron-schedule-builder": {
+      "types": "./dist/cron-schedule-builder.d.ts",
+      "import": "./dist/cron-schedule-builder.js"
+    },
+    "./regex-tester-card": {
+      "types": "./dist/regex-tester-card.d.ts",
+      "import": "./dist/regex-tester-card.js"
+    },
+    "./product-colorway-card": {
+      "types": "./dist/product-colorway-card.d.ts",
+      "import": "./dist/product-colorway-card.js"
+    },
+    "./hotkey-cheat-sheet": {
+      "types": "./dist/hotkey-cheat-sheet.d.ts",
+      "import": "./dist/hotkey-cheat-sheet.js"
+    },
+    "./currency-converter-widget": {
+      "types": "./dist/currency-converter-widget.d.ts",
+      "import": "./dist/currency-converter-widget.js"
+    },
+    "./api-key-generator": {
+      "types": "./dist/api-key-generator.d.ts",
+      "import": "./dist/api-key-generator.js"
+    },
+    "./jwt-token-decoder": {
+      "types": "./dist/jwt-token-decoder.d.ts",
+      "import": "./dist/jwt-token-decoder.js"
+    },
+    "./scroll-depth-tracker": {
+      "types": "./dist/scroll-depth-tracker.d.ts",
+      "import": "./dist/scroll-depth-tracker.js"
+    },
+    "./stepper-wizard-card": {
+      "types": "./dist/stepper-wizard-card.d.ts",
+      "import": "./dist/stepper-wizard-card.js"
+    },
+    "./color-contrast-checker": {
+      "types": "./dist/color-contrast-checker.d.ts",
+      "import": "./dist/color-contrast-checker.js"
+    },
+    "./rating-breakdown-card": {
+      "types": "./dist/rating-breakdown-card.d.ts",
+      "import": "./dist/rating-breakdown-card.js"
+    },
+    "./command-palette-preview": {
+      "types": "./dist/command-palette-preview.d.ts",
+      "import": "./dist/command-palette-preview.js"
+    },
+    "./git-branch-badge": {
+      "types": "./dist/git-branch-badge.d.ts",
+      "import": "./dist/git-branch-badge.js"
+    },
+    "./environment-diff-card": {
+      "types": "./dist/environment-diff-card.d.ts",
+      "import": "./dist/environment-diff-card.js"
+    },
+    "./countdown-timer-pill": {
+      "types": "./dist/countdown-timer-pill.d.ts",
+      "import": "./dist/countdown-timer-pill.js"
+    },
+    "./role-permission-matrix-block": {
+      "types": "./dist/role-permission-matrix-block.d.ts",
+      "import": "./dist/role-permission-matrix-block.js"
+    },
+    "./sso-configure-block": {
+      "types": "./dist/sso-configure-block.d.ts",
+      "import": "./dist/sso-configure-block.js"
+    },
+    "./deployment-logs-block": {
+      "types": "./dist/deployment-logs-block.d.ts",
+      "import": "./dist/deployment-logs-block.js"
+    },
+    "./testimonial-video-wall-block": {
+      "types": "./dist/testimonial-video-wall-block.d.ts",
+      "import": "./dist/testimonial-video-wall-block.js"
+    },
+    "./billing-usage-forecast-block": {
+      "types": "./dist/billing-usage-forecast-block.d.ts",
+      "import": "./dist/billing-usage-forecast-block.js"
+    },
+    "./feature-flag-rollout-block": {
+      "types": "./dist/feature-flag-rollout-block.d.ts",
+      "import": "./dist/feature-flag-rollout-block.js"
+    },
+    "./changelog-release-feed-block": {
+      "types": "./dist/changelog-release-feed-block.d.ts",
+      "import": "./dist/changelog-release-feed-block.js"
+    },
+    "./faq-search-accordion-block": {
+      "types": "./dist/faq-search-accordion-block.d.ts",
+      "import": "./dist/faq-search-accordion-block.js"
+    },
+    "./team-directory-invite-block": {
+      "types": "./dist/team-directory-invite-block.d.ts",
+      "import": "./dist/team-directory-invite-block.js"
+    },
+    "./api-endpoint-playground-block": {
+      "types": "./dist/api-endpoint-playground-block.d.ts",
+      "import": "./dist/api-endpoint-playground-block.js"
+    },
+    "./cart-drawer-summary-block": {
+      "types": "./dist/cart-drawer-summary-block.d.ts",
+      "import": "./dist/cart-drawer-summary-block.js"
+    },
+    "./newsletter-digest-block": {
+      "types": "./dist/newsletter-digest-block.d.ts",
+      "import": "./dist/newsletter-digest-block.js"
+    },
+    "./audit-trail-filter-block": {
+      "types": "./dist/audit-trail-filter-block.d.ts",
+      "import": "./dist/audit-trail-filter-block.js"
+    },
+    "./onboarding-checklist-block": {
+      "types": "./dist/onboarding-checklist-block.d.ts",
+      "import": "./dist/onboarding-checklist-block.js"
+    },
+    "./pricing-tier-comparison-block": {
+      "types": "./dist/pricing-tier-comparison-block.d.ts",
+      "import": "./dist/pricing-tier-comparison-block.js"
+    },
+    "./sql-query-pill": {
+      "types": "./dist/sql-query-pill.d.ts",
+      "import": "./dist/sql-query-pill.js"
+    },
+    "./token-usage-meter": {
+      "types": "./dist/token-usage-meter.d.ts",
+      "import": "./dist/token-usage-meter.js"
+    },
+    "./keyboard-shortcut-bar": {
+      "types": "./dist/keyboard-shortcut-bar.d.ts",
+      "import": "./dist/keyboard-shortcut-bar.js"
+    },
+    "./password-strength-meter": {
+      "types": "./dist/password-strength-meter.d.ts",
+      "import": "./dist/password-strength-meter.js"
+    },
+    "./otp-countdown-input": {
+      "types": "./dist/otp-countdown-input.d.ts",
+      "import": "./dist/otp-countdown-input.js"
+    },
+    "./latency-sparkline-card": {
+      "types": "./dist/latency-sparkline-card.d.ts",
+      "import": "./dist/latency-sparkline-card.js"
+    },
+    "./release-status-pill": {
+      "types": "./dist/release-status-pill.d.ts",
+      "import": "./dist/release-status-pill.js"
+    },
+    "./file-size-converter": {
+      "types": "./dist/file-size-converter.d.ts",
+      "import": "./dist/file-size-converter.js"
+    },
+    "./ip-subnet-calculator": {
+      "types": "./dist/ip-subnet-calculator.d.ts",
+      "import": "./dist/ip-subnet-calculator.js"
+    },
+    "./aspect-ratio-previewer": {
+      "types": "./dist/aspect-ratio-previewer.d.ts",
+      "import": "./dist/aspect-ratio-previewer.js"
+    },
+    "./markdown-toolbar-mini": {
+      "types": "./dist/markdown-toolbar-mini.d.ts",
+      "import": "./dist/markdown-toolbar-mini.js"
+    },
+    "./confetti-trigger-button": {
+      "types": "./dist/confetti-trigger-button.d.ts",
+      "import": "./dist/confetti-trigger-button.js"
+    },
+    "./timezone-overlap-strip": {
+      "types": "./dist/timezone-overlap-strip.d.ts",
+      "import": "./dist/timezone-overlap-strip.js"
+    },
+    "./color-palette-extractor": {
+      "types": "./dist/color-palette-extractor.d.ts",
+      "import": "./dist/color-palette-extractor.js"
+    },
+    "./pricing-seat-slider": {
+      "types": "./dist/pricing-seat-slider.d.ts",
+      "import": "./dist/pricing-seat-slider.js"
+    },
+    "./webhook-signature-badge": {
+      "types": "./dist/webhook-signature-badge.d.ts",
+      "import": "./dist/webhook-signature-badge.js"
+    },
+    "./storage-bucket-card": {
+      "types": "./dist/storage-bucket-card.d.ts",
+      "import": "./dist/storage-bucket-card.js"
+    },
+    "./semver-bump-picker": {
+      "types": "./dist/semver-bump-picker.d.ts",
+      "import": "./dist/semver-bump-picker.js"
+    },
+    "./gradient-angle-dial": {
+      "types": "./dist/gradient-angle-dial.d.ts",
+      "import": "./dist/gradient-angle-dial.js"
+    },
+    "./reading-time-badge": {
+      "types": "./dist/reading-time-badge.d.ts",
+      "import": "./dist/reading-time-badge.js"
+    },
+    "./dns-propagation-badge": {
+      "types": "./dist/dns-propagation-badge.d.ts",
+      "import": "./dist/dns-propagation-badge.js"
+    },
+    "./split-cta-button": {
+      "types": "./dist/split-cta-button.d.ts",
+      "import": "./dist/split-cta-button.js"
+    },
+    "./avatar-status-card": {
+      "types": "./dist/avatar-status-card.d.ts",
+      "import": "./dist/avatar-status-card.js"
+    },
+    "./cache-purge-pill": {
+      "types": "./dist/cache-purge-pill.d.ts",
+      "import": "./dist/cache-purge-pill.js"
+    },
+    "./json-path-explorer": {
+      "types": "./dist/json-path-explorer.d.ts",
+      "import": "./dist/json-path-explorer.js"
+    },
+    "./multi-tenant-org-switcher-block": {
+      "types": "./dist/multi-tenant-org-switcher-block.d.ts",
+      "import": "./dist/multi-tenant-org-switcher-block.js"
+    },
+    "./sql-query-workbench-block": {
+      "types": "./dist/sql-query-workbench-block.d.ts",
+      "import": "./dist/sql-query-workbench-block.js"
+    },
+    "./webhook-replay-inspector-block": {
+      "types": "./dist/webhook-replay-inspector-block.d.ts",
+      "import": "./dist/webhook-replay-inspector-block.js"
+    },
+    "./incident-postmortem-block": {
+      "types": "./dist/incident-postmortem-block.d.ts",
+      "import": "./dist/incident-postmortem-block.js"
+    },
+    "./ai-prompt-library-block": {
+      "types": "./dist/ai-prompt-library-block.d.ts",
+      "import": "./dist/ai-prompt-library-block.js"
+    },
+    "./customer-nps-survey-block": {
+      "types": "./dist/customer-nps-survey-block.d.ts",
+      "import": "./dist/customer-nps-survey-block.js"
+    },
+    "./release-roadmap-kanban-block": {
+      "types": "./dist/release-roadmap-kanban-block.d.ts",
+      "import": "./dist/release-roadmap-kanban-block.js"
+    },
+    "./invoice-history-table-block": {
+      "types": "./dist/invoice-history-table-block.d.ts",
+      "import": "./dist/invoice-history-table-block.js"
+    },
+    "./cookie-consent-preferences-block": {
+      "types": "./dist/cookie-consent-preferences-block.d.ts",
+      "import": "./dist/cookie-consent-preferences-block.js"
+    },
+    "./api-rate-limit-monitor-block": {
+      "types": "./dist/api-rate-limit-monitor-block.d.ts",
+      "import": "./dist/api-rate-limit-monitor-block.js"
+    },
+    "./empty-search-recovery-block": {
+      "types": "./dist/empty-search-recovery-block.d.ts",
+      "import": "./dist/empty-search-recovery-block.js"
+    },
+    "./two-factor-setup-block": {
+      "types": "./dist/two-factor-setup-block.d.ts",
+      "import": "./dist/two-factor-setup-block.js"
+    },
+    "./feature-comparison-matrix-block": {
+      "types": "./dist/feature-comparison-matrix-block.d.ts",
+      "import": "./dist/feature-comparison-matrix-block.js"
+    },
+    "./support-ticket-triage-block": {
+      "types": "./dist/support-ticket-triage-block.d.ts",
+      "import": "./dist/support-ticket-triage-block.js"
+    },
+    "./domain-dns-setup-block": {
+      "types": "./dist/domain-dns-setup-block.d.ts",
+      "import": "./dist/domain-dns-setup-block.js"
+    },
+    "./experiment-ab-results-block": {
+      "types": "./dist/experiment-ab-results-block.d.ts",
+      "import": "./dist/experiment-ab-results-block.js"
+    },
+    "./notification-digest-rules-block": {
+      "types": "./dist/notification-digest-rules-block.d.ts",
+      "import": "./dist/notification-digest-rules-block.js"
+    },
+    "./onboarding-role-picker-block": {
+      "types": "./dist/onboarding-role-picker-block.d.ts",
+      "import": "./dist/onboarding-role-picker-block.js"
+    },
+    "./revenue-mrr-breakdown-block": {
+      "types": "./dist/revenue-mrr-breakdown-block.d.ts",
+      "import": "./dist/revenue-mrr-breakdown-block.js"
+    },
+    "./code-snippet-tabs-block": {
+      "types": "./dist/code-snippet-tabs-block.d.ts",
+      "import": "./dist/code-snippet-tabs-block.js"
+    },
+    "./usage-quota-upgrade-block": {
+      "types": "./dist/usage-quota-upgrade-block.d.ts",
+      "import": "./dist/usage-quota-upgrade-block.js"
+    },
+    "./footer-sitemap-newsletter-block": {
+      "types": "./dist/footer-sitemap-newsletter-block.d.ts",
+      "import": "./dist/footer-sitemap-newsletter-block.js"
+    },
+    "./maintenance-status-banner-block": {
+      "types": "./dist/maintenance-status-banner-block.d.ts",
+      "import": "./dist/maintenance-status-banner-block.js"
+    },
+    "./data-export-scheduler-block": {
+      "types": "./dist/data-export-scheduler-block.d.ts",
+      "import": "./dist/data-export-scheduler-block.js"
+    },
+    "./checkout-upsell-addon-block": {
+      "types": "./dist/checkout-upsell-addon-block.d.ts",
+      "import": "./dist/checkout-upsell-addon-block.js"
+    },
+    "./http-status-badge": {
+      "types": "./dist/http-status-badge.d.ts",
+      "import": "./dist/http-status-badge.js"
+    },
+    "./cron-next-runs": {
+      "types": "./dist/cron-next-runs.d.ts",
+      "import": "./dist/cron-next-runs.js"
+    },
+    "./jwt-expiry-countdown": {
+      "types": "./dist/jwt-expiry-countdown.d.ts",
+      "import": "./dist/jwt-expiry-countdown.js"
+    },
+    "./env-var-mask": {
+      "types": "./dist/env-var-mask.d.ts",
+      "import": "./dist/env-var-mask.js"
+    },
+    "./semver-range-checker": {
+      "types": "./dist/semver-range-checker.d.ts",
+      "import": "./dist/semver-range-checker.js"
+    },
+    "./pixel-grid-avatar": {
+      "types": "./dist/pixel-grid-avatar.d.ts",
+      "import": "./dist/pixel-grid-avatar.js"
+    },
+    "./keyboard-chord-detector": {
+      "types": "./dist/keyboard-chord-detector.d.ts",
+      "import": "./dist/keyboard-chord-detector.js"
+    },
+    "./metric-delta-chip": {
+      "types": "./dist/metric-delta-chip.d.ts",
+      "import": "./dist/metric-delta-chip.js"
+    },
+    "./file-tree-mini": {
+      "types": "./dist/file-tree-mini.d.ts",
+      "import": "./dist/file-tree-mini.js"
+    },
+    "./color-blindness-preview": {
+      "types": "./dist/color-blindness-preview.d.ts",
+      "import": "./dist/color-blindness-preview.js"
+    },
+    "./rate-limit-header-card": {
+      "types": "./dist/rate-limit-header-card.d.ts",
+      "import": "./dist/rate-limit-header-card.js"
+    },
+    "./slug-sanitizer-input": {
+      "types": "./dist/slug-sanitizer-input.d.ts",
+      "import": "./dist/slug-sanitizer-input.js"
+    },
+    "./css-shadow-generator": {
+      "types": "./dist/css-shadow-generator.d.ts",
+      "import": "./dist/css-shadow-generator.js"
+    },
+    "./base64-codec-pill": {
+      "types": "./dist/base64-codec-pill.d.ts",
+      "import": "./dist/base64-codec-pill.js"
+    },
+    "./viewport-breakpoint-pill": {
+      "types": "./dist/viewport-breakpoint-pill.d.ts",
+      "import": "./dist/viewport-breakpoint-pill.js"
+    },
+    "./billing-cycle-pill": {
+      "types": "./dist/billing-cycle-pill.d.ts",
+      "import": "./dist/billing-cycle-pill.js"
+    },
+    "./webhook-event-chip": {
+      "types": "./dist/webhook-event-chip.d.ts",
+      "import": "./dist/webhook-event-chip.js"
+    },
+    "./copy-command-bar": {
+      "types": "./dist/copy-command-bar.d.ts",
+      "import": "./dist/copy-command-bar.js"
+    },
+    "./date-range-presets": {
+      "types": "./dist/date-range-presets.d.ts",
+      "import": "./dist/date-range-presets.js"
+    },
+    "./status-uptime-bars": {
+      "types": "./dist/status-uptime-bars.d.ts",
+      "import": "./dist/status-uptime-bars.js"
+    },
+    "./priority-selector-pill": {
+      "types": "./dist/priority-selector-pill.d.ts",
+      "import": "./dist/priority-selector-pill.js"
+    },
+    "./font-scale-preview": {
+      "types": "./dist/font-scale-preview.d.ts",
+      "import": "./dist/font-scale-preview.js"
+    },
+    "./audio-waveform-mini": {
+      "types": "./dist/audio-waveform-mini.d.ts",
+      "import": "./dist/audio-waveform-mini.js"
+    },
+    "./card-flip-reveal": {
+      "types": "./dist/card-flip-reveal.d.ts",
+      "import": "./dist/card-flip-reveal.js"
+    },
+    "./tag-filter-strip": {
+      "types": "./dist/tag-filter-strip.d.ts",
+      "import": "./dist/tag-filter-strip.js"
+    },
+    "./feature-flag-targeting-block": {
+      "types": "./dist/feature-flag-targeting-block.d.ts",
+      "import": "./dist/feature-flag-targeting-block.js"
+    },
+    "./database-migration-runner-block": {
+      "types": "./dist/database-migration-runner-block.d.ts",
+      "import": "./dist/database-migration-runner-block.js"
+    },
+    "./payment-method-vault-block": {
+      "types": "./dist/payment-method-vault-block.d.ts",
+      "import": "./dist/payment-method-vault-block.js"
+    },
+    "./slack-integration-mapper-block": {
+      "types": "./dist/slack-integration-mapper-block.d.ts",
+      "import": "./dist/slack-integration-mapper-block.js"
+    },
+    "./llm-eval-benchmark-block": {
+      "types": "./dist/llm-eval-benchmark-block.d.ts",
+      "import": "./dist/llm-eval-benchmark-block.js"
+    },
+    "./changelog-subscribe-modal-block": {
+      "types": "./dist/changelog-subscribe-modal-block.d.ts",
+      "import": "./dist/changelog-subscribe-modal-block.js"
+    },
+    "./empty-api-keys-block": {
+      "types": "./dist/empty-api-keys-block.d.ts",
+      "import": "./dist/empty-api-keys-block.js"
+    },
+    "./seat-allocation-department-block": {
+      "types": "./dist/seat-allocation-department-block.d.ts",
+      "import": "./dist/seat-allocation-department-block.js"
+    },
+    "./log-retention-policy-block": {
+      "types": "./dist/log-retention-policy-block.d.ts",
+      "import": "./dist/log-retention-policy-block.js"
+    },
+    "./realtime-visitors-map-block": {
+      "types": "./dist/realtime-visitors-map-block.d.ts",
+      "import": "./dist/realtime-visitors-map-block.js"
+    },
+    "./oauth-app-permissions-block": {
+      "types": "./dist/oauth-app-permissions-block.d.ts",
+      "import": "./dist/oauth-app-permissions-block.js"
+    },
+    "./referral-program-tracker-block": {
+      "types": "./dist/referral-program-tracker-block.d.ts",
+      "import": "./dist/referral-program-tracker-block.js"
+    },
+    "./git-pull-request-checks-block": {
+      "types": "./dist/git-pull-request-checks-block.d.ts",
+      "import": "./dist/git-pull-request-checks-block.js"
+    },
+    "./workspace-danger-zone-block": {
+      "types": "./dist/workspace-danger-zone-block.d.ts",
+      "import": "./dist/workspace-danger-zone-block.js"
+    },
+    "./email-template-preview-block": {
+      "types": "./dist/email-template-preview-block.d.ts",
+      "import": "./dist/email-template-preview-block.js"
+    },
+    "./cohort-retention-table-block": {
+      "types": "./dist/cohort-retention-table-block.d.ts",
+      "import": "./dist/cohort-retention-table-block.js"
+    },
+    "./ssh-key-manager-block": {
+      "types": "./dist/ssh-key-manager-block.d.ts",
+      "import": "./dist/ssh-key-manager-block.js"
+    },
+    "./subscription-pause-flow-block": {
+      "types": "./dist/subscription-pause-flow-block.d.ts",
+      "import": "./dist/subscription-pause-flow-block.js"
+    },
+    "./ai-system-prompt-editor-block": {
+      "types": "./dist/ai-system-prompt-editor-block.d.ts",
+      "import": "./dist/ai-system-prompt-editor-block.js"
+    },
+    "./footer-trust-badges-block": {
+      "types": "./dist/footer-trust-badges-block.d.ts",
+      "import": "./dist/footer-trust-badges-block.js"
+    },
+    "./error-boundary-recovery-block": {
+      "types": "./dist/error-boundary-recovery-block.d.ts",
+      "import": "./dist/error-boundary-recovery-block.js"
+    },
+    "./funnel-conversion-chart-block": {
+      "types": "./dist/funnel-conversion-chart-block.d.ts",
+      "import": "./dist/funnel-conversion-chart-block.js"
+    },
+    "./ip-allowlist-rules-block": {
+      "types": "./dist/ip-allowlist-rules-block.d.ts",
+      "import": "./dist/ip-allowlist-rules-block.js"
+    },
+    "./credit-pack-topup-block": {
+      "types": "./dist/credit-pack-topup-block.d.ts",
+      "import": "./dist/credit-pack-topup-block.js"
+    },
+    "./footer-status-bar-block": {
+      "types": "./dist/footer-status-bar-block.d.ts",
+      "import": "./dist/footer-status-bar-block.js"
+    },
+    "./hash-checksum-pill": {
+      "types": "./dist/hash-checksum-pill.d.ts",
+      "import": "./dist/hash-checksum-pill.js"
+    },
+    "./toast-position-picker": {
+      "types": "./dist/toast-position-picker.d.ts",
+      "import": "./dist/toast-position-picker.js"
+    },
+    "./regex-flag-toggles": {
+      "types": "./dist/regex-flag-toggles.d.ts",
+      "import": "./dist/regex-flag-toggles.js"
+    },
+    "./cpu-memory-gauge": {
+      "types": "./dist/cpu-memory-gauge.d.ts",
+      "import": "./dist/cpu-memory-gauge.js"
+    },
+    "./skeleton-layout-switcher": {
+      "types": "./dist/skeleton-layout-switcher.d.ts",
+      "import": "./dist/skeleton-layout-switcher.js"
+    },
+    "./border-radius-inspector": {
+      "types": "./dist/border-radius-inspector.d.ts",
+      "import": "./dist/border-radius-inspector.js"
+    },
+    "./locale-currency-pill": {
+      "types": "./dist/locale-currency-pill.d.ts",
+      "import": "./dist/locale-currency-pill.js"
+    },
+    "./markdown-badge-preview": {
+      "types": "./dist/markdown-badge-preview.d.ts",
+      "import": "./dist/markdown-badge-preview.js"
+    },
+    "./countdown-progress-ring": {
+      "types": "./dist/countdown-progress-ring.d.ts",
+      "import": "./dist/countdown-progress-ring.js"
+    },
+    "./shortcut-keycap-pair": {
+      "types": "./dist/shortcut-keycap-pair.d.ts",
+      "import": "./dist/shortcut-keycap-pair.js"
+    },
+    "./sso-domain-verification-block": {
+      "types": "./dist/sso-domain-verification-block.d.ts",
+      "import": "./dist/sso-domain-verification-block.js"
+    },
+    "./ai-streaming-response-block": {
+      "types": "./dist/ai-streaming-response-block.d.ts",
+      "import": "./dist/ai-streaming-response-block.js"
+    },
+    "./usage-invoice-estimator-block": {
+      "types": "./dist/usage-invoice-estimator-block.d.ts",
+      "import": "./dist/usage-invoice-estimator-block.js"
+    },
+    "./webhook-secret-rotation-block": {
+      "types": "./dist/webhook-secret-rotation-block.d.ts",
+      "import": "./dist/webhook-secret-rotation-block.js"
+    },
+    "./analytics-kpi-sparkgrid-block": {
+      "types": "./dist/analytics-kpi-sparkgrid-block.d.ts",
+      "import": "./dist/analytics-kpi-sparkgrid-block.js"
+    },
+    "./footer-changelog-status-block": {
+      "types": "./dist/footer-changelog-status-block.d.ts",
+      "import": "./dist/footer-changelog-status-block.js"
+    },
+    "./empty-webhooks-onboarding-block": {
+      "types": "./dist/empty-webhooks-onboarding-block.d.ts",
+      "import": "./dist/empty-webhooks-onboarding-block.js"
+    },
+    "./pricing-faq-split-block": {
+      "types": "./dist/pricing-faq-split-block.d.ts",
+      "import": "./dist/pricing-faq-split-block.js"
+    },
+    "./api-token-scopes-block": {
+      "types": "./dist/api-token-scopes-block.d.ts",
+      "import": "./dist/api-token-scopes-block.js"
+    },
+    "./latency-percentile-chart-block": {
+      "types": "./dist/latency-percentile-chart-block.d.ts",
+      "import": "./dist/latency-percentile-chart-block.js"
+    },
+    "./transfer-dual-list": {
+      "types": "./dist/transfer-dual-list.d.ts",
+      "import": "./dist/transfer-dual-list.js"
+    },
+    "./pin-code-input": {
+      "types": "./dist/pin-code-input.d.ts",
+      "import": "./dist/pin-code-input.js"
+    },
+    "./radial-gauge-meter": {
+      "types": "./dist/radial-gauge-meter.d.ts",
+      "import": "./dist/radial-gauge-meter.js"
+    },
+    "./sparkline-stat-tile": {
+      "types": "./dist/sparkline-stat-tile.d.ts",
+      "import": "./dist/sparkline-stat-tile.js"
+    },
+    "./spotlight-command-input": {
+      "types": "./dist/spotlight-command-input.d.ts",
+      "import": "./dist/spotlight-command-input.js"
+    },
+    "./segmented-pill-control": {
+      "types": "./dist/segmented-pill-control.d.ts",
+      "import": "./dist/segmented-pill-control.js"
+    },
+    "./floating-dock-rail": {
+      "types": "./dist/floating-dock-rail.d.ts",
+      "import": "./dist/floating-dock-rail.js"
+    },
+    "./confetti-milestone-card": {
+      "types": "./dist/confetti-milestone-card.d.ts",
+      "import": "./dist/confetti-milestone-card.js"
+    },
+    "./typing-effect-headline": {
+      "types": "./dist/typing-effect-headline.d.ts",
+      "import": "./dist/typing-effect-headline.js"
+    },
+    "./number-counter-ticker": {
+      "types": "./dist/number-counter-ticker.d.ts",
+      "import": "./dist/number-counter-ticker.js"
+    },
+    "./rating-emoji-feedback": {
+      "types": "./dist/rating-emoji-feedback.d.ts",
+      "import": "./dist/rating-emoji-feedback.js"
+    },
+    "./collapsible-alert-banner": {
+      "types": "./dist/collapsible-alert-banner.d.ts",
+      "import": "./dist/collapsible-alert-banner.js"
+    },
+    "./breadcrumb-overflow-trail": {
+      "types": "./dist/breadcrumb-overflow-trail.d.ts",
+      "import": "./dist/breadcrumb-overflow-trail.js"
+    },
+    "./chip-input-tags": {
+      "types": "./dist/chip-input-tags.d.ts",
+      "import": "./dist/chip-input-tags.js"
+    },
+    "./color-swatch-picker": {
+      "types": "./dist/color-swatch-picker.d.ts",
+      "import": "./dist/color-swatch-picker.js"
+    },
+    "./timeline-activity-feed": {
+      "types": "./dist/timeline-activity-feed.d.ts",
+      "import": "./dist/timeline-activity-feed.js"
+    },
+    "./drawer-slide-panel": {
+      "types": "./dist/drawer-slide-panel.d.ts",
+      "import": "./dist/drawer-slide-panel.js"
+    },
+    "./popover-filter-menu": {
+      "types": "./dist/popover-filter-menu.d.ts",
+      "import": "./dist/popover-filter-menu.js"
+    },
+    "./copy-snippet-inline": {
+      "types": "./dist/copy-snippet-inline.d.ts",
+      "import": "./dist/copy-snippet-inline.js"
+    },
+    "./progress-step-bar": {
+      "types": "./dist/progress-step-bar.d.ts",
+      "import": "./dist/progress-step-bar.js"
+    },
+    "./skeleton-card-grid": {
+      "types": "./dist/skeleton-card-grid.d.ts",
+      "import": "./dist/skeleton-card-grid.js"
+    },
+    "./toggle-group-toolbar": {
+      "types": "./dist/toggle-group-toolbar.d.ts",
+      "import": "./dist/toggle-group-toolbar.js"
+    },
+    "./avatar-group-stack": {
+      "types": "./dist/avatar-group-stack.d.ts",
+      "import": "./dist/avatar-group-stack.js"
+    },
+    "./image-zoom-loupe": {
+      "types": "./dist/image-zoom-loupe.d.ts",
+      "import": "./dist/image-zoom-loupe.js"
+    },
+    "./kbd-shortcut-hint": {
+      "types": "./dist/kbd-shortcut-hint.d.ts",
+      "import": "./dist/kbd-shortcut-hint.js"
+    },
+    "./accordion-faq-compact": {
+      "types": "./dist/accordion-faq-compact.d.ts",
+      "import": "./dist/accordion-faq-compact.js"
+    },
+    "./split-pane-resizer": {
+      "types": "./dist/split-pane-resizer.d.ts",
+      "import": "./dist/split-pane-resizer.js"
+    },
+    "./scroll-to-top-fab": {
+      "types": "./dist/scroll-to-top-fab.d.ts",
+      "import": "./dist/scroll-to-top-fab.js"
+    },
+    "./stat-comparison-card": {
+      "types": "./dist/stat-comparison-card.d.ts",
+      "import": "./dist/stat-comparison-card.js"
+    },
+    "./empty-state-action-card": {
+      "types": "./dist/empty-state-action-card.d.ts",
+      "import": "./dist/empty-state-action-card.js"
+    },
+    "./feature-rollout-schedule-block": {
+      "types": "./dist/feature-rollout-schedule-block.d.ts",
+      "import": "./dist/feature-rollout-schedule-block.js"
+    },
+    "./ai-rag-citations-block": {
+      "types": "./dist/ai-rag-citations-block.d.ts",
+      "import": "./dist/ai-rag-citations-block.js"
+    },
+    "./stripe-webhook-events-block": {
+      "types": "./dist/stripe-webhook-events-block.d.ts",
+      "import": "./dist/stripe-webhook-events-block.js"
+    },
+    "./annual-savings-calculator-block": {
+      "types": "./dist/annual-savings-calculator-block.d.ts",
+      "import": "./dist/annual-savings-calculator-block.js"
+    },
+    "./empty-analytics-connect-block": {
+      "types": "./dist/empty-analytics-connect-block.d.ts",
+      "import": "./dist/empty-analytics-connect-block.js"
+    },
+    "./footer-multi-column-legal-block": {
+      "types": "./dist/footer-multi-column-legal-block.d.ts",
+      "import": "./dist/footer-multi-column-legal-block.js"
+    },
+    "./realtime-error-budget-block": {
+      "types": "./dist/realtime-error-budget-block.d.ts",
+      "import": "./dist/realtime-error-budget-block.js"
+    },
+    "./team-sso-enforcer-block": {
+      "types": "./dist/team-sso-enforcer-block.d.ts",
+      "import": "./dist/team-sso-enforcer-block.js"
+    },
+    "./usage-tier-overage-block": {
+      "types": "./dist/usage-tier-overage-block.d.ts",
+      "import": "./dist/usage-tier-overage-block.js"
+    },
+    "./database-backup-snapshots-block": {
+      "types": "./dist/database-backup-snapshots-block.d.ts",
+      "import": "./dist/database-backup-snapshots-block.js"
+    },
+    "./onboarding-checklist-progress-block": {
+      "types": "./dist/onboarding-checklist-progress-block.d.ts",
+      "import": "./dist/onboarding-checklist-progress-block.js"
+    },
+    "./api-latency-heatmap-block": {
+      "types": "./dist/api-latency-heatmap-block.d.ts",
+      "import": "./dist/api-latency-heatmap-block.js"
+    },
+    "./checkout-coupon-applied-block": {
+      "types": "./dist/checkout-coupon-applied-block.d.ts",
+      "import": "./dist/checkout-coupon-applied-block.js"
+    },
+    "./ai-model-fallback-chain-block": {
+      "types": "./dist/ai-model-fallback-chain-block.d.ts",
+      "import": "./dist/ai-model-fallback-chain-block.js"
+    },
+    "./footer-social-newsletter-block": {
+      "types": "./dist/footer-social-newsletter-block.d.ts",
+      "import": "./dist/footer-social-newsletter-block.js"
+    },
+    "./audit-compliance-export-block": {
+      "types": "./dist/audit-compliance-export-block.d.ts",
+      "import": "./dist/audit-compliance-export-block.js"
+    },
+    "./empty-integrations-hub-block": {
+      "types": "./dist/empty-integrations-hub-block.d.ts",
+      "import": "./dist/empty-integrations-hub-block.js"
+    },
+    "./conversion-cohort-bars-block": {
+      "types": "./dist/conversion-cohort-bars-block.d.ts",
+      "import": "./dist/conversion-cohort-bars-block.js"
+    },
+    "./enterprise-quote-request-block": {
+      "types": "./dist/enterprise-quote-request-block.d.ts",
+      "import": "./dist/enterprise-quote-request-block.js"
+    },
+    "./release-canary-traffic-block": {
+      "types": "./dist/release-canary-traffic-block.d.ts",
+      "import": "./dist/release-canary-traffic-block.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./registry.json": "./registry.json",
+    "./registry.schema.json": "./registry.schema.json"
+  }
+}

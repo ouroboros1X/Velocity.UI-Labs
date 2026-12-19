@@ -1,0 +1,145 @@
+{
+  "id": "metallic-swirl",
+  "name": "Metallic Swirl",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/metallic-swirl",
+  "variants": [
+    {
+      "id": "metallic-swirl",
+      "route": "#ui/metallic-swirl",
+      "label": "Metallic Swirl",
+      "description": "A full-frame iterative flow field with reflective metal and two-tone swirling fluid modes.",
+      "source": "app/registry/metallic-swirl/metallic-swirl-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MetallicSwirl"
+          ],
+          "file": "components/spectrumui/metallic-swirl.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/metallic-swirl/metallic-swirl-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/metallic-swirl.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/metallic-swirl",
+        "usage": "<MetallicSwirl mode=\"blend\" colors={[\"#8a1f8f\", \"#ff4a9e\"]} detail={5} sheen={0.4} interactive />",
+        "version": "0.1.0",
+        "purpose": "A full-frame iterative flow field with two visual treatments: reflective liquid metal and a colorful two-tone swirl blend with ink-drop interaction.",
+        "guidance": [
+          "Use an opaque dark background for a high-contrast liquid-metal look.",
+          "Tune tangentForce and gradientForce together to shape the flow field.",
+          "The WebGL canvas pauses offscreen and holds a frame when reduced motion is requested.",
+          "Set mode=\"blend\" for flowing two-color bands; colors accepts any CSS color values.",
+          "Click the canvas or call ref.drop(x, y) to send an ink impulse at normalized coordinates.",
+          "Use mode=\"metal\" to keep the reflective chrome flow preset.",
+          "In blend mode, detail selects the number of flow-warp passes; metal mode continues to use iterations."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/metallic-swirl/metallic-swirl-demo.tsx",
+          "url": "/examples/files/app/registry/metallic-swirl/metallic-swirl-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/metallic-swirl.tsx",
+          "url": "/examples/files/components/spectrumui/metallic-swirl.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/metallic-swirl/metallic-swirl-demo.tsx",
+          "exports": [
+            {
+              "name": "MetallicSwirlDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/metallic-swirl.tsx",
+          "exports": [
+            {
+              "name": "MetallicSwirlHandle",
+              "kind": "type",
+              "signature": "export interface MetallicSwirlHandle { drop(x?:number,y?:number):void; replay():void }",
+              "fields": []
+            },
+            {
+              "name": "MetallicSwirl",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MetallicSwirl"
+      ],
+      "sampleText": [
+        "Mode:",
+        "Drop ink",
+        "Replay",
+        "Zoom",
+        "Cursor"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={()=>setMode(value=>value===\"metal\"?\"blend\":\"metal\")}",
+        "button type=\"button\"",
+        "button onClick={()=>effect.current?.drop()}",
+        "button type=\"button\"",
+        "button onClick={()=>effect.current?.replay()}",
+        "input aria-label=\"Swirl zoom\"",
+        "input type=\"range\"",
+        "input value={zoom}",
+        "input onChange={event=>setZoom(Number(event.target.value))}",
+        "button type=\"button\"",
+        "button onClick={()=>setCursorInteraction(value=>!value)}",
+        "button type=\"button\"",
+        "button onClick={()=>setPaused(value=>!value)}"
+      ],
+      "events": [
+        "button onClick={()=>setMode(value=>value===\"metal\"?\"blend\":\"metal\")}",
+        "button onClick={()=>effect.current?.drop()}",
+        "button onClick={()=>effect.current?.replay()}",
+        "input onChange={event=>setZoom(Number(event.target.value))}",
+        "button onClick={()=>setCursorInteraction(value=>!value)}",
+        "button onClick={()=>setPaused(value=>!value)}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "div onClick={click}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/metallic-swirl/metallic-swirl-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

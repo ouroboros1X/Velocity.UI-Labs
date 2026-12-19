@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatch-picker",
+  "type": "registry:component",
+  "title": "Color Swatch Picker",
+  "description": "Curated color swatch grid with active check indicator and hex readout.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/color-swatch-picker/color-swatch-picker.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/color-swatch-picker.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check } from \"lucide-react\";\n\nexport interface ColorSwatchPickerProps {\n  className?: string;\n}\n\nconst SWATCHES = [\"#6366f1\", \"#10b981\", \"#f59e0b\", \"#ef4444\", \"#06b6d4\", \"#ec4899\"];\n\nexport function ColorSwatchPicker({ className = \"\" }: ColorSwatchPickerProps) {\n  const [selected, setSelected] = useState(SWATCHES[0]);\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-1.5\">\n        {SWATCHES.map((hex) => (\n          <button\n            key={hex}\n            type=\"button\"\n            aria-label={`Select ${hex}`}\n            onClick={() => setSelected(hex)}\n            className=\"flex h-6 w-6 items-center justify-center rounded-full border border-black/10 transition hover:scale-110\"\n            style={{ backgroundColor: hex }}\n          >\n            {selected === hex && <Check className=\"h-3.5 w-3.5 text-white drop-shadow\" />}\n          </button>\n        ))}\n      </div>\n      <span className=\"font-mono text-[11px] font-semibold\">{selected}</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

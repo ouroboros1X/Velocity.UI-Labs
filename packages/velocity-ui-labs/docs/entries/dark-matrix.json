@@ -1,0 +1,73 @@
+{
+  "id": "dark-matrix",
+  "description": "Present pricing plans with a feature matrix.",
+  "usage": "\"use client\"\n\nimport { DarkMatrix } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DarkMatrix plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} groups={[{label: \"Features\", rows: [{label: \"Projects\", values: [true]}]}]} />)\n}",
+  "guidance": [
+    "Connect plan selection to your own checkout or navigation.",
+    "Supply plan data and choose a supported variant."
+  ],
+  "props": [
+    {
+      "name": "DarkMatrix",
+      "signature": "DarkMatrix({ plans, groups, eyebrow, heading, subheading, hints, variant, className, }: DarkMatrixProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "plans",
+          "type": "Plan[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "heading",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "subheading",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "groups",
+          "type": "FeatureGroup[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "hints",
+          "type": "Record<string, string> | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "DarkMatrixVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Sections', 'Flat'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

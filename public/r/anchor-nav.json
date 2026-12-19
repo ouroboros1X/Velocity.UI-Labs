@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anchor-nav",
+  "type": "registry:component",
+  "title": "Anchor Nav",
+  "description": "Smooth table-of-contents anchor rail tracking active section depth with a sliding left indicator bar.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/anchor-nav/anchor-nav.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/anchor-nav.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface AnchorSection {\n  id: string\n  label: string\n  depth?: 1 | 2\n}\n\nexport interface AnchorNavProps extends React.HTMLAttributes<HTMLElement> {\n  sections: AnchorSection[]\n  activeId?: string\n  onSelectSection?: (id: string) => void\n}\n\n/** Smooth table-of-contents anchor rail tracking active section depth with a sliding left indicator bar. */\nexport function AnchorNav({\n  sections,\n  activeId,\n  onSelectSection,\n  className,\n  ...props\n}: AnchorNavProps) {\n  const [internal, setInternal] = React.useState(sections[0]?.id ?? \"\")\n  const current = activeId ?? internal\n\n  return (\n    <nav\n      aria-label=\"On this page\"\n      className={[\n        \"w-full max-w-xs rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <p className=\"mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-500\">\n        On this page\n      </p>\n      <ul className=\"space-y-1 border-l border-neutral-200 dark:border-neutral-800\">\n        {sections.map((s) => {\n          const isActive = s.id === current\n          return (\n            <li key={s.id}>\n              <button\n                type=\"button\"\n                onClick={() => {\n                  if (!activeId) setInternal(s.id)\n                  onSelectSection?.(s.id)\n                }}\n                className={`-ml-px block w-full border-l-2 py-1 text-left text-xs transition ${\n                  s.depth === 2 ? \"pl-5\" : \"pl-3\"\n                } ${\n                  isActive\n                    ? \"border-sky-500 font-semibold text-neutral-900 dark:text-neutral-100\"\n                    : \"border-transparent text-neutral-500 hover:border-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-300\"\n                }`}\n              >\n                {s.label}\n              </button>\n            </li>\n          )\n        })}\n      </ul>\n    </nav>\n  )\n}\n"
+    }
+  ]
+}

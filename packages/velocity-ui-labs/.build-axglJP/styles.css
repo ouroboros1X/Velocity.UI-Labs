@@ -1,0 +1,67 @@
+/* Process with Tailwind CSS 4. Add velocity-ui-labs to the document element. */
+@source "./";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: var(--vui-background);
+  --color-foreground: var(--vui-foreground);
+  --color-card: var(--vui-background);
+  --color-card-foreground: var(--vui-foreground);
+  --color-popover: var(--vui-background);
+  --color-popover-foreground: var(--vui-foreground);
+  --color-primary: var(--vui-primary);
+  --color-primary-foreground: var(--vui-primary-foreground);
+  --color-secondary: var(--vui-secondary);
+  --color-secondary-foreground: var(--vui-foreground);
+  --color-muted: var(--vui-secondary);
+  --color-muted-foreground: var(--vui-muted);
+  --color-accent: var(--vui-secondary);
+  --color-accent-foreground: var(--vui-foreground);
+  --color-destructive: #b42318;
+  --color-border: var(--vui-border);
+  --color-input: var(--vui-border);
+  --color-ring: var(--vui-ring);
+}
+.velocity-ui-labs {
+  --vui-background: #ffffff;
+  --vui-foreground: #171717;
+  --vui-primary: #171717;
+  --vui-primary-foreground: #ffffff;
+  --vui-secondary: #f1f1f1;
+  --vui-muted: #626262;
+  --vui-border: #d4d4d4;
+  --vui-ring: #626262;
+}
+.velocity-ui-labs.dark {
+  --vui-background: #171717;
+  --vui-foreground: #fafafa;
+  --vui-primary: #fafafa;
+  --vui-primary-foreground: #171717;
+  --vui-secondary: #292929;
+  --vui-muted: #a3a3a3;
+  --vui-border: #404040;
+  --vui-ring: #a3a3a3;
+}
+@keyframes vui-digit-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes vui-reveal {
+  from { opacity: 0; transform: translateY(0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vui-chart-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes vui-modal {
+  from { opacity: 0; scale: .96; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes vui-turn { from { transform: perspective(500px) rotateX(-85deg); opacity: .1 } to {transform: rotateX(0);opacity:1} }
+@keyframes vui-slide { from { transform: translateY(100%); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+@keyframes vui-shimmer { from { background-position: 200% 0 } to { background-position: 0 0 } }
+@keyframes vui-hue { to {filter:hue-rotate(360deg)} }
+@keyframes vui-highlight { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
+@keyframes vui-sweep {from {transform:translateX(-100%)} to {transform:translateX(100%)} }
+@keyframes vui-vanish {from {opacity:1} to {opacity:0;filter:blur(6px);transform:translateY(-8px)}}

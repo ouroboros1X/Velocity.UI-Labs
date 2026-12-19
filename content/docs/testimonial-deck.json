@@ -1,0 +1,142 @@
+{
+  "id": "testimonial-deck",
+  "name": "Testimonial Deck",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/testimonial-deck",
+  "variants": [
+    {
+      "id": "testimonial-deck",
+      "route": "#ui/testimonial-deck",
+      "label": "Testimonial Deck",
+      "description": "Stacked testimonial deck pairing fanned portrait cards with animated quote transitions and prev/next controls.",
+      "source": "app/registry/testimonial-deck/testimonial-deck-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TestimonialDeck"
+          ],
+          "file": "components/spectrumui/testimonial-deck.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/testimonial-deck.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/testimonial-deck",
+        "usage": "<TestimonialDeck items={[{ id: \"1\", initials: \"AK\", name: \"Aria\", role: \"Lead\", quote: \"Fast UI.\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Stacked testimonial deck pairing fanned portrait cards with animated quote transitions and prev/next controls.",
+        "guidance": [
+          "Keyboard-accessible prev/next buttons with automatic cycling interval.",
+          "Pass testimonial items and optional autoPlayMs duration."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/testimonial-deck/testimonial-deck-demo.tsx",
+          "url": "/examples/files/app/registry/testimonial-deck/testimonial-deck-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/testimonial-deck.tsx",
+          "url": "/examples/files/components/spectrumui/testimonial-deck.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/testimonial-deck/testimonial-deck-demo.tsx",
+          "exports": [
+            {
+              "name": "TestimonialDeckDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/testimonial-deck.tsx",
+          "exports": [
+            {
+              "name": "TestimonialDeck",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  autoPlayMs = 5000,\n  className,\n  ...props\n}: TestimonialDeckProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "TestimonialDeckItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "autoPlayMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "5000"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TestimonialDeckProps",
+              "kind": "type",
+              "signature": "export interface TestimonialDeckProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: TestimonialDeckItem[]\n  autoPlayMs?: number\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "TestimonialDeckItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "autoPlayMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "5000"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TestimonialDeck"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={prev}",
+        "button onClick={next}"
+      ],
+      "responsive": [
+        "sm:grid-cols-[160px_1fr]"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/testimonial-deck/testimonial-deck-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

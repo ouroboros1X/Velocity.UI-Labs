@@ -1,0 +1,96 @@
+{
+  "id": "vx-product-view",
+  "name": "Product Detail",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/product-detail",
+  "variants": [
+    {
+      "id": "vx-product-view",
+      "route": "#block/product-detail",
+      "label": "Product Detail",
+      "description": "Select a finish, quantity and size to configure a purchase.",
+      "source": "components/velocity/kit/product-view.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/product-view.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/product-view.tsx",
+          "url": "/examples/files/components/velocity/kit/product-view.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/product-view.tsx",
+          "exports": [
+            {
+              "name": "ProductViewDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Product Detail\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Product Detail\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Wave study",
+        "Archival ink on cotton paper",
+        "Finish",
+        "A4",
+        "A3",
+        "Copies",
+        "Add · $",
+        "Bag ·"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input type=\"color\"",
+        "input value={tone}",
+        "input onChange={(e) => set(e.target.value)}",
+        "select aria-label=\"Paper size\"",
+        "select onChange={(e) => resize(e.target.value)}",
+        "input type=\"number\"",
+        "input value={qty}",
+        "input onChange={(e) => adjust(Math.max(1, Math.floor(+e.target.value)))}",
+        "button onClick={() => add(bag + qty)}"
+      ],
+      "events": [
+        "input onChange={(e) => set(e.target.value)}",
+        "select onChange={(e) => resize(e.target.value)}",
+        "input onChange={(e) => adjust(Math.max(1, Math.floor(+e.target.value)))}",
+        "button onClick={() => add(bag + qty)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/product-view\"\n\nexport default function Example() {\n  return <Demo title={\"Product Detail\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "feature-api-playground",
+  "name": "API Capabilities Section",
+  "category": "Features-bento",
+  "block": true,
+  "route": "#block/api-capabilities-section",
+  "variants": [
+    {
+      "id": "feature-api-playground",
+      "route": "#block/api-capabilities-section",
+      "label": "API Capabilities Section",
+      "description": "Interactive API capabilities showcase highlighting typed endpoints and webhooks.",
+      "source": "components/blocks/examples/feature-api-playground.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureApiPlayground"
+          ],
+          "file": "components/spectrumui/blocks/features-bento/feature-api-playground.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-api-playground.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/feature-api-playground",
+        "usage": "<FeatureApiPlayground />",
+        "version": "0.1.0",
+        "purpose": "Interactive API capabilities showcase highlighting typed endpoints and webhooks.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-api-playground.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-api-playground.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/features-bento/feature-api-playground.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/features-bento/feature-api-playground.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-api-playground.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Endpoints\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Endpoints\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-api-playground.tsx",
+          "exports": [
+            {
+              "name": "FeatureApiPlayground",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Endpoints\", className }: FeatureApiPlaygroundProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureApiPlaygroundVariant",
+                  "required": false,
+                  "default": "\"Endpoints\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FeatureApiPlaygroundProps",
+              "kind": "type",
+              "signature": "export interface FeatureApiPlaygroundProps {\n  variant?: FeatureApiPlaygroundVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureApiPlaygroundVariant",
+                  "required": false,
+                  "default": "\"Endpoints\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureApiPlayground"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FeatureApiPlayground variant={variant as 'Endpoints' | 'SDK' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setActive((a) => (a + 1) % HIGHLIGHTS.length)}",
+        "button onClick={() => setActive(0)}",
+        "button onClick={() => setActive(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:flex-row",
+        "sm:items-end",
+        "sm:text-2xl",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-api-playground\"\n\nexport default function Example() {\n  return <Demo variant={\"Endpoints\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/features-bento",
+      "external": false,
+      "options": [
+        "Endpoints",
+        "SDK",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

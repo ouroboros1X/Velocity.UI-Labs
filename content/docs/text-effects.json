@@ -1,0 +1,180 @@
+{
+  "id": "text-effects",
+  "name": "Text Effects",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/text-effects",
+  "variants": [
+    {
+      "id": "text-effects",
+      "route": "#ui/text-effects",
+      "label": "Text Effects",
+      "description": "Expressive typography suite combining animated aurora gradient ink, hover hyper-scramble, word rotation, sparkle accents, circular ring text and halftone shadow.",
+      "source": "app/registry/text-effects/text-effects-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TextEffects"
+          ],
+          "file": "components/spectrumui/text-effects.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/text-effects/text-effects-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-effects.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/text-effects",
+        "usage": "<TextEffects text=\"VELOCITY LABS\" variant=\"aurora\" />",
+        "version": "0.1.0",
+        "purpose": "Expressive typography suite combining animated aurora gradient ink, hover hyper-scramble, word rotation, sparkle accents, circular ring text and halftone shadow.",
+        "guidance": [
+          "Zero runtime animation dependencies; relies on CSS keyframes and lightweight intervals.",
+          "Switch variant (aurora, hyper, rotate, sparkles, circular, shadow), gradient colors and rotating words."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/text-effects/text-effects-demo.tsx",
+          "url": "/examples/files/app/registry/text-effects/text-effects-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/text-effects.tsx",
+          "url": "/examples/files/components/spectrumui/text-effects.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/text-effects/text-effects-demo.tsx",
+          "exports": [
+            {
+              "name": "TextEffectsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-effects.tsx",
+          "exports": [
+            {
+              "name": "TextEffectsVariant",
+              "kind": "type",
+              "signature": "export type TextEffectsVariant = \"aurora\" | \"hyper\" | \"rotate\" | \"sparkles\" | \"circular\" | \"shadow\"",
+              "fields": []
+            },
+            {
+              "name": "TextEffects",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  words = [\"Fast\", \"Composable\", \"Accessible\", \"Open Source\"],\n  variant = \"aurora\",\n  colors = [\"#38bdf8\", \"#a855f7\", \"#34d399\"],\n  className,\n  ...props\n}: TextEffectsProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"Fast\", \"Composable\", \"Accessible\", \"Open Source\"]"
+                },
+                {
+                  "name": "variant",
+                  "type": "TextEffectsVariant",
+                  "required": false,
+                  "default": "\"aurora\""
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly [string, string, string]",
+                  "required": false,
+                  "default": "[\"#38bdf8\", \"#a855f7\", \"#34d399\"]"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TextEffectsProps",
+              "kind": "type",
+              "signature": "export interface TextEffectsProps extends React.HTMLAttributes<HTMLDivElement> {\n  text: string\n  words?: string[]\n  variant?: TextEffectsVariant\n  colors?: readonly [string, string, string]\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"Fast\", \"Composable\", \"Accessible\", \"Open Source\"]"
+                },
+                {
+                  "name": "variant",
+                  "type": "TextEffectsVariant",
+                  "required": false,
+                  "default": "\"aurora\""
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly [string, string, string]",
+                  "required": false,
+                  "default": "[\"#38bdf8\", \"#a855f7\", \"#34d399\"]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TextEffects"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setVariant(v)}",
+        "TextEffects variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setVariant(v)}",
+        "div onMouseEnter={triggerHyper}"
+      ],
+      "responsive": [
+        "sm:text-3xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/text-effects/text-effects-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/text-effects",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

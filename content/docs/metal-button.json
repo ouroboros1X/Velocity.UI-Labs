@@ -1,0 +1,213 @@
+{
+  "id": "metal-button",
+  "name": "Metal Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/metal-button",
+  "variants": [
+    {
+      "id": "metal-button",
+      "route": "#ui/metal-button",
+      "label": "Metal Button",
+      "description": "A pill button framed by a real-time WebGL liquid-metal ring, in chromatic, silver and gold presets.",
+      "source": "app/registry/metal-button/metal-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "metal-fx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 metal-fx@^1.0.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MetalButton"
+          ],
+          "file": "components/spectrumui/metal-button.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/metal-button",
+        "usage": "\"use client\"\n\nimport { MetalButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MetalButton>Continue</MetalButton>)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Metal Button component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/metal-button/metal-button-demo.tsx",
+          "url": "/examples/files/app/registry/metal-button/metal-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/metal-button.tsx",
+          "url": "/examples/files/components/spectrumui/metal-button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-surface-theme.ts",
+          "url": "/examples/files/components/spectrumui/use-surface-theme.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/metal-button/metal-button-demo.tsx",
+          "exports": [
+            {
+              "name": "MetalButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/metal-button.tsx",
+          "exports": [
+            {
+              "name": "MetalButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  preset = 'chromatic',\n  theme = 'auto',\n  strength = 1,\n  size = 'md',\n  paused = false,\n  className,\n  wrapperClassName,\n  children,\n  type = 'button',\n  ...props\n}: MetalButtonProps)",
+              "fields": [
+                {
+                  "name": "preset",
+                  "type": "MetalFxPreset",
+                  "required": false,
+                  "default": "'chromatic'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "'sm' | 'md' | 'lg'",
+                  "required": false,
+                  "default": "'md'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "wrapperClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "'button'"
+                }
+              ]
+            },
+            {
+              "name": "MetalButtonProps",
+              "kind": "type",
+              "signature": "export interface MetalButtonProps extends Omit<\n  React.ButtonHTMLAttributes<HTMLButtonElement>,\n  'className'\n> {\n  /** Metal palette. Default \"chromatic\" */\n  preset?: MetalFxPreset;\n  /** \"auto\" follows a `.dark`/`.light` class on <html>, then the OS. Default \"auto\" */\n  theme?: SurfaceTheme;\n  /** Ring intensity 0–1. Default 1 */\n  strength?: number;\n  /** Pill height and type size. Default \"md\" */\n  size?: 'sm' | 'md' | 'lg';\n  /** Freeze the shader on its current frame */\n  paused?: boolean;\n  /** Classes for the inner button */\n  className?: string;\n  /** Classes for the MetalFx wrapper */\n  wrapperClassName?: string;\n}",
+              "fields": [
+                {
+                  "name": "preset",
+                  "type": "MetalFxPreset",
+                  "required": false,
+                  "default": "'chromatic'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "'sm' | 'md' | 'lg'",
+                  "required": false,
+                  "default": "'md'"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "wrapperClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MetalButton",
+        "Sparkles",
+        "ArrowUpRight"
+      ],
+      "sampleText": [
+        "Upgrade to Pro",
+        "Continue",
+        "Get started",
+        "One shared WebGL shader paints every ring — chromatic, silver and gold presets."
+      ],
+      "attributes": [
+        "MetalButton size=\"lg\""
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/metal-button/metal-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/metal-button",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

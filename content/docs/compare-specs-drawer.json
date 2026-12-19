@@ -1,0 +1,147 @@
+{
+  "id": "compare-specs-drawer",
+  "name": "Compare Specs Drawer",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/compare-specs-drawer",
+  "variants": [
+    {
+      "id": "compare-specs-drawer",
+      "route": "#block/compare-specs-drawer",
+      "label": "Compare Specs Drawer",
+      "description": "Interactive Compare Specs Drawer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/compare-specs-drawer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CompareSpecsDrawer"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/compare-specs-drawer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/compare-specs-drawer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/compare-specs-drawer",
+        "usage": "<CompareSpecsDrawer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Compare Specs Drawer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/compare-specs-drawer.tsx",
+          "url": "/examples/files/components/blocks/examples/compare-specs-drawer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/compare-specs-drawer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/compare-specs-drawer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/compare-specs-drawer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/compare-specs-drawer.tsx",
+          "exports": [
+            {
+              "name": "CompareSpecsDrawer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CompareSpecsDrawerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CompareSpecsDrawerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CompareSpecsDrawerProps",
+              "kind": "type",
+              "signature": "export interface CompareSpecsDrawerProps {\n  variant?: CompareSpecsDrawerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CompareSpecsDrawerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CompareSpecsDrawer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CompareSpecsDrawer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/compare-specs-drawer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

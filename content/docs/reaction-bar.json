@@ -1,0 +1,233 @@
+{
+  "id": "reaction-bar",
+  "name": "Reaction Bar",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/reaction-bar",
+  "variants": [
+    {
+      "id": "reaction-bar",
+      "route": "#ui/reaction-bar",
+      "label": "Reaction Bar",
+      "description": "A Slack-style emoji reaction bar with animated chips and rolling counts.",
+      "source": "app/registry/reaction-bar/reaction-bar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ReactionBar"
+          ],
+          "file": "components/spectrumui/reaction-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/reaction-bar.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/reaction-bar",
+        "usage": "\"use client\"\n\nimport { ReactionBar } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ReactionBar />)\n}",
+        "version": "0.1.0",
+        "purpose": "Add and toggle reactions.",
+        "guidance": [
+          "Persist changes through onReactionsChange.",
+          "Pass availableEmojis to choose options."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/reaction-bar/reaction-bar-demo.tsx",
+          "url": "/examples/files/app/registry/reaction-bar/reaction-bar-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/reaction-bar.tsx",
+          "url": "/examples/files/components/spectrumui/reaction-bar.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/reaction-bar/reaction-bar-demo.tsx",
+          "exports": [
+            {
+              "name": "ReactionBarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/reaction-bar.tsx",
+          "exports": [
+            {
+              "name": "ReactionBar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  reactions: reactionsProp,\n  defaultReactions = [],\n  onReactionsChange,\n  availableEmojis = DEFAULT_EMOJIS,\n  addable = true,\n  size = \"md\",\n  className,\n}: ReactionBarProps)",
+              "fields": [
+                {
+                  "name": "reactions",
+                  "type": "Reaction[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultReactions",
+                  "type": "Reaction[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onReactionsChange",
+                  "type": "(reactions: Reaction[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "availableEmojis",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_EMOJIS"
+                },
+                {
+                  "name": "addable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Reaction",
+              "kind": "type",
+              "signature": "export interface Reaction {\n  /** The emoji character rendered on the chip */\n  emoji: string\n  /** Total number of reactions for this emoji, including yours */\n  count: number\n  /** Whether the current user has reacted with this emoji */\n  reacted?: boolean\n}",
+              "fields": [
+                {
+                  "name": "emoji",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "reacted",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReactionBarProps",
+              "kind": "type",
+              "signature": "export interface ReactionBarProps {\n  /** Controlled reactions. Leave undefined for uncontrolled usage */\n  reactions?: Reaction[]\n  /** Initial reactions when uncontrolled. Default [] */\n  defaultReactions?: Reaction[]\n  /** Fires with the next reactions array on every change */\n  onReactionsChange?: (reactions: Reaction[]) => void\n  /** Emojis offered in the add popover */\n  availableEmojis?: string[]\n  /** Show the \"+\" add-reaction button. Default true */\n  addable?: boolean\n  /** Visual size of the chips. Default \"md\" */\n  size?: \"sm\" | \"md\"\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "reactions",
+                  "type": "Reaction[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultReactions",
+                  "type": "Reaction[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onReactionsChange",
+                  "type": "(reactions: Reaction[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "availableEmojis",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_EMOJIS"
+                },
+                {
+                  "name": "addable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReactionBar"
+      ],
+      "sampleText": [
+        "AK",
+        "Aisha Khan",
+        "2:14 PM",
+        "Just shipped the new onboarding flow — would love your feedback before Friday!"
+      ],
+      "attributes": [],
+      "events": [
+        "motion.button onClick={() => toggleReaction(reaction.emoji)}",
+        "motion.button onClick={() => setOpen((prev) => !prev)}",
+        "motion.button onClick={() => addReaction(emoji)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/reaction-bar/reaction-bar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/reaction-bar",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

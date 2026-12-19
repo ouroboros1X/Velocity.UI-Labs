@@ -1,0 +1,6 @@
+"use client"
+
+import {useState} from "react"
+import {LiquidBars} from "@/components/spectrumui/liquid-bars"
+
+export default function LiquidBarsDemo(){const [count,setCount]=useState(8),[paused,setPaused]=useState(false),[warm,setWarm]=useState(.28);return <div className="w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950"><LiquidBars height={300} barCount={count} paused={paused} highlightWarmth={warm} color="#66cde3" waveAmplitude={.3} metallicContrast={.85}><div className="text-center text-white"><p className="text-xs uppercase tracking-[.24em] text-cyan-100/60">Liquid Metal</p><h2 className="mt-3 text-3xl font-semibold">Light in motion.</h2></div></LiquidBars><div className="flex flex-wrap items-center gap-3 border-t border-white/10 p-3 text-xs text-white"><button type="button" className="rounded-md border border-white/15 px-3 py-2" onClick={()=>setCount(v=>v===8?12:8)}>Bars: {count}</button><button type="button" className="rounded-md border border-white/15 px-3 py-2" aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?"Resume":"Pause"}</button><label className="ml-auto flex items-center gap-2">Warmth<input aria-label="Highlight warmth" type="range" min="0" max="1" step=".05" value={warm} onChange={e=>setWarm(Number(e.target.value))}/></label></div></div>}

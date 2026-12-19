@@ -1,0 +1,150 @@
+{
+  "id": "constellation-gallery",
+  "name": "Constellation Gallery",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/constellation-gallery",
+  "variants": [
+    {
+      "id": "constellation-gallery",
+      "route": "#ui/constellation-gallery",
+      "label": "Constellation Gallery",
+      "description": "Spatial gallery arranger flowing cards smoothly between constellation, spiral helix and orbital ring geometries.",
+      "source": "app/registry/constellation-gallery/constellation-gallery-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ConstellationGallery"
+          ],
+          "file": "components/spectrumui/constellation-gallery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/constellation-gallery/constellation-gallery-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/constellation-gallery.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/constellation-gallery",
+        "usage": "<ConstellationGallery items={[{ id: \"1\", title: \"Shader\", tag: \"01\", gradient: \"linear-gradient(135deg,#0284c7,#4f46e5)\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Spatial gallery arranger flowing cards smoothly between constellation, spiral helix and orbital ring geometries.",
+        "guidance": [
+          "Supports interactive card selection across 3 spatial geometric presets.",
+          "Switch layout (constellation, helix, ring) and supply items with custom gradients."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/constellation-gallery/constellation-gallery-demo.tsx",
+          "url": "/examples/files/app/registry/constellation-gallery/constellation-gallery-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/constellation-gallery.tsx",
+          "url": "/examples/files/components/spectrumui/constellation-gallery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/constellation-gallery/constellation-gallery-demo.tsx",
+          "exports": [
+            {
+              "name": "ConstellationGalleryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/constellation-gallery.tsx",
+          "exports": [
+            {
+              "name": "ConstellationLayout",
+              "kind": "type",
+              "signature": "export type ConstellationLayout = \"constellation\" | \"helix\" | \"ring\"",
+              "fields": []
+            },
+            {
+              "name": "ConstellationGallery",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  layout = \"constellation\",\n  className,\n  ...props\n}: ConstellationGalleryProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ConstellationCardItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "layout",
+                  "type": "ConstellationLayout",
+                  "required": false,
+                  "default": "\"constellation\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ConstellationGalleryProps",
+              "kind": "type",
+              "signature": "export interface ConstellationGalleryProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: ConstellationCardItem[]\n  layout?: ConstellationLayout\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "ConstellationCardItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "layout",
+                  "type": "ConstellationLayout",
+                  "required": false,
+                  "default": "\"constellation\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConstellationGallery"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setLayout(m)}"
+      ],
+      "events": [
+        "button onClick={() => setLayout(m)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/constellation-gallery/constellation-gallery-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

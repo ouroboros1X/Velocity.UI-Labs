@@ -1,0 +1,151 @@
+{
+  "id": "ecom-gift-card",
+  "name": "Digital Gift Card Builder",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/digital-gift-card-builder",
+  "variants": [
+    {
+      "id": "ecom-gift-card",
+      "route": "#block/digital-gift-card-builder",
+      "label": "Digital Gift Card Builder",
+      "description": "Customizable digital gift card denomination and delivery selector.",
+      "source": "components/blocks/examples/ecom-gift-card.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomGiftCard"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-gift-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-gift-card.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-gift-card",
+        "usage": "<EcomGiftCard />",
+        "version": "0.1.0",
+        "purpose": "Customizable digital gift card denomination and delivery selector.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-gift-card.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-gift-card.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-gift-card.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-gift-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-gift-card.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Builder\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Builder\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-gift-card.tsx",
+          "exports": [
+            {
+              "name": "EcomGiftCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Builder\", className }: EcomGiftCardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomGiftCardVariant",
+                  "required": false,
+                  "default": "\"Builder\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomGiftCardProps",
+              "kind": "type",
+              "signature": "export interface EcomGiftCardProps {\n  variant?: EcomGiftCardVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomGiftCardVariant",
+                  "required": false,
+                  "default": "\"Builder\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomGiftCard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomGiftCard variant={variant as 'Builder' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-gift-card\"\n\nexport default function Example() {\n  return <Demo variant={\"Builder\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Builder",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

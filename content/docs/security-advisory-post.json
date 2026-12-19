@@ -1,0 +1,147 @@
+{
+  "id": "security-advisory-post",
+  "name": "Security Advisory Post",
+  "category": "Blog-documentation",
+  "block": true,
+  "route": "#block/security-advisory-post",
+  "variants": [
+    {
+      "id": "security-advisory-post",
+      "route": "#block/security-advisory-post",
+      "label": "Security Advisory Post",
+      "description": "Interactive Security Advisory Post block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/security-advisory-post.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SecurityAdvisoryPost"
+          ],
+          "file": "components/spectrumui/blocks/blog-documentation/security-advisory-post.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/security-advisory-post.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/security-advisory-post",
+        "usage": "<SecurityAdvisoryPost />",
+        "version": "0.1.0",
+        "purpose": "Interactive Security Advisory Post block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/security-advisory-post.tsx",
+          "url": "/examples/files/components/blocks/examples/security-advisory-post.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/blog-documentation/security-advisory-post.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/blog-documentation/security-advisory-post.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/security-advisory-post.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/security-advisory-post.tsx",
+          "exports": [
+            {
+              "name": "SecurityAdvisoryPost",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SecurityAdvisoryPostProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SecurityAdvisoryPostVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SecurityAdvisoryPostProps",
+              "kind": "type",
+              "signature": "export interface SecurityAdvisoryPostProps {\n  variant?: SecurityAdvisoryPostVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SecurityAdvisoryPostVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SecurityAdvisoryPost"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SecurityAdvisoryPost variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/security-advisory-post\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/blog-documentation",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

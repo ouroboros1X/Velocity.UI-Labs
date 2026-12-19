@@ -1,0 +1,150 @@
+{
+  "id": "analytics-kpi-sparkgrid-block",
+  "name": "Analytics KPI Sparkgrid Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/analytics-kpi-sparkgrid-block",
+  "variants": [
+    {
+      "id": "analytics-kpi-sparkgrid-block",
+      "route": "#block/analytics-kpi-sparkgrid-block",
+      "label": "Analytics KPI Sparkgrid Block",
+      "description": "3-card KPI telemetry grid with 24h and 7d window switcher.",
+      "source": "components/blocks/examples/analytics-kpi-sparkgrid-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AnalyticsKpiSparkgridBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/analytics-kpi-sparkgrid-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/analytics-kpi-sparkgrid-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/analytics-kpi-sparkgrid-block",
+        "usage": "import { AnalyticsKpiSparkgridBlock } from \"velocity-ui-labs\"\n\n<AnalyticsKpiSparkgridBlock />",
+        "version": "0.1.0",
+        "purpose": "3-card KPI telemetry grid with 24h and 7d window switcher.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/analytics-kpi-sparkgrid-block.tsx",
+          "url": "/examples/files/components/blocks/examples/analytics-kpi-sparkgrid-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/analytics-kpi-sparkgrid-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/analytics-kpi-sparkgrid-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/analytics-kpi-sparkgrid-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"24h\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"24h\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/analytics-kpi-sparkgrid-block.tsx",
+          "exports": [
+            {
+              "name": "AnalyticsKpiSparkgridBlockVariant",
+              "kind": "type",
+              "signature": "export type AnalyticsKpiSparkgridBlockVariant = \"24h\" | \"7d\";",
+              "fields": []
+            },
+            {
+              "name": "AnalyticsKpiSparkgridBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"24h\",\n  className = \"\",\n}: AnalyticsKpiSparkgridBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnalyticsKpiSparkgridBlockVariant",
+                  "required": false,
+                  "default": "\"24h\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AnalyticsKpiSparkgridBlockProps",
+              "kind": "type",
+              "signature": "export interface AnalyticsKpiSparkgridBlockProps {\n  variant?: AnalyticsKpiSparkgridBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnalyticsKpiSparkgridBlockVariant",
+                  "required": false,
+                  "default": "\"24h\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnalyticsKpiSparkgridBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AnalyticsKpiSparkgridBlock variant={variant as AnalyticsKpiSparkgridBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setWindow(w)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/analytics-kpi-sparkgrid-block\"\n\nexport default function Example() {\n  return <Demo variant={\"24h\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "24h",
+        "7d"
+      ],
+      "control": null
+    }
+  ]
+}

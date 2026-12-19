@@ -1,0 +1,148 @@
+{
+  "id": "maintenance-status-banner-block",
+  "name": "Maintenance Status Banner Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/maintenance-status-banner-block",
+  "variants": [
+    {
+      "id": "maintenance-status-banner-block",
+      "route": "#block/maintenance-status-banner-block",
+      "label": "Maintenance Status Banner Block",
+      "description": "Scheduled maintenance notice with regional impact details and reminder toggle.",
+      "source": "components/blocks/examples/maintenance-status-banner-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MaintenanceStatusBannerBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/maintenance-status-banner-block",
+        "usage": "import { MaintenanceStatusBannerBlock } from \"velocity-ui-labs\"\n\n<MaintenanceStatusBannerBlock />",
+        "version": "0.1.0",
+        "purpose": "Scheduled maintenance notice with regional impact details and reminder toggle.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/maintenance-status-banner-block.tsx",
+          "url": "/examples/files/components/blocks/examples/maintenance-status-banner-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/maintenance-status-banner-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Scheduled\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scheduled\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx",
+          "exports": [
+            {
+              "name": "MaintenanceStatusBannerBlockVariant",
+              "kind": "type",
+              "signature": "export type MaintenanceStatusBannerBlockVariant = \"Scheduled\" | \"Live\";",
+              "fields": []
+            },
+            {
+              "name": "MaintenanceStatusBannerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Scheduled\",\n  className = \"\",\n}: MaintenanceStatusBannerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MaintenanceStatusBannerBlockVariant",
+                  "required": false,
+                  "default": "\"Scheduled\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "MaintenanceStatusBannerBlockProps",
+              "kind": "type",
+              "signature": "export interface MaintenanceStatusBannerBlockProps {\n  variant?: MaintenanceStatusBannerBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MaintenanceStatusBannerBlockVariant",
+                  "required": false,
+                  "default": "\"Scheduled\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MaintenanceStatusBannerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MaintenanceStatusBannerBlock variant={variant as MaintenanceStatusBannerBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setReminded((r) => !r)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/maintenance-status-banner-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Scheduled\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Scheduled",
+        "Live"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "newsletter-preferences",
+  "name": "Newsletter Preferences",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/newsletter-preferences",
+  "variants": [
+    {
+      "id": "newsletter-preferences",
+      "route": "#block/newsletter-preferences",
+      "label": "Newsletter Preferences",
+      "description": "Interactive Newsletter Preferences block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/newsletter-preferences.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "NewsletterPreferences"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/newsletter-preferences.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/newsletter-preferences.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/newsletter-preferences",
+        "usage": "<NewsletterPreferences />",
+        "version": "0.1.0",
+        "purpose": "Interactive Newsletter Preferences block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/newsletter-preferences.tsx",
+          "url": "/examples/files/components/blocks/examples/newsletter-preferences.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/newsletter-preferences.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/newsletter-preferences.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/newsletter-preferences.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/newsletter-preferences.tsx",
+          "exports": [
+            {
+              "name": "NewsletterPreferences",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: NewsletterPreferencesProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NewsletterPreferencesVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NewsletterPreferencesProps",
+              "kind": "type",
+              "signature": "export interface NewsletterPreferencesProps {\n  variant?: NewsletterPreferencesVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NewsletterPreferencesVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NewsletterPreferences"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "NewsletterPreferences variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/newsletter-preferences\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

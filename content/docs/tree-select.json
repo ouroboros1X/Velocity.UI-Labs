@@ -1,0 +1,259 @@
+{
+  "id": "tree-select",
+  "name": "Tree Select",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/tree-select",
+  "variants": [
+    {
+      "id": "tree-select",
+      "route": "#ui/tree-select",
+      "label": "Tree Select",
+      "description": "Hierarchical tree dropdown selector supporting single selection, cascading multi-check and branch search.",
+      "source": "app/registry/tree-select/tree-select-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TreeSelect"
+          ],
+          "file": "components/spectrumui/tree-select.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/tree-select/tree-select-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/tree-select.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/tree-select",
+        "usage": "<TreeSelect treeData={[{value:\"eng\",label:\"Engineering\",children:[{value:\"fe\",label:\"Frontend\"}]}]} />",
+        "version": "0.1.0",
+        "purpose": "Hierarchical tree dropdown selector supporting single selection, cascading multi-check and branch search.",
+        "guidance": [
+          "Selecting a parent folder toggles all enabled descendant leaf values.",
+          "Set multiple={false} for compact single-node selection without tag chips.",
+          "Supports Escape dismissal and removable inline chips."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/tree-select/tree-select-demo.tsx",
+          "url": "/examples/files/app/registry/tree-select/tree-select-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tree-select.tsx",
+          "url": "/examples/files/components/spectrumui/tree-select.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tree-select/tree-select-demo.tsx",
+          "exports": [
+            {
+              "name": "TreeSelectDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tree-select.tsx",
+          "exports": [
+            {
+              "name": "TreeSelectNode",
+              "kind": "type",
+              "signature": "export interface TreeSelectNode {\n  value: string\n  label: string\n  disabled?: boolean\n  children?: readonly TreeSelectNode[]\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "readonly TreeSelectNode[]",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TreeSelect",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  treeData,\n  value,\n  defaultValue = [],\n  multiple = true,\n  checkable = true,\n  searchable = true,\n  placeholder = \"Choose items...\",\n  onChange,\n  className,\n  ...props\n}: TreeSelectProps)",
+              "fields": [
+                {
+                  "name": "treeData",
+                  "type": "readonly TreeSelectNode[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "multiple",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "checkable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Choose items...\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(values: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TreeSelectProps",
+              "kind": "type",
+              "signature": "export interface TreeSelectProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  treeData: readonly TreeSelectNode[]\n  value?: string[]\n  defaultValue?: string[]\n  multiple?: boolean\n  checkable?: boolean\n  searchable?: boolean\n  placeholder?: string\n  onChange?: (values: string[]) => void\n}",
+              "fields": [
+                {
+                  "name": "treeData",
+                  "type": "readonly TreeSelectNode[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "multiple",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "checkable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Choose items...\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(values: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TreeSelect"
+      ],
+      "sampleText": [
+        "Selected:"
+      ],
+      "attributes": [
+        "TreeSelect value={values}",
+        "TreeSelect onChange={setValues}"
+      ],
+      "events": [
+        "TreeSelect onChange={setValues}",
+        "button onClick={() =>\n                setExpanded((prev) => {\n                  const next = new Set(prev)\n                  if (next.has(node.value)) next.delete(node.value)\n                  else next.add(node.value)\n                  return next\n                })\n              }",
+        "button onClick={() => toggleNode(node)}",
+        "div onClick={() => setOpen((v) => !v)}",
+        "div onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") {\n            e.preventDefault()\n            setOpen((v) => !v)\n          }\n        }}",
+        "button onClick={(e) => {\n                    e.stopPropagation()\n                    commit(selected.filter((x) => x !== val))\n                  }}",
+        "input onChange={(e) => setQuery(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tree-select/tree-select-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

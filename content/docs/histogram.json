@@ -1,0 +1,201 @@
+{
+  "id": "histogram",
+  "name": "Histogram",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/histogram",
+  "variants": [
+    {
+      "id": "histogram",
+      "route": "#block/histogram",
+      "label": "Histogram",
+      "description": "Raw samples binned on nice edges, with the long tail folded into one labelled overflow bin.",
+      "source": "components/blocks/examples/histogram.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultHistogramChart",
+            "OrderValueHistogram"
+          ],
+          "file": "app/registry/charts/histogram-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/histogram-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/histogram",
+        "usage": "\"use client\"\n\nimport { DefaultHistogramChart } from \"velocity-ui-labs/blocks/histogram\"\n\nexport default function Example() {\n  return (<DefaultHistogramChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Raw samples binned on nice edges, with the long tail folded into one labelled overflow bin.",
+        "guidance": [
+          "The DefaultHistogramChart example uses sample data. Use HistogramChart to supply your own series and settings. Preset exports include DefaultHistogramChart, OrderValueHistogram.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/histogram.tsx",
+          "url": "/examples/files/components/blocks/examples/histogram.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/histogram-chart.tsx",
+          "url": "/examples/files/app/registry/charts/histogram-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/histogram.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/histogram-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultHistogramChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: HistogramChartProps)",
+              "fields": []
+            },
+            {
+              "name": "OrderValueHistogram",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: HistogramChartProps)",
+              "fields": []
+            },
+            {
+              "name": "HistogramChartProps",
+              "kind": "type",
+              "signature": "export interface HistogramChartProps {\n  className?: string;\n  data?: number[];\n  label?: string;\n  format?: (value: number) => string;\n  percentiles?: number[];\n  /** Percentile past which samples fold into one overflow bin. 100 disables it. */\n  tailCutoff?: number;\n  bins?: number;\n  height?: number;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "LATENCY_MS"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'API latency'"
+                },
+                {
+                  "name": "format",
+                  "type": "(value: number) => string",
+                  "required": false,
+                  "default": "(v) => `${Math.round(v)}ms`"
+                },
+                {
+                  "name": "percentiles",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "[50, 95, 99]"
+                },
+                {
+                  "name": "tailCutoff",
+                  "type": "number",
+                  "required": false,
+                  "default": "99"
+                },
+                {
+                  "name": "bins",
+                  "type": "number",
+                  "required": false,
+                  "default": "26"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "320"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OrderValueHistogram",
+        "DefaultHistogramChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "ChartState onRetry={onRetry}",
+        "svg onKeyDown={onKeyDown}",
+        "svg onBlur={() => setHover(null)}",
+        "svg onPointerMove={(e) => onMove(e.clientX)}",
+        "svg onPointerDown={(e) => onMove(e.clientX)}",
+        "svg onPointerLeave={() => setHover(null)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-series-1)",
+        "var(--spectrum-chart-surface)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/histogram\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Orders"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vapor-type-demo",
+  "type": "registry:component",
+  "title": "Vapor Type Demo",
+  "description": "Interactive preview of Vapor Type.",
+  "files": [
+    {
+      "path": "app/registry/vapor-type/vapor-type-demo.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/vapor-type-demo.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { VaporType } from '@/components/spectrumui/vapor-type'\n\nexport default function VaporTypeDemo() {\n  const vapor = React.useRef<{ next: () => void; replay: () => void }>(null)\n  return <div className=\"flex min-h-64 flex-col items-center justify-center gap-5 px-6 py-10 text-center\">\n    <VaporType vaporRef={vapor} words={['Imagine','Create','Inspire']} className=\"text-neutral-900 dark:text-white\" />\n    <button type=\"button\" onClick={() => vapor.current?.next()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Advance phrase</button>\n  </div>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/typographic-wall"
+  ]
+}

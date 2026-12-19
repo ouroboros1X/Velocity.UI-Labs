@@ -1,0 +1,141 @@
+{
+  "id": "momentum-swirl",
+  "name": "Momentum Swirl",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/momentum-swirl",
+  "variants": [
+    {
+      "id": "momentum-swirl",
+      "route": "#ui/momentum-swirl",
+      "label": "Momentum Swirl",
+      "description": "A multi-arm spiral light sculpture with adjustable glow and pointer-driven spin momentum.",
+      "source": "app/registry/momentum-swirl/momentum-swirl-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MomentumSwirl"
+          ],
+          "file": "components/spectrumui/momentum-swirl.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/momentum-swirl/momentum-swirl-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/momentum-swirl.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/momentum-swirl",
+        "usage": "<MomentumSwirl arms={5} speed={0.8} interactive layers={22} />",
+        "version": "0.1.0",
+        "purpose": "A responsive multi-arm spiral light sculpture with adjustable layered glow and pointer-driven momentum.",
+        "guidance": [
+          "Use a transparent background to layer the spiral over page content.",
+          "Drag horizontally to spin; use the imperative spin method for a programmatic impulse.",
+          "Use a lower layer count and DPR on dense mobile screens.",
+          "The children slot remains above the effect and interactive.",
+          "Reduced-motion preferences render a still composition."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/momentum-swirl/momentum-swirl-demo.tsx",
+          "url": "/examples/files/app/registry/momentum-swirl/momentum-swirl-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/momentum-swirl.tsx",
+          "url": "/examples/files/components/spectrumui/momentum-swirl.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/momentum-swirl/momentum-swirl-demo.tsx",
+          "exports": [
+            {
+              "name": "MomentumSwirlDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/momentum-swirl.tsx",
+          "exports": [
+            {
+              "name": "MomentumSwirl",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MomentumSwirl"
+      ],
+      "sampleText": [
+        "Momentum Swirl",
+        "Give it a spin",
+        "Drag to wind the light into motion.",
+        "Spin",
+        "Replay intro",
+        "Arms",
+        "Speed"
+      ],
+      "attributes": [
+        "MomentumSwirl aria-label=\"Interactive orange spiral light sculpture\"",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}",
+        "button type=\"button\"",
+        "button onClick={() => swirl.current?.spin(1.8)}",
+        "button type=\"button\"",
+        "button onClick={() => swirl.current?.replay()}",
+        "input aria-label=\"Spiral arms\"",
+        "input type=\"range\"",
+        "input value={arms}",
+        "input onChange={event => setArms(Number(event.target.value))}",
+        "input aria-label=\"Swirl speed\"",
+        "input type=\"range\"",
+        "input value={speed}",
+        "input onChange={event => setSpeed(Number(event.target.value))}"
+      ],
+      "events": [
+        "button onClick={() => setPaused(value => !value)}",
+        "button onClick={() => swirl.current?.spin(1.8)}",
+        "button onClick={() => swirl.current?.replay()}",
+        "input onChange={event => setArms(Number(event.target.value))}",
+        "input onChange={event => setSpeed(Number(event.target.value))}",
+        "div onPointerDown={down}",
+        "div onPointerMove={move}",
+        "div onPointerUp={up}",
+        "div onPointerCancel={up}",
+        "div onKeyDown={onKeyDown}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/momentum-swirl/momentum-swirl-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "statement-match-block",
+  "name": "Statement Match",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/statement-match",
+  "variants": [
+    {
+      "id": "statement-match-block",
+      "route": "#block/statement-match",
+      "label": "Statement Match",
+      "description": "Reconcile statement transactions against ledger entries with amount checks and reversible matching.",
+      "source": "components/blocks/examples/statement-match-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StatementMatchBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/statement-match-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/statement-match-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/statement-match-block.tsx",
+          "url": "/examples/files/components/blocks/examples/statement-match-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/statement-match-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/statement-match-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/statement-match-block.tsx",
+          "exports": [
+            {
+              "name": "StatementMatchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: { variant?: string })",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/statement-match-block.tsx",
+          "exports": [
+            {
+              "name": "StatementMatchBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  statement, ledger, currency = \"USD\", locale = \"en-US\", onMatchesChange,\n}: StatementMatchBlockProps)",
+              "fields": [
+                {
+                  "name": "statement",
+                  "type": "StatementEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "ledger",
+                  "type": "StatementEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"USD\""
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "onMatchesChange",
+                  "type": "(matches: Record<string, string>) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StatementMatchBlockProps",
+              "kind": "type",
+              "signature": "export interface StatementMatchBlockProps {\n  statement: StatementEntry[]\n  ledger: StatementEntry[]\n  currency?: string\n  locale?: string\n  onMatchesChange?: (matches: Record<string, string>) => void\n}",
+              "fields": [
+                {
+                  "name": "statement",
+                  "type": "StatementEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "ledger",
+                  "type": "StatementEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"USD\""
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "onMatchesChange",
+                  "type": "(matches: Record<string, string>) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StatementMatchBlock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={() => setActiveId(entry.id)}",
+        "button onClick={() => change()}",
+        "button onClick={() => change(entry)}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/statement-match-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Review\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Review"
+      ],
+      "control": null
+    }
+  ]
+}

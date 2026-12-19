@@ -1,0 +1,36 @@
+{
+  "id": "vx-profile",
+  "description": "Edit a profile, review sessions and change sign-in alerts.",
+  "usage": "\"use client\"\n\nimport { AccountSettings } from \"velocity-ui-labs/blocks/vx-profile\"\n\nexport default function Example() {\n  return (<AccountSettings initialName=\"Jules\" sessions={[\"Desktop\"]} />)\n}",
+  "guidance": [
+    "Edit the name and alerts, reveal sessions, then save to the host callback.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AccountSettings",
+      "signature": "AccountSettings({ initialName, sessions, onSave }: { initialName: string; sessions: string[]; onSave?: (name: string, alerts: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialName",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "sessions",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onSave",
+          "type": "((name: string, alerts: boolean) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

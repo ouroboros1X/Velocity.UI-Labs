@@ -1,0 +1,163 @@
+{
+  "id": "spectral-tiles",
+  "name": "Spectral Tiles",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/spectral-tiles",
+  "variants": [
+    {
+      "id": "spectral-tiles",
+      "route": "#ui/spectral-tiles",
+      "label": "Spectral Tiles",
+      "description": "A perspective floor of frosted glass tiles with drifting under-light, pointer lift and click ripples.",
+      "source": "app/registry/spectral-tiles/spectral-tiles-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpectralTiles"
+          ],
+          "file": "components/spectrumui/spectral-tiles.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spectral-tiles/spectral-tiles-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/spectral-tiles.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectral-tiles",
+        "usage": "<SpectralTiles grid={14} lights={4} interactive ripple />",
+        "version": "0.1.0",
+        "purpose": "A perspective floor of frosted glass tiles with drifting under-light, pointer lift and click ripples.",
+        "guidance": [
+          "Use a dark background with a pale glowColor for bright edge refraction.",
+          "Set density to leave deterministic empty spaces; seed changes the gap and height pattern.",
+          "Pointer movement lifts and leans nearby slabs; touch input is ignored so the page can scroll.",
+          "The intro respects prefers-reduced-motion; use the replay ref to run it again."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/spectral-tiles/spectral-tiles-demo.tsx",
+          "url": "/examples/files/app/registry/spectral-tiles/spectral-tiles-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/spectral-tiles.tsx",
+          "url": "/examples/files/components/spectrumui/spectral-tiles.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spectral-tiles/spectral-tiles-demo.tsx",
+          "exports": [
+            {
+              "name": "SpectralTilesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/spectral-tiles.tsx",
+          "exports": [
+            {
+              "name": "SpectralTilesHandle",
+              "kind": "type",
+              "signature": "export interface SpectralTilesHandle { replay: () => void }",
+              "fields": [
+                {
+                  "name": "replay",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpectralTiles",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpectralTiles"
+      ],
+      "sampleText": [
+        "Light beneath the surface",
+        "A floor of quiet light.",
+        "Replay intro",
+        "Pointer",
+        "Move to lift tiles; click to send a ripple"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => ref.current?.replay()}",
+        "button type=\"button\"",
+        "button onClick={() => setInteractive(value => !value)}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}"
+      ],
+      "events": [
+        "button onClick={() => ref.current?.replay()}",
+        "button onClick={() => setInteractive(value => !value)}",
+        "button onClick={() => setPaused(value => !value)}",
+        "div onPointerMove={pointer}",
+        "div onPointerLeave={leave}",
+        "div onClick={click}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [
+        "var(--light-blur)",
+        "var(--light-left)",
+        "var(--light-top)",
+        "var(--light-width)",
+        "var(--light-color)",
+        "var(--light-intensity)",
+        "var(--light-duration)",
+        "var(--light-delay)",
+        "var(--tile-gap)",
+        "var(--tile-glow)",
+        "var(--tile-rim-strength)",
+        "var(--tile-radius)",
+        "var(--tile-color)",
+        "var(--tile-bevel)",
+        "var(--edge-glow)",
+        "var(--tile-frost)",
+        "var(--scatter-x)",
+        "var(--scatter-y)",
+        "var(--tile-thickness)",
+        "var(--tile-rise)",
+        "var(--grain-opacity)",
+        "var(--intro-delay)",
+        "var(--tile-fog-color)",
+        "var(--fog)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spectral-tiles/spectral-tiles-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

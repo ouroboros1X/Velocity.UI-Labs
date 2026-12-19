@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "release-status-pill",
+  "type": "registry:component",
+  "title": "Release Status Pill",
+  "description": "Interactive deployment pipeline status pill cycling Queued, Building, Healthy, and Degraded.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/release-status-pill/release-status-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/release-status-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { AlertTriangle, CheckCircle2, Clock, Loader2 } from \"lucide-react\";\n\nexport interface ReleaseStatusPillProps {\n  className?: string;\n}\n\nconst STAGES = [\n  { id: \"queued\", label: \"Queued\", detail: \"Waiting for runner slot\", color: \"text-zinc-500 bg-zinc-500/10\" },\n  { id: \"building\", label: \"Building\", detail: \"Compiling edge bundle\", color: \"text-sky-600 dark:text-sky-400 bg-sky-500/10\" },\n  { id: \"healthy\", label: \"Healthy\", detail: \"Live on 14 regions\", color: \"text-emerald-600 dark:text-emerald-400 bg-emerald-500/10\" },\n  { id: \"degraded\", label: \"Degraded\", detail: \"Elevated p95 in fra1\", color: \"text-amber-600 dark:text-amber-400 bg-amber-500/10\" },\n] as const;\n\nexport function ReleaseStatusPill({ className = \"\" }: ReleaseStatusPillProps) {\n  const [idx, setIdx] = useState(2);\n  const stage = STAGES[idx];\n\n  const renderIcon = () => {\n    if (stage.id === \"queued\") return <Clock className=\"h-3.5 w-3.5\" />;\n    if (stage.id === \"building\") return <Loader2 className=\"h-3.5 w-3.5 animate-spin\" />;\n    if (stage.id === \"healthy\") return <CheckCircle2 className=\"h-3.5 w-3.5\" />;\n    return <AlertTriangle className=\"h-3.5 w-3.5\" />;\n  };\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setIdx((i) => (i + 1) % STAGES.length)}\n      className={`inline-flex items-center gap-2.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs text-zinc-900 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 ${className}`}\n    >\n      <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-semibold ${stage.color}`}>\n        {renderIcon()}\n        {stage.label}\n      </span>\n      <span className=\"text-zinc-500 dark:text-zinc-400\">{stage.detail}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

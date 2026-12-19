@@ -1,0 +1,84 @@
+{
+  "id": "vx-list-view",
+  "name": "List View",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/list-view",
+  "variants": [
+    {
+      "id": "vx-list-view",
+      "route": "#ui/list-view",
+      "label": "List View",
+      "description": "Filter and select rows in an inbox-style collection.",
+      "source": "components/velocity/kit/list-view.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/list-view.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/list-view.tsx",
+          "url": "/examples/files/components/velocity/kit/list-view.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/list-view.tsx",
+          "exports": [
+            {
+              "name": "ListViewDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"List View\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List View\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "selected"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input type=\"search\"",
+        "input aria-label=\"Filter projects\"",
+        "input onChange={(e) => set(e.target.value)}",
+        "input type=\"checkbox\"",
+        "input checked={selected.includes(t)}",
+        "input onChange={(e) => select(e.target.checked ? [...selected, t] : selected.filter((x) => x !== t))}"
+      ],
+      "events": [
+        "input onChange={(e) => set(e.target.value)}",
+        "input onChange={(e) => select(e.target.checked ? [...selected, t] : selected.filter((x) => x !== t))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/list-view\"\n\nexport default function Example() {\n  return <Demo title={\"List View\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

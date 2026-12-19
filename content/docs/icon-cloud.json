@@ -1,0 +1,229 @@
+{
+  "id": "icon-cloud",
+  "name": "Icon Cloud",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/icon-cloud",
+  "variants": [
+    {
+      "id": "icon-cloud",
+      "route": "#ui/icon-cloud",
+      "label": "Icon Cloud",
+      "description": "Interactive 3D Fibonacci-sphere cloud of tags, icons or avatars with pointer-steered orbit and depth scaling.",
+      "source": "app/registry/icon-cloud/icon-cloud-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "IconCloud"
+          ],
+          "file": "components/spectrumui/icon-cloud.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/icon-cloud/icon-cloud-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/icon-cloud.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/icon-cloud",
+        "usage": "<IconCloud items={[{id:\"react\",label:\"React\"},{id:\"ts\",label:\"TypeScript\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive 3D Fibonacci-sphere cloud of tags, icons or avatars with pointer-steered orbit and depth scaling.",
+        "guidance": [
+          "Keep item lists between 8 and 24 items for crisp spacing and readability.",
+          "Automatically holds a static 3D projection when reduced motion is enabled."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/icon-cloud/icon-cloud-demo.tsx",
+          "url": "/examples/files/app/registry/icon-cloud/icon-cloud-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/icon-cloud.tsx",
+          "url": "/examples/files/components/spectrumui/icon-cloud.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/icon-cloud/icon-cloud-demo.tsx",
+          "exports": [
+            {
+              "name": "IconCloudDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/icon-cloud.tsx",
+          "exports": [
+            {
+              "name": "IconCloudItem",
+              "kind": "type",
+              "signature": "export interface IconCloudItem {\n  id: string\n  label: string\n  node?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "node",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "IconCloud",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  radius = 110,\n  speed = 0.45,\n  interactive = true,\n  paused = false,\n  onSelect,\n  className,\n  style,\n  ...props\n}: IconCloudProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "readonly IconCloudItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: IconCloudItem) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "IconCloudProps",
+              "kind": "type",
+              "signature": "export interface IconCloudProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\"> {\n  items: readonly IconCloudItem[]\n  radius?: number\n  speed?: number\n  interactive?: boolean\n  paused?: boolean\n  onSelect?: (item: IconCloudItem) => void\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "readonly IconCloudItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "110"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.45"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: IconCloudItem) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IconCloud"
+      ],
+      "sampleText": [
+        "Selected node:"
+      ],
+      "attributes": [
+        "IconCloud onSelect={(item) => setSelected(item.label)}"
+      ],
+      "events": [
+        "IconCloud onSelect={(item) => setSelected(item.label)}",
+        "div onPointerMove={(e) => {\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5\n        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5\n        vel.current = { vx: ny * 0.03 * speed, vy: nx * 0.035 * speed }\n      }}",
+        "div onPointerLeave={() => {\n        vel.current = { vx: 0.008 * speed, vy: 0.012 * speed }\n      }}",
+        "button onClick={() => onSelect?.(pt.item)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/icon-cloud/icon-cloud-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

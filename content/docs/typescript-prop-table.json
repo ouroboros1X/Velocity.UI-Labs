@@ -1,0 +1,147 @@
+{
+  "id": "typescript-prop-table",
+  "name": "Typescript Prop Table",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/typescript-prop-table",
+  "variants": [
+    {
+      "id": "typescript-prop-table",
+      "route": "#block/typescript-prop-table",
+      "label": "Typescript Prop Table",
+      "description": "Interactive Typescript Prop Table block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/typescript-prop-table.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TypescriptPropTable"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/typescript-prop-table.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/typescript-prop-table.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/typescript-prop-table",
+        "usage": "<TypescriptPropTable />",
+        "version": "0.1.0",
+        "purpose": "Interactive Typescript Prop Table block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/typescript-prop-table.tsx",
+          "url": "/examples/files/components/blocks/examples/typescript-prop-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/typescript-prop-table.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/typescript-prop-table.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/typescript-prop-table.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/typescript-prop-table.tsx",
+          "exports": [
+            {
+              "name": "TypescriptPropTable",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: TypescriptPropTableProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TypescriptPropTableVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TypescriptPropTableProps",
+              "kind": "type",
+              "signature": "export interface TypescriptPropTableProps {\n  variant?: TypescriptPropTableVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TypescriptPropTableVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TypescriptPropTable"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TypescriptPropTable variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/typescript-prop-table\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

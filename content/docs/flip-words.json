@@ -1,0 +1,166 @@
+{
+  "id": "flip-words",
+  "name": "Flip Words",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/flip-words",
+  "variants": [
+    {
+      "id": "flip-words",
+      "route": "#ui/flip-words",
+      "label": "Flip Words",
+      "description": "Multi-mode phrase switcher supporting vertical flip transitions, typewriter cadence and staggered word generation.",
+      "source": "app/registry/flip-words/flip-words-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "WordFlipper"
+          ],
+          "file": "components/spectrumui/flip-words.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/flip-words/flip-words-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/flip-words.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/flip-words",
+        "usage": "<WordFlipper words={[\"faster\", \"cleaner\"]} mode=\"flip\" />",
+        "version": "0.1.0",
+        "purpose": "Multi-mode phrase switcher supporting vertical flip transitions, typewriter cadence and staggered word generation.",
+        "guidance": [
+          "Cycles cleanly across supplied words array without layout jumps.",
+          "Choose mode (flip, typewriter, generate), words array and intervalMs."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/flip-words/flip-words-demo.tsx",
+          "url": "/examples/files/app/registry/flip-words/flip-words-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/flip-words.tsx",
+          "url": "/examples/files/components/spectrumui/flip-words.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/flip-words/flip-words-demo.tsx",
+          "exports": [
+            {
+              "name": "WordFlipperDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/flip-words.tsx",
+          "exports": [
+            {
+              "name": "WordFlipperMode",
+              "kind": "type",
+              "signature": "export type WordFlipperMode = \"flip\" | \"typewriter\" | \"generate\"",
+              "fields": []
+            },
+            {
+              "name": "WordFlipper",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  words,\n  mode = \"flip\",\n  intervalMs = 2200,\n  className,\n  ...props\n}: WordFlipperProps)",
+              "fields": [
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "mode",
+                  "type": "WordFlipperMode",
+                  "required": false,
+                  "default": "\"flip\""
+                },
+                {
+                  "name": "intervalMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "2200"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WordFlipperProps",
+              "kind": "type",
+              "signature": "export interface WordFlipperProps extends React.HTMLAttributes<HTMLSpanElement> {\n  words: string[]\n  mode?: WordFlipperMode\n  intervalMs?: number\n}",
+              "fields": [
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "mode",
+                  "type": "WordFlipperMode",
+                  "required": false,
+                  "default": "\"flip\""
+                },
+                {
+                  "name": "intervalMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "2200"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WordFlipper"
+      ],
+      "sampleText": [
+        "Build interfaces"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/flip-words/flip-words-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/flip-words",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

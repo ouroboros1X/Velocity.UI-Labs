@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-command-input",
+  "type": "registry:component",
+  "title": "Spotlight Command Input",
+  "description": "Fuzzy-search command input with instant execution feedback.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/spotlight-command-input/spotlight-command-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/spotlight-command-input.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { CornerDownLeft, Search } from \"lucide-react\";\n\nexport interface SpotlightCommandInputProps {\n  className?: string;\n}\n\nconst COMMANDS = [\n  { id: \"c1\", title: \"Create New Component\", group: \"Registry\" },\n  { id: \"c2\", title: \"Toggle Dark Mode\", group: \"Appearance\" },\n  { id: \"c3\", title: \"Copy Install Command\", group: \"CLI\" },\n  { id: \"c4\", title: \"Inspect MCP Schema\", group: \"Developer\" },\n];\n\nexport function SpotlightCommandInput({ className = \"\" }: SpotlightCommandInputProps) {\n  const [query, setQuery] = useState(\"\");\n  const [selectedId, setSelectedId] = useState(\"c1\");\n  const [ran, setRan] = useState<string | null>(null);\n\n  const filtered = useMemo(\n    () =>\n      COMMANDS.filter((c) => c.title.toLowerCase().includes(query.trim().toLowerCase())),\n    [query]\n  );\n\n  return (\n    <div\n      className={`w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 bg-white text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 border-b border-zinc-200 px-3 py-2.5 dark:border-zinc-800\">\n        <Search className=\"h-4 w-4 text-zinc-400\" />\n        <input\n          type=\"text\"\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n          placeholder=\"Search commands...\"\n          className=\"flex-1 bg-transparent outline-none\"\n        />\n        {ran && <span className=\"text-[11px] font-medium text-emerald-500\">Ran: {ran}</span>}\n      </div>\n\n      <div className=\"p-1.5\">\n        {filtered.map((cmd) => (\n          <button\n            key={cmd.id}\n            type=\"button\"\n            onClick={() => {\n              setSelectedId(cmd.id);\n              setRan(cmd.title);\n            }}\n            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left transition ${\n              selectedId === cmd.id\n                ? \"bg-indigo-500/10 text-indigo-600 dark:text-indigo-300\"\n                : \"hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n            }`}\n          >\n            <span className=\"font-medium\">{cmd.title}</span>\n            <span className=\"inline-flex items-center gap-1.5 text-[10px] text-zinc-400\">\n              {cmd.group}\n              <CornerDownLeft className=\"h-3 w-3\" />\n            </span>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "api-rate-limit-monitor-block",
+  "name": "API Rate Limit Monitor Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/api-rate-limit-monitor-block",
+  "variants": [
+    {
+      "id": "api-rate-limit-monitor-block",
+      "route": "#block/api-rate-limit-monitor-block",
+      "label": "API Rate Limit Monitor Block",
+      "description": "API quota and burst rate monitor with per-route utilization bars and cap slider.",
+      "source": "components/blocks/examples/api-rate-limit-monitor-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiRateLimitMonitorBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/api-rate-limit-monitor-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/api-rate-limit-monitor-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/api-rate-limit-monitor-block",
+        "usage": "import { ApiRateLimitMonitorBlock } from \"velocity-ui-labs\"\n\n<ApiRateLimitMonitorBlock />",
+        "version": "0.1.0",
+        "purpose": "API quota and burst rate monitor with per-route utilization bars and cap slider.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-rate-limit-monitor-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-rate-limit-monitor-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/api-rate-limit-monitor-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/api-rate-limit-monitor-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-rate-limit-monitor-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Live\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Live\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/api-rate-limit-monitor-block.tsx",
+          "exports": [
+            {
+              "name": "ApiRateLimitMonitorBlockVariant",
+              "kind": "type",
+              "signature": "export type ApiRateLimitMonitorBlockVariant = \"Live\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ApiRateLimitMonitorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Live\",\n  className = \"\",\n}: ApiRateLimitMonitorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiRateLimitMonitorBlockVariant",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ApiRateLimitMonitorBlockProps",
+              "kind": "type",
+              "signature": "export interface ApiRateLimitMonitorBlockProps {\n  variant?: ApiRateLimitMonitorBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiRateLimitMonitorBlockVariant",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiRateLimitMonitorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiRateLimitMonitorBlock variant={variant as ApiRateLimitMonitorBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setBurstCap(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-rate-limit-monitor-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Live\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Live",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "latency-percentile-chart-block",
+  "name": "Latency Percentile Chart Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/latency-percentile-chart-block",
+  "variants": [
+    {
+      "id": "latency-percentile-chart-block",
+      "route": "#block/latency-percentile-chart-block",
+      "label": "Latency Percentile Chart Block",
+      "description": "Endpoint latency percentile breakdown across regions.",
+      "source": "components/blocks/examples/latency-percentile-chart-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LatencyPercentileChartBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/latency-percentile-chart-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/latency-percentile-chart-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/latency-percentile-chart-block",
+        "usage": "import { LatencyPercentileChartBlock } from \"velocity-ui-labs\"\n\n<LatencyPercentileChartBlock />",
+        "version": "0.1.0",
+        "purpose": "Endpoint latency percentile breakdown across regions.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/latency-percentile-chart-block.tsx",
+          "url": "/examples/files/components/blocks/examples/latency-percentile-chart-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/latency-percentile-chart-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/latency-percentile-chart-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/latency-percentile-chart-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Regions\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Regions\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/latency-percentile-chart-block.tsx",
+          "exports": [
+            {
+              "name": "LatencyPercentileChartBlockVariant",
+              "kind": "type",
+              "signature": "export type LatencyPercentileChartBlockVariant = \"Regions\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "LatencyPercentileChartBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Regions\",\n  className = \"\",\n}: LatencyPercentileChartBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LatencyPercentileChartBlockVariant",
+                  "required": false,
+                  "default": "\"Regions\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LatencyPercentileChartBlockProps",
+              "kind": "type",
+              "signature": "export interface LatencyPercentileChartBlockProps {\n  variant?: LatencyPercentileChartBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LatencyPercentileChartBlockVariant",
+                  "required": false,
+                  "default": "\"Regions\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LatencyPercentileChartBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "LatencyPercentileChartBlock variant={variant as LatencyPercentileChartBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setRegion(r)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/latency-percentile-chart-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Regions\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Regions",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

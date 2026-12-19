@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti-milestone-card",
+  "type": "registry:component",
+  "title": "Confetti Milestone Card",
+  "description": "Achievement milestone card with interactive celebration trigger.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/confetti-milestone-card/confetti-milestone-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/confetti-milestone-card.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Award, Sparkles } from \"lucide-react\";\n\nexport interface ConfettiMilestoneCardProps {\n  className?: string;\n}\n\nexport function ConfettiMilestoneCard({ className = \"\" }: ConfettiMilestoneCardProps) {\n  const [celebrated, setCelebrated] = useState(false);\n\n  return (\n    <div\n      className={`relative w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2.5\">\n          <div className=\"flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500\">\n            <Award className=\"h-4 w-4\" />\n          </div>\n          <div>\n            <div className=\"font-semibold\">1,000+ Components Goal</div>\n            <div className=\"text-[11px] text-zinc-500\">Batch C-002 Active Milestone</div>\n          </div>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => setCelebrated((c) => !c)}\n          className=\"inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-zinc-950 hover:bg-amber-400\"\n        >\n          <Sparkles className=\"h-3.5 w-3.5\" />\n          {celebrated ? \"Claimed!\" : \"Celebrate\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

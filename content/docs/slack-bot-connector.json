@@ -1,0 +1,147 @@
+{
+  "id": "slack-bot-connector",
+  "name": "Slack Bot Connector",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/slack-bot-connector",
+  "variants": [
+    {
+      "id": "slack-bot-connector",
+      "route": "#block/slack-bot-connector",
+      "label": "Slack Bot Connector",
+      "description": "Interactive Slack Bot Connector block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/slack-bot-connector.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SlackBotConnector"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/slack-bot-connector.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/slack-bot-connector.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/slack-bot-connector",
+        "usage": "<SlackBotConnector />",
+        "version": "0.1.0",
+        "purpose": "Interactive Slack Bot Connector block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/slack-bot-connector.tsx",
+          "url": "/examples/files/components/blocks/examples/slack-bot-connector.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/slack-bot-connector.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/slack-bot-connector.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/slack-bot-connector.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/slack-bot-connector.tsx",
+          "exports": [
+            {
+              "name": "SlackBotConnector",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SlackBotConnectorProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlackBotConnectorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SlackBotConnectorProps",
+              "kind": "type",
+              "signature": "export interface SlackBotConnectorProps {\n  variant?: SlackBotConnectorVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlackBotConnectorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SlackBotConnector"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SlackBotConnector variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/slack-bot-connector\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

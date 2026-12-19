@@ -1,0 +1,147 @@
+{
+  "id": "vector-index-status",
+  "name": "Vector Index Status",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/vector-index-status",
+  "variants": [
+    {
+      "id": "vector-index-status",
+      "route": "#block/vector-index-status",
+      "label": "Vector Index Status",
+      "description": "Interactive Vector Index Status block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/vector-index-status.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "VectorIndexStatus"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/vector-index-status.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/vector-index-status.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/vector-index-status",
+        "usage": "<VectorIndexStatus />",
+        "version": "0.1.0",
+        "purpose": "Interactive Vector Index Status block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/vector-index-status.tsx",
+          "url": "/examples/files/components/blocks/examples/vector-index-status.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/vector-index-status.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/vector-index-status.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/vector-index-status.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/vector-index-status.tsx",
+          "exports": [
+            {
+              "name": "VectorIndexStatus",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: VectorIndexStatusProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "VectorIndexStatusVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VectorIndexStatusProps",
+              "kind": "type",
+              "signature": "export interface VectorIndexStatusProps {\n  variant?: VectorIndexStatusVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "VectorIndexStatusVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VectorIndexStatus"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "VectorIndexStatus variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/vector-index-status\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

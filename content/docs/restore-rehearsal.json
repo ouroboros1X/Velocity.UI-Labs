@@ -1,0 +1,205 @@
+{
+  "id": "restore-rehearsal",
+  "name": "Restore Rehearsal",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/restore-rehearsal",
+  "variants": [
+    {
+      "id": "restore-rehearsal",
+      "route": "#block/restore-rehearsal",
+      "label": "Restore Rehearsal",
+      "description": "Choose a backup and isolation target, run a verification rehearsal, and inspect the results.",
+      "source": "components/blocks/examples/restore-rehearsal.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "RestoreRehearsal"
+          ],
+          "file": "components/spectrumui/blocks/tables/restore-rehearsal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/restore-rehearsal.tsx",
+          "facts": [
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/restore-rehearsal.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/restore-rehearsal.tsx",
+          "url": "/examples/files/components/blocks/examples/restore-rehearsal.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/restore-rehearsal.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/restore-rehearsal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/restore-rehearsal.tsx",
+          "exports": [
+            {
+              "name": "RestoreRehearsalDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: { variant?: string })",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/restore-rehearsal.tsx",
+          "exports": [
+            {
+              "name": "RestoreRehearsalProps",
+              "kind": "type",
+              "signature": "export interface RestoreRehearsalProps {\n  snapshots: RestoreSnapshot[]\n  targets: { id: string; label: string }[]\n  /** Run verification in the selected isolated environment. */\n  run: (request: { snapshotId: string; targetId: string; signal: AbortSignal }) => Promise<RestoreCheck[]>\n}",
+              "fields": [
+                {
+                  "name": "snapshots",
+                  "type": "RestoreSnapshot[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "targets",
+                  "type": "{ id: string; label: string }[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "run",
+                  "type": "(request: { snapshotId: string; targetId: string; signal: AbortSignal }) => Promise<RestoreCheck[]>",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RestoreRehearsal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ snapshots, targets, run }: RestoreRehearsalProps)",
+              "fields": [
+                {
+                  "name": "snapshots",
+                  "type": "RestoreSnapshot[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "targets",
+                  "type": "{ id: string; label: string }[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "run",
+                  "type": "(request: { snapshotId: string; targetId: string; signal: AbortSignal }) => Promise<RestoreCheck[]>",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RestoreSnapshot",
+              "kind": "type",
+              "signature": "export interface RestoreSnapshot {\n  id: string\n  label: string\n  capturedAt: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "capturedAt",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RestoreCheck",
+              "kind": "type",
+              "signature": "export interface RestoreCheck {\n  id: string\n  label: string\n  passed: boolean\n  detail: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "passed",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RestoreRehearsal"
+      ],
+      "sampleText": [
+        "Simulated verification using sample backups."
+      ],
+      "attributes": [],
+      "events": [
+        "form onSubmit={start}",
+        "select onChange={event => { setSnapshotId(event.target.value); setOutcome(undefined) }}",
+        "select onChange={event => { setTargetId(event.target.value); setOutcome(undefined) }}",
+        "button onClick={cancel}"
+      ],
+      "responsive": [
+        "sm:p-6",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/restore-rehearsal\"\n\nexport default function Example() {\n  return <Demo variant={\"Review\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Review"
+      ],
+      "control": null
+    }
+  ]
+}

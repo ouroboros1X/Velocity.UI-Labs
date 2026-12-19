@@ -1,0 +1,147 @@
+{
+  "id": "api-volume-brackets",
+  "name": "Api Volume Brackets",
+  "category": "Pricing-comparisons",
+  "block": true,
+  "route": "#block/api-volume-brackets",
+  "variants": [
+    {
+      "id": "api-volume-brackets",
+      "route": "#block/api-volume-brackets",
+      "label": "Api Volume Brackets",
+      "description": "Interactive Api Volume Brackets block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/api-volume-brackets.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiVolumeBrackets"
+          ],
+          "file": "components/spectrumui/blocks/pricing-comparisons/api-volume-brackets.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/api-volume-brackets.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/api-volume-brackets",
+        "usage": "<ApiVolumeBrackets />",
+        "version": "0.1.0",
+        "purpose": "Interactive Api Volume Brackets block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-volume-brackets.tsx",
+          "url": "/examples/files/components/blocks/examples/api-volume-brackets.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing-comparisons/api-volume-brackets.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing-comparisons/api-volume-brackets.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-volume-brackets.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing-comparisons/api-volume-brackets.tsx",
+          "exports": [
+            {
+              "name": "ApiVolumeBrackets",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ApiVolumeBracketsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiVolumeBracketsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApiVolumeBracketsProps",
+              "kind": "type",
+              "signature": "export interface ApiVolumeBracketsProps {\n  variant?: ApiVolumeBracketsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiVolumeBracketsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiVolumeBrackets"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiVolumeBrackets variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-volume-brackets\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing-comparisons",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

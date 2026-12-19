@@ -1,0 +1,121 @@
+{
+  "id": "countdown-progress-ring",
+  "name": "Countdown Progress Ring",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/countdown-progress-ring",
+  "variants": [
+    {
+      "id": "countdown-progress-ring",
+      "route": "#ui/countdown-progress-ring",
+      "label": "Countdown Progress Ring",
+      "description": "Circular SVG countdown ring with start, pause, and reset controls.",
+      "source": "app/registry/countdown-progress-ring/countdown-progress-ring-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CountdownProgressRing"
+          ],
+          "file": "components/spectrumui/countdown-progress-ring.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/countdown-progress-ring.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/countdown-progress-ring",
+        "usage": "import { CountdownProgressRing } from \"velocity-ui-labs\"\n\n<CountdownProgressRing />",
+        "version": "0.1.0",
+        "purpose": "Circular SVG countdown ring with start, pause, and reset controls.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/countdown-progress-ring/countdown-progress-ring-demo.tsx",
+          "url": "/examples/files/app/registry/countdown-progress-ring/countdown-progress-ring-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/countdown-progress-ring.tsx",
+          "url": "/examples/files/components/spectrumui/countdown-progress-ring.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/countdown-progress-ring/countdown-progress-ring-demo.tsx",
+          "exports": [
+            {
+              "name": "CountdownProgressRingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/countdown-progress-ring.tsx",
+          "exports": [
+            {
+              "name": "CountdownProgressRing",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: CountdownProgressRingProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CountdownProgressRingProps",
+              "kind": "type",
+              "signature": "export interface CountdownProgressRingProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CountdownProgressRing"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setRunning((r) => !r)}",
+        "button onClick={() => {\n            setRunning(false);\n            setSeconds(total);\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/countdown-progress-ring/countdown-progress-ring-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

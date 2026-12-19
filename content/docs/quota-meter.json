@@ -1,0 +1,165 @@
+{
+  "id": "quota-meter",
+  "name": "Quota Meter",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/quota-meter",
+  "variants": [
+    {
+      "id": "quota-meter",
+      "route": "#ui/quota-meter",
+      "label": "Quota Meter",
+      "description": "Horizontal usage quota meter with warning threshold coloring and percentage.",
+      "source": "app/registry/quota-meter/quota-meter-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "QuotaMeter"
+          ],
+          "file": "components/spectrumui/quota-meter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/quota-meter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/quota-meter",
+        "usage": "<QuotaMeter />",
+        "version": "0.1.0",
+        "purpose": "Horizontal usage quota meter with warning threshold coloring and percentage.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/quota-meter/quota-meter-demo.tsx",
+          "url": "/examples/files/app/registry/quota-meter/quota-meter-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/quota-meter.tsx",
+          "url": "/examples/files/components/spectrumui/quota-meter.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/quota-meter/quota-meter-demo.tsx",
+          "exports": [
+            {
+              "name": "QuotaMeterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/quota-meter.tsx",
+          "exports": [
+            {
+              "name": "QuotaMeter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Quota Meter\",\n  value = \"74%\",\n  badge = \"used\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: QuotaMeterProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Quota Meter\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"74%\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"used\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuotaMeterProps",
+              "kind": "type",
+              "signature": "export interface QuotaMeterProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Quota Meter\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"74%\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"used\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QuotaMeter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/quota-meter/quota-meter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "id": "account-access-card",
+  "name": "Account Access Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/account-access-card",
+  "variants": [
+    {
+      "id": "account-access-card",
+      "route": "#ui/account-access-card",
+      "label": "Account Access Card",
+      "description": "A credentials card that auto-fills email and password on a loop, with a danger zone.",
+      "source": "app/registry/account-access-card/account-access-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AccountAccessCard"
+          ],
+          "file": "components/spectrumui/account-access-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/account-access-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/account-access-card",
+        "usage": "\"use client\"\n\nimport { AccountAccessCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AccountAccessCard />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Account Access Card component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/account-access-card/account-access-card-demo.tsx",
+          "url": "/examples/files/app/registry/account-access-card/account-access-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/account-access-card.tsx",
+          "url": "/examples/files/components/spectrumui/account-access-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-typewriter.ts",
+          "url": "/examples/files/components/spectrumui/use-typewriter.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/account-access-card/account-access-card-demo.tsx",
+          "exports": [
+            {
+              "name": "AccountAccessCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/account-access-card.tsx",
+          "exports": [
+            {
+              "name": "AccountAccessCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Account Access\",\n  description = \"Update your credentials or re-authenticate.\",\n  emailLabel = \"Email Address\",\n  passwordLabel = \"Current Password\",\n  forgotLabel = \"Forgot?\",\n  buttonLabel = \"Update Security\",\n  buttonIcon,\n  dangerTitle = \"Danger Zone\",\n  dangerDescription = \"Archive account and remove access\",\n  credentials = DEFAULT_CREDENTIALS,\n  animated = true,\n  emailValue = \"alfa@spectrum.com\",\n  passwordValue = \"••••••••••••••••••••••••\",\n  onSubmit,\n  onForgot,\n  onDanger,\n  className,\n}: AccountAccessCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Account Access\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Update your credentials or re-authenticate.\""
+                },
+                {
+                  "name": "emailLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Email Address\""
+                },
+                {
+                  "name": "passwordLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Current Password\""
+                },
+                {
+                  "name": "forgotLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Forgot?\""
+                },
+                {
+                  "name": "buttonLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Update Security\""
+                },
+                {
+                  "name": "buttonIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "dangerTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Danger Zone\""
+                },
+                {
+                  "name": "dangerDescription",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Archive account and remove access\""
+                },
+                {
+                  "name": "credentials",
+                  "type": "AccountCredential[]",
+                  "required": false,
+                  "default": "DEFAULT_CREDENTIALS"
+                },
+                {
+                  "name": "animated",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "emailValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"alfa@spectrum.com\""
+                },
+                {
+                  "name": "passwordValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"••••••••••••••••••••••••\""
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onForgot",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDanger",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AccountAccessCardProps",
+              "kind": "type",
+              "signature": "export interface AccountAccessCardProps {\n  title?: string;\n  description?: string;\n  emailLabel?: string;\n  passwordLabel?: string;\n  forgotLabel?: string;\n  buttonLabel?: string;\n  buttonIcon?: React.ReactNode;\n  dangerTitle?: string;\n  dangerDescription?: string;\n  /** Accounts the card cycles through, typing each one in. */\n  credentials?: AccountCredential[];\n  /** Turn the auto-fill animation off and show static values. */\n  animated?: boolean;\n  emailValue?: string;\n  passwordValue?: string;\n  onSubmit?: () => void;\n  onForgot?: () => void;\n  onDanger?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Account Access\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Update your credentials or re-authenticate.\""
+                },
+                {
+                  "name": "emailLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Email Address\""
+                },
+                {
+                  "name": "passwordLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Current Password\""
+                },
+                {
+                  "name": "forgotLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Forgot?\""
+                },
+                {
+                  "name": "buttonLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Update Security\""
+                },
+                {
+                  "name": "buttonIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "dangerTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Danger Zone\""
+                },
+                {
+                  "name": "dangerDescription",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Archive account and remove access\""
+                },
+                {
+                  "name": "credentials",
+                  "type": "AccountCredential[]",
+                  "required": false,
+                  "default": "DEFAULT_CREDENTIALS"
+                },
+                {
+                  "name": "animated",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "emailValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"alfa@spectrum.com\""
+                },
+                {
+                  "name": "passwordValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"••••••••••••••••••••••••\""
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onForgot",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDanger",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AccountAccessCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.button onClick={onForgot}",
+        "motion.button onClick={onSubmit}",
+        "motion.button onClick={onDanger}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/account-access-card/account-access-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/account-access-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

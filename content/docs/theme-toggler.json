@@ -1,0 +1,160 @@
+{
+  "id": "theme-toggler",
+  "name": "Theme Toggler",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/theme-toggler",
+  "variants": [
+    {
+      "id": "theme-toggler",
+      "route": "#ui/theme-toggler",
+      "label": "Theme Toggler",
+      "description": "Animated sun/moon theme toggle pill with smooth icon rotation and optional document dark-class synchronization.",
+      "source": "app/registry/theme-toggler/theme-toggler-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ThemeToggler"
+          ],
+          "file": "components/spectrumui/theme-toggler.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/theme-toggler/theme-toggler-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/theme-toggler.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/theme-toggler",
+        "usage": "<ThemeToggler theme=\"dark\" />",
+        "version": "0.1.0",
+        "purpose": "Animated sun/moon theme toggle pill with smooth icon rotation and optional document dark-class synchronization.",
+        "guidance": [
+          "Leave applyToDocument false inside isolated demos to preserve host theme state.",
+          "Pass controlled theme, onToggleTheme and applyToDocument flag."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/theme-toggler/theme-toggler-demo.tsx",
+          "url": "/examples/files/app/registry/theme-toggler/theme-toggler-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/theme-toggler.tsx",
+          "url": "/examples/files/components/spectrumui/theme-toggler.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/theme-toggler/theme-toggler-demo.tsx",
+          "exports": [
+            {
+              "name": "ThemeTogglerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/theme-toggler.tsx",
+          "exports": [
+            {
+              "name": "ThemeToggler",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  theme,\n  onToggleTheme,\n  applyToDocument = false,\n  className,\n  ...props\n}: ThemeTogglerProps)",
+              "fields": [
+                {
+                  "name": "theme",
+                  "type": "\"light\" | \"dark\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onToggleTheme",
+                  "type": "(next: \"light\" | \"dark\") => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "applyToDocument",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThemeTogglerProps",
+              "kind": "type",
+              "signature": "export interface ThemeTogglerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  theme?: \"light\" | \"dark\"\n  onToggleTheme?: (next: \"light\" | \"dark\") => void\n  applyToDocument?: boolean\n}",
+              "fields": [
+                {
+                  "name": "theme",
+                  "type": "\"light\" | \"dark\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onToggleTheme",
+                  "type": "(next: \"light\" | \"dark\") => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "applyToDocument",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThemeToggler"
+      ],
+      "sampleText": [
+        "Current mode:"
+      ],
+      "attributes": [
+        "ThemeToggler onToggleTheme={setTheme}"
+      ],
+      "events": [
+        "ThemeToggler onToggleTheme={setTheme}",
+        "button onClick={handleToggle}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/theme-toggler/theme-toggler-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": "board-empty",
+  "name": "Empty Board Column",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-board-column",
+  "variants": [
+    {
+      "id": "board-empty",
+      "route": "#block/empty-board-column",
+      "label": "Empty Board Column",
+      "description": "A kanban column that accepts real drags from its neighbours and composes cards inline.",
+      "source": "components/blocks/examples/board-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BoardEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/board-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/board-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/board-empty",
+        "usage": "\"use client\"\n\nimport { BoardEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BoardEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Empty Board Column block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/board-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/board-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/board-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/board-empty.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/board-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Board\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Board\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/board-empty.tsx",
+          "exports": [
+            {
+              "name": "BoardEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Sprint 14',\n  title = 'Nothing in progress',\n  description = 'Drag a card in from the backlog, or write one straight into the column.',\n  columns = COLUMNS,\n  emptyColumnId = 'doing',\n  addLabel = 'Add card',\n  onMove,\n  variant = 'Board',\n  className,\n}: BoardEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sprint 14'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing in progress'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Drag a card in from the backlog, or write one straight into the column.'"
+                },
+                {
+                  "name": "columns",
+                  "type": "BoardColumn[]",
+                  "required": false,
+                  "default": "COLUMNS"
+                },
+                {
+                  "name": "emptyColumnId",
+                  "type": "string",
+                  "required": false,
+                  "default": "'doing'"
+                },
+                {
+                  "name": "addLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add card'"
+                },
+                {
+                  "name": "onMove",
+                  "type": "(cardId: string, toColumnId: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "BoardEmptyVariant",
+                  "required": false,
+                  "default": "'Board'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BoardEmptyProps",
+              "kind": "type",
+              "signature": "export interface BoardEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  columns?: BoardColumn[];\n  /** Which column starts empty. It is the one the block is really about. */\n  emptyColumnId?: string;\n  addLabel?: string;\n  onMove?: (cardId: string, toColumnId: string) => void;\n  variant?: BoardEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Sprint 14'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing in progress'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Drag a card in from the backlog, or write one straight into the column.'"
+                },
+                {
+                  "name": "columns",
+                  "type": "BoardColumn[]",
+                  "required": false,
+                  "default": "COLUMNS"
+                },
+                {
+                  "name": "emptyColumnId",
+                  "type": "string",
+                  "required": false,
+                  "default": "'doing'"
+                },
+                {
+                  "name": "addLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Add card'"
+                },
+                {
+                  "name": "onMove",
+                  "type": "(cardId: string, toColumnId: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "BoardEmptyVariant",
+                  "required": false,
+                  "default": "'Board'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BoardEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BoardEmpty variant={variant as 'Board' | 'Column'}"
+      ],
+      "events": [
+        "DropTarget onDragOver={(event) => {\n                  if (!isTarget) return;\n                  event.preventDefault();\n                  setOver(true);\n                }}",
+        "DropTarget onDragLeave={() => isTarget && setOver(false)}",
+        "DropTarget onDrop={(event) => {\n                  if (!isTarget) return;\n                  event.preventDefault();\n                  setOver(false);\n                  const id = event.dataTransfer.getData('text/plain');\n                  if (id) move(id);\n                  setDragging(null);\n                }}",
+        "div onDragStart={(event) => {\n                          event.dataTransfer.setData('text/plain', card.id);\n                          event.dataTransfer.effectAllowed = 'move';\n                          setDragging(card.id);\n                        }}",
+        "div onDragEnd={() => setDragging(null)}",
+        "EmptyAction onClick={() => setComposing(true)}",
+        "motion.form onSubmit={commit}",
+        "Input onChange={(event) => setDraft(event.target.value)}",
+        "Input onKeyDown={(event) => {\n                        if (event.key === 'Escape') {\n                          setComposing(false);\n                          setDraft('');\n                        }\n                      }}",
+        "EmptyAction onClick={() => setComposing(false)}"
+      ],
+      "responsive": [
+        "sm:px-5",
+        "sm:py-6",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/board-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Board\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Board",
+        "Column"
+      ],
+      "control": null
+    }
+  ]
+}

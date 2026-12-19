@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cache-purge-pill",
+  "type": "registry:component",
+  "title": "Cache Purge Pill",
+  "description": "CDN edge cache purge control with target selector and confirmation state.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/cache-purge-pill/cache-purge-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/cache-purge-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Flame } from \"lucide-react\";\n\nexport interface CachePurgePillProps {\n  className?: string;\n}\n\nconst TARGETS = [\"All Routes\", \"Static Assets\", \"API Cache\"] as const;\n\nexport function CachePurgePill({ className = \"\" }: CachePurgePillProps) {\n  const [target, setTarget] = useState<(typeof TARGETS)[number]>(\"All Routes\");\n  const [purged, setPurged] = useState(false);\n\n  const handlePurge = () => {\n    setPurged(true);\n    setTimeout(() => setPurged(false), 1600);\n  };\n\n  return (\n    <div\n      className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-200 bg-white p-2 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <select\n        value={target}\n        onChange={(e) => setTarget(e.target.value as (typeof TARGETS)[number])}\n        className=\"rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs outline-none dark:border-zinc-800 dark:bg-zinc-900\"\n      >\n        {TARGETS.map((t) => (\n          <option key={t} value={t}>\n            {t}\n          </option>\n        ))}\n      </select>\n\n      <button\n        type=\"button\"\n        onClick={handlePurge}\n        className=\"inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 font-semibold text-white transition hover:bg-rose-500\"\n      >\n        {purged ? <Check className=\"h-3.5 w-3.5\" /> : <Flame className=\"h-3.5 w-3.5\" />}\n        {purged ? `Purged ${target}` : \"Purge Edge Cache\"}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

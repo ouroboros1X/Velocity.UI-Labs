@@ -1,0 +1,320 @@
+{
+  "id": "waitlist-footer",
+  "name": "Waitlist Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/waitlist-footer",
+  "variants": [
+    {
+      "id": "waitlist-footer",
+      "route": "#block/waitlist-footer",
+      "label": "Waitlist Footer",
+      "description": "Waitlist capture with an avatar stack and a live position counter.",
+      "source": "components/blocks/examples/waitlist-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WaitlistFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/waitlist-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/waitlist-footer.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/waitlist-footer",
+        "usage": "\"use client\"\n\nimport { WaitlistFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<WaitlistFooter brand=\"Northstar\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Waitlist Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/waitlist-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/waitlist-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/waitlist-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/waitlist-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/waitlist-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Waitlist\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Waitlist\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/waitlist-footer.tsx",
+          "exports": [
+            {
+              "name": "WaitlistFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  headline = 'Get in before we open the doors.',\n  blurb = 'Invites go out in the order they were requested. No queue-jumping, no referral loops.',\n  avatars = [],\n  count = 2418,\n  ctaLabel = 'Request an invite',\n  onJoin,\n  links,\n  copyright,\n  variant = 'Waitlist',\n  className,\n}: WaitlistFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Get in before we open the doors.'"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Invites go out in the order they were requested. No queue-jumping, no referral loops.'"
+                },
+                {
+                  "name": "avatars",
+                  "type": "WaitlistAvatar[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "2418"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request an invite'"
+                },
+                {
+                  "name": "onJoin",
+                  "type": "(email: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "WaitlistFooterVariant",
+                  "required": false,
+                  "default": "'Waitlist'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WaitlistFooterProps",
+              "kind": "type",
+              "signature": "export interface WaitlistFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  headline?: string;\n  blurb?: string;\n  avatars?: WaitlistAvatar[];\n  count?: number;\n  ctaLabel?: string;\n  onJoin?: (email: string) => void;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  variant?: WaitlistFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Get in before we open the doors.'"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Invites go out in the order they were requested. No queue-jumping, no referral loops.'"
+                },
+                {
+                  "name": "avatars",
+                  "type": "WaitlistAvatar[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "2418"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request an invite'"
+                },
+                {
+                  "name": "onJoin",
+                  "type": "(email: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "WaitlistFooterVariant",
+                  "required": false,
+                  "default": "'Waitlist'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_WAITLIST_AVATARS",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "WaitlistFooter",
+        "WaitlistDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WaitlistFooter variant={variant}",
+        "WaitlistDemo variant={variant as 'Waitlist' | 'Launched'}"
+      ],
+      "events": [
+        "form onSubmit={submit}",
+        "Input onChange={(event) => {\n                  setEmail(event.target.value);\n                  if (error) setError(false);\n                }}"
+      ],
+      "responsive": [
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/waitlist-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Waitlist\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Waitlist",
+        "Launched"
+      ],
+      "control": null
+    }
+  ]
+}

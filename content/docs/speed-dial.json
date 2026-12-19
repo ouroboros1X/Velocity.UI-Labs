@@ -1,0 +1,173 @@
+{
+  "id": "speed-dial",
+  "name": "Speed Dial",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/speed-dial",
+  "variants": [
+    {
+      "id": "speed-dial",
+      "route": "#ui/speed-dial",
+      "label": "Speed Dial",
+      "description": "Expandable floating action button menu with directional stacking, labeled hover badges and Escape/outside-click dismissal.",
+      "source": "app/registry/speed-dial/speed-dial-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SpeedDial"
+          ],
+          "file": "components/spectrumui/speed-dial.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/speed-dial/speed-dial-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/speed-dial.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/speed-dial",
+        "usage": "<SpeedDial actions={[{ id: \"new\", label: \"Create\", icon: <span>+</span> }]} />",
+        "version": "0.1.0",
+        "purpose": "Expandable floating action button menu with directional stacking, labeled hover badges and Escape/outside-click dismissal.",
+        "guidance": [
+          "Renders inline/relative positioning by default so previews stay contained without viewport collisions.",
+          "Choose direction (up, down, left, right), action icons/callbacks and trigger aria-label."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/speed-dial/speed-dial-demo.tsx",
+          "url": "/examples/files/app/registry/speed-dial/speed-dial-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/speed-dial.tsx",
+          "url": "/examples/files/components/spectrumui/speed-dial.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/speed-dial/speed-dial-demo.tsx",
+          "exports": [
+            {
+              "name": "SpeedDialDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/speed-dial.tsx",
+          "exports": [
+            {
+              "name": "SpeedDial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  actions,\n  direction = \"up\",\n  triggerLabel = \"Quick actions\",\n  defaultOpen = false,\n  className,\n  ...props\n}: SpeedDialProps)",
+              "fields": [
+                {
+                  "name": "actions",
+                  "type": "SpeedDialAction[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"up\""
+                },
+                {
+                  "name": "triggerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Quick actions\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpeedDialProps",
+              "kind": "type",
+              "signature": "export interface SpeedDialProps extends React.HTMLAttributes<HTMLDivElement> {\n  actions: SpeedDialAction[]\n  direction?: \"up\" | \"down\" | \"left\" | \"right\"\n  triggerLabel?: string\n  defaultOpen?: boolean\n}",
+              "fields": [
+                {
+                  "name": "actions",
+                  "type": "SpeedDialAction[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"up\""
+                },
+                {
+                  "name": "triggerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Quick actions\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpeedDial",
+        "Sparkles",
+        "Copy",
+        "Share2",
+        "Download"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n                action.onSelect?.()\n                setOpen(false)\n              }}",
+        "button onClick={() => setOpen((o) => !o)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/speed-dial/speed-dial-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

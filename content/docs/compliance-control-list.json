@@ -1,0 +1,147 @@
+{
+  "id": "compliance-control-list",
+  "name": "Compliance Control List",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/compliance-control-list",
+  "variants": [
+    {
+      "id": "compliance-control-list",
+      "route": "#block/compliance-control-list",
+      "label": "Compliance Control List",
+      "description": "Interactive Compliance Control List block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/compliance-control-list.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ComplianceControlList"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/compliance-control-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/compliance-control-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/compliance-control-list",
+        "usage": "<ComplianceControlList />",
+        "version": "0.1.0",
+        "purpose": "Interactive Compliance Control List block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/compliance-control-list.tsx",
+          "url": "/examples/files/components/blocks/examples/compliance-control-list.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/compliance-control-list.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/compliance-control-list.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/compliance-control-list.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/compliance-control-list.tsx",
+          "exports": [
+            {
+              "name": "ComplianceControlList",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ComplianceControlListProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComplianceControlListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ComplianceControlListProps",
+              "kind": "type",
+              "signature": "export interface ComplianceControlListProps {\n  variant?: ComplianceControlListVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComplianceControlListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ComplianceControlList"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ComplianceControlList variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/compliance-control-list\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

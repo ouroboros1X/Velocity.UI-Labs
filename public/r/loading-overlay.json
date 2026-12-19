@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-overlay",
+  "type": "registry:component",
+  "title": "Loading Overlay",
+  "description": "Scoped translucent backdrop and centered spinner overlay blocking pointer actions during async transitions.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/loading-overlay/loading-overlay.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/loading-overlay.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Loader2 } from \"lucide-react\"\n\nexport interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {\n  visible: boolean\n  label?: string\n  blurPx?: number\n  children: React.ReactNode\n}\n\n/** Scoped translucent backdrop and centered spinner overlay blocking pointer actions during async transitions. */\nexport function LoadingOverlay({\n  visible,\n  label = \"Syncing registry...\",\n  blurPx = 3,\n  className,\n  children,\n  ...props\n}: LoadingOverlayProps) {\n  return (\n    <div\n      aria-busy={visible}\n      className={[\"relative overflow-hidden rounded-2xl\", className].filter(Boolean).join(\" \")}\n      {...props}\n    >\n      {children}\n      {visible ? (\n        <div\n          role=\"status\"\n          className=\"absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-white/70 text-neutral-900 dark:bg-neutral-950/75 dark:text-neutral-100\"\n          style={{ backdropFilter: `blur(${blurPx}px)` }}\n        >\n          <Loader2 className=\"size-5 animate-spin text-sky-500\" />\n          {label ? <span className=\"text-xs font-medium\">{label}</span> : null}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

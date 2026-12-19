@@ -1,0 +1,147 @@
+{
+  "id": "event-rsvp-registration",
+  "name": "Event Rsvp Registration",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/event-rsvp-registration",
+  "variants": [
+    {
+      "id": "event-rsvp-registration",
+      "route": "#block/event-rsvp-registration",
+      "label": "Event Rsvp Registration",
+      "description": "Interactive Event Rsvp Registration block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/event-rsvp-registration.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EventRsvpRegistration"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/event-rsvp-registration.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/event-rsvp-registration.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/event-rsvp-registration",
+        "usage": "<EventRsvpRegistration />",
+        "version": "0.1.0",
+        "purpose": "Interactive Event Rsvp Registration block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/event-rsvp-registration.tsx",
+          "url": "/examples/files/components/blocks/examples/event-rsvp-registration.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/event-rsvp-registration.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/event-rsvp-registration.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/event-rsvp-registration.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/event-rsvp-registration.tsx",
+          "exports": [
+            {
+              "name": "EventRsvpRegistration",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: EventRsvpRegistrationProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EventRsvpRegistrationVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EventRsvpRegistrationProps",
+              "kind": "type",
+              "signature": "export interface EventRsvpRegistrationProps {\n  variant?: EventRsvpRegistrationVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EventRsvpRegistrationVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EventRsvpRegistration"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EventRsvpRegistration variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/event-rsvp-registration\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

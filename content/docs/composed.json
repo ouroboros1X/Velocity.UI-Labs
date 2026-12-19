@@ -1,0 +1,214 @@
+{
+  "id": "composed",
+  "name": "Composed Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/composed-chart",
+  "variants": [
+    {
+      "id": "composed",
+      "route": "#block/composed-chart",
+      "label": "Composed Chart",
+      "description": "Bars, lines and areas on one plot — mix fills, dashes and glow per series.",
+      "source": "components/blocks/examples/composed.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DashedComposedChart",
+            "DefaultComposedChart",
+            "DuotoneComposedChart",
+            "GlowingComposedChart",
+            "HatchedComposedChart"
+          ],
+          "file": "app/registry/charts/composed-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/composed-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/composed",
+        "usage": "\"use client\"\n\nimport { DefaultComposedChart } from \"velocity-ui-labs/blocks/composed\"\n\nexport default function Example() {\n  return (<DefaultComposedChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Bars, lines and areas on one plot — mix fills, dashes and glow per series.",
+        "guidance": [
+          "The DefaultComposedChart example uses sample data. Use ComposedChart to supply your own series and settings. Preset exports include DefaultComposedChart, HatchedComposedChart, DuotoneComposedChart, DashedComposedChart, GlowingComposedChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/composed.tsx",
+          "url": "/examples/files/components/blocks/examples/composed.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/composed-chart.tsx",
+          "url": "/examples/files/app/registry/charts/composed-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/composed.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/composed-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultComposedChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumComposedChartProps)",
+              "fields": []
+            },
+            {
+              "name": "HatchedComposedChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumComposedChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DuotoneComposedChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumComposedChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DashedComposedChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumComposedChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GlowingComposedChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumComposedChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumComposedChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumComposedChartProps {\n  className?: string;\n  data?: typeof MONTHLY_TRAFFIC;\n  barVariant?: BarFillVariant;\n  lineStroke?: StrokeVariant;\n  lineCurve?: 'monotone' | 'bump' | 'step';\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof MONTHLY_TRAFFIC",
+                  "required": false,
+                  "default": "MONTHLY_TRAFFIC"
+                },
+                {
+                  "name": "barVariant",
+                  "type": "BarFillVariant",
+                  "required": false,
+                  "default": "'default'"
+                },
+                {
+                  "name": "lineStroke",
+                  "type": "StrokeVariant",
+                  "required": false,
+                  "default": "'solid'"
+                },
+                {
+                  "name": "lineCurve",
+                  "type": "'monotone' | 'bump' | 'step'",
+                  "required": false,
+                  "default": "'monotone'"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HatchedComposedChart",
+        "DuotoneComposedChart",
+        "DashedComposedChart",
+        "GlowingComposedChart",
+        "DefaultComposedChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RechartsComposedChart onMouseMove={(state) => {\n                const next = readActiveTooltipIndex(state);\n                setActiveIndex((current) => (current === next ? current : next));\n              }}",
+        "RechartsComposedChart onMouseLeave={() => setActiveIndex(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/composed\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Hatched",
+        "Duotone",
+        "Dashed",
+        "Glowing"
+      ],
+      "control": null
+    }
+  ]
+}

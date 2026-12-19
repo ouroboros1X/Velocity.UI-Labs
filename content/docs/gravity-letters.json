@@ -1,0 +1,443 @@
+{
+  "id": "gravity-letters",
+  "name": "Gravity Letters",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/gravity-letters",
+  "variants": [
+    {
+      "id": "gravity-letters",
+      "route": "#ui/gravity-letters",
+      "label": "Gravity Letters",
+      "description": "Cut a headline into grains that fall, scatter, and rebuild into letters.",
+      "source": "app/registry/gravity-letters/gravity-letters-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GravityLetters"
+          ],
+          "file": "components/spectrumui/gravity-letters.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/gravity-letters.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/gravity-letters",
+        "usage": "<GravityLetters text=\"MADE TO MOVE\" grain=\"glyph\" grainSize={7} />",
+        "version": "0.1.0",
+        "purpose": "Cut a headline into grains that fall, scatter, and rebuild into letters.",
+        "guidance": [
+          "Use the imperative handle to trigger collapse or rebuild from external controls.",
+          "The canvas is sized responsively, capped at device pixel ratio 2, and paused when outside the viewport."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/gravity-letters/gravity-letters-demo.tsx",
+          "url": "/examples/files/app/registry/gravity-letters/gravity-letters-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/gravity-letters.tsx",
+          "url": "/examples/files/components/spectrumui/gravity-letters.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/gravity-letters/gravity-letters-demo.tsx",
+          "exports": [
+            {
+              "name": "GravityLettersDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/gravity-letters.tsx",
+          "exports": [
+            {
+              "name": "GravityLettersHandle",
+              "kind": "type",
+              "signature": "export interface GravityLettersHandle { collapse: (x?: number, y?: number) => void; rebuild: () => void }",
+              "fields": [
+                {
+                  "name": "collapse",
+                  "type": "(x?: number, y?: number) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rebuild",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GravityLetters",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text=\"MADE TO MOVE\", colors=[\"#f8fafc\",\"#fb923c\"], fontSize=150, fontWeight=800,\n  fontFamily=\"ui-sans-serif, system-ui, sans-serif\", grain=\"glyph\", charset=DEFAULT_CHARSET, grainSize=7, grainScale=.9,\n  gravity=1, cut=true, cutWidth=12, throwForce=1, clickToCollapse=true, healDelay=1800, holdTime=800, rebuild=\"sweep\", rebuildDuration=700, quality=1,\n  paused=false, grainRef, className, style, onPointerDown, onPointerMove, onPointerUp,\n  onPointerCancel, onPointerLeave, onClick, onKeyDown, ...props\n}: GravityLettersProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"MADE TO MOVE\""
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#f8fafc\",\"#fb923c\"]"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "150"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "800"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"ui-sans-serif, system-ui, sans-serif\""
+                },
+                {
+                  "name": "grain",
+                  "type": "\"glyph\" | \"dot\" | \"square\"",
+                  "required": false,
+                  "default": "\"glyph\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_CHARSET"
+                },
+                {
+                  "name": "grainSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "grainScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "gravity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cut",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cutWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "throwForce",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clickToCollapse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "healDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1800"
+                },
+                {
+                  "name": "holdTime",
+                  "type": "number",
+                  "required": false,
+                  "default": "800"
+                },
+                {
+                  "name": "rebuild",
+                  "type": "\"sweep\" | \"rise\" | \"random\"",
+                  "required": false,
+                  "default": "\"sweep\""
+                },
+                {
+                  "name": "rebuildDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "quality",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "grainRef",
+                  "type": "React.Ref<GravityLettersHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerCancel",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GravityLettersProps",
+              "kind": "type",
+              "signature": "export interface GravityLettersProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  colors?: readonly [string, string]\n  fontSize?: number\n  fontWeight?: number\n  fontFamily?: string\n  grain?: \"glyph\" | \"dot\" | \"square\"\n  charset?: string\n  grainSize?: number\n  grainScale?: number\n  gravity?: number\n  cut?: boolean\n  cutWidth?: number\n  throwForce?: number\n  clickToCollapse?: boolean\n  healDelay?: number\n  holdTime?: number\n  rebuild?: \"sweep\" | \"rise\" | \"random\"\n  rebuildDuration?: number\n  quality?: number\n  paused?: boolean\n  grainRef?: React.Ref<GravityLettersHandle>\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"MADE TO MOVE\""
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#f8fafc\",\"#fb923c\"]"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "150"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "800"
+                },
+                {
+                  "name": "fontFamily",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"ui-sans-serif, system-ui, sans-serif\""
+                },
+                {
+                  "name": "grain",
+                  "type": "\"glyph\" | \"dot\" | \"square\"",
+                  "required": false,
+                  "default": "\"glyph\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_CHARSET"
+                },
+                {
+                  "name": "grainSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "grainScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "gravity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cut",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cutWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "throwForce",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clickToCollapse",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "healDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "1800"
+                },
+                {
+                  "name": "holdTime",
+                  "type": "number",
+                  "required": false,
+                  "default": "800"
+                },
+                {
+                  "name": "rebuild",
+                  "type": "\"sweep\" | \"rise\" | \"random\"",
+                  "required": false,
+                  "default": "\"sweep\""
+                },
+                {
+                  "name": "rebuildDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "quality",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "grainRef",
+                  "type": "React.Ref<GravityLettersHandle>",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GravityLetters"
+      ],
+      "sampleText": [
+        "Rebuild letters"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => control.current?.rebuild()}"
+      ],
+      "events": [
+        "button onClick={() => control.current?.rebuild()}",
+        "div onPointerDown={down}",
+        "div onPointerMove={move}",
+        "div onPointerUp={up}",
+        "div onPointerCancel={e=>up(e,true)}",
+        "div onPointerLeave={e=>{onPointerLeave?.(e);last.current=null}}",
+        "div onClick={click}",
+        "div onKeyDown={key}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/gravity-letters/gravity-letters-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/gravity-letters",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

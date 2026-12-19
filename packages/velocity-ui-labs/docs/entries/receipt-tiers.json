@@ -1,0 +1,73 @@
+{
+  "id": "receipt-tiers",
+  "description": "Present pricing plans with receipt styling.",
+  "usage": "\"use client\"\n\nimport { ReceiptTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ReceiptTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+  "guidance": [
+    "Connect plan selection to your own checkout or navigation.",
+    "Supply plan data and choose a supported variant."
+  ],
+  "props": [
+    {
+      "name": "ReceiptTiers",
+      "signature": "ReceiptTiers({ plans, eyebrow, heading, subheading, merchant, merchantLine, variant, className, }: ReceiptTiersProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "plans",
+          "type": "Plan[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "heading",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "subheading",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "merchant",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "merchantLine",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "ReceiptTiersVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Tilted', 'Straight'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

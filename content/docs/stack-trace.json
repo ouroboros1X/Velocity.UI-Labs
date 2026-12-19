@@ -1,0 +1,233 @@
+{
+  "id": "stack-trace",
+  "name": "Stack Trace",
+  "category": "Messaging",
+  "block": false,
+  "route": "#ui/stack-trace",
+  "variants": [
+    {
+      "id": "stack-trace",
+      "route": "#ui/stack-trace",
+      "label": "Stack Trace",
+      "description": "Collapsible error stack-trace viewer separating project frames from muted internal dependency frames.",
+      "source": "app/registry/stack-trace/stack-trace-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StackTrace"
+          ],
+          "file": "components/spectrumui/stack-trace.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/stack-trace.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/stack-trace",
+        "usage": "<StackTrace errorName=\"TypeError\" message=\"Invalid payload\" frames={[{fn:\"parse\",file:\"src/index.ts\",line:12}]} />",
+        "version": "0.1.0",
+        "purpose": "Collapsible error stack-trace viewer separating project frames from muted internal dependency frames.",
+        "guidance": [
+          "Mark third-party frames with internal: true so users can toggle noise cleanly.",
+          "Attach snippet strings to relevant frames to allow inline code inspection.",
+          "Copy button exports the complete formatted trace including internal frames."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/stack-trace/stack-trace-demo.tsx",
+          "url": "/examples/files/app/registry/stack-trace/stack-trace-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/stack-trace.tsx",
+          "url": "/examples/files/components/spectrumui/stack-trace.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/stack-trace/stack-trace-demo.tsx",
+          "exports": [
+            {
+              "name": "StackTraceDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/stack-trace.tsx",
+          "exports": [
+            {
+              "name": "StackFrame",
+              "kind": "type",
+              "signature": "export interface StackFrame {\n  fn: string\n  file: string\n  line: number\n  column?: number\n  internal?: boolean\n  snippet?: string\n}",
+              "fields": [
+                {
+                  "name": "fn",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "file",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "line",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "column",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "internal",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "snippet",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StackTrace",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  errorName,\n  message,\n  frames,\n  timestamp,\n  defaultOpen = true,\n  defaultShowInternal = false,\n  className,\n  ...props\n}: StackTraceProps)",
+              "fields": [
+                {
+                  "name": "errorName",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "frames",
+                  "type": "readonly StackFrame[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "defaultShowInternal",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StackTraceProps",
+              "kind": "type",
+              "signature": "export interface StackTraceProps extends React.HTMLAttributes<HTMLDivElement> {\n  errorName: string\n  message: string\n  frames: readonly StackFrame[]\n  timestamp?: string\n  defaultOpen?: boolean\n  defaultShowInternal?: boolean\n}",
+              "fields": [
+                {
+                  "name": "errorName",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "frames",
+                  "type": "readonly StackFrame[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "defaultShowInternal",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StackTrace"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setOpen((v) => !v)}",
+        "button onClick={() => setShowInternal((v) => !v)}",
+        "button onClick={copyTrace}",
+        "button onClick={() => hasSnippet && setExpandedFrame(isExpanded ? null : index)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/stack-trace/stack-trace-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typographic-wall-demo",
+  "type": "registry:component",
+  "title": "Typographic Wall Demo",
+  "description": "Interactive preview of Typographic Wall.",
+  "files": [
+    {
+      "path": "app/registry/typographic-wall/typographic-wall-demo.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/typographic-wall-demo.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { TypographicWall } from '@/components/spectrumui/typographic-wall'\n\nexport default function TypographicWallDemo() {\n  const wall = React.useRef<{ shuffle: () => void; replay: () => void; focus: (index: number | null) => void }>(null)\n  return <div className=\"space-y-4 px-4 py-6\"><TypographicWall wallRef={wall} words={[{label:'Work',href:'#work'},{label:'Studio'},{label:'Journal'},{label:'Archive'},{label:'Contact'}]} layout=\"scatter\" className=\"min-h-72\" onWordClick={(word)=>{if(word==='Studio')wall.current?.replay()}} /><div className=\"flex justify-center gap-2\"><button type=\"button\" onClick={()=>wall.current?.shuffle()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm text-neutral-100\">Shuffle words</button><button type=\"button\" onClick={()=>wall.current?.replay()} className=\"rounded-full border border-neutral-700 px-4 py-2 text-sm text-neutral-100\">Replay scan</button></div></div>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/text-morph"
+  ]
+}

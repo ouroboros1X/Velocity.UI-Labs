@@ -1,0 +1,180 @@
+{
+  "id": "calendar",
+  "name": "Calendar Heatmap",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/calendar-heatmap",
+  "variants": [
+    {
+      "id": "calendar",
+      "route": "#block/calendar-heatmap",
+      "label": "Calendar Heatmap",
+      "description": "A year of daily values as week columns — the contributions grid, with streak stats and month rails.",
+      "source": "components/blocks/examples/calendar.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultCalendarHeatmap",
+            "DeploysCalendarHeatmap"
+          ],
+          "file": "app/registry/charts/calendar-heatmap.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/calendar-heatmap.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/calendar",
+        "usage": "\"use client\"\n\nimport { DefaultCalendarHeatmap } from \"velocity-ui-labs/blocks/calendar\"\n\nexport default function Example() {\n  return (<DefaultCalendarHeatmap />)\n}",
+        "version": "0.1.0",
+        "purpose": "A year of daily values as week columns — the contributions grid, with streak stats and month rails.",
+        "guidance": [
+          "The DefaultCalendarHeatmap example uses sample data. Use CalendarHeatmap to supply your own series and settings. Preset exports include DefaultCalendarHeatmap, DeploysCalendarHeatmap.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/calendar.tsx",
+          "url": "/examples/files/components/blocks/examples/calendar.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/calendar-heatmap.tsx",
+          "url": "/examples/files/app/registry/charts/calendar-heatmap.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/calendar.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/calendar-heatmap.tsx",
+          "exports": [
+            {
+              "name": "DefaultCalendarHeatmap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: CalendarHeatmapProps)",
+              "fields": []
+            },
+            {
+              "name": "DeploysCalendarHeatmap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: CalendarHeatmapProps)",
+              "fields": []
+            },
+            {
+              "name": "CalendarHeatmapProps",
+              "kind": "type",
+              "signature": "export interface CalendarHeatmapProps {\n  className?: string;\n  data?: CalendarDay[];\n  cell?: number;\n  label?: string;\n  hue?: string;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "CalendarDay[]",
+                  "required": false,
+                  "default": "CONTRIBUTIONS"
+                },
+                {
+                  "name": "cell",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'contributions'"
+                },
+                {
+                  "name": "hue",
+                  "type": "string",
+                  "required": false,
+                  "default": "'var(--spectrum-series-3)'"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DeploysCalendarHeatmap",
+        "DefaultCalendarHeatmap"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "ChartState onRetry={onRetry}",
+        "svg onPointerLeave={() => setHovered(null)}",
+        "rect onPointerEnter={() => setHovered(day)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-series-3)",
+        "var(--spectrum-series-4)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/calendar\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Deploys"
+      ],
+      "control": null
+    }
+  ]
+}

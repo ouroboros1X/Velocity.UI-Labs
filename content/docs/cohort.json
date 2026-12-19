@@ -1,0 +1,205 @@
+{
+  "id": "cohort",
+  "name": "Cohort Retention",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/cohort-retention",
+  "variants": [
+    {
+      "id": "cohort",
+      "route": "#block/cohort-retention",
+      "label": "Cohort Retention",
+      "description": "The retention triangle: cohorts down, periods across, intensity by share retained.",
+      "source": "components/blocks/examples/cohort.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultCohortChart",
+            "WeeklyCohortChart"
+          ],
+          "file": "app/registry/charts/cohort-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/cohort-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cohort",
+        "usage": "\"use client\"\n\nimport { DefaultCohortChart } from \"velocity-ui-labs/blocks/cohort\"\n\nexport default function Example() {\n  return (<DefaultCohortChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "The retention triangle: cohorts down, periods across, intensity by share retained.",
+        "guidance": [
+          "The DefaultCohortChart example uses sample data. Use CohortChart to supply your own series and settings. Preset exports include DefaultCohortChart, WeeklyCohortChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cohort.tsx",
+          "url": "/examples/files/components/blocks/examples/cohort.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/cohort-chart.tsx",
+          "url": "/examples/files/app/registry/charts/cohort-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cohort.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/cohort-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultCohortChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: CohortChartProps)",
+              "fields": []
+            },
+            {
+              "name": "WeeklyCohortChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: CohortChartProps)",
+              "fields": []
+            },
+            {
+              "name": "Cohort",
+              "kind": "type",
+              "signature": "export type Cohort = {\n  label: string;\n  size: number;\n  retention: number[];\n};",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "'Signup cohort retention'"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "retention",
+                  "type": "number[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CohortChartProps",
+              "kind": "type",
+              "signature": "export interface CohortChartProps {\n  className?: string;\n  data?: Cohort[];\n  period?: string;\n  label?: string;\n  hue?: string;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "Cohort[]",
+                  "required": false,
+                  "default": "COHORTS"
+                },
+                {
+                  "name": "period",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Month'"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Signup cohort retention'"
+                },
+                {
+                  "name": "hue",
+                  "type": "string",
+                  "required": false,
+                  "default": "'var(--spectrum-series-1)'"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WeeklyCohortChart",
+        "DefaultCohortChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "ChartState onRetry={onRetry}",
+        "svg onPointerLeave={() => setHovered(null)}",
+        "g onPointerEnter={() => setHovered({ row, col })}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-series-1)",
+        "var(--spectrum-series-3)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cohort\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Weekly"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "git-branch-badge",
+  "name": "Git Branch Badge",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/git-branch-badge",
+  "variants": [
+    {
+      "id": "git-branch-badge",
+      "route": "#ui/git-branch-badge",
+      "label": "Git Branch Badge",
+      "description": "Interactive Git branch and PR status pill with commit hash copy and branch switcher.",
+      "source": "app/registry/git-branch-badge/git-branch-badge-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GitBranchBadge"
+          ],
+          "file": "components/spectrumui/git-branch-badge.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/git-branch-badge.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/git-branch-badge",
+        "usage": "import { GitBranchBadge } from \"velocity-ui-labs\"\n\n<GitBranchBadge />",
+        "version": "0.1.0",
+        "purpose": "Interactive Git branch and PR status pill with commit hash copy and branch switcher.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/git-branch-badge/git-branch-badge-demo.tsx",
+          "url": "/examples/files/app/registry/git-branch-badge/git-branch-badge-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/git-branch-badge.tsx",
+          "url": "/examples/files/components/spectrumui/git-branch-badge.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/git-branch-badge/git-branch-badge-demo.tsx",
+          "exports": [
+            {
+              "name": "GitBranchBadgeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/git-branch-badge.tsx",
+          "exports": [
+            {
+              "name": "GitBranchBadge",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ branches = DEFAULT_BRANCHES, className, ...props }: GitBranchBadgeProps)",
+              "fields": [
+                {
+                  "name": "branches",
+                  "type": "{ name: string; sha: string; ahead: number }[]",
+                  "required": false,
+                  "default": "DEFAULT_BRANCHES"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GitBranchBadgeProps",
+              "kind": "type",
+              "signature": "export interface GitBranchBadgeProps extends React.HTMLAttributes<HTMLDivElement> {\n  branches?: { name: string; sha: string; ahead: number }[]\n}",
+              "fields": [
+                {
+                  "name": "branches",
+                  "type": "{ name: string; sha: string; ahead: number }[]",
+                  "required": false,
+                  "default": "DEFAULT_BRANCHES"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GitBranchBadge"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % branches.length)}",
+        "button onClick={copySha}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/git-branch-badge/git-branch-badge-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

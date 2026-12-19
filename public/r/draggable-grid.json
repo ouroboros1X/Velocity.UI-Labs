@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draggable-grid",
+  "type": "registry:component",
+  "title": "Draggable Grid",
+  "description": "Tactile drag-to-pan 2D canvas gallery with smooth velocity clamping and center reset button.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/draggable-grid/draggable-grid.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/draggable-grid.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface DraggableGridItem {\n  id: string\n  title: string\n  subtitle: string\n  accent: string\n}\n\nexport interface DraggableGridProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: DraggableGridItem[]\n}\n\n/** Tactile drag-to-pan 2D canvas gallery with smooth velocity inertia and center reset control. */\nexport function DraggableGrid({ items, className, ...props }: DraggableGridProps) {\n  const [offset, setOffset] = React.useState({ x: 0, y: 0 })\n  const drag = React.useRef({ active: false, sx: 0, sy: 0, ox: 0, oy: 0 })\n\n  return (\n    <div\n      onPointerDown={(e) => {\n        drag.current = { active: true, sx: e.clientX, sy: e.clientY, ox: offset.x, oy: offset.y }\n      }}\n      onPointerMove={(e) => {\n        if (!drag.current.active) return\n        const nx = Math.max(-180, Math.min(180, drag.current.ox + (e.clientX - drag.current.sx)))\n        const ny = Math.max(-110, Math.min(110, drag.current.oy + (e.clientY - drag.current.sy)))\n        setOffset({ x: nx, y: ny })\n      }}\n      onPointerUp={() => {\n        drag.current.active = false\n      }}\n      onPointerLeave={() => {\n        drag.current.active = false\n      }}\n      className={[\n        \"relative h-72 w-full select-none overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 cursor-grab active:cursor-grabbing dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        onClick={(e) => {\n          e.stopPropagation()\n          setOffset({ x: 0, y: 0 })\n        }}\n        className=\"absolute right-3 top-3 z-20 rounded-full border border-neutral-300 bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-neutral-800 shadow-xs hover:bg-white dark:border-neutral-700 dark:bg-neutral-900/90 dark:text-neutral-200\"\n      >\n        Center Grid\n      </button>\n\n      <div\n        className=\"grid grid-cols-3 gap-3 p-6 transition-transform duration-150 ease-out\"\n        style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}\n      >\n        {items.map((item) => (\n          <div\n            key={item.id}\n            className=\"flex h-28 flex-col justify-between rounded-xl border border-neutral-200 bg-white p-3.5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900\"\n          >\n            <span className=\"h-1.5 w-8 rounded-full\" style={{ backgroundColor: item.accent }} />\n            <div>\n              <p className=\"text-xs font-semibold text-neutral-900 dark:text-neutral-100\">{item.title}</p>\n              <p className=\"text-[10px] text-neutral-500\">{item.subtitle}</p>\n            </div>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "text-morph",
+  "description": "Transition between short phrases with a staggered shared-space character effect.",
+  "usage": "<TextMorph words={[\"Imagine\", \"Create\", \"Launch\"]} trigger=\"auto\" />",
+  "props": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "required": false,
+      "default": "[\"Imagine\", \"Create\", \"Launch\"]",
+      "description": "Phrases to morph between."
+    },
+    {
+      "name": "morph",
+      "type": "\"liquid\" | \"blur\"",
+      "required": false,
+      "default": "\"blur\"",
+      "description": "Character transition style."
+    },
+    {
+      "name": "trigger",
+      "type": "\"auto\" | \"hover\" | \"click\"",
+      "required": false,
+      "default": "\"auto\"",
+      "description": "How a transition starts."
+    },
+    {
+      "name": "textRef",
+      "type": "React.Ref<{ next: () => void; goTo: (index: number) => void }>",
+      "required": false,
+      "default": "—",
+      "description": "Imperative handle to cycle or select a phrase."
+    },
+    {
+      "name": "onChange",
+      "type": "(word: string, index: number) => void",
+      "required": false,
+      "default": "—",
+      "description": "Called after each phrase transition."
+    }
+  ],
+  "variants": [
+    "Blur or liquid-style transition",
+    "Automatic, hover or click trigger"
+  ],
+  "guidance": [
+    "Use short phrases to keep line width stable.",
+    "Set pauseOnHover in auto mode to let visitors read each phrase."
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "result-state",
+  "name": "Result State",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/result-state",
+  "variants": [
+    {
+      "id": "result-state",
+      "route": "#ui/result-state",
+      "label": "Result State",
+      "description": "Structured operation outcome and HTTP status feedback panel with semantic status tones, trace details box and action controls.",
+      "source": "app/registry/result-state/result-state-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ResultState"
+          ],
+          "file": "components/spectrumui/result-state.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/result-state/result-state-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/result-state",
+        "usage": "<ResultState status=\"success\" title=\"Deployment complete\" subtitle=\"All checks passed.\" />",
+        "version": "0.1.0",
+        "purpose": "Structured operation outcome and HTTP status feedback panel with semantic status tones, trace details box and action controls.",
+        "guidance": [
+          "Supports 7 standard statuses (success, info, warning, error, 404, 403, 500) with custom icon override.",
+          "Pass status, title, subtitle, icon, details and actions JSX."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/result-state/result-state-demo.tsx",
+          "url": "/examples/files/app/registry/result-state/result-state-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/result-state.tsx",
+          "url": "/examples/files/components/spectrumui/result-state.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/result-state/result-state-demo.tsx",
+          "exports": [
+            {
+              "name": "ResultStateDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/result-state.tsx",
+          "exports": [
+            {
+              "name": "ResultStateStatus",
+              "kind": "type",
+              "signature": "export type ResultStateStatus = \"success\" | \"info\" | \"warning\" | \"error\" | \"404\" | \"403\" | \"500\"",
+              "fields": []
+            },
+            {
+              "name": "ResultState",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  status = \"success\",\n  title,\n  subtitle,\n  icon,\n  actions,\n  details,\n  className,\n  ...props\n}: ResultStateProps)",
+              "fields": [
+                {
+                  "name": "status",
+                  "type": "ResultStateStatus",
+                  "required": false,
+                  "default": "\"success\""
+                },
+                {
+                  "name": "title",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actions",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "details",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ResultStateProps",
+              "kind": "type",
+              "signature": "export interface ResultStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n  status?: ResultStateStatus\n  title: React.ReactNode\n  subtitle?: React.ReactNode\n  icon?: React.ReactNode\n  actions?: React.ReactNode\n  details?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "status",
+                  "type": "ResultStateStatus",
+                  "required": false,
+                  "default": "\"success\""
+                },
+                {
+                  "name": "title",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actions",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "details",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ResultState"
+      ],
+      "sampleText": [
+        "Reset Status"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setStatus(s)}",
+        "button type=\"button\"",
+        "button onClick={() => setStatus(\"success\")}"
+      ],
+      "events": [
+        "button onClick={() => setStatus(s)}",
+        "button onClick={() => setStatus(\"success\")}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/result-state/result-state-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

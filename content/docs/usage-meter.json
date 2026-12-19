@@ -1,0 +1,187 @@
+{
+  "id": "usage-meter",
+  "name": "Usage Meter",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/usage-meter",
+  "variants": [
+    {
+      "id": "usage-meter",
+      "route": "#block/usage-meter",
+      "label": "Usage Meter",
+      "description": "A context-window meter with token counts and estimated cost.",
+      "source": "components/blocks/examples/usage-meter.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "UsageMeter"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/usage-meter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/usage-meter.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/usage-meter",
+        "usage": "\"use client\"\n\nimport { UsageMeter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<UsageMeter usage={{promptTokens: 1200, completionTokens: 400, contextWindow: 16000}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Usage Meter block.",
+        "guidance": [
+          "Provide data and callbacks for application behavior.",
+          "Configure the component with its exported props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/usage-meter.tsx",
+          "url": "/examples/files/components/blocks/examples/usage-meter.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/usage-meter.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/usage-meter.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/usage-meter.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Bar\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bar\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/usage-meter.tsx",
+          "exports": [
+            {
+              "name": "UsageMeter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ usage, variant = 'Bar', className }: UsageMeterProps)",
+              "fields": [
+                {
+                  "name": "usage",
+                  "type": "UsageState",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "UsageMeterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "UsageMeterProps",
+              "kind": "type",
+              "signature": "export interface UsageMeterProps {\n  usage: UsageState;\n  variant?: UsageMeterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "usage",
+                  "type": "UsageState",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "UsageMeterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_USAGE",
+              "kind": "export",
+              "signature": "UsageState"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UsageMeter",
+        "UsageMeterDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "UsageMeter variant={variant}",
+        "UsageMeterDemo variant={variant as 'Bar' | 'Inline'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/usage-meter\"\n\nexport default function Example() {\n  return <Demo variant={\"Bar\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Bar",
+        "Inline"
+      ],
+      "control": null
+    }
+  ]
+}

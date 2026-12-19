@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-delta-chip",
+  "type": "registry:component",
+  "title": "Metric Delta Chip",
+  "description": "Compact KPI delta pill cycling comparison baselines.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/metric-delta-chip/metric-delta-chip.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/metric-delta-chip.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ArrowDownRight, ArrowUpRight } from \"lucide-react\";\n\nexport interface MetricDeltaChipProps {\n  className?: string;\n}\n\nconst BASELINES = [\n  { label: \"vs yesterday\", delta: \"+14.2%\", up: true },\n  { label: \"vs last week\", delta: \"+28.6%\", up: true },\n  { label: \"vs last month\", delta: \"-3.1%\", up: false },\n] as const;\n\nexport function MetricDeltaChip({ className = \"\" }: MetricDeltaChipProps) {\n  const [idx, setIdx] = useState(0);\n  const current = BASELINES[idx];\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setIdx((i) => (i + 1) % BASELINES.length)}\n      className={`inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-900 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 ${className}`}\n    >\n      <span\n        className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-mono font-semibold ${\n          current.up\n            ? \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\"\n            : \"bg-rose-500/15 text-rose-600 dark:text-rose-400\"\n        }`}\n      >\n        {current.up ? <ArrowUpRight className=\"h-3 w-3\" /> : <ArrowDownRight className=\"h-3 w-3\" />}\n        {current.delta}\n      </span>\n      <span className=\"text-zinc-500 dark:text-zinc-400\">{current.label}</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

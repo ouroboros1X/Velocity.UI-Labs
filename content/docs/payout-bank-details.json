@@ -1,0 +1,147 @@
+{
+  "id": "payout-bank-details",
+  "name": "Payout Bank Details",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/payout-bank-details",
+  "variants": [
+    {
+      "id": "payout-bank-details",
+      "route": "#block/payout-bank-details",
+      "label": "Payout Bank Details",
+      "description": "Interactive Payout Bank Details block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/payout-bank-details.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PayoutBankDetails"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/payout-bank-details.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/payout-bank-details.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/payout-bank-details",
+        "usage": "<PayoutBankDetails />",
+        "version": "0.1.0",
+        "purpose": "Interactive Payout Bank Details block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/payout-bank-details.tsx",
+          "url": "/examples/files/components/blocks/examples/payout-bank-details.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/payout-bank-details.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/payout-bank-details.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/payout-bank-details.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/payout-bank-details.tsx",
+          "exports": [
+            {
+              "name": "PayoutBankDetails",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: PayoutBankDetailsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PayoutBankDetailsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PayoutBankDetailsProps",
+              "kind": "type",
+              "signature": "export interface PayoutBankDetailsProps {\n  variant?: PayoutBankDetailsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PayoutBankDetailsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PayoutBankDetails"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "PayoutBankDetails variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/payout-bank-details\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

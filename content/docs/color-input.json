@@ -1,0 +1,171 @@
+{
+  "id": "color-input",
+  "name": "Color Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/color-input",
+  "variants": [
+    {
+      "id": "color-input",
+      "route": "#ui/color-input",
+      "label": "Color Input",
+      "description": "Hex color input field paired with a live color swatch preview and quick-pick preset palette.",
+      "source": "app/registry/color-input/color-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ColorInput"
+          ],
+          "file": "components/spectrumui/color-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/color-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/color-input",
+        "usage": "<ColorInput defaultValue=\"#38bdf8\" />",
+        "version": "0.1.0",
+        "purpose": "Hex color input field paired with a live color swatch preview and quick-pick preset palette.",
+        "guidance": [
+          "Native color picker syncs automatically when valid 6-digit hex strings are entered.",
+          "Configure swatches palette, controlled value and label."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/color-input/color-input-demo.tsx",
+          "url": "/examples/files/app/registry/color-input/color-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/color-input.tsx",
+          "url": "/examples/files/components/spectrumui/color-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/color-input/color-input-demo.tsx",
+          "exports": [
+            {
+              "name": "ColorInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/color-input.tsx",
+          "exports": [
+            {
+              "name": "ColorInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = \"#38bdf8\",\n  onChange,\n  swatches = DEFAULT_SWATCHES,\n  label = \"Accent Color\",\n  className,\n  ...props\n}: ColorInputProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(hex: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "swatches",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_SWATCHES"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Accent Color\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ColorInputProps",
+              "kind": "type",
+              "signature": "export interface ColorInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string\n  defaultValue?: string\n  onChange?: (hex: string) => void\n  swatches?: string[]\n  label?: string\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(hex: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "swatches",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_SWATCHES"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Accent Color\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ColorInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => commit(e.target.value)}",
+        "button onClick={() => commit(sw)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/color-input/color-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

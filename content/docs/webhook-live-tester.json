@@ -1,0 +1,147 @@
+{
+  "id": "webhook-live-tester",
+  "name": "Webhook Live Tester",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/webhook-live-tester",
+  "variants": [
+    {
+      "id": "webhook-live-tester",
+      "route": "#block/webhook-live-tester",
+      "label": "Webhook Live Tester",
+      "description": "Interactive Webhook Live Tester block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/webhook-live-tester.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WebhookLiveTester"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/webhook-live-tester.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/webhook-live-tester.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/webhook-live-tester",
+        "usage": "<WebhookLiveTester />",
+        "version": "0.1.0",
+        "purpose": "Interactive Webhook Live Tester block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-live-tester.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-live-tester.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/webhook-live-tester.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/webhook-live-tester.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-live-tester.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/webhook-live-tester.tsx",
+          "exports": [
+            {
+              "name": "WebhookLiveTester",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: WebhookLiveTesterProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookLiveTesterVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebhookLiveTesterProps",
+              "kind": "type",
+              "signature": "export interface WebhookLiveTesterProps {\n  variant?: WebhookLiveTesterVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookLiveTesterVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebhookLiveTester"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebhookLiveTester variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-live-tester\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

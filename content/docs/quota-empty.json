@@ -1,0 +1,279 @@
+{
+  "id": "quota-empty",
+  "name": "Limit Reached",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/limit-reached",
+  "variants": [
+    {
+      "id": "quota-empty",
+      "route": "#block/limit-reached",
+      "label": "Limit Reached",
+      "description": "A quota wall with a full meter, seven days of history and a reset clock.",
+      "source": "components/blocks/examples/quota-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QuotaEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/quota-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/quota-empty.tsx",
+          "facts": [
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/quota-empty",
+        "usage": "\"use client\"\n\nimport { QuotaEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<QuotaEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Limit Reached block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/quota-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/quota-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/quota-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/quota-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/quota-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Reached\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Reached\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/quota-empty.tsx",
+          "exports": [
+            {
+              "name": "QuotaEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'API usage',\n  title = 'Monthly limit reached',\n  description = 'Requests are being rejected with a 429 until the window resets. Upgrading lifts the ceiling straight away — nothing needs redeploying.',\n  used = 10000,\n  limit = 10000,\n  unit = 'requests',\n  resetsIn = '6 days',\n  history = HISTORY,\n  upgradeLabel = 'Upgrade plan',\n  onUpgrade,\n  variant = 'Reached',\n  className,\n}: QuotaEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'API usage'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Monthly limit reached'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Requests are being rejected with a 429 until the window resets. Upgrading lifts the ceiling straight away — nothing needs redeploying.'"
+                },
+                {
+                  "name": "used",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "'requests'"
+                },
+                {
+                  "name": "resetsIn",
+                  "type": "string",
+                  "required": false,
+                  "default": "'6 days'"
+                },
+                {
+                  "name": "history",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "HISTORY"
+                },
+                {
+                  "name": "upgradeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Upgrade plan'"
+                },
+                {
+                  "name": "onUpgrade",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "QuotaEmptyVariant",
+                  "required": false,
+                  "default": "'Reached'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuotaEmptyProps",
+              "kind": "type",
+              "signature": "export interface QuotaEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  used?: number;\n  limit?: number;\n  unit?: string;\n  resetsIn?: string;\n  /** Seven days of usage, 0 to 1, so the reader can see how they got here. */\n  history?: number[];\n  upgradeLabel?: string;\n  onUpgrade?: () => void;\n  variant?: QuotaEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'API usage'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Monthly limit reached'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Requests are being rejected with a 429 until the window resets. Upgrading lifts the ceiling straight away — nothing needs redeploying.'"
+                },
+                {
+                  "name": "used",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "'requests'"
+                },
+                {
+                  "name": "resetsIn",
+                  "type": "string",
+                  "required": false,
+                  "default": "'6 days'"
+                },
+                {
+                  "name": "history",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "HISTORY"
+                },
+                {
+                  "name": "upgradeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Upgrade plan'"
+                },
+                {
+                  "name": "onUpgrade",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "QuotaEmptyVariant",
+                  "required": false,
+                  "default": "'Reached'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QuotaEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "QuotaEmpty variant={variant as 'Reached' | 'Approaching'}"
+      ],
+      "events": [
+        "EmptyAction onClick={onUpgrade}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/quota-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Reached\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Reached",
+        "Approaching"
+      ],
+      "control": null
+    }
+  ]
+}

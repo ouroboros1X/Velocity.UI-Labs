@@ -1,0 +1,205 @@
+{
+  "id": "voice-visualizer",
+  "name": "Voice Visualizer",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/voice-visualizer",
+  "variants": [
+    {
+      "id": "voice-visualizer",
+      "route": "#ui/voice-visualizer",
+      "label": "Voice Visualizer",
+      "description": "Reactive AI voice waveform bars and luminous breathing orb supporting idle, listening, thinking and speaking states.",
+      "source": "app/registry/voice-visualizer/voice-visualizer-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "VoiceVisualizer"
+          ],
+          "file": "components/spectrumui/voice-visualizer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/voice-visualizer/voice-visualizer-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/voice-visualizer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/voice-visualizer",
+        "usage": "<VoiceVisualizer mode=\"bars\" state=\"listening\" />",
+        "version": "0.1.0",
+        "purpose": "Reactive AI voice waveform bars and luminous breathing orb supporting idle, listening, thinking and speaking states.",
+        "guidance": [
+          "Pair with Speech Input or Audio Player to reflect real-time AI assistant state.",
+          "Renders calm static levels when prefers-reduced-motion is enabled."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/voice-visualizer/voice-visualizer-demo.tsx",
+          "url": "/examples/files/app/registry/voice-visualizer/voice-visualizer-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/voice-visualizer.tsx",
+          "url": "/examples/files/components/spectrumui/voice-visualizer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/voice-visualizer/voice-visualizer-demo.tsx",
+          "exports": [
+            {
+              "name": "VoiceVisualizerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/voice-visualizer.tsx",
+          "exports": [
+            {
+              "name": "VoiceVisualizer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"bars\",\n  state = \"listening\",\n  bars = 24,\n  color = \"#38bdf8\",\n  secondaryColor = \"#a855f7\",\n  active = true,\n  className,\n  style,\n  ...props\n}: VoiceVisualizerProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"bars\" | \"orb\"",
+                  "required": false,
+                  "default": "\"bars\""
+                },
+                {
+                  "name": "state",
+                  "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+                  "required": false,
+                  "default": "\"listening\""
+                },
+                {
+                  "name": "bars",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VoiceVisualizerProps",
+              "kind": "type",
+              "signature": "export interface VoiceVisualizerProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: \"bars\" | \"orb\"\n  state?: \"idle\" | \"listening\" | \"thinking\" | \"speaking\"\n  bars?: number\n  color?: string\n  secondaryColor?: string\n  active?: boolean\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"bars\" | \"orb\"",
+                  "required": false,
+                  "default": "\"bars\""
+                },
+                {
+                  "name": "state",
+                  "type": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+                  "required": false,
+                  "default": "\"listening\""
+                },
+                {
+                  "name": "bars",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VoiceVisualizer"
+      ],
+      "sampleText": [
+        "Mode:"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setState(s)}",
+        "button type=\"button\"",
+        "button onClick={() => setMode((m) => (m === \"bars\" ? \"orb\" : \"bars\"))}"
+      ],
+      "events": [
+        "button onClick={() => setState(s)}",
+        "button onClick={() => setMode((m) => (m === \"bars\" ? \"orb\" : \"bars\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/voice-visualizer/voice-visualizer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

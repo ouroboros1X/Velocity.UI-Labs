@@ -1,0 +1,50 @@
+{
+  "id": "typographic-wall",
+  "description": "A canvas glyph field reveals interactive words as a directional scan crosses them.",
+  "usage": "<TypographicWall words=\"Work|Studio|Journal\" layout=\"scatter\" />",
+  "props": [
+    {
+      "name": "words",
+      "type": "TypographicWallWord[] | string",
+      "required": false,
+      "default": "\"Work|Studio|Journal|Archive|Careers|Press|Contact|Newsletter\"",
+      "description": "Words to reveal, optionally with destination hrefs."
+    },
+    {
+      "name": "layout",
+      "type": "\"scatter\" | \"diagonal\" | \"list\" | \"center\"",
+      "required": false,
+      "default": "\"scatter\"",
+      "description": "Placement layout for words."
+    },
+    {
+      "name": "direction",
+      "type": "\"down\" | \"up\" | \"right\" | \"left\" | \"diagonal\"",
+      "required": false,
+      "default": "\"down\"",
+      "description": "Direction of the scan."
+    },
+    {
+      "name": "wallRef",
+      "type": "React.Ref<{ shuffle: () => void; replay: () => void; focus: (index: number | null) => void }>",
+      "required": false,
+      "default": "—",
+      "description": "Imperative shuffle, replay, and focus controls."
+    },
+    {
+      "name": "onWordClick",
+      "type": "(word: string, index: number) => void",
+      "required": false,
+      "default": "—",
+      "description": "Callback for words without hrefs."
+    }
+  ],
+  "variants": [
+    "Scatter, diagonal, list or centered word placements",
+    "Vertical, horizontal or diagonal scan"
+  ],
+  "guidance": [
+    "Use hrefs for navigation words and provide a real destination.",
+    "Reduced-motion users see a still word field."
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "ghost-type",
+  "name": "Ghost Type",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/ghost-type",
+  "variants": [
+    {
+      "id": "ghost-type",
+      "route": "#ui/ghost-type",
+      "label": "Ghost Type",
+      "description": "A typing headline with a muted completion that can be accepted by keyboard or pointer.",
+      "source": "app/registry/ghost-type/ghost-type-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GhostType"
+          ],
+          "file": "components/spectrumui/ghost-type.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/ghost-type/ghost-type-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/ghost-type.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ghost-type",
+        "usage": "<GhostType value=\"Build a thoughtful interface\" suggestion=\" with accessible components\" />",
+        "version": "0.1.0",
+        "purpose": "A typing headline with a subdued completion suggestion accepted by Tab or click.",
+        "guidance": [
+          "Use Tab to accept and Escape to reset the accepted value.",
+          "Reduced motion displays the complete base phrase without typing."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ghost-type/ghost-type-demo.tsx",
+          "url": "/examples/files/app/registry/ghost-type/ghost-type-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/ghost-type.tsx",
+          "url": "/examples/files/components/spectrumui/ghost-type.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ghost-type/ghost-type-demo.tsx",
+          "exports": [
+            {
+              "name": "GhostTypeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/ghost-type.tsx",
+          "exports": [
+            {
+              "name": "GhostType",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value = \"Build a thoughtful interface\", suggestion = \" with accessible components\",\n  suggestions, typeOnMount = true, typingMs = 54, placeholder = \"Start typing…\",\n  hint = \"Press Tab to accept\", onAccept, className, ...props\n}: GhostTypeProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Build a thoughtful interface\""
+                },
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" with accessible components\""
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "typeOnMount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "typingMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "54"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Start typing…\""
+                },
+                {
+                  "name": "hint",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Press Tab to accept\""
+                },
+                {
+                  "name": "onAccept",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GhostTypeProps",
+              "kind": "type",
+              "signature": "export interface GhostTypeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"children\"> {\n  /** Text entered before the suggested completion. */\n  value?: string\n  /** A complete candidate shown as a muted continuation. */\n  suggestion?: string\n  /** Rotate through candidates while the control is idle. */\n  suggestions?: string[]\n  /** Reveal the base value one character at a time. */\n  typeOnMount?: boolean\n  typingMs?: number\n  placeholder?: string\n  hint?: string\n  onAccept?: (value: string) => void\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Build a thoughtful interface\""
+                },
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" with accessible components\""
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "typeOnMount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "typingMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "54"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Start typing…\""
+                },
+                {
+                  "name": "hint",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Press Tab to accept\""
+                },
+                {
+                  "name": "onAccept",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GhostType"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "GhostType onAccept={setAccepted}"
+      ],
+      "events": [
+        "GhostType onAccept={setAccepted}",
+        "div onKeyDown={handleKeyDown}",
+        "button onClick={accept}",
+        "button onClick={() => { setAccepted(false); setTyped(value) }}"
+      ],
+      "responsive": [
+        "sm:text-lg"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ghost-type/ghost-type-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/ghost-type",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

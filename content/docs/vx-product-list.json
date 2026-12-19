@@ -1,0 +1,96 @@
+{
+  "id": "vx-product-list",
+  "name": "Product Grid",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/product-grid",
+  "variants": [
+    {
+      "id": "vx-product-list",
+      "route": "#block/product-grid",
+      "label": "Product Grid",
+      "description": "Filter merchandise by price and type and build a cart.",
+      "source": "components/velocity/kit/product-list.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/product-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/product-list.tsx",
+          "url": "/examples/files/components/velocity/kit/product-list.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/product-list.tsx",
+          "exports": [
+            {
+              "name": "ProductListDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Product Grid\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Product Grid\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Object shop",
+        "Bag ·",
+        "/ $",
+        "All",
+        "Print",
+        "Book",
+        "Up to $",
+        "·",
+        "Add · $",
+        "Clear bag"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select aria-label=\"Type\"",
+        "select onChange={(e) => filter(e.target.value)}",
+        "input type=\"range\"",
+        "input value={limit}",
+        "input onChange={(e) => set(+e.target.value)}",
+        "button onClick={() => add([...cart, price])}",
+        "button onClick={() => add([])}"
+      ],
+      "events": [
+        "select onChange={(e) => filter(e.target.value)}",
+        "input onChange={(e) => set(+e.target.value)}",
+        "button onClick={() => add([...cart, price])}",
+        "button onClick={() => add([])}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/product-list\"\n\nexport default function Example() {\n  return <Demo title={\"Product Grid\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

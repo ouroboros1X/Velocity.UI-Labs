@@ -1,0 +1,30 @@
+{
+  "id": "vx-stepper",
+  "description": "Move through ordered steps with completion and current step indicators.",
+  "usage": "\"use client\"\n\nimport { ProgressSteps } from \"velocity-ui-labs/catalog/vx-stepper\"\n\nexport default function Example() {\n  return (<ProgressSteps steps={[\"Details\",\"Review\",\"Finish\"]} />)\n}",
+  "guidance": [
+    "Back and Next stop at the boundaries. The active item has aria-current and emits its zero-based index.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ProgressSteps",
+      "signature": "ProgressSteps({ steps, onChange }: { steps: string[]; onChange?: (index: number) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "steps",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onChange",
+          "type": "((index: number) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

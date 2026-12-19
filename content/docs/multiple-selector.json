@@ -1,0 +1,147 @@
+{
+  "id": "multiple-selector",
+  "name": "Multiple Selector",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/multiple-selector",
+  "variants": [
+    {
+      "id": "multiple-selector",
+      "route": "#ui/multiple-selector",
+      "label": "Multiple Selector",
+      "description": "A multi-select input with async search, grouping, and creatable options.",
+      "source": "app/registry/multiple-selector/multiple-selector-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "clsx",
+        "cmdk",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-dialog@^1.1.15 class-variance-authority@^0.7.1 clsx@^2.1.0 cmdk@^1.0.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spectrumui/multiple-selector-dependencies.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/multiple-selector/multiple-selector-demo.tsx",
+          "url": "/examples/files/app/registry/multiple-selector/multiple-selector-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/spectrumui/multiple-selector-dependencies.tsx",
+          "url": "/examples/files/app/registry/spectrumui/multiple-selector-dependencies.tsx.txt"
+        },
+        {
+          "path": "components/ui/badge.tsx",
+          "url": "/examples/files/components/ui/badge.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/ui/command.tsx",
+          "url": "/examples/files/components/ui/command.tsx.txt"
+        },
+        {
+          "path": "components/ui/dialog.tsx",
+          "url": "/examples/files/components/ui/dialog.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/multiple-selector/multiple-selector-demo.tsx",
+          "exports": [
+            {
+              "name": "MultipleSelectorDemo",
+              "kind": "export",
+              "signature": "() "
+            }
+          ]
+        },
+        {
+          "file": "app/registry/spectrumui/multiple-selector-dependencies.tsx",
+          "exports": [
+            {
+              "name": "Option",
+              "kind": "type",
+              "signature": "export interface Option {\n  value: string;\n  label: string;\n  disable?: boolean;\n  /** fixed option that can't be removed. */\n  fixed?: boolean;\n  /** Group the options by providing key. */\n  [key: string]: string | boolean | undefined;\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "disable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fixed",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MultipleSelector"
+      ],
+      "sampleText": [
+        "no results found."
+      ],
+      "attributes": [
+        "MultipleSelector defaultOptions={OPTIONS}"
+      ],
+      "events": [
+        "CommandItem onMouseDown={(e) => {\n            e.preventDefault();\n            e.stopPropagation();\n          }}",
+        "CommandItem onSelect={(value: string) => {\n            if (selected.length >= maxSelected) {\n              onMaxSelected?.(selected.length);\n              return;\n            }\n            setInputValue(\"\");\n            const newOptions = [...selected, { value, label: value }];\n            setSelected(newOptions);\n            onChange?.(newOptions);\n          }}",
+        "Command onKeyDown={(e) => {\n          handleKeyDown(e);\n          commandProps?.onKeyDown?.(e);\n        }}",
+        "div onClick={() => {\n            if (disabled) return;\n            inputRef?.current?.focus();\n          }}",
+        "button onKeyDown={(e) => {\n                      if (e.key === \"Enter\") {\n                        handleUnselect(option);\n                      }\n                    }}",
+        "button onMouseDown={(e) => {\n                      e.preventDefault();\n                      e.stopPropagation();\n                    }}",
+        "button onClick={() => handleUnselect(option)}",
+        "CommandPrimitive.Input onValueChange={(value) => {\n                setInputValue(value);\n                inputProps?.onValueChange?.(value);\n              }}",
+        "CommandPrimitive.Input onBlur={(event) => {\n                if (!onScrollbar) {\n                  setOpen(false);\n                }\n                inputProps?.onBlur?.(event);\n              }}",
+        "CommandPrimitive.Input onFocus={(event) => {\n                setOpen(true);\n                triggerSearchOnFocus && onSearch?.(debouncedSearchTerm);\n                inputProps?.onFocus?.(event);\n              }}",
+        "button onClick={() => {\n                setSelected(selected.filter((s) => s.fixed));\n                onChange?.(selected.filter((s) => s.fixed));\n              }}",
+        "CommandList onMouseLeave={() => {\n                setOnScrollbar(false);\n              }}",
+        "CommandList onMouseEnter={() => {\n                setOnScrollbar(true);\n              }}",
+        "CommandList onMouseUp={() => {\n                inputRef?.current?.focus();\n              }}",
+        "CommandItem onMouseDown={(e) => {\n                                e.preventDefault();\n                                e.stopPropagation();\n                              }}",
+        "CommandItem onSelect={() => {\n                                if (selected.length >= maxSelected) {\n                                  onMaxSelected?.(selected.length);\n                                  return;\n                                }\n                                setInputValue(\"\");\n                                const newOptions = [...selected, option];\n                                setSelected(newOptions);\n                                onChange?.(newOptions);\n                              }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/multiple-selector/multiple-selector-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/multiple-selector",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

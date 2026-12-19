@@ -1,0 +1,580 @@
+{
+  "id": "bend-gallery",
+  "name": "Bend Gallery",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/bend-gallery",
+  "variants": [
+    {
+      "id": "bend-gallery",
+      "route": "#ui/bend-gallery",
+      "label": "Bend Gallery",
+      "description": "A scrollable image column with 3D bending, depth, edge fade and optional auto-scroll.",
+      "source": "app/registry/bend-gallery/bend-gallery-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "BendGallery"
+          ],
+          "file": "components/spectrumui/bend-gallery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/bend-gallery/bend-gallery-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/bend-gallery.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/bend-gallery",
+        "usage": "<BendGallery images={[\"/photo-a.jpg\", \"/photo-b.jpg\"]} bendAngle={64} depth={260} />",
+        "version": "0.1.0",
+        "purpose": "A vertical scrolling gallery that bends each image away from the viewer with adjustable perspective depth, fade and grayscale.",
+        "guidance": [
+          "Use meaningful alt text when passing image objects.",
+          "Keyboard users can focus the gallery and use Arrow or Page Up/Down keys to navigate.",
+          "Mouse and pen drag are supported; touch scroll remains native.",
+          "Reduced-motion preferences disable smooth snapping and automatic motion."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/bend-gallery/bend-gallery-demo.tsx",
+          "url": "/examples/files/app/registry/bend-gallery/bend-gallery-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/bend-gallery.tsx",
+          "url": "/examples/files/components/spectrumui/bend-gallery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/bend-gallery/bend-gallery-demo.tsx",
+          "exports": [
+            {
+              "name": "BendGalleryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/bend-gallery.tsx",
+          "exports": [
+            {
+              "name": "BendGalleryImage",
+              "kind": "type",
+              "signature": "export type BendGalleryImage = string | { src: string; alt?: string }",
+              "fields": []
+            },
+            {
+              "name": "BendGallery",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  images, orientation = \"vertical\", edgeGlass = false, infinite = true, itemWidth = 300, aspectRatio = .8, gap = 24, borderRadius = 12, grayscale = .2, perspective = 900,\n  bendAngle = 64, bendCurve = .72, depth = 260, depthFocus = 1.8, lift = 18, fade = .72, fadeCurve = 2.2, snap = true,\n  wheelSpeed = 1, dragSpeed = 1, autoScroll = 0, pauseOnHover = true, vignette = true, vignetteColor = \"rgba(0,0,0,.36)\",\n  fadeColor = \"#09090b\", backgroundColor = \"transparent\", ariaLabel = \"Bending image gallery\", children, className, style, onIndexChange,\n  onScroll: userOnScroll, onWheel: userOnWheel, onPointerDown: userOnPointerDown, onPointerMove: userOnPointerMove, onPointerUp: userOnPointerUp,\n  onPointerCancel: userOnPointerCancel, onPointerEnter: userOnPointerEnter, onPointerLeave: userOnPointerLeave, onKeyDown: userOnKeyDown, ...props\n}: BendGalleryProps)",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "BendGalleryImage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "orientation",
+                  "type": "\"vertical\" | \"horizontal\"",
+                  "required": false,
+                  "default": "\"vertical\""
+                },
+                {
+                  "name": "edgeGlass",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "infinite",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "itemWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                },
+                {
+                  "name": "aspectRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "borderRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "grayscale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "perspective",
+                  "type": "number",
+                  "required": false,
+                  "default": "900"
+                },
+                {
+                  "name": "bendAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "bendCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "260"
+                },
+                {
+                  "name": "depthFocus",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "lift",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "fadeCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.2"
+                },
+                {
+                  "name": "snap",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheelSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dragSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "autoScroll",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "vignette",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "vignetteColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(0,0,0,.36)\""
+                },
+                {
+                  "name": "fadeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#09090b\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bending image gallery\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onScroll",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onWheel",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerCancel",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerEnter",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BendGalleryProps",
+              "kind": "type",
+              "signature": "export interface BendGalleryProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"vertical\" | \"horizontal\"\n  edgeGlass?: boolean\n  images: BendGalleryImage[]; infinite?: boolean; itemWidth?: number; aspectRatio?: number; gap?: number; borderRadius?: number; grayscale?: number\n  perspective?: number; bendAngle?: number; bendCurve?: number; depth?: number; depthFocus?: number; lift?: number; fade?: number; fadeCurve?: number\n  snap?: boolean; wheelSpeed?: number; dragSpeed?: number; autoScroll?: number; pauseOnHover?: boolean; vignette?: boolean; vignetteColor?: string\n  fadeColor?: string; backgroundColor?: string; ariaLabel?: string; onIndexChange?: (index: number) => void; children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "orientation",
+                  "type": "\"vertical\" | \"horizontal\"",
+                  "required": false,
+                  "default": "\"vertical\""
+                },
+                {
+                  "name": "edgeGlass",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "images",
+                  "type": "BendGalleryImage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "infinite",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "itemWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                },
+                {
+                  "name": "aspectRatio",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "gap",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "borderRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "grayscale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "perspective",
+                  "type": "number",
+                  "required": false,
+                  "default": "900"
+                },
+                {
+                  "name": "bendAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "64"
+                },
+                {
+                  "name": "bendCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "260"
+                },
+                {
+                  "name": "depthFocus",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "lift",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "fadeCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.2"
+                },
+                {
+                  "name": "snap",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheelSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "dragSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "autoScroll",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "vignette",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "vignetteColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(0,0,0,.36)\""
+                },
+                {
+                  "name": "fadeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#09090b\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bending image gallery\""
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BendGallery"
+      ],
+      "sampleText": [
+        "Layout",
+        "Vertical column",
+        "Depth rail",
+        "Glass edges",
+        "Image tone",
+        "Auto scroll"
+      ],
+      "attributes": [
+        "select value={layout}",
+        "select onChange={event => setLayout(event.target.value as typeof layout)}",
+        "option value=\"vertical\"",
+        "option value=\"depth\"",
+        "option value=\"glass\"",
+        "input aria-label=\"Image tone\"",
+        "input type=\"range\"",
+        "input value={grayscale}",
+        "input onChange={event => setGrayscale(Number(event.target.value))}",
+        "button type=\"button\"",
+        "button onClick={() => setAutoScroll(value => value ? 0 : 32)}"
+      ],
+      "events": [
+        "select onChange={event => setLayout(event.target.value as typeof layout)}",
+        "input onChange={event => setGrayscale(Number(event.target.value))}",
+        "button onClick={() => setAutoScroll(value => value ? 0 : 32)}",
+        "div onScroll={event => { userOnScroll?.(event); scheduleSnap() }}",
+        "div onWheel={onWheel}",
+        "div onPointerDown={onDown}",
+        "div onPointerMove={onMove}",
+        "div onPointerUp={onUp}",
+        "div onPointerCancel={event => { userOnPointerCancel?.(event); pointer.current = null }}",
+        "div onLostPointerCapture={() => { pointer.current = null }}",
+        "div onPointerEnter={event => { userOnPointerEnter?.(event); hovered.current = true }}",
+        "div onPointerLeave={event => { userOnPointerLeave?.(event); hovered.current = false }}",
+        "div onKeyDown={onKeyDown}"
+      ],
+      "responsive": [
+        "sm:grid-cols-[minmax(0,1fr)_170px]",
+        "sm:flex-col",
+        "sm:items-stretch",
+        "sm:pt-4"
+      ],
+      "tokens": [
+        "var(--bend-perspective)",
+        "var(--bend-gap)",
+        "var(--bend-width)",
+        "var(--bend-aspect)",
+        "var(--bend-radius)",
+        "var(--bend-vignette)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/bend-gallery/bend-gallery-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/bend-gallery",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

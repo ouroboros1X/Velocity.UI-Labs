@@ -1,0 +1,232 @@
+{
+  "id": "metal-prompt-bar",
+  "name": "Metal Prompt Bar",
+  "category": "Messaging",
+  "block": false,
+  "route": "#ui/metal-prompt-bar",
+  "variants": [
+    {
+      "id": "metal-prompt-bar",
+      "route": "#ui/metal-prompt-bar",
+      "label": "Metal Prompt Bar",
+      "description": "An AI prompt bar with a live liquid-metal send button that reflects onto the chips beside it.",
+      "source": "app/registry/metal-prompt-bar/metal-prompt-bar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "metal-fx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 metal-fx@^1.0.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MetalPromptBar"
+          ],
+          "file": "components/spectrumui/metal-prompt-bar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/metal-prompt-bar/metal-prompt-bar-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        },
+        {
+          "file": "components/spectrumui/metal-prompt-bar.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/metal-prompt-bar",
+        "usage": "\"use client\"\n\nimport { MetalPromptBar } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MetalPromptBar />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Metal Prompt Bar component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/metal-prompt-bar/metal-prompt-bar-demo.tsx",
+          "url": "/examples/files/app/registry/metal-prompt-bar/metal-prompt-bar-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/metal-prompt-bar.tsx",
+          "url": "/examples/files/components/spectrumui/metal-prompt-bar.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-surface-theme.ts",
+          "url": "/examples/files/components/spectrumui/use-surface-theme.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/metal-prompt-bar/metal-prompt-bar-demo.tsx",
+          "exports": [
+            {
+              "name": "MetalPromptBarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/metal-prompt-bar.tsx",
+          "exports": [
+            {
+              "name": "MetalPromptBar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  placeholder = 'Build anything…',\n  chips = ['Agent', 'Auto'],\n  preset = 'chromatic',\n  theme = 'auto',\n  onSubmit,\n  onChipClick,\n  maxRows = 6,\n  className,\n}: MetalPromptBarProps)",
+              "fields": [
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Build anything…'"
+                },
+                {
+                  "name": "chips",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['Agent', 'Auto']"
+                },
+                {
+                  "name": "preset",
+                  "type": "MetalFxPreset",
+                  "required": false,
+                  "default": "'chromatic'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(text: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChipClick",
+                  "type": "(chip: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "maxRows",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MetalPromptBarProps",
+              "kind": "type",
+              "signature": "export interface MetalPromptBarProps {\n  /** Placeholder for the empty composer. Default \"Build anything…\" */\n  placeholder?: string;\n  /** Pills shown bottom-left; each one reflects the metal ring in dark mode. Default [\"Agent\", \"Auto\"] */\n  chips?: string[];\n  /** Metal palette for the send ring. Default \"chromatic\" */\n  preset?: MetalFxPreset;\n  /** \"auto\" follows a `.dark`/`.light` class on <html>, then the OS. Default \"auto\" */\n  theme?: SurfaceTheme;\n  /** Fires with the trimmed text on Enter or the send button; the field clears afterwards */\n  onSubmit?: (text: string) => void;\n  /** Fires when a chip is clicked */\n  onChipClick?: (chip: string) => void;\n  /** Max textarea rows before it scrolls. Default 6 */\n  maxRows?: number;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Build anything…'"
+                },
+                {
+                  "name": "chips",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "['Agent', 'Auto']"
+                },
+                {
+                  "name": "preset",
+                  "type": "MetalFxPreset",
+                  "required": false,
+                  "default": "'chromatic'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(text: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChipClick",
+                  "type": "(chip: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "maxRows",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MetalPromptBar"
+      ],
+      "sampleText": [
+        "→",
+        "Type and press Enter — in dark mode the chips reflect the send ring."
+      ],
+      "attributes": [
+        "MetalPromptBar onSubmit={(text) => setSent((list) => [text, ...list].slice(0, 3))}"
+      ],
+      "events": [
+        "MetalPromptBar onSubmit={(text) => setSent((list) => [text, ...list].slice(0, 3))}",
+        "textarea onChange={(event) => {\n          setText(event.target.value);\n          resize(event.target);\n        }}",
+        "textarea onKeyDown={(event) => {\n          if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {\n            event.preventDefault();\n            submit();\n          }\n        }}",
+        "button onClick={() => onChipClick?.(chip)}",
+        "button onClick={submit}"
+      ],
+      "responsive": [
+        "sm:block"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/metal-prompt-bar/metal-prompt-bar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/metal-prompt-bar",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

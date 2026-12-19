@@ -1,0 +1,416 @@
+{
+  "id": "dappled-light",
+  "name": "Dappled Light",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/dappled-light",
+  "variants": [
+    {
+      "id": "dappled-light",
+      "route": "#ui/dappled-light",
+      "label": "Dappled Light",
+      "description": "Sunlight filtered through swaying canopy leaves and optional architectural window mullions.",
+      "source": "app/registry/dappled-light/dappled-light-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DappledLight"
+          ],
+          "file": "components/spectrumui/dappled-light.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/dappled-light/dappled-light-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/dappled-light.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/dappled-light",
+        "usage": "<DappledLight wind={0.65} clouds={0.28} />",
+        "version": "0.1.0",
+        "purpose": "Sunlight filtered through swaying canopy leaves and optional architectural window mullions.",
+        "guidance": [
+          "Use gust() and replay() on the component ref for interactive transitions.",
+          "Pairs well with dark or earthy background tones for high-contrast typography.",
+          "Pauses offscreen automatically and renders a calm still frame under reduced motion."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/dappled-light/dappled-light-demo.tsx",
+          "url": "/examples/files/app/registry/dappled-light/dappled-light-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dappled-light.tsx",
+          "url": "/examples/files/components/spectrumui/dappled-light.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dappled-light/dappled-light-demo.tsx",
+          "exports": [
+            {
+              "name": "DappledLightDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dappled-light.tsx",
+          "exports": [
+            {
+              "name": "DappledLightHandle",
+              "kind": "type",
+              "signature": "export interface DappledLightHandle {\n  gust(strength?: number): void\n  replay(): void\n}",
+              "fields": []
+            },
+            {
+              "name": "DappledLight",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ref,\n  window: windowMode = \"auto\",\n  windowAngle = -14,\n  windowSize = 0.72,\n  intensity = 1,\n  bloom = 0.85,\n  wind = 0.65,\n  windSpeed = 1,\n  clouds = 0.28,\n  breeze = true,\n  sunColor = \"#ffe8c2\",\n  shadowColor = \"#121614\",\n  backgroundColor = \"#1a1f1c\",\n  grain = 0.04,\n  seed = 7,\n  intro = true,\n  paused = false,\n  dpr = 1.5,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: DappledLightProps)",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<DappledLightHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "window",
+                  "type": "\"auto\" | \"on\" | \"off\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "windowAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "-14"
+                },
+                {
+                  "name": "windowSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.72"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bloom",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.85"
+                },
+                {
+                  "name": "wind",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.65"
+                },
+                {
+                  "name": "windSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clouds",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.28"
+                },
+                {
+                  "name": "breeze",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "sunColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#ffe8c2\""
+                },
+                {
+                  "name": "shadowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#121614\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#1a1f1c\""
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DappledLightProps",
+              "kind": "type",
+              "signature": "export interface DappledLightProps extends React.HTMLAttributes<HTMLDivElement> {\n  ref?: React.Ref<DappledLightHandle>\n  window?: \"auto\" | \"on\" | \"off\"\n  windowAngle?: number\n  windowSize?: number\n  intensity?: number\n  bloom?: number\n  wind?: number\n  windSpeed?: number\n  clouds?: number\n  breeze?: boolean\n  sunColor?: string\n  shadowColor?: string\n  backgroundColor?: string\n  grain?: number\n  seed?: number\n  intro?: boolean\n  paused?: boolean\n  dpr?: number\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<DappledLightHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "window",
+                  "type": "\"auto\" | \"on\" | \"off\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "windowAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "-14"
+                },
+                {
+                  "name": "windowSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.72"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bloom",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.85"
+                },
+                {
+                  "name": "wind",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.65"
+                },
+                {
+                  "name": "windSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "clouds",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.28"
+                },
+                {
+                  "name": "breeze",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "sunColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#ffe8c2\""
+                },
+                {
+                  "name": "shadowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#121614\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#1a1f1c\""
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.04"
+                },
+                {
+                  "name": "seed",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DappledLight"
+      ],
+      "sampleText": [
+        "Dappled Light",
+        "Afternoon canopy.",
+        "Move your pointer to stir a gentle breeze.",
+        "Gust",
+        "Replay",
+        "Mullions:"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => lightRef.current?.gust(1.4)}",
+        "button type=\"button\"",
+        "button onClick={() => lightRef.current?.replay()}",
+        "button type=\"button\"",
+        "button onClick={() => setWindowMode((m) => (m === \"auto\" ? \"off\" : m === \"off\" ? \"on\" : \"auto\"))}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused((v) => !v)}"
+      ],
+      "events": [
+        "button onClick={() => lightRef.current?.gust(1.4)}",
+        "button onClick={() => lightRef.current?.replay()}",
+        "button onClick={() => setWindowMode((m) => (m === \"auto\" ? \"off\" : m === \"off\" ? \"on\" : \"auto\"))}",
+        "button onClick={() => setPaused((v) => !v)}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dappled-light/dappled-light-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

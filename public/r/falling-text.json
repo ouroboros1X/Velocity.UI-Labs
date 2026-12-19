@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "falling-text",
+  "type": "registry:component",
+  "title": "Falling Text",
+  "description": "Interactive gravity-drop word chips that tumble down on click or trigger and reset smoothly on demand.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/falling-text/falling-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/falling-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcw } from \"lucide-react\"\n\nexport interface FallingTextProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  trigger?: \"click\" | \"auto\"\n}\n\n/** Interactive gravity-drop word chips that tumble down on click or trigger and reset smoothly on demand. */\nexport function FallingText({\n  text = \"React TypeScript Accessible Composable Registry MCP Dark Mode\",\n  trigger = \"click\",\n  className,\n  ...props\n}: FallingTextProps) {\n  const words = React.useMemo(() => text.split(\" \").filter(Boolean), [text])\n  const [dropped, setDropped] = React.useState(trigger === \"auto\")\n\n  return (\n    <div\n      className={[\n        \"relative flex h-56 w-full max-w-lg flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-xs font-medium text-neutral-500\">\n          {dropped ? \"Click reset to lift tokens\" : \"Click anywhere inside to drop\"}\n        </span>\n        <button\n          type=\"button\"\n          onClick={() => setDropped((d) => !d)}\n          className=\"inline-flex items-center gap-1 rounded-md border border-neutral-200 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-900\"\n        >\n          <RotateCcw className=\"size-3\" />\n          {dropped ? \"Reset\" : \"Drop\"}\n        </button>\n      </div>\n\n      <div\n        role=\"button\"\n        tabIndex={0}\n        onClick={() => setDropped(true)}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") setDropped((d) => !d)\n        }}\n        className=\"flex flex-wrap items-center justify-center gap-2 py-6 cursor-pointer\"\n      >\n        {words.map((word, idx) => {\n          const rot = ((idx % 5) - 2) * 11\n          const dy = 74 + (idx % 3) * 12\n          return (\n            <span\n              key={`${word}-${idx}`}\n              className=\"inline-block rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-semibold text-neutral-800 shadow-xs transition-all duration-700 ease-in dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200\"\n              style={{\n                transitionDelay: `${idx * 35}ms`,\n                transform: dropped ? `translateY(${dy}px) rotate(${rot}deg)` : \"translateY(0px) rotate(0deg)\",\n              }}\n            >\n              {word}\n            </span>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

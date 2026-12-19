@@ -1,0 +1,200 @@
+{
+  "id": "status-tracker",
+  "name": "Status Tracker",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/status-tracker",
+  "variants": [
+    {
+      "id": "status-tracker",
+      "route": "#block/status-tracker",
+      "label": "Status Tracker",
+      "description": "A staged progress tracker for long-running AI jobs.",
+      "source": "components/blocks/examples/status-tracker.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StatusTracker"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/status-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/status-tracker.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/status-tracker",
+        "usage": "\"use client\"\n\nimport { StatusTracker } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<StatusTracker stages={[{id: \"1\", label: \"Review\"}]} activeIndex={0} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Track progress through named stages.",
+        "guidance": [
+          "Keep activeIndex within the stages array.",
+          "Use Minimal to reduce visual detail."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/status-tracker.tsx",
+          "url": "/examples/files/components/blocks/examples/status-tracker.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/status-tracker.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/status-tracker.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/status-tracker.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/status-tracker.tsx",
+          "exports": [
+            {
+              "name": "StatusTracker",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  stages,\n  activeIndex,\n  progress = 0,\n  detail,\n  variant = 'Default',\n  className,\n}: StatusTrackerProps)",
+              "fields": [
+                {
+                  "name": "stages",
+                  "type": "TrackerStage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeIndex",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "progress",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "StatusTrackerVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StatusTrackerProps",
+              "kind": "type",
+              "signature": "export interface StatusTrackerProps {\n  stages: TrackerStage[];\n  activeIndex: number;\n  progress?: number;\n  detail?: string;\n  variant?: StatusTrackerVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "stages",
+                  "type": "TrackerStage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeIndex",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "progress",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "StatusTrackerVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StatusTracker",
+        "StatusTrackerDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StatusTracker variant={variant}",
+        "StatusTrackerDemo variant={variant as 'Default' | 'Minimal'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/status-tracker\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

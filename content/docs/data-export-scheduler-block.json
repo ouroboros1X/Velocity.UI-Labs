@@ -1,0 +1,152 @@
+{
+  "id": "data-export-scheduler-block",
+  "name": "Data Export Scheduler Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/data-export-scheduler-block",
+  "variants": [
+    {
+      "id": "data-export-scheduler-block",
+      "route": "#block/data-export-scheduler-block",
+      "label": "Data Export Scheduler Block",
+      "description": "Automated report export scheduler with format and cadence selectors.",
+      "source": "components/blocks/examples/data-export-scheduler-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DataExportSchedulerBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/data-export-scheduler-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/data-export-scheduler-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/data-export-scheduler-block",
+        "usage": "import { DataExportSchedulerBlock } from \"velocity-ui-labs\"\n\n<DataExportSchedulerBlock />",
+        "version": "0.1.0",
+        "purpose": "Automated report export scheduler with format and cadence selectors.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/data-export-scheduler-block.tsx",
+          "url": "/examples/files/components/blocks/examples/data-export-scheduler-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/data-export-scheduler-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/data-export-scheduler-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/data-export-scheduler-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Schedule\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Schedule\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/data-export-scheduler-block.tsx",
+          "exports": [
+            {
+              "name": "DataExportSchedulerBlockVariant",
+              "kind": "type",
+              "signature": "export type DataExportSchedulerBlockVariant = \"Schedule\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "DataExportSchedulerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Schedule\",\n  className = \"\",\n}: DataExportSchedulerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DataExportSchedulerBlockVariant",
+                  "required": false,
+                  "default": "\"Schedule\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DataExportSchedulerBlockProps",
+              "kind": "type",
+              "signature": "export interface DataExportSchedulerBlockProps {\n  variant?: DataExportSchedulerBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DataExportSchedulerBlockVariant",
+                  "required": false,
+                  "default": "\"Schedule\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DataExportSchedulerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DataExportSchedulerBlock variant={variant as DataExportSchedulerBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n                  setFormat(f);\n                  setScheduled(false);\n                }}",
+        "button onClick={() => {\n                  setCadence(c);\n                  setScheduled(false);\n                }}",
+        "button onClick={() => setScheduled(true)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/data-export-scheduler-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Schedule\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Schedule",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

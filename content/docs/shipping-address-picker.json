@@ -1,0 +1,147 @@
+{
+  "id": "shipping-address-picker",
+  "name": "Shipping Address Picker",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/shipping-address-picker",
+  "variants": [
+    {
+      "id": "shipping-address-picker",
+      "route": "#block/shipping-address-picker",
+      "label": "Shipping Address Picker",
+      "description": "Interactive Shipping Address Picker block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/shipping-address-picker.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ShippingAddressPicker"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/shipping-address-picker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/shipping-address-picker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/shipping-address-picker",
+        "usage": "<ShippingAddressPicker />",
+        "version": "0.1.0",
+        "purpose": "Interactive Shipping Address Picker block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/shipping-address-picker.tsx",
+          "url": "/examples/files/components/blocks/examples/shipping-address-picker.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/shipping-address-picker.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/shipping-address-picker.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/shipping-address-picker.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/shipping-address-picker.tsx",
+          "exports": [
+            {
+              "name": "ShippingAddressPicker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ShippingAddressPickerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ShippingAddressPickerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShippingAddressPickerProps",
+              "kind": "type",
+              "signature": "export interface ShippingAddressPickerProps {\n  variant?: ShippingAddressPickerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ShippingAddressPickerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShippingAddressPicker"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ShippingAddressPicker variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/shipping-address-picker\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

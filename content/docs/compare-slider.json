@@ -1,0 +1,169 @@
+{
+  "id": "compare-slider",
+  "name": "Compare Slider",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/compare-slider",
+  "variants": [
+    {
+      "id": "compare-slider",
+      "route": "#ui/compare-slider",
+      "label": "Compare Slider",
+      "description": "Interactive before/after comparison slider supporting pointer drag, hover scrub and keyboard arrow stepping.",
+      "source": "app/registry/compare-slider/compare-slider-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CompareSlider"
+          ],
+          "file": "components/spectrumui/compare-slider.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/compare-slider.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/compare-slider",
+        "usage": "<CompareSlider before={<div>Before</div>} after={<div>After</div>} />",
+        "version": "0.1.0",
+        "purpose": "Interactive before/after comparison slider supporting pointer drag, hover scrub and keyboard arrow stepping.",
+        "guidance": [
+          "Clamps split percentage cleanly between 4% and 96%.",
+          "Set initialPercent, slideMode (drag or hover) and before/after layers."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/compare-slider/compare-slider-demo.tsx",
+          "url": "/examples/files/app/registry/compare-slider/compare-slider-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/compare-slider.tsx",
+          "url": "/examples/files/components/spectrumui/compare-slider.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/compare-slider/compare-slider-demo.tsx",
+          "exports": [
+            {
+              "name": "CompareSliderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/compare-slider.tsx",
+          "exports": [
+            {
+              "name": "CompareSlider",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  before,\n  after,\n  initialPercent = 50,\n  slideMode = \"drag\",\n  className,\n  ...props\n}: CompareSliderProps)",
+              "fields": [
+                {
+                  "name": "before",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "after",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "initialPercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "slideMode",
+                  "type": "\"drag\" | \"hover\"",
+                  "required": false,
+                  "default": "\"drag\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CompareSliderProps",
+              "kind": "type",
+              "signature": "export interface CompareSliderProps extends React.HTMLAttributes<HTMLDivElement> {\n  before: React.ReactNode\n  after: React.ReactNode\n  initialPercent?: number\n  slideMode?: \"drag\" | \"hover\"\n}",
+              "fields": [
+                {
+                  "name": "before",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "after",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "initialPercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "slideMode",
+                  "type": "\"drag\" | \"hover\"",
+                  "required": false,
+                  "default": "\"drag\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CompareSlider"
+      ],
+      "sampleText": [
+        "Before",
+        "Plain Layout Wireframe",
+        "After",
+        "Styled Production Surface"
+      ],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={(e) => {\n        if (e.key === \"ArrowLeft\") setPct((p) => Math.max(4, p - 4))\n        if (e.key === \"ArrowRight\") setPct((p) => Math.min(96, p + 4))\n      }}",
+        "div onPointerDown={(e) => {\n        if (slideMode !== \"drag\") return\n        dragging.current = true\n        updateFromClientX(e.currentTarget, e.clientX)\n      }}",
+        "div onPointerMove={(e) => {\n        if (slideMode === \"hover\" || dragging.current) {\n          updateFromClientX(e.currentTarget, e.clientX)\n        }\n      }}",
+        "div onPointerUp={() => {\n        dragging.current = false\n      }}",
+        "div onPointerLeave={() => {\n        dragging.current = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/compare-slider/compare-slider-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

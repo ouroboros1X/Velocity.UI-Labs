@@ -1,0 +1,30 @@
+{
+  "id": "vx-playgrounds",
+  "description": "Compare prompt settings and inspect the generated request locally.",
+  "usage": "\"use client\"\n\nimport { PromptPlayground } from \"velocity-ui-labs/blocks/vx-playgrounds\"\n\nexport default function Example() {\n  return (<PromptPlayground models={[\"Small\",\"Large\"]} onRun={()=>console.log(\"Run\")} />)\n}",
+  "guidance": [
+    "Preview the JSON request as fields change. The optional Run action calls the host with the request.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "PromptPlayground",
+      "signature": "PromptPlayground({ models, onRun }: { models: string[]; onRun?: (request: { model: string; prompt: string; temperature: number; }) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "models",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onRun",
+          "type": "((request: { model: string; prompt: string; temperature: number; }) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

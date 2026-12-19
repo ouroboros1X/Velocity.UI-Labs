@@ -1,0 +1,152 @@
+{
+  "id": "api-token-scopes-block",
+  "name": "API Token Scopes Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/api-token-scopes-block",
+  "variants": [
+    {
+      "id": "api-token-scopes-block",
+      "route": "#block/api-token-scopes-block",
+      "label": "API Token Scopes Block",
+      "description": "Granular API token creator with expiration selector and scope checkboxes.",
+      "source": "components/blocks/examples/api-token-scopes-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiTokenScopesBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/api-token-scopes-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/api-token-scopes-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/api-token-scopes-block",
+        "usage": "import { ApiTokenScopesBlock } from \"velocity-ui-labs\"\n\n<ApiTokenScopesBlock />",
+        "version": "0.1.0",
+        "purpose": "Granular API token creator with expiration selector and scope checkboxes.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-token-scopes-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-token-scopes-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/api-token-scopes-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/api-token-scopes-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-token-scopes-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Creator\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Creator\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/api-token-scopes-block.tsx",
+          "exports": [
+            {
+              "name": "ApiTokenScopesBlockVariant",
+              "kind": "type",
+              "signature": "export type ApiTokenScopesBlockVariant = \"Creator\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ApiTokenScopesBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Creator\",\n  className = \"\",\n}: ApiTokenScopesBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiTokenScopesBlockVariant",
+                  "required": false,
+                  "default": "\"Creator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ApiTokenScopesBlockProps",
+              "kind": "type",
+              "signature": "export interface ApiTokenScopesBlockProps {\n  variant?: ApiTokenScopesBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiTokenScopesBlockVariant",
+                  "required": false,
+                  "default": "\"Creator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiTokenScopesBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiTokenScopesBlock variant={variant as ApiTokenScopesBlockVariant}"
+      ],
+      "events": [
+        "select onChange={(e) => setExpiry(e.target.value)}",
+        "button onClick={() => toggle(s)}",
+        "button onClick={() => setCreated(true)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-token-scopes-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Creator\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Creator",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "quantity-stepper",
+  "name": "Quantity Stepper",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/quantity-stepper",
+  "variants": [
+    {
+      "id": "quantity-stepper",
+      "route": "#ui/quantity-stepper",
+      "label": "Quantity Stepper",
+      "description": "A quantity input with rolling digits, hold-to-repeat buttons, and boundary shake.",
+      "source": "app/registry/quantity-stepper/quantity-stepper-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QuantityStepper"
+          ],
+          "file": "components/spectrumui/quantity-stepper.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/quantity-stepper/quantity-stepper-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/quantity-stepper.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/quantity-stepper",
+        "usage": "\"use client\"\n\nimport { QuantityStepper } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<QuantityStepper />)\n}",
+        "version": "0.1.0",
+        "purpose": "Adjust a quantity within bounds.",
+        "guidance": [
+          "Set bounds appropriate to your data.",
+          "Use value and onValueChange for controlled state."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/quantity-stepper/quantity-stepper-demo.tsx",
+          "url": "/examples/files/app/registry/quantity-stepper/quantity-stepper-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/quantity-stepper.tsx",
+          "url": "/examples/files/components/spectrumui/quantity-stepper.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/quantity-stepper/quantity-stepper-demo.tsx",
+          "exports": [
+            {
+              "name": "QuantityStepperDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/quantity-stepper.tsx",
+          "exports": [
+            {
+              "name": "QuantityStepper",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value: valueProp,\n  defaultValue = 1,\n  onValueChange,\n  min = 0,\n  max = 99,\n  step = 1,\n  size = \"md\",\n  disabled = false,\n  className,\n}: QuantityStepperProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "99"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuantityStepperProps",
+              "kind": "type",
+              "signature": "export interface QuantityStepperProps {\n  /** Controlled value. Leave undefined for uncontrolled usage */\n  value?: number\n  /** Initial value when uncontrolled. Default 1 */\n  defaultValue?: number\n  /** Fires with the next clamped value on every change */\n  onValueChange?: (value: number) => void\n  /** Lowest allowed value. Default 0 */\n  min?: number\n  /** Highest allowed value. Default 99 */\n  max?: number\n  /** Amount added or removed per press. Default 1 */\n  step?: number\n  /** Visual size of the stepper. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "99"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Headphones",
+        "AnimatePresence",
+        "QuantityStepper"
+      ],
+      "sampleText": [
+        "Aurora Headphones",
+        "$",
+        "Tap or hold the buttons — digits roll, the price follows, boundaries shake"
+      ],
+      "attributes": [
+        "Headphones size={24}",
+        "QuantityStepper value={quantity}",
+        "QuantityStepper onValueChange={setQuantity}"
+      ],
+      "events": [
+        "QuantityStepper onValueChange={setQuantity}",
+        "motion.button onPointerDown={startHold(-step)}",
+        "motion.button onPointerUp={stopRepeat}",
+        "motion.button onPointerLeave={stopRepeat}",
+        "motion.button onPointerCancel={stopRepeat}",
+        "motion.span onKeyDown={handleKeyDown}",
+        "motion.button onPointerDown={startHold(step)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/quantity-stepper/quantity-stepper-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/quantity-stepper",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

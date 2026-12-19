@@ -1,0 +1,14 @@
+{
+  "name": "rolling-counter",
+  "type": "registry:component",
+  "title": "Rolling Counter",
+  "description": "Locale aware odometer digits roll when numeric values change.",
+  "files": [
+    {
+      "path": "components/spectrumui/rolling-counter.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/rolling-counter.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport interface RollingCounterProps extends React.HTMLAttributes<HTMLSpanElement>{\n value:number\n locale?:string\n currency?:string\n format?:\"decimal\"|\"currency\"|\"percent\"\n duration?:number\n}\ntype Part={type:string;value:string}\nexport function RollingCounter({value,locale=\"en-US\",currency=\"USD\",format=\"decimal\",duration=650,className=\"\",...props}:RollingCounterProps){\n const parts=React.useMemo(()=>new Intl.NumberFormat(locale,{style:format,currency:format===\"currency\"?currency:undefined,maximumFractionDigits:2}).formatToParts(value),[value,locale,currency,format])\n return <span {...props} aria-label={new Intl.NumberFormat(locale,{style:format,currency:format===\"currency\"?currency:undefined,maximumFractionDigits:2}).format(value)} className={`inline-flex tabular-nums ${className}`}>\n {parts.map((p,i)=>/^\\d$/.test(p.value)?<span key={i} aria-hidden className=\"relative inline-block h-[1.2em] min-w-[.62em] overflow-hidden align-middle\"><span className=\"flex flex-col transition-transform ease-out\" style={{transform:`translateY(-${Number(p.value)*10}%)`,transitionDuration:`${Math.max(0,duration)}ms`}}>{Array.from({length:10},(_,n)=><span key={n} className=\"h-[1.2em] leading-[1.2em] text-center\">{n}</span>)}</span></span>:<span key={i}>{p.value}</span>)}\n <style>{`@media(prefers-reduced-motion:reduce){.rolling-counter span{transition:none!important}}`}</style>\n </span>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "shape-blur",
+  "type": "registry:component",
+  "title": "Shape Blur",
+  "description": "Defocus a shape or wordmark in response to pointer position.",
+  "files": [
+    {
+      "path": "components/spectrumui/shape-blur.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/shape-blur.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nexport interface ShapeBlurProps extends React.HTMLAttributes<HTMLDivElement> {\n  maxBlur?: number\n  children: React.ReactNode\n}\n\n/** Defocus a shape or wordmark while the pointer is over its frame. */\nexport function ShapeBlur({ maxBlur = 10, children, className = \"\", onPointerMove, onPointerLeave, ...props }: ShapeBlurProps) {\n  const shape = React.useRef<HTMLDivElement>(null)\n  const target = React.useRef(0)\n  const current = React.useRef(0)\n  const frame = React.useRef<number | null>(null)\n  const reduced = React.useRef(false)\n  const animate = React.useCallback(() => {\n    if (frame.current !== null) return\n    const tick = () => {\n      const next = reduced.current ? target.current : current.current + (target.current - current.current) * 0.18\n      current.current = next\n      if (shape.current) shape.current.style.filter = next < 0.05 ? \"none\" : `blur(${next.toFixed(2)}px)`\n      if (Math.abs(target.current - next) > 0.05) frame.current = requestAnimationFrame(tick)\n      else { current.current = target.current; frame.current = null }\n    }\n    frame.current = requestAnimationFrame(tick)\n  }, [])\n  React.useEffect(() => {\n    const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\")\n    const update = () => { reduced.current = media.matches }\n    update()\n    media.addEventListener(\"change\", update)\n    return () => {\n      media.removeEventListener(\"change\", update)\n      if (frame.current !== null) cancelAnimationFrame(frame.current)\n      frame.current = null\n    }\n  }, [])\n  return <div {...props} className={`overflow-hidden ${className}`}\n    onPointerMove={e => {\n      onPointerMove?.(e)\n      if (e.pointerType === \"touch\") return\n      const r = e.currentTarget.getBoundingClientRect()\n      const dx = (e.clientX - r.left - r.width / 2) / Math.max(1, r.width / 2)\n      const dy = (e.clientY - r.top - r.height / 2) / Math.max(1, r.height / 2)\n      target.current = Math.max(0, maxBlur) * Math.max(0.15, 1 - Math.hypot(dx, dy) * 0.55)\n      animate()\n    }}\n    onPointerLeave={e => { onPointerLeave?.(e); target.current = 0; animate() }}>\n    <div ref={shape} className=\"will-change-[filter]\">{children}</div>\n  </div>\n}\n"
+    }
+  ]
+}

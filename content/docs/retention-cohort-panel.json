@@ -1,0 +1,147 @@
+{
+  "id": "retention-cohort-panel",
+  "name": "Retention Cohort Panel",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/retention-cohort-panel",
+  "variants": [
+    {
+      "id": "retention-cohort-panel",
+      "route": "#block/retention-cohort-panel",
+      "label": "Retention Cohort Panel",
+      "description": "Interactive Retention Cohort Panel block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/retention-cohort-panel.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RetentionCohortPanel"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/retention-cohort-panel.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/retention-cohort-panel.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/retention-cohort-panel",
+        "usage": "<RetentionCohortPanel />",
+        "version": "0.1.0",
+        "purpose": "Interactive Retention Cohort Panel block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/retention-cohort-panel.tsx",
+          "url": "/examples/files/components/blocks/examples/retention-cohort-panel.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/retention-cohort-panel.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/retention-cohort-panel.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/retention-cohort-panel.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/retention-cohort-panel.tsx",
+          "exports": [
+            {
+              "name": "RetentionCohortPanel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: RetentionCohortPanelProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RetentionCohortPanelVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RetentionCohortPanelProps",
+              "kind": "type",
+              "signature": "export interface RetentionCohortPanelProps {\n  variant?: RetentionCohortPanelVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RetentionCohortPanelVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RetentionCohortPanel"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RetentionCohortPanel variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/retention-cohort-panel\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

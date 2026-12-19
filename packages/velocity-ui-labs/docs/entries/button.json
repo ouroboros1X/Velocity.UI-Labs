@@ -1,0 +1,50 @@
+{
+  "id": "button",
+  "description": "Configure button appearance, optional icon and busy state.",
+  "usage": "\"use client\"\n\nimport { ActionButton } from \"velocity-ui-labs/catalog/button\"\n\nexport default function Example() {\n  return (<div className=\"flex gap-2\"><ActionButton appearance=\"gradient\" onClick={() => console.log(\"Saved\")}>Save note</ActionButton><ActionButton busy>Sync</ActionButton></div>)\n}",
+  "guidance": [
+    "Uses native button props and defaults to type button. Busy disables activation. Supply aria-label for icon-only actions. Named demo actions use the same configurable API.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ActionButton",
+      "signature": "ActionButton({ appearance, busy, busyLabel, icon, children, disabled, className, ...props }: React.ComponentProps<\"button\"> & { appearance?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\" | \"gradient\"; busy?: boolean; busyLabel?: string; icon?: ReactNode; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "appearance",
+          "type": "\"ghost\" | \"link\" | \"primary\" | \"secondary\" | \"outline\" | \"destructive\" | \"gradient\" | undefined",
+          "required": false,
+          "default": "\"primary\""
+        },
+        {
+          "name": "busy",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "busyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Working\""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "primary",
+    "secondary",
+    "outline",
+    "ghost",
+    "destructive",
+    "link",
+    "gradient"
+  ]
+}

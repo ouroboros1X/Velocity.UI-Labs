@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax-pills",
+  "type": "registry:component",
+  "title": "Parallax Pills",
+  "description": "Staggered interactive pill cloud shifting at distinct depth multipliers as the pointer moves across the surface.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/parallax-pills/parallax-pills.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/parallax-pills.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ParallaxPillItem {\n  label: string\n  depth?: number\n  color?: string\n}\n\nexport interface ParallaxPillsProps extends React.HTMLAttributes<HTMLDivElement> {\n  pills: ParallaxPillItem[]\n}\n\n/** Staggered interactive pill cloud shifting at distinct depth multipliers as the pointer moves across the surface. */\nexport function ParallaxPills({ pills, className, ...props }: ParallaxPillsProps) {\n  const [ptr, setPtr] = React.useState({ x: 0, y: 0 })\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: (e.clientX - r.left) / Math.max(1, r.width) - 0.5,\n          y: (e.clientY - r.top) / Math.max(1, r.height) - 0.5,\n        })\n      }}\n      onPointerLeave={() => setPtr({ x: 0, y: 0 })}\n      className={[\n        \"flex min-h-44 w-full flex-wrap items-center justify-center gap-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {pills.map((pill, idx) => {\n        const depth = pill.depth ?? (1 + (idx % 3) * 0.7)\n        const tx = Math.round(ptr.x * 24 * depth)\n        const ty = Math.round(ptr.y * 18 * depth)\n        const rot = Math.round(ptr.x * 8 * (idx % 2 === 0 ? 1 : -1))\n        return (\n          <span\n            key={pill.label}\n            className=\"inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-800 shadow-xs transition-transform duration-150 ease-out dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200\"\n            style={{ transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)` }}\n          >\n            <span\n              className=\"size-2 rounded-full\"\n              style={{ backgroundColor: pill.color || \"#38bdf8\" }}\n            />\n            {pill.label}\n          </span>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "id": "kbd-key",
+  "name": "Keyboard Shortcut",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/keyboard-shortcut",
+  "variants": [
+    {
+      "id": "kbd-key",
+      "route": "#ui/keyboard-shortcut",
+      "label": "Interactive",
+      "description": "A 3D keycap that physically depresses when the matching key is pressed.",
+      "source": "app/registry/kbd-key/kbd-key-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "KbdCombo"
+          ],
+          "file": "components/spectrumui/kbd-key.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/kbd-key/kbd-key-demo.tsx",
+          "facts": [
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/kbd-key.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/kbd-key",
+        "usage": "\"use client\"\n\nimport { KbdCombo } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<KbdCombo keys=\"meta+k\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display keyboard shortcuts.",
+        "guidance": [
+          "Listening attaches a window key handler.",
+          "Set listen to false for display-only shortcuts."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/kbd-key/kbd-key-demo.tsx",
+          "url": "/examples/files/app/registry/kbd-key/kbd-key-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/kbd-key.tsx",
+          "url": "/examples/files/components/spectrumui/kbd-key.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/kbd-key/kbd-key-demo.tsx",
+          "exports": [
+            {
+              "name": "KbdKeyDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/kbd-key.tsx",
+          "exports": [
+            {
+              "name": "KbdCombo",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  keys,\n  listen = true,\n  onTrigger,\n  size = \"md\",\n  className,\n}: KbdComboProps)",
+              "fields": [
+                {
+                  "name": "keys",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "listen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onTrigger",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "KbdComboProps",
+              "kind": "type",
+              "signature": "export interface KbdComboProps {\n  /** \"+\"-separated keys, e.g. \"meta+k\" or \"shift+?\" */\n  keys: string\n  /** Depress each cap while its real key is held. Default true */\n  listen?: boolean\n  /** Fires once each time every key in the combo is held down simultaneously */\n  onTrigger?: () => void\n  /** Visual size of the caps. Default \"md\" */\n  size?: \"sm\" | \"md\"\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "keys",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "listen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onTrigger",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "KbdCombo"
+      ],
+      "sampleText": [
+        "Search documentation…",
+        "Press ⌘ K on your keyboard — the caps react"
+      ],
+      "attributes": [
+        "KbdCombo onTrigger={handleTrigger}"
+      ],
+      "events": [
+        "KbdCombo onTrigger={handleTrigger}",
+        "motion.kbd onPointerDown={(event) => {\n        if (event.button !== 0) return\n        press()\n      }}",
+        "motion.kbd onPointerUp={release}",
+        "motion.kbd onPointerLeave={release}",
+        "motion.kbd onPointerCancel={release}",
+        "button onKeyDown={(event) => {\n        if (event.repeat) return\n        if (event.key === \"Enter\" || event.key === \" \") press()\n      }}",
+        "button onKeyUp={(event) => {\n        if (event.key === \"Enter\" || event.key === \" \") release()\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/kbd-key/kbd-key-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/kbd-key",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-kbd",
+      "route": "#ui/keyboard-shortcut/static",
+      "label": "Static",
+      "description": null,
+      "source": "components/shadcn/kbd-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Kbd",
+            "KbdGroup"
+          ],
+          "file": "components/shadcn/kbd.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/kbd",
+        "usage": "\"use client\"\n\nimport { Kbd } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Kbd>⌘ K</Kbd>)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Keyboard Shortcut component.",
+        "guidance": [
+          "Provide accessible names and connect application actions where needed.",
+          "Compose the exported parts and pass their native attributes or component props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/kbd-demo.tsx",
+          "url": "/examples/files/components/shadcn/kbd-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/kbd.tsx",
+          "url": "/examples/files/components/shadcn/kbd.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/kbd-demo.tsx",
+          "exports": [
+            {
+              "name": "KbdDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/kbd.tsx",
+          "exports": [
+            {
+              "name": "Kbd",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"kbd\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "KbdGroup",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"div\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "KbdGroup",
+        "Kbd"
+      ],
+      "sampleText": [
+        "⌘",
+        "⇧",
+        "⌥",
+        "⌃",
+        "Ctrl",
+        "+",
+        "B"
+      ],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/kbd-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/kbd",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

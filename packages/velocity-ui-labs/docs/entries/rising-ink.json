@@ -1,0 +1,16 @@
+{
+  "id": "rising-ink",
+  "description": "Raise nearby graphemes into dimensional ink as a pointer passes across the text.",
+  "usage": "<RisingInk text=\"Raise the standard.\" lift={0.5} radius={1.4} />",
+  "props": [
+    { "name": "text", "type": "string", "required": true, "description": "Selectable display copy." },
+    { "name": "colors", "type": "[string, string]", "required": false, "description": "Near face and extrusion ink colors." },
+    { "name": "lift", "type": "number", "required": false, "default": "0.5", "description": "Maximum lift relative to font size." },
+    { "name": "radius", "type": "number", "required": false, "default": "1.4", "description": "Pointer influence radius relative to font size." },
+    { "name": "plates", "type": "number", "required": false, "default": "7", "description": "Extrusion shadow depth, clamped to sixteen plates." },
+    { "name": "interactive", "type": "boolean", "required": false, "default": "true", "description": "Enable pointer proximity lift." },
+    { "name": "paused", "type": "boolean", "required": false, "default": "false", "description": "Keep all letters at rest." }
+  ],
+  "variants": ["Pointer proximity lift", "Reduced-motion static text"],
+  "guidance": ["Use short headings and provide an appropriate container width.", "Pointer updates are animation-frame throttled and do not update React state per movement."]
+}

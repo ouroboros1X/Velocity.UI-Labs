@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-pill-nav",
+  "type": "registry:component",
+  "title": "Floating Pill Nav",
+  "description": "Floating pill navigation bar with active item highlight, optional count badges and primary CTA button.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/floating-pill-nav/floating-pill-nav.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/floating-pill-nav.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface FloatingPillNavItem {\n  id: string\n  label: string\n  badge?: string\n}\n\nexport interface FloatingPillNavProps extends React.HTMLAttributes<HTMLElement> {\n  items: FloatingPillNavItem[]\n  activeId?: string\n  onSelectItem?: (id: string) => void\n  ctaLabel?: string\n  onCtaClick?: () => void\n}\n\n/** Floating pill navigation bar with sliding active highlight, optional status badges and primary CTA slot. */\nexport function FloatingPillNav({\n  items,\n  activeId,\n  onSelectItem,\n  ctaLabel = \"Get Started\",\n  onCtaClick,\n  className,\n  ...props\n}: FloatingPillNavProps) {\n  const [internal, setInternal] = React.useState(items[0]?.id ?? \"\")\n  const current = activeId ?? internal\n\n  return (\n    <nav\n      aria-label=\"Floating navigation\"\n      className={[\n        \"mx-auto inline-flex flex-wrap items-center gap-1 rounded-full border border-neutral-200 bg-white/90 p-1.5 shadow-lg backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/90\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {items.map((item) => {\n        const active = item.id === current\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            onClick={() => {\n              if (!activeId) setInternal(item.id)\n              onSelectItem?.(item.id)\n            }}\n            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${\n              active\n                ? \"bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900\"\n                : \"text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-900\"\n            }`}\n          >\n            <span>{item.label}</span>\n            {item.badge ? (\n              <span className=\"rounded-full bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-sky-600 dark:text-sky-300\">\n                {item.badge}\n              </span>\n            ) : null}\n          </button>\n        )\n      })}\n      {ctaLabel ? (\n        <button\n          type=\"button\"\n          onClick={onCtaClick}\n          className=\"ml-1 rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-600\"\n        >\n          {ctaLabel}\n        </button>\n      ) : null}\n    </nav>\n  )\n}\n"
+    }
+  ]
+}

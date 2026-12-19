@@ -1,0 +1,149 @@
+{
+  "id": "usage-invoice-estimator-block",
+  "name": "Usage Invoice Estimator Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/usage-invoice-estimator-block",
+  "variants": [
+    {
+      "id": "usage-invoice-estimator-block",
+      "route": "#block/usage-invoice-estimator-block",
+      "label": "Usage Invoice Estimator Block",
+      "description": "Enterprise usage and SLA estimator combining seats and support tier.",
+      "source": "components/blocks/examples/usage-invoice-estimator-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "UsageInvoiceEstimatorBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/usage-invoice-estimator-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-invoice-estimator-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/usage-invoice-estimator-block",
+        "usage": "import { UsageInvoiceEstimatorBlock } from \"velocity-ui-labs\"\n\n<UsageInvoiceEstimatorBlock />",
+        "version": "0.1.0",
+        "purpose": "Enterprise usage and SLA estimator combining seats and support tier.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/usage-invoice-estimator-block.tsx",
+          "url": "/examples/files/components/blocks/examples/usage-invoice-estimator-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/usage-invoice-estimator-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/usage-invoice-estimator-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/usage-invoice-estimator-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Estimator\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Estimator\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-invoice-estimator-block.tsx",
+          "exports": [
+            {
+              "name": "UsageInvoiceEstimatorBlockVariant",
+              "kind": "type",
+              "signature": "export type UsageInvoiceEstimatorBlockVariant = \"Estimator\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "UsageInvoiceEstimatorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Estimator\",\n  className = \"\",\n}: UsageInvoiceEstimatorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageInvoiceEstimatorBlockVariant",
+                  "required": false,
+                  "default": "\"Estimator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "UsageInvoiceEstimatorBlockProps",
+              "kind": "type",
+              "signature": "export interface UsageInvoiceEstimatorBlockProps {\n  variant?: UsageInvoiceEstimatorBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageInvoiceEstimatorBlockVariant",
+                  "required": false,
+                  "default": "\"Estimator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UsageInvoiceEstimatorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "UsageInvoiceEstimatorBlock variant={variant as UsageInvoiceEstimatorBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "button onClick={() => setPrioritySupport((p) => !p)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/usage-invoice-estimator-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Estimator\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Estimator",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

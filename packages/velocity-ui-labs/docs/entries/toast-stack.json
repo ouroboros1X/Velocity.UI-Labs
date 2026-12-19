@@ -1,0 +1,54 @@
+{
+  "id": "toast-stack",
+  "description": "Stack dismissible notifications with action callbacks and live announcements.",
+  "usage": "\"use client\"\n\nimport { ToastStack } from \"velocity-ui-labs/catalog/toast-stack\"\n\nexport default function Example() {\n  return (<ToastStack initialToasts={[{id:\"new\",title:\"File saved\",status:\"success\",duration:0},{id:\"sync\",title:\"Syncing\",status:\"loading\"}]} />)\n}",
+  "guidance": [
+    "Use initialToasts for local dismissal or update toasts by ID from onDismiss. Swipe horizontally or use the dismiss button. A zero duration persists. Controlled status changes update the same row.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ToastStack",
+      "signature": "ToastStack({ initialToasts, toasts, onDismiss, maxVisible, children }: { initialToasts?: StackToast[]; toasts?: StackToast[]; onDismiss?: (id: string) => void; maxVisible?: number; children?: ReactNode; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialToasts",
+          "type": "StackToast[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "toasts",
+          "type": "StackToast[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onDismiss",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "maxVisible",
+          "type": "number | undefined",
+          "required": false,
+          "default": "4"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "success",
+    "error",
+    "loading",
+    "info",
+    "neutral"
+  ]
+}

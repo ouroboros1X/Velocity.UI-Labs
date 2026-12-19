@@ -1,0 +1,246 @@
+{
+  "id": "receipt-tiers",
+  "name": "Receipt Tiers",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/receipt-tiers",
+  "variants": [
+    {
+      "id": "receipt-tiers",
+      "route": "#block/receipt-tiers",
+      "label": "Receipt Tiers",
+      "description": "Plans printed as thermal receipts with torn edges, dotted leaders, and a rubber stamp.",
+      "source": "components/blocks/examples/receipt-tiers.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ReceiptTiers"
+          ],
+          "file": "components/spectrumui/blocks/pricing/receipt-tiers.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/receipt-tiers",
+        "usage": "\"use client\"\n\nimport { ReceiptTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ReceiptTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present pricing plans with receipt styling.",
+        "guidance": [
+          "Connect plan selection to your own checkout or navigation.",
+          "Supply plan data and choose a supported variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/receipt-tiers.tsx",
+          "url": "/examples/files/components/blocks/examples/receipt-tiers.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/receipt-tiers.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/receipt-tiers.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/reveal.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/reveal.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/_fixtures/plans.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/receipt-tiers.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Tilted\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tilted\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/receipt-tiers.tsx",
+          "exports": [
+            {
+              "name": "ReceiptTiers",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  plans,\n  eyebrow,\n  heading,\n  subheading,\n  merchant = 'PORTSIDE FREIGHT CO.',\n  merchantLine = 'TERMINAL 4 · DOCK 12 · ROTTERDAM',\n  variant = 'Tilted',\n  className,\n}: ReceiptTiersProps)",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "merchant",
+                  "type": "string",
+                  "required": false,
+                  "default": "'PORTSIDE FREIGHT CO.'"
+                },
+                {
+                  "name": "merchantLine",
+                  "type": "string",
+                  "required": false,
+                  "default": "'TERMINAL 4 · DOCK 12 · ROTTERDAM'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReceiptTiersVariant",
+                  "required": false,
+                  "default": "'Tilted'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReceiptTiersProps",
+              "kind": "type",
+              "signature": "export interface ReceiptTiersProps {\n  plans: Plan[];\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  merchant?: string;\n  merchantLine?: string;\n  variant?: ReceiptTiersVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "merchant",
+                  "type": "string",
+                  "required": false,
+                  "default": "'PORTSIDE FREIGHT CO.'"
+                },
+                {
+                  "name": "merchantLine",
+                  "type": "string",
+                  "required": false,
+                  "default": "'TERMINAL 4 · DOCK 12 · ROTTERDAM'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReceiptTiersVariant",
+                  "required": false,
+                  "default": "'Tilted'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_PLANS",
+              "kind": "export",
+              "signature": "Plan[]"
+            },
+            {
+              "name": "PORTSIDE_LADDER",
+              "kind": "export",
+              "signature": "Plan[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReceiptTiers"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ReceiptTiers variant={variant as 'Tilted' | 'Straight'}"
+      ],
+      "events": [],
+      "responsive": [
+        "@3xl:-rotate-1",
+        "@3xl:rotate-[0.5deg]",
+        "@3xl:-translate-y-2",
+        "@3xl:rotate-[1.5deg]",
+        "sm:px-10",
+        "@lg:text-[27px]",
+        "@3xl:grid-cols-3",
+        "@3xl:gap-7"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/receipt-tiers\"\n\nexport default function Example() {\n  return <Demo variant={\"Tilted\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Tilted",
+        "Straight"
+      ],
+      "control": null
+    }
+  ]
+}

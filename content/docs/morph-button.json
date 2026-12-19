@@ -1,0 +1,260 @@
+{
+  "id": "morph-button",
+  "name": "Morph Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/morph-button",
+  "variants": [
+    {
+      "id": "morph-button",
+      "route": "#ui/morph-button",
+      "label": "Morph Button",
+      "description": "An async button that morphs between idle, loading, success, and error states.",
+      "source": "app/registry/morph-button/morph-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MorphButton"
+          ],
+          "file": "components/spectrumui/morph-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/morph-button/morph-button-demo.tsx",
+          "facts": [
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/morph-button.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/morph-button",
+        "usage": "\"use client\"\n\nimport { MorphButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MorphButton onAction={async () => {}}>Save</MorphButton>)\n}",
+        "version": "0.1.0",
+        "purpose": "Show action progress and results on a button.",
+        "guidance": [
+          "Connect onAction to the work being performed.",
+          "Use state for externally controlled status."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/morph-button/morph-button-demo.tsx",
+          "url": "/examples/files/app/registry/morph-button/morph-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/morph-button.tsx",
+          "url": "/examples/files/components/spectrumui/morph-button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/morph-button/morph-button-demo.tsx",
+          "exports": [
+            {
+              "name": "MorphButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/morph-button.tsx",
+          "exports": [
+            {
+              "name": "MorphButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  onAction,\n  state: stateProp,\n  onClick,\n  loadingLabel,\n  successLabel = \"Done\",\n  errorLabel = \"Failed\",\n  resetDelay = DEFAULT_RESET_DELAY,\n  size = \"md\",\n  disabled = false,\n  className,\n}: MorphButtonProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "() => Promise<void> | void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "state",
+                  "type": "MorphButtonState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "React.MouseEventHandler<HTMLButtonElement>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "loadingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "successLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Done\""
+                },
+                {
+                  "name": "errorLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Failed\""
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULT_RESET_DELAY"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MorphButtonProps",
+              "kind": "type",
+              "signature": "export interface MorphButtonProps {\n  /** Idle content of the button — usually a short action label */\n  children: React.ReactNode\n  /**\n   * Async work to run on click when uncontrolled. The button shows loading\n   * while the promise is pending, success when it resolves, error when it\n   * throws, then auto-resets to idle after resetDelay\n   */\n  onAction?: () => Promise<void> | void\n  /**\n   * Controlled state. When provided the internal machine is bypassed and the\n   * button renders exactly this state\n   */\n  state?: MorphButtonState\n  /** Click handler; fires on idle clicks in both modes */\n  onClick?: React.MouseEventHandler<HTMLButtonElement>\n  /** Label rendered next to the spinner while loading; spinner-only if omitted */\n  loadingLabel?: string\n  /** Label shown next to the check in the success state. Default \"Done\" */\n  successLabel?: string\n  /** Label shown next to the X in the error state. Default \"Failed\" */\n  errorLabel?: string\n  /** Milliseconds success/error is held before auto-resetting. Default 1800 */\n  resetDelay?: number\n  /** Visual size of the button. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "() => Promise<void> | void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "state",
+                  "type": "MorphButtonState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "React.MouseEventHandler<HTMLButtonElement>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "loadingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "successLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Done\""
+                },
+                {
+                  "name": "errorLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Failed\""
+                },
+                {
+                  "name": "resetDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "DEFAULT_RESET_DELAY"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MorphButton"
+      ],
+      "sampleText": [
+        "Save changes",
+        "Click to run the full idle → loading → success cycle"
+      ],
+      "attributes": [
+        "MorphButton onAction={fakeSave}"
+      ],
+      "events": [
+        "MorphButton onAction={fakeSave}",
+        "motion.button onClick={handleClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/morph-button/morph-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/morph-button",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

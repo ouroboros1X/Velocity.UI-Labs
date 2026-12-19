@@ -1,0 +1,50 @@
+{
+  "id": "signal-type",
+  "description": "A neon headline powers on through individually flickering letters.",
+  "usage": "<SignalType text=\"Open to possibility\" trigger=\"mount\" />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "default": "\"Open to possibility\"",
+      "description": "Headline text."
+    },
+    {
+      "name": "trigger",
+      "type": "\"view\" | \"mount\" | \"hover\" | \"manual\"",
+      "required": false,
+      "default": "\"view\"",
+      "description": "When to power on the sign."
+    },
+    {
+      "name": "order",
+      "type": "\"random\" | \"start\" | \"center\" | \"end\"",
+      "required": false,
+      "default": "\"random\"",
+      "description": "Order in which letters begin flickering."
+    },
+    {
+      "name": "signalRef",
+      "type": "React.Ref<{ ignite: () => void; cycle: () => void; powerDown: () => void }>",
+      "required": false,
+      "default": "—",
+      "description": "Imperative power and cycle controls."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "required": false,
+      "default": "\"#f97316\"",
+      "description": "Halo color for lit characters."
+    }
+  ],
+  "variants": [
+    "Outline, dim or invisible unlit letters",
+    "Viewport, mount, hover or manual activation"
+  ],
+  "guidance": [
+    "Keep the text concise for legibility.",
+    "Reduced motion presents the fully lit text."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "invoice-payment-ledger",
+  "name": "Invoice Payment Ledger",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/invoice-payment-ledger",
+  "variants": [
+    {
+      "id": "invoice-payment-ledger",
+      "route": "#block/invoice-payment-ledger",
+      "label": "Invoice Payment Ledger",
+      "description": "Interactive Invoice Payment Ledger block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/invoice-payment-ledger.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "InvoicePaymentLedger"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/invoice-payment-ledger.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/invoice-payment-ledger.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/invoice-payment-ledger",
+        "usage": "<InvoicePaymentLedger />",
+        "version": "0.1.0",
+        "purpose": "Interactive Invoice Payment Ledger block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/invoice-payment-ledger.tsx",
+          "url": "/examples/files/components/blocks/examples/invoice-payment-ledger.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/invoice-payment-ledger.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/invoice-payment-ledger.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/invoice-payment-ledger.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/invoice-payment-ledger.tsx",
+          "exports": [
+            {
+              "name": "InvoicePaymentLedger",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: InvoicePaymentLedgerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoicePaymentLedgerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InvoicePaymentLedgerProps",
+              "kind": "type",
+              "signature": "export interface InvoicePaymentLedgerProps {\n  variant?: InvoicePaymentLedgerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoicePaymentLedgerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InvoicePaymentLedger"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InvoicePaymentLedger variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/invoice-payment-ledger\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

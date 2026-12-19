@@ -1,0 +1,149 @@
+{
+  "id": "invoice-history-table-block",
+  "name": "Invoice History Table Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/invoice-history-table-block",
+  "variants": [
+    {
+      "id": "invoice-history-table-block",
+      "route": "#block/invoice-history-table-block",
+      "label": "Invoice History Table Block",
+      "description": "Billing invoice history table with status filter and PDF download feedback.",
+      "source": "components/blocks/examples/invoice-history-table-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "InvoiceHistoryTableBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/invoice-history-table-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/invoice-history-table-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/invoice-history-table-block",
+        "usage": "import { InvoiceHistoryTableBlock } from \"velocity-ui-labs\"\n\n<InvoiceHistoryTableBlock />",
+        "version": "0.1.0",
+        "purpose": "Billing invoice history table with status filter and PDF download feedback.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/invoice-history-table-block.tsx",
+          "url": "/examples/files/components/blocks/examples/invoice-history-table-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/invoice-history-table-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/invoice-history-table-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/invoice-history-table-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Detailed\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Detailed\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/invoice-history-table-block.tsx",
+          "exports": [
+            {
+              "name": "InvoiceHistoryTableBlockVariant",
+              "kind": "type",
+              "signature": "export type InvoiceHistoryTableBlockVariant = \"Detailed\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "InvoiceHistoryTableBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Detailed\",\n  className = \"\",\n}: InvoiceHistoryTableBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoiceHistoryTableBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "InvoiceHistoryTableBlockProps",
+              "kind": "type",
+              "signature": "export interface InvoiceHistoryTableBlockProps {\n  variant?: InvoiceHistoryTableBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InvoiceHistoryTableBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InvoiceHistoryTableBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InvoiceHistoryTableBlock variant={variant as InvoiceHistoryTableBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setFilter(s)}",
+        "button onClick={() => setDownloadedId(inv.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/invoice-history-table-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Detailed\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Detailed",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "checkpoint-banner",
+  "name": "Checkpoint Banner",
+  "category": "Messaging",
+  "block": false,
+  "route": "#ui/checkpoint-banner",
+  "variants": [
+    {
+      "id": "checkpoint-banner",
+      "route": "#ui/checkpoint-banner",
+      "label": "Checkpoint Banner",
+      "description": "Inline conversation checkpoint marker allowing users to restore or branch from a saved thread state.",
+      "source": "app/registry/checkpoint-banner/checkpoint-banner-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CheckpointBanner"
+          ],
+          "file": "components/spectrumui/checkpoint-banner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/checkpoint-banner/checkpoint-banner-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/checkpoint-banner",
+        "usage": "<CheckpointBanner label=\"Saved snapshot\" timestamp=\"2m ago\" filesChanged={3} />",
+        "version": "0.1.0",
+        "purpose": "Inline conversation checkpoint marker allowing users to restore or branch from a saved thread state.",
+        "guidance": [
+          "Render between conversation turns to provide clear rollback points during agent sessions.",
+          "Only pass onRestore or onFork when those actions are supported by the thread runtime."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/checkpoint-banner/checkpoint-banner-demo.tsx",
+          "url": "/examples/files/app/registry/checkpoint-banner/checkpoint-banner-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/checkpoint-banner.tsx",
+          "url": "/examples/files/components/spectrumui/checkpoint-banner.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/checkpoint-banner/checkpoint-banner-demo.tsx",
+          "exports": [
+            {
+              "name": "CheckpointBannerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/checkpoint-banner.tsx",
+          "exports": [
+            {
+              "name": "CheckpointBanner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label,\n  timestamp,\n  summary,\n  filesChanged,\n  onRestore,\n  onFork,\n  restoreLabel = \"Restore\",\n  forkLabel = \"Branch\",\n  className,\n  ...props\n}: CheckpointBannerProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "summary",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "filesChanged",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRestore",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFork",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "restoreLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Restore\""
+                },
+                {
+                  "name": "forkLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Branch\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CheckpointBannerProps",
+              "kind": "type",
+              "signature": "export interface CheckpointBannerProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string\n  timestamp?: string\n  summary?: string\n  filesChanged?: number\n  onRestore?: () => void\n  onFork?: () => void\n  restoreLabel?: string\n  forkLabel?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "summary",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "filesChanged",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRestore",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFork",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "restoreLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Restore\""
+                },
+                {
+                  "name": "forkLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Branch\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CheckpointBanner"
+      ],
+      "sampleText": [
+        "Status:"
+      ],
+      "attributes": [
+        "CheckpointBanner onFork={() => setStatus(\"Branched thread from Checkpoint #3\")}",
+        "CheckpointBanner onRestore={() => setStatus(\"Restored workspace state to Checkpoint #3\")}"
+      ],
+      "events": [
+        "CheckpointBanner onFork={() => setStatus(\"Branched thread from Checkpoint #3\")}",
+        "CheckpointBanner onRestore={() => setStatus(\"Restored workspace state to Checkpoint #3\")}",
+        "button onClick={onFork}",
+        "button onClick={onRestore}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/checkpoint-banner/checkpoint-banner-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pixel-transition",
+  "type": "registry:component",
+  "title": "Pixel Transition",
+  "description": "Staggered pixel-block mosaic transition swapping between two content panels on click or Enter/Space.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/pixel-transition/pixel-transition.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pixel-transition.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface PixelTransitionProps extends React.HTMLAttributes<HTMLDivElement> {\n  firstContent: React.ReactNode\n  secondContent: React.ReactNode\n  gridSize?: number\n  pixelColor?: string\n}\n\n/** Staggered pixel-block mosaic transition swapping between two content panels on click or hover. */\nexport function PixelTransition({\n  firstContent,\n  secondContent,\n  gridSize = 6,\n  pixelColor = \"#38bdf8\",\n  className,\n  ...props\n}: PixelTransitionProps) {\n  const [swapped, setSwapped] = React.useState(false)\n  const [animating, setAnimating] = React.useState(false)\n  const cells = gridSize * gridSize\n\n  const toggle = () => {\n    setAnimating(true)\n    window.setTimeout(() => setSwapped((s) => !s), 220)\n    window.setTimeout(() => setAnimating(false), 520)\n  }\n\n  return (\n    <div\n      role=\"button\"\n      tabIndex={0}\n      onClick={toggle}\n      onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          toggle()\n        }\n      }}\n      className={[\n        \"relative mx-auto h-52 w-full max-w-md cursor-pointer select-none overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"h-full w-full\">{swapped ? secondContent : firstContent}</div>\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 grid\"\n        style={{ gridTemplateColumns: `repeat(${gridSize}, 1fr)`, gridTemplateRows: `repeat(${gridSize}, 1fr)` }}\n      >\n        {Array.from({ length: cells }, (_, i) => (\n          <div\n            key={i}\n            className=\"transition-opacity duration-200\"\n            style={{\n              backgroundColor: pixelColor,\n              transitionDelay: `${((i * 19) % cells) * 6}ms`,\n              opacity: animating ? 1 : 0,\n            }}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

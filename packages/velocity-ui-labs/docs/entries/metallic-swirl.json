@@ -1,0 +1,209 @@
+{
+  "id": "metallic-swirl",
+  "description": "A full-frame iterative flow field with two visual treatments: reflective liquid metal and a colorful two-tone swirl blend with ink-drop interaction.",
+  "usage": "<MetallicSwirl mode=\"blend\" colors={[\"#8a1f8f\", \"#ff4a9e\"]} detail={5} sheen={0.4} interactive />",
+  "props": [
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage height."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Animation speed multiplier."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "6",
+      "description": "Zoom level of the flow pattern."
+    },
+    {
+      "name": "iterations",
+      "type": "number",
+      "default": "12",
+      "description": "Number of domain-flow iterations, clamped to 1–12."
+    },
+    {
+      "name": "sampleGap",
+      "type": "number",
+      "default": "0.095",
+      "description": "Sampling epsilon for the gradient field."
+    },
+    {
+      "name": "tangentForce",
+      "type": "number",
+      "default": "0.75",
+      "description": "Strength of tangential flow per iteration."
+    },
+    {
+      "name": "gradientForce",
+      "type": "number",
+      "default": "0.15",
+      "description": "Strength of gradient-field drift."
+    },
+    {
+      "name": "colorPhaseR",
+      "type": "number",
+      "default": "3.11",
+      "description": "Phase offset for red channel."
+    },
+    {
+      "name": "colorPhaseG",
+      "type": "number",
+      "default": "3.11",
+      "description": "Phase offset for green channel."
+    },
+    {
+      "name": "colorPhaseB",
+      "type": "number",
+      "default": "3.11",
+      "description": "Phase offset for blue channel."
+    },
+    {
+      "name": "colorRange",
+      "type": "number",
+      "default": "0.75",
+      "description": "Amount of spectral color mixed into chrome shading."
+    },
+    {
+      "name": "colorBias",
+      "type": "number",
+      "default": "0.5",
+      "description": "Midpoint brightness bias for the colored flow."
+    },
+    {
+      "name": "brightness",
+      "type": "number",
+      "default": "1",
+      "description": "Overall brightness multiplier."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"#08090c\"",
+      "description": "Hex color behind the liquid-metal field."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Overall opacity from zero to one."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "false",
+      "description": "Enable local turbulence around a mouse or pen pointer."
+    },
+    {
+      "name": "cursorIntensity",
+      "type": "number",
+      "default": "1",
+      "description": "Pointer turbulence strength."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Freeze the procedural animation."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Overlay content rendered above the shader."
+    },
+    {
+      "name": "mode",
+      "type": "\"metal\" | \"blend\"",
+      "default": "\"metal\"",
+      "description": "Choose reflective liquid-metal shading or a soft two-color fluid swirl."
+    },
+    {
+      "name": "colors",
+      "type": "readonly [string, string]",
+      "default": "[\"#8a1f8f\", \"#ff4a9e\"]",
+      "description": "Blend mode palette endpoints."
+    },
+    {
+      "name": "sheen",
+      "type": "number",
+      "default": ".4",
+      "description": "Soft highlights where the color field folds."
+    },
+    {
+      "name": "contrast",
+      "type": "number",
+      "default": "1",
+      "description": "Contrast between quiet valleys and bright crests."
+    },
+    {
+      "name": "saturation",
+      "type": "number",
+      "default": "1",
+      "description": "Color intensity in blend mode."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0",
+      "description": "Film grain amount in blend mode."
+    },
+    {
+      "name": "dropSize",
+      "type": "number",
+      "default": "1",
+      "description": "Radius multiplier for click and imperative ink drops."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow click-triggered color drops in blend mode."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Reveal blend colors gradually on entry."
+    },
+    {
+      "name": "ref",
+      "type": "MetallicSwirlHandle",
+      "default": "—",
+      "description": "drop(x?, y?) releases a color impulse; replay() restarts the blend introduction."
+    },
+    {
+      "name": "detail",
+      "type": "number",
+      "default": "5",
+      "description": "Number of iterative warp passes in blend mode, from 1 to 10."
+    }
+  ],
+  "variants": [
+    "Silver chrome flow",
+    "Spectral channel phase controls",
+    "Pointer turbulence",
+    "Adaptive WebGL stage and CSS fallback",
+    "Two-color swirling fluid blend with sheen, contrast, saturation, grain and ink drops"
+  ],
+  "guidance": [
+    "Use an opaque dark background for a high-contrast liquid-metal look.",
+    "Tune tangentForce and gradientForce together to shape the flow field.",
+    "The WebGL canvas pauses offscreen and holds a frame when reduced motion is requested.",
+    "Set mode=\"blend\" for flowing two-color bands; colors accepts any CSS color values.",
+    "Click the canvas or call ref.drop(x, y) to send an ink impulse at normalized coordinates.",
+    "Use mode=\"metal\" to keep the reflective chrome flow preset.",
+    "In blend mode, detail selects the number of flow-warp passes; metal mode continues to use iterations."
+  ]
+}

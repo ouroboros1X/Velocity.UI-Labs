@@ -1,0 +1,149 @@
+{
+  "id": "app-billing-usage",
+  "name": "Billing & Usage Panel",
+  "category": "Application-ui",
+  "block": true,
+  "route": "#block/billing-usage-panel",
+  "variants": [
+    {
+      "id": "app-billing-usage",
+      "route": "#block/billing-usage-panel",
+      "label": "Billing & Usage Panel",
+      "description": "Subscription quota alerts and overage guards.",
+      "source": "components/blocks/examples/app-billing-usage.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AppBillingUsage"
+          ],
+          "file": "components/spectrumui/blocks/application-ui/app-billing-usage.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-billing-usage.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/app-billing-usage",
+        "usage": "<AppBillingUsage />",
+        "version": "0.1.0",
+        "purpose": "Subscription quota alerts and overage guards.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/app-billing-usage.tsx",
+          "url": "/examples/files/components/blocks/examples/app-billing-usage.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/application-ui/app-billing-usage.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/application-ui/app-billing-usage.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/app-billing-usage.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rows\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-billing-usage.tsx",
+          "exports": [
+            {
+              "name": "AppBillingUsage",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\", className }: AppBillingUsageProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppBillingUsageVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AppBillingUsageProps",
+              "kind": "type",
+              "signature": "export interface AppBillingUsageProps {\n  variant?: AppBillingUsageVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppBillingUsageVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AppBillingUsage"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AppBillingUsage variant={variant as 'Rows' | 'Split' | 'Cards'}"
+      ],
+      "events": [
+        "button onClick={handleCopy}",
+        "button onClick={() => toggle(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/app-billing-usage\"\n\nexport default function Example() {\n  return <Demo variant={\"Rows\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/application-ui",
+      "external": false,
+      "options": [
+        "Rows",
+        "Split",
+        "Cards"
+      ],
+      "control": null
+    }
+  ]
+}

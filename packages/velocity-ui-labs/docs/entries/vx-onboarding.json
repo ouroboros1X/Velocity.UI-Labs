@@ -1,0 +1,30 @@
+{
+  "id": "vx-onboarding",
+  "description": "Collect a workspace name and goal in three steps.",
+  "usage": "\"use client\"\n\nimport { WorkspaceSetup } from \"velocity-ui-labs/blocks/vx-onboarding\"\n\nexport default function Example() {\n  return (<WorkspaceSetup goals={[\"Plan\",\"Review\"]} onFinish={()=>console.log(\"Finished\")} />)\n}",
+  "guidance": [
+    "A name and goal are required before confirming the summary. onFinish receives both strings.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "WorkspaceSetup",
+      "signature": "WorkspaceSetup({ goals, onFinish }: { goals: string[]; onFinish: (name: string, goal: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "goals",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onFinish",
+          "type": "(name: string, goal: string) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-flap",
+  "type": "registry:component",
+  "title": "Split Flap",
+  "description": "Mechanical split-flap departure board stepping each tile sequentially through alphabet glyphs.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/split-flap/split-flap.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/split-flap.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface SplitFlapProps extends React.HTMLAttributes<HTMLDivElement> {\n  messages: string[]\n  length?: number\n  intervalMs?: number\n}\n\nconst ALPHABET = \" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-\"\n\n/** Mechanical split-flap departure board stepping each tile sequentially through alphabet glyphs. */\nexport function SplitFlap({\n  messages,\n  length = 12,\n  intervalMs = 3200,\n  className,\n  ...props\n}: SplitFlapProps) {\n  const [msgIdx, setMsgIdx] = React.useState(0)\n  const target = (messages[msgIdx % Math.max(1, messages.length)] ?? \"\").toUpperCase().padEnd(length, \" \").slice(0, length)\n  const [display, setDisplay] = React.useState(target)\n\n  React.useEffect(() => {\n    if (messages.length < 2) return\n    const timer = window.setInterval(() => setMsgIdx((i) => (i + 1) % messages.length), intervalMs)\n    return () => window.clearInterval(timer)\n  }, [messages.length, intervalMs])\n\n  React.useEffect(() => {\n    let ticks = 0\n    const step = window.setInterval(() => {\n      ticks += 1\n      setDisplay(\n        target\n          .split(\"\")\n          .map((ch, idx) => {\n            if (ticks > idx + 5) return ch\n            return ALPHABET[(ticks * 5 + idx * 3) % ALPHABET.length]\n          })\n          .join(\"\")\n      )\n      if (ticks > length + 6) window.clearInterval(step)\n    }, 45)\n    return () => window.clearInterval(step)\n  }, [target, length])\n\n  return (\n    <div\n      className={[\n        \"inline-flex flex-wrap items-center gap-1 rounded-2xl border border-neutral-800 bg-neutral-950 p-3 shadow-lg\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      aria-label={target.trim()}\n      {...props}\n    >\n      {display.split(\"\").map((ch, idx) => (\n        <div\n          key={idx}\n          className=\"relative flex h-10 w-7 items-center justify-center rounded-md border border-neutral-800 bg-neutral-900 font-mono text-base font-bold text-amber-300 shadow-inner\"\n        >\n          <span>{ch}</span>\n          <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/60\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

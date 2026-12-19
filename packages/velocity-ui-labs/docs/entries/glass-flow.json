@@ -1,0 +1,257 @@
+{
+  "id": "glass-flow",
+  "description": "Animated fluted, reeded or prismatic glass refracts media or a pointer-stirred liquid surface, with adjustable highlights, frost and motion.",
+  "usage": "<GlassFlow imageSrc=\"/images/scene.jpg\" profile=\"fluted\" stripeCount={6} />",
+  "props": [
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "default": "undefined",
+      "description": "Image URL rendered behind the glass; use a same-origin asset for local previews."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "default": "undefined",
+      "description": "Optional muted, looping video; takes precedence over the image, with imageSrc as poster."
+    },
+    {
+      "name": "focusY",
+      "type": "number",
+      "default": "0.5",
+      "description": "Vertical media crop position from zero to one."
+    },
+    {
+      "name": "profile",
+      "type": "\"fluted\" | \"reeded\" | \"prism\"",
+      "default": "\"fluted\"",
+      "description": "Glass face shape."
+    },
+    {
+      "name": "stripeCount",
+      "type": "number",
+      "default": "6",
+      "description": "Number of glass slats, clamped to 2–24."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "-13",
+      "description": "Slat rotation in degrees."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.05",
+      "description": "Slat drift speed; negative reverses direction."
+    },
+    {
+      "name": "lensCurvature",
+      "type": "number",
+      "default": "0.49",
+      "description": "Curvature scale for each face."
+    },
+    {
+      "name": "refraction",
+      "type": "number",
+      "default": "0.07",
+      "description": "How far each slat shifts its image segment."
+    },
+    {
+      "name": "chromaticAberration",
+      "type": "number",
+      "default": "0.5",
+      "description": "Colored separation along slat edges."
+    },
+    {
+      "name": "saturation",
+      "type": "number",
+      "default": "1",
+      "description": "Media saturation."
+    },
+    {
+      "name": "frostAmount",
+      "type": "number",
+      "default": "0",
+      "description": "Softening from zero to one."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0.04",
+      "description": "Surface grain opacity."
+    },
+    {
+      "name": "edgeWidth",
+      "type": "number",
+      "default": "0.02",
+      "description": "Width of the glass rim as a fraction."
+    },
+    {
+      "name": "edgeBrightness",
+      "type": "number",
+      "default": "0.05",
+      "description": "Rim highlight strength."
+    },
+    {
+      "name": "edgeSharpness",
+      "type": "number",
+      "default": "0.5",
+      "description": "Rim falloff; zero is soft, one is sharp."
+    },
+    {
+      "name": "theme",
+      "type": "\"auto\" | \"light\" | \"dark\"",
+      "default": "\"auto\"",
+      "description": "Select a default edge tint."
+    },
+    {
+      "name": "edgeColor",
+      "type": "string",
+      "default": "theme-derived",
+      "description": "Override the edge light."
+    },
+    {
+      "name": "waveSpeed",
+      "type": "number",
+      "default": "1",
+      "description": "Secondary slat-wave timing."
+    },
+    {
+      "name": "waveAmount",
+      "type": "number",
+      "default": "0",
+      "description": "Horizontal slat movement amplitude."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "true",
+      "description": "Follow pointer movement with a soft light."
+    },
+    {
+      "name": "cursorIntensity",
+      "type": "number",
+      "default": "1",
+      "description": "Pointer light strength."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause slat motion and video playback."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Container width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Container height."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Content overlay."
+    },
+    {
+      "name": "mode",
+      "type": "\"media\" | \"liquid\"",
+      "default": "\"media\"",
+      "description": "Render an image/video through the glass or a pointer-stirred fluid beneath it."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"#050505\"",
+      "description": "Background surface used by the liquid mode."
+    },
+    {
+      "name": "liquidColors",
+      "type": "readonly [string, string]",
+      "default": "[\"#5227ff\", \"#ff9ffc\"]",
+      "description": "Two colors blended across liquid strokes under the glass."
+    },
+    {
+      "name": "texture",
+      "type": "number",
+      "default": "0.6",
+      "description": "Strength of slow surface movement."
+    },
+    {
+      "name": "liquidRadius",
+      "type": "number",
+      "default": "6.5",
+      "description": "Size of pointer-poured liquid marks, relative to the stage."
+    },
+    {
+      "name": "momentum",
+      "type": "number",
+      "default": "13",
+      "description": "How strongly pointer strokes continue after movement."
+    },
+    {
+      "name": "swirl",
+      "type": "number",
+      "default": "0",
+      "description": "Curl the moving liquid marks into eddies."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the liquid color."
+    },
+    {
+      "name": "trail",
+      "type": "number",
+      "default": "1",
+      "description": "How slowly fluid marks fade."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "default": "true",
+      "description": "Stir a gentle fluid path when the pointer is idle."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow pointer or pen strokes to pour and stir liquid."
+    },
+    {
+      "name": "liquidSpeed",
+      "type": "number",
+      "default": "1",
+      "description": "Speed of the fluid motion."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "1.5",
+      "description": "Upper bound for the liquid canvas pixel ratio."
+    }
+  ],
+  "variants": [
+    "Fluted glass",
+    "Reeded glass",
+    "Prismatic glass",
+    "Image or video source",
+    "Cursor light and drifting slats",
+    "Pointer-stirred liquid beneath the glass",
+    "Autoplay, eddy motion and fade controls"
+  ],
+  "guidance": [
+    "Use your own licensed image or video source.",
+    "The demo uses a local library image and does not need a remote media service.",
+    "Reduced-motion settings stop drift and video autoplay.",
+    "Set mode=\"liquid\" to pour colored strokes under the glass and stir them with mouse or pen movement.",
+    "The liquid mode respects reduced-motion preferences and supports pause; touch is left available for page scrolling."
+  ]
+}

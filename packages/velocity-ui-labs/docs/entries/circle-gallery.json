@@ -1,0 +1,153 @@
+{
+  "id": "circle-gallery",
+  "description": "A responsive 3D image carousel with a curved gallery wall, draggable rotation, momentum, snapping, wheel navigation, optional autoplay and captions.",
+  "usage": "<CircleGallery images={[{ src: \"/cover-a.jpg\", title: \"Cover A\", subtitle: \"A short caption\" }, { src: \"/cover-b.jpg\", title: \"Cover B\" }]} controls captions snapToItem autoplay=\"step\" />",
+  "props": [
+    {
+      "name": "images",
+      "type": "string[]",
+      "default": "required",
+      "description": "Image URLs arranged around the circle."
+    },
+    {
+      "name": "radiusPercent",
+      "type": "number",
+      "default": "38",
+      "description": "Ring radius as a percentage of the stage size, clamped to 10–50."
+    },
+    {
+      "name": "itemWidth",
+      "type": "number",
+      "default": "220",
+      "description": "Card width in pixels, clamped for responsive use."
+    },
+    {
+      "name": "itemHeight",
+      "type": "number",
+      "default": "280",
+      "description": "Card height in pixels, clamped for responsive use."
+    },
+    {
+      "name": "itemScale",
+      "type": "number",
+      "default": ".86",
+      "description": "Scale applied to each card."
+    },
+    {
+      "name": "borderRadius",
+      "type": "number",
+      "default": "14",
+      "description": "Card corner radius in pixels."
+    },
+    {
+      "name": "enableDrag",
+      "type": "boolean",
+      "default": "true",
+      "description": "Allow pointer dragging to rotate the ring."
+    },
+    {
+      "name": "throwResistance",
+      "type": "number",
+      "default": ".35",
+      "description": "Controls how quickly inertial movement settles."
+    },
+    {
+      "name": "animationDuration",
+      "type": "number",
+      "default": ".9",
+      "description": "Card transition duration in seconds."
+    },
+    {
+      "name": "showNumbers",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show a three-digit card number."
+    },
+    {
+      "name": "autoSpin",
+      "type": "number",
+      "default": "0",
+      "description": "Continuous rotation speed in degrees per second."
+    },
+    {
+      "name": "itemClassName",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Additional class name for every card."
+    },
+    {
+      "name": "onItemClick",
+      "type": "(index: number, image: string) => void",
+      "default": "—",
+      "description": "Called when a card is selected."
+    },
+    {
+      "name": "autoplay",
+      "type": "\"off\" | \"drift\" | \"step\"",
+      "default": "\"off\"",
+      "description": "Disable playback, continuously rotate, or advance one item at a time."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "3200",
+      "description": "Step autoplay interval in milliseconds."
+    },
+    {
+      "name": "snapToItem",
+      "type": "boolean",
+      "default": "false",
+      "description": "Snap to the closest card after pointer release."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause automatic motion while hovered."
+    },
+    {
+      "name": "wheel",
+      "type": "boolean",
+      "default": "false",
+      "description": "Use the vertical wheel to select the previous or next image."
+    },
+    {
+      "name": "controls",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show previous and next controls with an item counter."
+    },
+    {
+      "name": "captions",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show active item title and optional subtitle."
+    },
+    {
+      "name": "onImageSelect",
+      "type": "(item: CircleGalleryItem, index: number) => void",
+      "default": "—",
+      "description": "Called with selected item metadata when a card is clicked."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "default": "—",
+      "description": "Called when the centered gallery item changes."
+    }
+  ],
+  "variants": [
+    "Curved 3D image wall",
+    "Pointer drag with inertial rotation and optional snapping",
+    "Continuous or step autoplay with hover pause",
+    "Wheel, keyboard, previous/next controls and selection callbacks",
+    "Optional title and subtitle captions"
+  ],
+  "guidance": [
+    "Pass image URL strings for the simple API or objects with src, alt, title, subtitle and href metadata.",
+    "Cards crop with object-fit: cover; provide descriptive alt text for meaningful images.",
+    "Drag with mouse, pen or touch; vertical page gestures remain available.",
+    "Enable snapToItem when card-aligned browsing is preferred.",
+    "Reduced-motion preferences stop autoplay and inertia."
+  ]
+}

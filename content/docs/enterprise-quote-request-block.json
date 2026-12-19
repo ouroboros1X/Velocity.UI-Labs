@@ -1,0 +1,150 @@
+{
+  "id": "enterprise-quote-request-block",
+  "name": "Enterprise Quote Request Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/enterprise-quote-request-block",
+  "variants": [
+    {
+      "id": "enterprise-quote-request-block",
+      "route": "#block/enterprise-quote-request-block",
+      "label": "Enterprise Quote Request Block",
+      "description": "Custom enterprise quote builder with seat slider and HIPAA add-on.",
+      "source": "components/blocks/examples/enterprise-quote-request-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EnterpriseQuoteRequestBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/enterprise-quote-request-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/enterprise-quote-request-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/enterprise-quote-request-block",
+        "usage": "import { EnterpriseQuoteRequestBlock } from \"velocity-ui-labs\"\n\n<EnterpriseQuoteRequestBlock />",
+        "version": "0.1.0",
+        "purpose": "Custom enterprise quote builder with seat slider and HIPAA add-on.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/enterprise-quote-request-block.tsx",
+          "url": "/examples/files/components/blocks/examples/enterprise-quote-request-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/enterprise-quote-request-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/enterprise-quote-request-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/enterprise-quote-request-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Builder\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Builder\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/enterprise-quote-request-block.tsx",
+          "exports": [
+            {
+              "name": "EnterpriseQuoteRequestBlockVariant",
+              "kind": "type",
+              "signature": "export type EnterpriseQuoteRequestBlockVariant = \"Builder\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "EnterpriseQuoteRequestBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Builder\",\n  className = \"\",\n}: EnterpriseQuoteRequestBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EnterpriseQuoteRequestBlockVariant",
+                  "required": false,
+                  "default": "\"Builder\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "EnterpriseQuoteRequestBlockProps",
+              "kind": "type",
+              "signature": "export interface EnterpriseQuoteRequestBlockProps {\n  variant?: EnterpriseQuoteRequestBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EnterpriseQuoteRequestBlockVariant",
+                  "required": false,
+                  "default": "\"Builder\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EnterpriseQuoteRequestBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EnterpriseQuoteRequestBlock variant={variant as EnterpriseQuoteRequestBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n            setSeats(Number(e.target.value));\n            setSent(false);\n          }}",
+        "button onClick={() => setHipaa((h) => !h)}",
+        "button onClick={() => setSent(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/enterprise-quote-request-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Builder\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Builder",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

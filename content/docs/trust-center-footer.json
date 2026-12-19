@@ -1,0 +1,384 @@
+{
+  "id": "trust-center-footer",
+  "name": "Trust Center Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/trust-center-footer",
+  "variants": [
+    {
+      "id": "trust-center-footer",
+      "route": "#block/trust-center-footer",
+      "label": "Trust Center Footer",
+      "description": "Compliance marks that expand to scope, over a logo row and link columns.",
+      "source": "components/blocks/examples/trust-center-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@radix-ui/react-tooltip",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 @radix-ui/react-tooltip@^1.2.7 class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TrustCenterFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/trust-center-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/trust-center-footer.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/trust-center-footer",
+        "usage": "\"use client\"\n\nimport { TrustCenterFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TrustCenterFooter brand=\"Northstar\" badges={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Trust Center Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/trust-center-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/trust-center-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/trust-center-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/trust-center-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/ui/tooltip.tsx",
+          "url": "/examples/files/components/ui/tooltip.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/trust-center-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Badges\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Badges\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/trust-center-footer.tsx",
+          "exports": [
+            {
+              "name": "TrustCenterFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  headline = 'Audited, documented, and available for review.',\n  badges,\n  customers = DEFAULT_CUSTOMERS,\n  customersLabel = 'Deployed inside',\n  groups = [],\n  requestLabel = 'Request full report',\n  onRequestReport,\n  links,\n  copyright,\n  variant = 'Badges',\n  className,\n}: TrustCenterFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Audited, documented, and available for review.'"
+                },
+                {
+                  "name": "badges",
+                  "type": "TrustBadge[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "customers",
+                  "type": "CustomerMark[]",
+                  "required": false,
+                  "default": "DEFAULT_CUSTOMERS"
+                },
+                {
+                  "name": "customersLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deployed inside'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "requestLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request full report'"
+                },
+                {
+                  "name": "onRequestReport",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TrustCenterFooterVariant",
+                  "required": false,
+                  "default": "'Badges'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TrustCenterFooterProps",
+              "kind": "type",
+              "signature": "export interface TrustCenterFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  headline?: string;\n  badges: TrustBadge[];\n  /** Logos for the \"deployed inside\" row. Defaults to the bundled set. */\n  customers?: CustomerMark[];\n  customersLabel?: string;\n  /** Link columns. A trust page is still a footer; without them it reads as a banner. */\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  requestLabel?: string;\n  onRequestReport?: () => void;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  variant?: TrustCenterFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Audited, documented, and available for review.'"
+                },
+                {
+                  "name": "badges",
+                  "type": "TrustBadge[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "customers",
+                  "type": "CustomerMark[]",
+                  "required": false,
+                  "default": "DEFAULT_CUSTOMERS"
+                },
+                {
+                  "name": "customersLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deployed inside'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "requestLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Request full report'"
+                },
+                {
+                  "name": "onRequestReport",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TrustCenterFooterVariant",
+                  "required": false,
+                  "default": "'Badges'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_COMPLIANCE",
+              "kind": "export",
+              "signature": "ComplianceBadge[]"
+            },
+            {
+              "name": "ComplianceBadge",
+              "kind": "type",
+              "signature": "export interface ComplianceBadge {\n  id: string;\n  label: string;\n  scope: string;\n  issued: string;\n  href: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "scope",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "issued",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "TrustCenterFooter",
+        "TrustCenterDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TrustCenterFooter variant={variant}",
+        "TrustCenterDemo variant={variant as 'Badges' | 'Detailed'}"
+      ],
+      "events": [
+        "Button onClick={onRequestReport}"
+      ],
+      "responsive": [
+        "md:flex-row",
+        "md:items-start",
+        "md:justify-between",
+        "sm:grid-cols-2",
+        "lg:grid-cols-3",
+        "sm:grid-cols-3",
+        "lg:grid-cols-5",
+        "sm:gap-x-6",
+        "lg:grid-cols-6",
+        "sm:text-[14.5px]",
+        "sm:tracking-[-0.35px]",
+        "lg:grid-cols-4",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/trust-center-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Badges\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Badges",
+        "Detailed"
+      ],
+      "control": null
+    }
+  ]
+}

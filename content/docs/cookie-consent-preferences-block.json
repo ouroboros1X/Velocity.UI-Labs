@@ -1,0 +1,153 @@
+{
+  "id": "cookie-consent-preferences-block",
+  "name": "Cookie Consent Preferences Block",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/cookie-consent-preferences-block",
+  "variants": [
+    {
+      "id": "cookie-consent-preferences-block",
+      "route": "#block/cookie-consent-preferences-block",
+      "label": "Cookie Consent Preferences Block",
+      "description": "Granular cookie consent banner with Essential, Analytics, and Marketing toggles.",
+      "source": "components/blocks/examples/cookie-consent-preferences-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CookieConsentPreferencesBlock"
+          ],
+          "file": "components/spectrumui/blocks/footers/cookie-consent-preferences-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/cookie-consent-preferences-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cookie-consent-preferences-block",
+        "usage": "import { CookieConsentPreferencesBlock } from \"velocity-ui-labs\"\n\n<CookieConsentPreferencesBlock />",
+        "version": "0.1.0",
+        "purpose": "Granular cookie consent banner with Essential, Analytics, and Marketing toggles.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cookie-consent-preferences-block.tsx",
+          "url": "/examples/files/components/blocks/examples/cookie-consent-preferences-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/cookie-consent-preferences-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/cookie-consent-preferences-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cookie-consent-preferences-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Banner\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Banner\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/cookie-consent-preferences-block.tsx",
+          "exports": [
+            {
+              "name": "CookieConsentPreferencesBlockVariant",
+              "kind": "type",
+              "signature": "export type CookieConsentPreferencesBlockVariant = \"Banner\" | \"Modal\";",
+              "fields": []
+            },
+            {
+              "name": "CookieConsentPreferencesBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Banner\",\n  className = \"\",\n}: CookieConsentPreferencesBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CookieConsentPreferencesBlockVariant",
+                  "required": false,
+                  "default": "\"Banner\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CookieConsentPreferencesBlockProps",
+              "kind": "type",
+              "signature": "export interface CookieConsentPreferencesBlockProps {\n  variant?: CookieConsentPreferencesBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CookieConsentPreferencesBlockVariant",
+                  "required": false,
+                  "default": "\"Banner\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CookieConsentPreferencesBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CookieConsentPreferencesBlock variant={variant as CookieConsentPreferencesBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setAnalytics((v) => !v)}",
+        "button onClick={() => setMarketing((v) => !v)}",
+        "button onClick={() => {\n            setAnalytics(false);\n            setMarketing(false);\n            setSaved(true);\n          }}",
+        "button onClick={() => setSaved(true)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cookie-consent-preferences-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Banner\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Banner",
+        "Modal"
+      ],
+      "control": null
+    }
+  ]
+}

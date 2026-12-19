@@ -1,0 +1,17 @@
+{
+  "id": "signature-pad",
+  "name": "Signature Pad",
+  "description": "Ink signature surface supporting smooth pointer drawing with undo/clear and animated ink-write replay mode.",
+  "usage": "<SignaturePad mode=\"draw\" />",
+  "props": [
+    { "name": "mode", "type": "\"draw\" | \"replay\"", "description": "Interactive drawing surface or animated ink signature playback." },
+    { "name": "strokeColor", "type": "string", "description": "SVG ink stroke color." },
+    { "name": "strokeWidth", "type": "number", "description": "Ink stroke thickness." },
+    { "name": "replayPath", "type": "string", "description": "Custom SVG path string used in replay mode." },
+    { "name": "onSignatureChange", "type": "(paths: string[]) => void", "description": "Called when strokes are drawn, undone or cleared." }
+  ],
+  "guidance": [
+    "Uses pointer capture and touch-none so signatures work cleanly with mouse, stylus and touch.",
+    "Switch to mode=\"replay\" to animate an automated signature in contracts or welcome letters."
+  ]
+}

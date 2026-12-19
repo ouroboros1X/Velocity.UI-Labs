@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "electric-border",
+  "type": "registry:component",
+  "title": "Electric Border",
+  "description": "High-energy luminous gradient border container with continuous perimeter rotation and reduced-motion guard.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/electric-border/electric-border.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/electric-border.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ElectricBorderProps extends React.HTMLAttributes<HTMLDivElement> {\n  color?: string\n  secondaryColor?: string\n  borderWidth?: number\n  speedSeconds?: number\n  children: React.ReactNode\n}\n\n/** High-energy luminous gradient border container with subtle outer plasma halo and clean reduced-motion support. */\nexport function ElectricBorder({\n  color = \"#38bdf8\",\n  secondaryColor = \"#a855f7\",\n  borderWidth = 2,\n  speedSeconds = 4,\n  className,\n  children,\n  ...props\n}: ElectricBorderProps) {\n  return (\n    <div\n      className={[\"relative overflow-hidden rounded-2xl\", className].filter(Boolean).join(\" \")}\n      style={{ padding: borderWidth }}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"vui-electric-spin pointer-events-none absolute -inset-[120%]\"\n        style={{\n          background: `conic-gradient(from 0deg, ${color}, ${secondaryColor}, #22d3ee, ${color})`,\n          animationDuration: `${Math.max(1, speedSeconds)}s`,\n        }}\n      />\n      <div className=\"relative z-10 h-full w-full rounded-[calc(1rem-2px)] bg-white p-5 dark:bg-neutral-950\">\n        {children}\n      </div>\n      <style>{`\n        @keyframes vui-electric-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }\n        .vui-electric-spin { animation: vui-electric-rotate linear infinite; }\n        @media (prefers-reduced-motion: reduce) { .vui-electric-spin { animation: none !important; } }\n      `}</style>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

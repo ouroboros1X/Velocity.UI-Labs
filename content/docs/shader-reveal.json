@@ -1,0 +1,194 @@
+{
+  "id": "shader-reveal",
+  "name": "Shader Reveal",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/shader-reveal",
+  "variants": [
+    {
+      "id": "shader-reveal",
+      "route": "#ui/shader-reveal",
+      "label": "Shader Reveal",
+      "description": "Pointer-driven dual-layer reveal card supporting glass lens, SVG mask, pixel sweep, ember burn ring and pond ripple.",
+      "source": "app/registry/shader-reveal/shader-reveal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ShaderReveal"
+          ],
+          "file": "components/spectrumui/shader-reveal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/shader-reveal/shader-reveal-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/shader-reveal.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/shader-reveal",
+        "usage": "<ShaderReveal baseLayer={<div>Before</div>} revealLayer={<div>After</div>} />",
+        "version": "0.1.0",
+        "purpose": "Pointer-driven dual-layer reveal card supporting glass lens, SVG mask, pixel sweep, ember burn ring and pond ripple.",
+        "guidance": [
+          "Reveals secondary layer on pointer hover without requiring WebGL textures.",
+          "Configure mode, baseLayer, revealLayer and lensRadius."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/shader-reveal/shader-reveal-demo.tsx",
+          "url": "/examples/files/app/registry/shader-reveal/shader-reveal-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/shader-reveal.tsx",
+          "url": "/examples/files/components/spectrumui/shader-reveal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shader-reveal/shader-reveal-demo.tsx",
+          "exports": [
+            {
+              "name": "ShaderRevealDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/shader-reveal.tsx",
+          "exports": [
+            {
+              "name": "ShaderRevealMode",
+              "kind": "type",
+              "signature": "export type ShaderRevealMode =\n  | \"glass-lens\"\n  | \"svg-mask\"\n  | \"pixel-sweep\"\n  | \"ember-burn\"\n  | \"pond-ripple\"",
+              "fields": []
+            },
+            {
+              "name": "ShaderReveal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"glass-lens\",\n  baseLayer,\n  revealLayer,\n  lensRadius = 92,\n  className,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: ShaderRevealProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "ShaderRevealMode",
+                  "required": false,
+                  "default": "\"glass-lens\""
+                },
+                {
+                  "name": "baseLayer",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "revealLayer",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "lensRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "92"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShaderRevealProps",
+              "kind": "type",
+              "signature": "export interface ShaderRevealProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: ShaderRevealMode\n  baseLayer: React.ReactNode\n  revealLayer: React.ReactNode\n  lensRadius?: number\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "ShaderRevealMode",
+                  "required": false,
+                  "default": "\"glass-lens\""
+                },
+                {
+                  "name": "baseLayer",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "revealLayer",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "lensRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "92"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShaderReveal"
+      ],
+      "sampleText": [
+        "Wireframe Spec",
+        "Move pointer to inspect layer",
+        "Interactive dual-layer SVG &amp; lens mask",
+        "Rendered Shader",
+        "High-contrast Production Surface",
+        "Clean composable mask reveal with zero external assets"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: ((e.clientX - r.left) / Math.max(1, r.width)) * 100,\n          y: ((e.clientY - r.top) / Math.max(1, r.height)) * 100,\n          active: true,\n        })\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPtr((p) => ({ ...p, active: false }))\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shader-reveal/shader-reveal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "device-frame",
+  "name": "Device Frame",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/device-frame",
+  "variants": [
+    {
+      "id": "device-frame",
+      "route": "#ui/device-frame",
+      "label": "Device Frame",
+      "description": "Responsive browser window, smartphone and tablet mockup frames with chrome controls and light/dark themes.",
+      "source": "app/registry/device-frame/device-frame-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DeviceFrame"
+          ],
+          "file": "components/spectrumui/device-frame.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/device-frame/device-frame-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/device-frame",
+        "usage": "<DeviceFrame variant=\"browser\" url=\"https://velocityui.dev\">Preview</DeviceFrame>",
+        "version": "0.1.0",
+        "purpose": "Responsive browser window, smartphone and tablet mockup frames with chrome controls and light/dark themes.",
+        "guidance": [
+          "Switch between browser, phone and tablet presets to showcase responsive layouts.",
+          "Wrap any image, video or live interactive demo inside children."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/device-frame/device-frame-demo.tsx",
+          "url": "/examples/files/app/registry/device-frame/device-frame-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/device-frame.tsx",
+          "url": "/examples/files/components/spectrumui/device-frame.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/device-frame/device-frame-demo.tsx",
+          "exports": [
+            {
+              "name": "DeviceFrameDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/device-frame.tsx",
+          "exports": [
+            {
+              "name": "DeviceFrame",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"browser\",\n  url = \"https://velocityui.dev\",\n  title = \"Velocity UI\",\n  onRefresh,\n  className,\n  children,\n  ...props\n}: DeviceFrameProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "\"browser\" | \"phone\" | \"tablet\"",
+                  "required": false,
+                  "default": "\"browser\""
+                },
+                {
+                  "name": "url",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"https://velocityui.dev\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity UI\""
+                },
+                {
+                  "name": "onRefresh",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DeviceFrameProps",
+              "kind": "type",
+              "signature": "export interface DeviceFrameProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: \"browser\" | \"phone\" | \"tablet\"\n  url?: string\n  title?: string\n  onRefresh?: () => void\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "\"browser\" | \"phone\" | \"tablet\"",
+                  "required": false,
+                  "default": "\"browser\""
+                },
+                {
+                  "name": "url",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"https://velocityui.dev\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity UI\""
+                },
+                {
+                  "name": "onRefresh",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DeviceFrame"
+      ],
+      "sampleText": [
+        "Live Preview",
+        "Velocity UI Frame",
+        "Preview responsive pages across browser, phone and tablet viewports."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setVariant(d)}",
+        "DeviceFrame variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setVariant(d)}",
+        "button onClick={onRefresh}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/device-frame/device-frame-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

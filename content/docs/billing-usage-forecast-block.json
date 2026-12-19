@@ -1,0 +1,154 @@
+{
+  "id": "billing-usage-forecast-block",
+  "name": "Billing Usage Forecast Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/billing-usage-forecast-block",
+  "variants": [
+    {
+      "id": "billing-usage-forecast-block",
+      "route": "#block/billing-usage-forecast-block",
+      "label": "Billing Usage Forecast Block",
+      "description": "Interactive monthly usage and spend simulator with seat, API, storage sliders, and budget cap alert.",
+      "source": "components/blocks/examples/billing-usage-forecast-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BillingUsageForecastBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/billing-usage-forecast-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/billing-usage-forecast-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/billing-usage-forecast-block",
+        "usage": "import { BillingUsageForecastBlock } from \"velocity-ui-labs\"\n\n<BillingUsageForecastBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive monthly usage and spend simulator with seat, API, storage sliders, and budget cap alert.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/billing-usage-forecast-block.tsx",
+          "url": "/examples/files/components/blocks/examples/billing-usage-forecast-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/billing-usage-forecast-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/billing-usage-forecast-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/billing-usage-forecast-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Forecast\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Forecast\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/billing-usage-forecast-block.tsx",
+          "exports": [
+            {
+              "name": "BillingUsageForecastBlockVariant",
+              "kind": "type",
+              "signature": "export type BillingUsageForecastBlockVariant = \"Forecast\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "BillingUsageForecastBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Forecast\",\n  className = \"\",\n}: BillingUsageForecastBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BillingUsageForecastBlockVariant",
+                  "required": false,
+                  "default": "\"Forecast\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "BillingUsageForecastBlockProps",
+              "kind": "type",
+              "signature": "export interface BillingUsageForecastBlockProps {\n  variant?: BillingUsageForecastBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BillingUsageForecastBlockVariant",
+                  "required": false,
+                  "default": "\"Forecast\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BillingUsageForecastBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BillingUsageForecastBlock variant={variant as BillingUsageForecastBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "input onChange={(e) => setApiCallsMillions(Number(e.target.value))}",
+        "input onChange={(e) => setStorageGb(Number(e.target.value))}",
+        "input onChange={(e) => setBudgetCap(Math.max(100, Number(e.target.value) || 100))}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "lg:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/billing-usage-forecast-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Forecast\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Forecast",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

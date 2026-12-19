@@ -1,0 +1,184 @@
+{
+  "id": "radial",
+  "name": "Radial Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/radial-chart",
+  "variants": [
+    {
+      "id": "radial",
+      "route": "#block/radial-chart",
+      "label": "Radial Chart",
+      "description": "Full and semi-circle radial bars for share and progress.",
+      "source": "components/blocks/examples/radial.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultRadialChart",
+            "GlowingRadialChart",
+            "SemiRadialChart"
+          ],
+          "file": "app/registry/charts/radial-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/radial-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/radial",
+        "usage": "\"use client\"\n\nimport { DefaultRadialChart } from \"velocity-ui-labs/blocks/radial\"\n\nexport default function Example() {\n  return (<DefaultRadialChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Full and semi-circle radial bars for share and progress.",
+        "guidance": [
+          "The DefaultRadialChart example uses sample data. Use RadialChart to supply your own series and settings. Preset exports include DefaultRadialChart, SemiRadialChart, GlowingRadialChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/radial.tsx",
+          "url": "/examples/files/components/blocks/examples/radial.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/radial-chart.tsx",
+          "url": "/examples/files/app/registry/charts/radial-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/radial.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/radial-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultRadialChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumRadialChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SemiRadialChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumRadialChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GlowingRadialChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumRadialChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumRadialChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumRadialChartProps {\n  className?: string;\n  data?: typeof BROWSER_SHARE;\n  variant?: RadialVariant;\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof BROWSER_SHARE",
+                  "required": false,
+                  "default": "BROWSER_SHARE"
+                },
+                {
+                  "name": "variant",
+                  "type": "RadialVariant",
+                  "required": false,
+                  "default": "'full'"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SemiRadialChart",
+        "GlowingRadialChart",
+        "DefaultRadialChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RechartsRadialBarChart onMouseLeave={() => setActiveName(null)}",
+        "Cell onMouseEnter={() => setActiveName(item.name)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-chart-surface)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/radial\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Semi",
+        "Glowing"
+      ],
+      "control": null
+    }
+  ]
+}

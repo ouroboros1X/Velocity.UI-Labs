@@ -1,0 +1,148 @@
+{
+  "id": "database-migration-runner-block",
+  "name": "Database Migration Runner Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/database-migration-runner-block",
+  "variants": [
+    {
+      "id": "database-migration-runner-block",
+      "route": "#block/database-migration-runner-block",
+      "label": "Database Migration Runner Block",
+      "description": "Pending SQL migration queue with one-click apply status updates.",
+      "source": "components/blocks/examples/database-migration-runner-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DatabaseMigrationRunnerBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/database-migration-runner-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/database-migration-runner-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/database-migration-runner-block",
+        "usage": "import { DatabaseMigrationRunnerBlock } from \"velocity-ui-labs\"\n\n<DatabaseMigrationRunnerBlock />",
+        "version": "0.1.0",
+        "purpose": "Pending SQL migration queue with one-click apply status updates.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/database-migration-runner-block.tsx",
+          "url": "/examples/files/components/blocks/examples/database-migration-runner-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/database-migration-runner-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/database-migration-runner-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/database-migration-runner-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Queue\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Queue\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/database-migration-runner-block.tsx",
+          "exports": [
+            {
+              "name": "DatabaseMigrationRunnerBlockVariant",
+              "kind": "type",
+              "signature": "export type DatabaseMigrationRunnerBlockVariant = \"Queue\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "DatabaseMigrationRunnerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Queue\",\n  className = \"\",\n}: DatabaseMigrationRunnerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DatabaseMigrationRunnerBlockVariant",
+                  "required": false,
+                  "default": "\"Queue\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DatabaseMigrationRunnerBlockProps",
+              "kind": "type",
+              "signature": "export interface DatabaseMigrationRunnerBlockProps {\n  variant?: DatabaseMigrationRunnerBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DatabaseMigrationRunnerBlockVariant",
+                  "required": false,
+                  "default": "\"Queue\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DatabaseMigrationRunnerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DatabaseMigrationRunnerBlock variant={variant as DatabaseMigrationRunnerBlockVariant}"
+      ],
+      "events": [
+        "button onClick={applyAll}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/database-migration-runner-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Queue\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Queue",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

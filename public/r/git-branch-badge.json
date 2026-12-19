@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "git-branch-badge",
+  "type": "registry:component",
+  "title": "Git Branch Badge",
+  "description": "Interactive Git branch and PR status pill with commit hash copy and branch switcher.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/git-branch-badge/git-branch-badge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/git-branch-badge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy, GitBranch } from \"lucide-react\"\n\nexport interface GitBranchBadgeProps extends React.HTMLAttributes<HTMLDivElement> {\n  branches?: { name: string; sha: string; ahead: number }[]\n}\n\nconst DEFAULT_BRANCHES = [\n  { name: \"main\", sha: \"b49d92d\", ahead: 0 },\n  { name: \"feat/batch-17\", sha: \"f81c30a\", ahead: 4 },\n]\n\n/** Interactive Git branch switcher pill displaying short commit SHA, ahead count and copy action. */\nexport function GitBranchBadge({ branches = DEFAULT_BRANCHES, className, ...props }: GitBranchBadgeProps) {\n  const [idx, setIdx] = React.useState(0)\n  const [copied, setCopied] = React.useState(false)\n  const current = branches[idx] ?? branches[0]\n\n  const copySha = async () => {\n    try {\n      await navigator.clipboard.writeText(current.sha)\n      setCopied(true)\n      window.setTimeout(() => setCopied(false), 1200)\n    } catch {\n      setCopied(true)\n    }\n  }\n\n  return (\n    <div\n      className={[\n        \"inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setIdx((i) => (i + 1) % branches.length)}\n        className=\"inline-flex items-center gap-1.5 font-mono font-semibold text-neutral-900 hover:text-sky-500 dark:text-neutral-100\"\n      >\n        <GitBranch className=\"size-3.5 text-sky-500\" />\n        <span>{current.name}</span>\n      </button>\n      <span className=\"text-neutral-300 dark:text-neutral-700\">|</span>\n      <button\n        type=\"button\"\n        onClick={copySha}\n        className=\"inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200\"\n      >\n        <span>{current.sha}</span>\n        {copied ? <Check className=\"size-3 text-emerald-500\" /> : <Copy className=\"size-3\" />}\n      </button>\n      {current.ahead > 0 ? (\n        <span className=\"rounded-full bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400\">\n          +{current.ahead}\n        </span>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

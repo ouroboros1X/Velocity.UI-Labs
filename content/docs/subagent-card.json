@@ -1,0 +1,209 @@
+{
+  "id": "subagent-card",
+  "name": "Subagent Card",
+  "category": "Messaging",
+  "block": false,
+  "route": "#ui/subagent-card",
+  "variants": [
+    {
+      "id": "subagent-card",
+      "route": "#ui/subagent-card",
+      "label": "Subagent Card",
+      "description": "Delegated AI subagent execution card displaying role, nested tool steps, live status and summary output.",
+      "source": "app/registry/subagent-card/subagent-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SubagentCard"
+          ],
+          "file": "components/spectrumui/subagent-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/subagent-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/subagent-card",
+        "usage": "<SubagentCard role=\"Auditor\" task=\"Verify exports\" status=\"completed\" />",
+        "version": "0.1.0",
+        "purpose": "Delegated AI subagent execution card displaying role, nested tool steps, live status and summary output.",
+        "guidance": [
+          "Use nested steps to surface tool activity without cluttering the parent thread.",
+          "Set defaultOpen={false} for historical completed subagent runs.",
+          "Includes semantic status badges and collapsible toggle button."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/subagent-card/subagent-card-demo.tsx",
+          "url": "/examples/files/app/registry/subagent-card/subagent-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/subagent-card.tsx",
+          "url": "/examples/files/components/spectrumui/subagent-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/subagent-card/subagent-card-demo.tsx",
+          "exports": [
+            {
+              "name": "SubagentCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/subagent-card.tsx",
+          "exports": [
+            {
+              "name": "SubagentCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  role,\n  task,\n  status,\n  model,\n  duration,\n  steps = [],\n  result,\n  defaultOpen = true,\n  className,\n  ...props\n}: SubagentCardProps)",
+              "fields": [
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "task",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "SubagentState",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "model",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "steps",
+                  "type": "readonly SubagentToolStep[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "result",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SubagentCardProps",
+              "kind": "type",
+              "signature": "export interface SubagentCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  role: string\n  task: string\n  status: SubagentState\n  model?: string\n  duration?: string\n  steps?: readonly SubagentToolStep[]\n  result?: string\n  defaultOpen?: boolean\n}",
+              "fields": [
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "task",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "SubagentState",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "model",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "steps",
+                  "type": "readonly SubagentToolStep[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "result",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SubagentCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setOpen((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/subagent-card/subagent-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

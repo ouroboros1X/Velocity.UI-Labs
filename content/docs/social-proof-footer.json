@@ -1,0 +1,330 @@
+{
+  "id": "social-proof-footer",
+  "name": "Logo Wall Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/logo-wall-footer",
+  "variants": [
+    {
+      "id": "social-proof-footer",
+      "route": "#block/logo-wall-footer",
+      "label": "Logo Wall Footer",
+      "description": "A customer logo wall — marquee or plotted grid — over stats and link columns.",
+      "source": "components/blocks/examples/social-proof-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SocialProofFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/social-proof-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/social-proof-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/social-proof-footer",
+        "usage": "\"use client\"\n\nimport { SocialProofFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SocialProofFooter brand=\"Northstar\" stats={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Logo Wall Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/social-proof-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/social-proof-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/social-proof-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/social-proof-footer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/social-proof-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Marquee\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Marquee\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/social-proof-footer.tsx",
+          "exports": [
+            {
+              "name": "SocialProofFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  customers = DEFAULT_CUSTOMERS,\n  stats,\n  groups = [],\n  eyebrow = 'Trusted by product teams',\n  rating = 4.9,\n  ratingSource = 'G2 · 214 reviews',\n  links,\n  copyright,\n  speed = 42,\n  variant = 'Marquee',\n  className,\n}: SocialProofFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "customers",
+                  "type": "CustomerLogo[]",
+                  "required": false,
+                  "default": "DEFAULT_CUSTOMERS"
+                },
+                {
+                  "name": "stats",
+                  "type": "ProofStat[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trusted by product teams'"
+                },
+                {
+                  "name": "rating",
+                  "type": "number",
+                  "required": false,
+                  "default": "4.9"
+                },
+                {
+                  "name": "ratingSource",
+                  "type": "string",
+                  "required": false,
+                  "default": "'G2 · 214 reviews'"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "42"
+                },
+                {
+                  "name": "variant",
+                  "type": "SocialProofFooterVariant",
+                  "required": false,
+                  "default": "'Marquee'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SocialProofFooterProps",
+              "kind": "type",
+              "signature": "export interface SocialProofFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  customers?: CustomerLogo[];\n  stats: ProofStat[];\n  /** Link columns. A logo wall with no navigation under it is a banner. */\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  eyebrow?: string;\n  rating?: number;\n  ratingSource?: string;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  /** Seconds for one full pass of the marquee. Longer is calmer. */\n  speed?: number;\n  variant?: SocialProofFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "customers",
+                  "type": "CustomerLogo[]",
+                  "required": false,
+                  "default": "DEFAULT_CUSTOMERS"
+                },
+                {
+                  "name": "stats",
+                  "type": "ProofStat[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Trusted by product teams'"
+                },
+                {
+                  "name": "rating",
+                  "type": "number",
+                  "required": false,
+                  "default": "4.9"
+                },
+                {
+                  "name": "ratingSource",
+                  "type": "string",
+                  "required": false,
+                  "default": "'G2 · 214 reviews'"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "42"
+                },
+                {
+                  "name": "variant",
+                  "type": "SocialProofFooterVariant",
+                  "required": false,
+                  "default": "'Marquee'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_STATS",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "SocialProofFooter",
+        "SocialProofDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SocialProofFooter variant={variant}",
+        "SocialProofDemo variant={variant as 'Marquee' | 'Grid'}"
+      ],
+      "events": [],
+      "responsive": [
+        "sm:grid-cols-3",
+        "lg:grid-cols-4",
+        "sm:grid-cols-2",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [
+        "var(--su-speed)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/social-proof-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Marquee\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Marquee",
+        "Grid"
+      ],
+      "control": null
+    }
+  ]
+}

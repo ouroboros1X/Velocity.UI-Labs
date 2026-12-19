@@ -1,0 +1,150 @@
+{
+  "id": "rubber-fluid",
+  "name": "Rubber Fluid",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/rubber-fluid",
+  "variants": [
+    {
+      "id": "rubber-fluid",
+      "route": "#ui/rubber-fluid",
+      "label": "Rubber Fluid",
+      "description": "A unified rubber and satin fold surface with animated light, hover swell, click ripples and configurable fabric detail.",
+      "source": "app/registry/rubber-fluid/rubber-fluid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "RubberFluid"
+          ],
+          "file": "components/spectrumui/rubber-fluid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/rubber-fluid/rubber-fluid-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/rubber-fluid.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/rubber-fluid",
+        "usage": "<RubberFluid material=\"satin\" angle={-20} swell={1} clickRipples />",
+        "version": "0.1.0",
+        "purpose": "A unified rubber and satin fold surface with animated light, hover swell, click ripples and configurable fabric detail.",
+        "guidance": [
+          "Set material=\"satin\" to use the fabric-fold variant; angle, detail, flow, swell and seed shape its surface.",
+          "Place short foreground copy above the surface; controls and links do not emit waves.",
+          "Use the forwarded ref to call poke(x, y, strength) or replay().",
+          "Animation pauses offscreen and respects reduced-motion preferences."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/rubber-fluid/rubber-fluid-demo.tsx",
+          "url": "/examples/files/app/registry/rubber-fluid/rubber-fluid-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/rubber-fluid.tsx",
+          "url": "/examples/files/components/spectrumui/rubber-fluid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/rubber-fluid/rubber-fluid-demo.tsx",
+          "exports": [
+            {
+              "name": "RubberFluidDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/rubber-fluid.tsx",
+          "exports": [
+            {
+              "name": "RubberFluidHandle",
+              "kind": "type",
+              "signature": "export interface RubberFluidHandle {\n  /** Send a wave from normalized coordinates. */\n  poke: (x?: number, y?: number, strength?: number) => void\n  /** Replay the settling introduction. */\n  replay: () => void\n}",
+              "fields": [
+                {
+                  "name": "poke",
+                  "type": "(x?: number, y?: number, strength?: number) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "replay",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RubberFluid",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RubberFluid"
+      ],
+      "sampleText": [
+        "A soft surface",
+        "Motion leaves a mark.",
+        "Move to tighten the folds, then click or tap to send a wave.",
+        "Material:",
+        "Replay intro",
+        "Fold depth"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMaterial(value => value === \"rubber\" ? \"satin\" : \"rubber\")}",
+        "button type=\"button\"",
+        "button onClick={() => ref.current?.replay()}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}",
+        "input aria-label=\"Fold depth\"",
+        "input type=\"range\"",
+        "input value={depth}",
+        "input onChange={event => setDepth(Number(event.target.value))}"
+      ],
+      "events": [
+        "button onClick={() => setMaterial(value => value === \"rubber\" ? \"satin\" : \"rubber\")}",
+        "button onClick={() => ref.current?.replay()}",
+        "button onClick={() => setPaused(value => !value)}",
+        "input onChange={event => setDepth(Number(event.target.value))}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "div onPointerDown={down}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/rubber-fluid/rubber-fluid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

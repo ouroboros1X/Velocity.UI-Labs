@@ -1,0 +1,245 @@
+{
+  "id": "follow-button",
+  "name": "Follow Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/follow-button",
+  "variants": [
+    {
+      "id": "follow-button",
+      "route": "#ui/follow-button",
+      "label": "Follow Button",
+      "description": "A follow button that morphs its width, fill, and label between states.",
+      "source": "app/registry/follow-button/follow-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FollowButton"
+          ],
+          "file": "components/spectrumui/follow-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/follow-button/follow-button-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/follow-button.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/follow-button",
+        "usage": "\"use client\"\n\nimport { FollowButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<FollowButton />)\n}",
+        "version": "0.1.0",
+        "purpose": "Toggle a follow relationship.",
+        "guidance": [
+          "Connect the change callback to your data.",
+          "Use following for controlled state."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/follow-button/follow-button-demo.tsx",
+          "url": "/examples/files/app/registry/follow-button/follow-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/follow-button.tsx",
+          "url": "/examples/files/components/spectrumui/follow-button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/follow-button/follow-button-demo.tsx",
+          "exports": [
+            {
+              "name": "FollowButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/follow-button.tsx",
+          "exports": [
+            {
+              "name": "FollowButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  following: followingProp,\n  defaultFollowing = false,\n  onFollowingChange,\n  followLabel = \"Follow\",\n  followingLabel = \"Following\",\n  unfollowLabel = \"Unfollow\",\n  size = \"md\",\n  disabled = false,\n  className,\n}: FollowButtonProps)",
+              "fields": [
+                {
+                  "name": "following",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultFollowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onFollowingChange",
+                  "type": "(following: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "followLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Follow\""
+                },
+                {
+                  "name": "followingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Following\""
+                },
+                {
+                  "name": "unfollowLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Unfollow\""
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FollowButtonProps",
+              "kind": "type",
+              "signature": "export interface FollowButtonProps {\n  /** Controlled following state. Leave undefined for uncontrolled usage */\n  following?: boolean\n  /** Initial following state when uncontrolled. Default false */\n  defaultFollowing?: boolean\n  /** Fires with the next following state on every toggle */\n  onFollowingChange?: (following: boolean) => void\n  /** Label of the idle call-to-action pill. Default \"Follow\" */\n  followLabel?: string\n  /** Label shown while followed. Default \"Following\" */\n  followingLabel?: string\n  /** Label revealed on hover or focus while followed. Default \"Unfollow\" */\n  unfollowLabel?: string\n  /** Visual size of the button. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "following",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultFollowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onFollowingChange",
+                  "type": "(following: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "followLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Follow\""
+                },
+                {
+                  "name": "followingLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Following\""
+                },
+                {
+                  "name": "unfollowLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Unfollow\""
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnimatePresence",
+        "FollowButton"
+      ],
+      "sampleText": [
+        "Arihant Jain",
+        "@arihantcodes",
+        "followers"
+      ],
+      "attributes": [
+        "FollowButton onFollowingChange={setFollowing}"
+      ],
+      "events": [
+        "FollowButton onFollowingChange={setFollowing}",
+        "motion.button onClick={handleClick}",
+        "motion.button onHoverStart={handleHoverStart}",
+        "motion.button onHoverEnd={handleHoverEnd}",
+        "motion.button onFocus={handleFocus}",
+        "motion.button onBlur={handleBlur}",
+        "motion.button onAnimationComplete={() => {\n        if (dipping) setDipping(false)\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/follow-button/follow-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/follow-button",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

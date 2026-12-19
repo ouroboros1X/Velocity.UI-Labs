@@ -1,0 +1,196 @@
+{
+  "id": "kanban",
+  "name": "Kanban Board",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/kanban-board",
+  "variants": [
+    {
+      "id": "kanban",
+      "route": "#ui/kanban-board",
+      "label": "Kanban Board",
+      "description": "A drag-and-drop kanban board for organizing tasks into columns.",
+      "source": "app/registry/kanban/kanbanboard.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-avatar",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-avatar@^1.1.10 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Card",
+            "CardContent"
+          ],
+          "file": "components/ui/card.tsx"
+        },
+        {
+          "names": [
+            "Badge"
+          ],
+          "file": "components/ui/badge.tsx"
+        },
+        {
+          "names": [
+            "Avatar",
+            "AvatarFallback",
+            "AvatarImage"
+          ],
+          "file": "components/ui/avatar.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/kanban/kanbanboard.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/kanban/kanbanboard.tsx",
+          "url": "/examples/files/app/registry/kanban/kanbanboard.tsx.txt"
+        },
+        {
+          "path": "components/ui/card.tsx",
+          "url": "/examples/files/components/ui/card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/ui/badge.tsx",
+          "url": "/examples/files/components/ui/badge.tsx.txt"
+        },
+        {
+          "path": "components/ui/avatar.tsx",
+          "url": "/examples/files/components/ui/avatar.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/kanban/kanbanboard.tsx",
+          "exports": [
+            {
+              "name": "KanbanBoard",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/ui/card.tsx",
+          "exports": [
+            {
+              "name": "Card",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "CardContent",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/ui/badge.tsx",
+          "exports": [
+            {
+              "name": "Badge",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, variant, ...props }: BadgeProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BadgeProps",
+              "kind": "type",
+              "signature": "export interface BadgeProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof badgeVariants> {}",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/ui/avatar.tsx",
+          "exports": [
+            {
+              "name": "Avatar",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "AvatarImage",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "AvatarFallback",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Badge",
+        "Plus",
+        "Card",
+        "CardContent",
+        "GripVertical",
+        "Calendar",
+        "MessageCircle",
+        "Paperclip",
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback"
+      ],
+      "sampleText": [
+        "Kanban Board",
+        "Drag and drop task management",
+        "Jan 15"
+      ],
+      "attributes": [
+        "div onDragOver={handleDragOver}",
+        "div onDrop={(e) => handleDrop(e, column.id)}",
+        "Card onDragStart={(e) => handleDragStart(e, task, column.id)}"
+      ],
+      "events": [
+        "div onDragOver={handleDragOver}",
+        "div onDrop={(e) => handleDrop(e, column.id)}",
+        "Card onDragStart={(e) => handleDragStart(e, task, column.id)}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/kanban/kanbanboard\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/kanban",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "staggered-text",
+  "name": "Staggered Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/staggered-text",
+  "variants": [
+    {
+      "id": "staggered-text",
+      "route": "#ui/staggered-text",
+      "label": "Staggered Text",
+      "description": "Reveal copy progressively by character, word or line with configurable direction and stagger.",
+      "source": "app/registry/staggered-text/staggered-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StaggeredText"
+          ],
+          "file": "components/spectrumui/staggered-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/staggered-text/staggered-text-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/staggered-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/staggered-text",
+        "usage": "<StaggeredText text=\"Build faster than ever\" segmentBy=\"words\" />",
+        "version": "0.1.0",
+        "purpose": "Reveal copy in a configurable character, word, or line sequence.",
+        "guidance": [
+          "Use whitespace carefully when splitting by characters.",
+          "Reduced-motion users receive the complete unanimated text."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/staggered-text/staggered-text-demo.tsx",
+          "url": "/examples/files/app/registry/staggered-text/staggered-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/staggered-text.tsx",
+          "url": "/examples/files/components/spectrumui/staggered-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/staggered-text/staggered-text-demo.tsx",
+          "exports": [
+            {
+              "name": "StaggeredTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/staggered-text.tsx",
+          "exports": [
+            {
+              "name": "StaggeredText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"Build faster than ever\", segmentBy = \"words\", separator, delay = 80,\n  duration = .6, direction = \"top\", staggerDirection = \"forward\", blur = true,\n  threshold = .1, rootMargin = \"0px\", exitOnScrollOut = false, respectReducedMotion = true,\n  as = \"p\", onAnimationComplete, onExitComplete, className, style, ...props\n}: StaggeredTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Build faster than ever\""
+                },
+                {
+                  "name": "segmentBy",
+                  "type": "\"chars\" | \"words\" | \"lines\"",
+                  "required": false,
+                  "default": "\"words\""
+                },
+                {
+                  "name": "separator",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "delay",
+                  "type": "number",
+                  "required": false,
+                  "default": "80"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"top\""
+                },
+                {
+                  "name": "staggerDirection",
+                  "type": "\"forward\" | \"reverse\" | \"center\"",
+                  "required": false,
+                  "default": "\"forward\""
+                },
+                {
+                  "name": "blur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "threshold",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0px\""
+                },
+                {
+                  "name": "exitOnScrollOut",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "respectReducedMotion",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "as",
+                  "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"p\""
+                },
+                {
+                  "name": "onAnimationComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onExitComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StaggeredTextProps",
+              "kind": "type",
+              "signature": "export interface StaggeredTextProps extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  text?: string\n  segmentBy?: \"chars\" | \"words\" | \"lines\"\n  separator?: string\n  delay?: number\n  duration?: number\n  direction?: \"top\" | \"bottom\" | \"left\" | \"right\"\n  staggerDirection?: \"forward\" | \"reverse\" | \"center\"\n  blur?: boolean\n  threshold?: number\n  rootMargin?: string\n  exitOnScrollOut?: boolean\n  respectReducedMotion?: boolean\n  as?: \"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"\n  onAnimationComplete?: () => void\n  onExitComplete?: () => void\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Build faster than ever\""
+                },
+                {
+                  "name": "segmentBy",
+                  "type": "\"chars\" | \"words\" | \"lines\"",
+                  "required": false,
+                  "default": "\"words\""
+                },
+                {
+                  "name": "separator",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "delay",
+                  "type": "number",
+                  "required": false,
+                  "default": "80"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"top\""
+                },
+                {
+                  "name": "staggerDirection",
+                  "type": "\"forward\" | \"reverse\" | \"center\"",
+                  "required": false,
+                  "default": "\"forward\""
+                },
+                {
+                  "name": "blur",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "threshold",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0px\""
+                },
+                {
+                  "name": "exitOnScrollOut",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "respectReducedMotion",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "as",
+                  "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"p\""
+                },
+                {
+                  "name": "onAnimationComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onExitComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StaggeredText"
+      ],
+      "sampleText": [
+        "Switch to",
+        "sequence"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(value => value==='words'?'chars':'words')}"
+      ],
+      "events": [
+        "button onClick={() => setMode(value => value==='words'?'chars':'words')}"
+      ],
+      "responsive": [
+        "sm:text-5xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/staggered-text/staggered-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/staggered-text",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

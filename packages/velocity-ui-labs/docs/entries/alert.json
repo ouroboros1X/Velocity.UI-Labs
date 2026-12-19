@@ -1,0 +1,47 @@
+{
+  "id": "alert",
+  "description": "Announce a status with an optional dismiss button.",
+  "usage": "\"use client\"\n\nimport { AnimatedAlert } from \"velocity-ui-labs/catalog/alert\"\n\nexport default function Example() {\n  return (<AnimatedAlert title=\"Sync complete\" tone=\"success\" onDismiss={() => console.log(\"Dismissed\")}>All changes saved.</AnimatedAlert>)\n}",
+  "guidance": [
+    "Error messages use the alert role. Pass onDismiss to enable local dismissal. Entry motion respects reduced motion.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AnimatedAlert",
+      "signature": "AnimatedAlert({ title, children, tone, onDismiss }: { title: string; children?: ReactNode; tone?: \"info\" | \"success\" | \"warning\" | \"error\"; onDismiss?: () => void; }): import(\"react\").JSX.Element | null",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"error\" | undefined",
+          "required": false,
+          "default": "\"info\""
+        },
+        {
+          "name": "onDismiss",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "info",
+    "success",
+    "warning",
+    "error"
+  ]
+}

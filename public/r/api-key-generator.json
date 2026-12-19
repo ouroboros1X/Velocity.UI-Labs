@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "api-key-generator",
+  "type": "registry:component",
+  "title": "API Key Generator",
+  "description": "Scoped API key generator with permission checkboxes, prefix selector, mask toggle, and copy action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/api-key-generator/api-key-generator.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/api-key-generator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy, KeyRound, RefreshCw } from \"lucide-react\"\n\nexport interface ApiKeyGeneratorProps extends React.HTMLAttributes<HTMLDivElement> {}\n\n/** Scoped API token generator toggling Read, Write and Admin permissions with copyable masked secret output. */\nexport function ApiKeyGenerator({ className, ...props }: ApiKeyGeneratorProps) {\n  const [scope, setScope] = React.useState<\"read\" | \"write\" | \"admin\">(\"read\")\n  const [token, setToken] = React.useState(\"vx_live_8492a7c1f90e\")\n  const [copied, setCopied] = React.useState(false)\n\n  const rotate = () => {\n    const rand = Math.random().toString(16).slice(2, 14)\n    setToken(`vx_${scope}_${rand}`)\n  }\n\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(token)\n      setCopied(true)\n      window.setTimeout(() => setCopied(false), 1200)\n    } catch {\n      setCopied(true)\n    }\n  }\n\n  return (\n    <div\n      className={[\n        \"mx-auto w-full max-w-md space-y-3 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between\">\n        <span className=\"inline-flex items-center gap-1.5 text-xs font-semibold\">\n          <KeyRound className=\"size-4 text-sky-500\" />\n          Scoped Token Generator\n        </span>\n        <button\n          type=\"button\"\n          onClick={rotate}\n          className=\"inline-flex items-center gap-1 rounded-md border border-neutral-200 px-2 py-1 text-[11px] hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900\"\n        >\n          <RefreshCw className=\"size-3\" />\n          Rotate\n        </button>\n      </div>\n\n      <div className=\"flex gap-1.5\">\n        {([\"read\", \"write\", \"admin\"] as const).map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => setScope(s)}\n            className={`flex-1 rounded-lg py-1.5 text-xs font-medium capitalize ${\n              scope === s\n                ? \"bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900\"\n                : \"border border-neutral-200 text-neutral-600 dark:border-neutral-800 dark:text-neutral-400\"\n            }`}\n          >\n            {s}\n          </button>\n        ))}\n      </div>\n\n      <div className=\"flex items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-950 px-3 py-2 font-mono text-xs text-sky-300 dark:border-neutral-800\">\n        <span className=\"truncate\">{token}</span>\n        <button type=\"button\" onClick={copy} className=\"shrink-0 text-neutral-300 hover:text-white\">\n          {copied ? <Check className=\"size-3.5 text-emerald-400\" /> : <Copy className=\"size-3.5\" />}\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

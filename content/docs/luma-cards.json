@@ -1,0 +1,187 @@
+{
+  "id": "luma-cards",
+  "name": "Luma Cards",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/luma-cards",
+  "variants": [
+    {
+      "id": "luma-cards",
+      "route": "#ui/luma-cards",
+      "label": "Luma Cards",
+      "description": "Multi-effect interactive showcase card supporting 3D parallax depth, chromatic aberration edges, rising shader aura and warp bulge.",
+      "source": "app/registry/luma-cards/luma-cards-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "LumaCards"
+          ],
+          "file": "components/spectrumui/luma-cards.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/luma-cards/luma-cards-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/luma-cards.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/luma-cards",
+        "usage": "<LumaCards title=\"Luma\" subtitle=\"Depth & chroma\" effect=\"parallax\" />",
+        "version": "0.1.0",
+        "purpose": "Multi-effect interactive showcase card supporting 3D parallax depth, chromatic aberration edges, rising shader aura and warp bulge.",
+        "guidance": [
+          "Uses GPU-composited CSS transforms and radial highlights without WebGL overhead.",
+          "Select effect (parallax, chroma, flame, warp), badge and accentColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/luma-cards/luma-cards-demo.tsx",
+          "url": "/examples/files/app/registry/luma-cards/luma-cards-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/luma-cards.tsx",
+          "url": "/examples/files/components/spectrumui/luma-cards.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/luma-cards/luma-cards-demo.tsx",
+          "exports": [
+            {
+              "name": "LumaCardsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/luma-cards.tsx",
+          "exports": [
+            {
+              "name": "LumaCardEffect",
+              "kind": "type",
+              "signature": "export type LumaCardEffect = \"parallax\" | \"chroma\" | \"flame\" | \"warp\"",
+              "fields": []
+            },
+            {
+              "name": "LumaCards",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  effect = \"parallax\",\n  title,\n  subtitle,\n  badge = \"Interactive\",\n  accentColor = \"#38bdf8\",\n  className,\n  ...props\n}: LumaCardsProps)",
+              "fields": [
+                {
+                  "name": "effect",
+                  "type": "LumaCardEffect",
+                  "required": false,
+                  "default": "\"parallax\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Interactive\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LumaCardsProps",
+              "kind": "type",
+              "signature": "export interface LumaCardsProps extends React.HTMLAttributes<HTMLDivElement> {\n  effect?: LumaCardEffect\n  title: string\n  subtitle: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "effect",
+                  "type": "LumaCardEffect",
+                  "required": false,
+                  "default": "\"parallax\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Interactive\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LumaCards"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setEffect(e)}"
+      ],
+      "events": [
+        "button onClick={() => setEffect(e)}",
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: (e.clientX - r.left) / Math.max(1, r.width),\n          y: (e.clientY - r.top) / Math.max(1, r.height),\n          active: true,\n        })\n      }}",
+        "div onPointerLeave={() => setPtr({ x: 0.5, y: 0.5, active: false })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/luma-cards/luma-cards-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

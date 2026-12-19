@@ -1,0 +1,149 @@
+{
+  "id": "realtime-error-budget-block",
+  "name": "Realtime Error Budget Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/realtime-error-budget-block",
+  "variants": [
+    {
+      "id": "realtime-error-budget-block",
+      "route": "#block/realtime-error-budget-block",
+      "label": "Realtime Error Budget Block",
+      "description": "SRE 99.95% error budget monitor with incident burn simulation.",
+      "source": "components/blocks/examples/realtime-error-budget-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RealtimeErrorBudgetBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/realtime-error-budget-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/realtime-error-budget-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/realtime-error-budget-block",
+        "usage": "import { RealtimeErrorBudgetBlock } from \"velocity-ui-labs\"\n\n<RealtimeErrorBudgetBlock />",
+        "version": "0.1.0",
+        "purpose": "SRE 99.95% error budget monitor with incident burn simulation.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/realtime-error-budget-block.tsx",
+          "url": "/examples/files/components/blocks/examples/realtime-error-budget-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/realtime-error-budget-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/realtime-error-budget-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/realtime-error-budget-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"SLO\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"SLO\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/realtime-error-budget-block.tsx",
+          "exports": [
+            {
+              "name": "RealtimeErrorBudgetBlockVariant",
+              "kind": "type",
+              "signature": "export type RealtimeErrorBudgetBlockVariant = \"SLO\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "RealtimeErrorBudgetBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"SLO\",\n  className = \"\",\n}: RealtimeErrorBudgetBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeErrorBudgetBlockVariant",
+                  "required": false,
+                  "default": "\"SLO\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RealtimeErrorBudgetBlockProps",
+              "kind": "type",
+              "signature": "export interface RealtimeErrorBudgetBlockProps {\n  variant?: RealtimeErrorBudgetBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeErrorBudgetBlockVariant",
+                  "required": false,
+                  "default": "\"SLO\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RealtimeErrorBudgetBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RealtimeErrorBudgetBlock variant={variant as RealtimeErrorBudgetBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setRemainingPct((p) => Math.max(5, p - 20))}",
+        "button onClick={() => setRemainingPct(100)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/realtime-error-budget-block\"\n\nexport default function Example() {\n  return <Demo variant={\"SLO\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "SLO",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

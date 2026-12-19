@@ -1,0 +1,147 @@
+{
+  "id": "api-token-registry",
+  "name": "Api Token Registry",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/api-token-registry",
+  "variants": [
+    {
+      "id": "api-token-registry",
+      "route": "#block/api-token-registry",
+      "label": "Api Token Registry",
+      "description": "Interactive Api Token Registry block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/api-token-registry.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiTokenRegistry"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/api-token-registry.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/api-token-registry.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/api-token-registry",
+        "usage": "<ApiTokenRegistry />",
+        "version": "0.1.0",
+        "purpose": "Interactive Api Token Registry block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-token-registry.tsx",
+          "url": "/examples/files/components/blocks/examples/api-token-registry.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/api-token-registry.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/api-token-registry.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-token-registry.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/api-token-registry.tsx",
+          "exports": [
+            {
+              "name": "ApiTokenRegistry",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ApiTokenRegistryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiTokenRegistryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApiTokenRegistryProps",
+              "kind": "type",
+              "signature": "export interface ApiTokenRegistryProps {\n  variant?: ApiTokenRegistryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiTokenRegistryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiTokenRegistry"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiTokenRegistry variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-token-registry\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

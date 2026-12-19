@@ -1,0 +1,470 @@
+{
+  "id": "circle-gallery",
+  "name": "Circle Gallery",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/circle-gallery",
+  "variants": [
+    {
+      "id": "circle-gallery",
+      "route": "#ui/circle-gallery",
+      "label": "Circle Gallery",
+      "description": "A curved 3D gallery wall with drag rotation, snapping, autoplay, wheel controls and optional captions.",
+      "source": "app/registry/circle-gallery/circle-gallery-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CircleGallery"
+          ],
+          "file": "components/spectrumui/circle-gallery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/circle-gallery/circle-gallery-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/circle-gallery.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/circle-gallery",
+        "usage": "<CircleGallery images={[{ src: \"/cover-a.jpg\", title: \"Cover A\", subtitle: \"A short caption\" }, { src: \"/cover-b.jpg\", title: \"Cover B\" }]} controls captions snapToItem autoplay=\"step\" />",
+        "version": "0.1.0",
+        "purpose": "A responsive 3D image carousel with a curved gallery wall, draggable rotation, momentum, snapping, wheel navigation, optional autoplay and captions.",
+        "guidance": [
+          "Pass image URL strings for the simple API or objects with src, alt, title, subtitle and href metadata.",
+          "Cards crop with object-fit: cover; provide descriptive alt text for meaningful images.",
+          "Drag with mouse, pen or touch; vertical page gestures remain available.",
+          "Enable snapToItem when card-aligned browsing is preferred.",
+          "Reduced-motion preferences stop autoplay and inertia."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/circle-gallery/circle-gallery-demo.tsx",
+          "url": "/examples/files/app/registry/circle-gallery/circle-gallery-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/circle-gallery.tsx",
+          "url": "/examples/files/components/spectrumui/circle-gallery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/circle-gallery/circle-gallery-demo.tsx",
+          "exports": [
+            {
+              "name": "CircleGalleryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/circle-gallery.tsx",
+          "exports": [
+            {
+              "name": "CircleGallery",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  images, radiusPercent = 38, itemWidth = 220, itemHeight = 280, itemScale = .86, borderRadius = 14, enableDrag = true,\n  throwResistance = .35, animationDuration = .9, showNumbers = true, autoSpin = 0, autoplay = \"off\", interval = 3200,\n  lightbox = false, snapToItem = false, pauseOnHover = true, wheel = false, controls = false, captions = false, itemClassName = \"\", onItemClick, onImageSelect, onIndexChange,\n  className, style, onPointerDown, onPointerMove, onPointerUp, onKeyDown: userOnKeyDown, onWheel: userOnWheel, ...props\n}: CircleGalleryProps)",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "(string | CircleGalleryItem)[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radiusPercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "38"
+                },
+                {
+                  "name": "itemWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "itemHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "280"
+                },
+                {
+                  "name": "itemScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".86"
+                },
+                {
+                  "name": "borderRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "enableDrag",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "throwResistance",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "animationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "showNumbers",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "autoSpin",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "\"off\" | \"drift\" | \"step\"",
+                  "required": false,
+                  "default": "\"off\""
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "3200"
+                },
+                {
+                  "name": "lightbox",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "snapToItem",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheel",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "controls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "captions",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "itemClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onItemClick",
+                  "type": "(index: number, image: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onImageSelect",
+                  "type": "(item: CircleGalleryItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onWheel",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CircleGalleryProps",
+              "kind": "type",
+              "signature": "export interface CircleGalleryProps extends React.HTMLAttributes<HTMLDivElement> {\n  images: (string | CircleGalleryItem)[]; radiusPercent?: number; itemWidth?: number; itemHeight?: number; itemScale?: number; borderRadius?: number\n  enableDrag?: boolean; throwResistance?: number; animationDuration?: number; showNumbers?: boolean; autoSpin?: number; autoplay?: \"off\" | \"drift\" | \"step\"; interval?: number\n  lightbox?: boolean; snapToItem?: boolean; pauseOnHover?: boolean; wheel?: boolean; controls?: boolean; captions?: boolean; itemClassName?: string\n  onItemClick?: (index: number, image: string) => void; onImageSelect?: (item: CircleGalleryItem, index: number) => void; onIndexChange?: (index: number) => void\n}",
+              "fields": [
+                {
+                  "name": "images",
+                  "type": "(string | CircleGalleryItem)[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "radiusPercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "38"
+                },
+                {
+                  "name": "itemWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "itemHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "280"
+                },
+                {
+                  "name": "itemScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".86"
+                },
+                {
+                  "name": "borderRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "enableDrag",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "throwResistance",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "animationDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "showNumbers",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "autoSpin",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "autoplay",
+                  "type": "\"off\" | \"drift\" | \"step\"",
+                  "required": false,
+                  "default": "\"off\""
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "3200"
+                },
+                {
+                  "name": "lightbox",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "snapToItem",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "wheel",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "controls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "captions",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "itemClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onItemClick",
+                  "type": "(index: number, image: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onImageSelect",
+                  "type": "(item: CircleGalleryItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onIndexChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CircleGallery"
+      ],
+      "sampleText": [
+        "Autoplay:",
+        "Numbers",
+        "Drag, scroll or use arrows to explore. Select an image to enlarge it.",
+        "Selected image"
+      ],
+      "attributes": [
+        "CircleGallery aria-label=\"Curved image gallery\"",
+        "CircleGallery onItemClick={index => setSelected(index)}",
+        "button type=\"button\"",
+        "button onClick={() => setAutoplay(value => value === \"off\" ? \"step\" : value === \"step\" ? \"drift\" : \"off\")}",
+        "button type=\"button\"",
+        "button onClick={() => setShowNumbers(value => !value)}"
+      ],
+      "events": [
+        "CircleGallery onItemClick={index => setSelected(index)}",
+        "button onClick={() => setAutoplay(value => value === \"off\" ? \"step\" : value === \"step\" ? \"drift\" : \"off\")}",
+        "button onClick={() => setShowNumbers(value => !value)}",
+        "div onPointerDown={down}",
+        "div onPointerMove={move}",
+        "div onPointerUp={up}",
+        "div onPointerCancel={cancel}",
+        "div onKeyDown={keyDown}",
+        "div onWheel={handleWheel}",
+        "div onMouseEnter={() => { motion.current.hovered = true }}",
+        "div onMouseLeave={() => { motion.current.hovered = false; if (!motion.current.dragged) cancel() }}",
+        "button onClick={event => chooseImage(event, index)}",
+        "button onClick={() => select(activeIndex - 1)}",
+        "button onClick={() => select(activeIndex + 1)}",
+        "dialog onClose={() => setEnlarged(undefined)}",
+        "button onClick={() => dialog.current?.close()}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--circle-z)",
+        "var(--circle-scale)",
+        "var(--circle-width)",
+        "var(--circle-height)",
+        "var(--circle-radius)",
+        "var(--circle-duration)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/circle-gallery/circle-gallery-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/circle-gallery",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

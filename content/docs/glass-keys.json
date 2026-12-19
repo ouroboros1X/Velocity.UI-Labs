@@ -1,0 +1,175 @@
+{
+  "id": "glass-keys",
+  "name": "Glass Keys",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/glass-keys",
+  "variants": [
+    {
+      "id": "glass-keys",
+      "route": "#ui/glass-keys",
+      "label": "Glass Keys",
+      "description": "A 3D glass keyboard grid types in bursts, sinks under pointer presses and sends refractive light ripples.",
+      "source": "app/registry/glass-keys/glass-keys-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GlassKeys"
+          ],
+          "file": "components/spectrumui/glass-keys.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/glass-keys/glass-keys-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/glass-keys.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/glass-keys",
+        "usage": "<GlassKeys legends typing={0.5} interactive />",
+        "version": "0.1.0",
+        "purpose": "A 3D glass keyboard grid types in bursts, sinks under pointer presses and sends refractive light ripples.",
+        "guidance": [
+          "Use ref.pulse(x, y) to emit a ripple, ref.type(text) for a short typing burst, or ref.replay() to replay the intro.",
+          "The component responds to keyboard letters while focus is outside text-entry fields.",
+          "Reduced-motion preferences disable idle motion; use paused to freeze the scene."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/glass-keys/glass-keys-demo.tsx",
+          "url": "/examples/files/app/registry/glass-keys/glass-keys-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/glass-keys.tsx",
+          "url": "/examples/files/components/spectrumui/glass-keys.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/glass-keys/glass-keys-demo.tsx",
+          "exports": [
+            {
+              "name": "GlassKeysDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/glass-keys.tsx",
+          "exports": [
+            {
+              "name": "GlassKeysHandle",
+              "kind": "type",
+              "signature": "export interface GlassKeysHandle {\n  pulse: (x?: number, y?: number) => void\n  type: (text: string) => void\n  replay: () => void\n}",
+              "fields": [
+                {
+                  "name": "pulse",
+                  "type": "(x?: number, y?: number) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "(text: string) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "replay",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GlassKeys",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GlassKeys"
+      ],
+      "sampleText": [
+        "Press a key",
+        "Light at your fingertips.",
+        "Type VELOCITY",
+        "Replay intro"
+      ],
+      "attributes": [
+        "GlassKeys size={.38}",
+        "button type=\"button\"",
+        "button onClick={() => ref.current?.type(\"VELOCITY\")}",
+        "button type=\"button\"",
+        "button onClick={() => ref.current?.replay()}",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}"
+      ],
+      "events": [
+        "button onClick={() => ref.current?.type(\"VELOCITY\")}",
+        "button onClick={() => ref.current?.replay()}",
+        "button onClick={() => setPaused(value => !value)}",
+        "div onPointerMove={pointer}",
+        "div onPointerLeave={pointerLeave}",
+        "button onPointerDown={event => { if (!interactive) return; const rect = root.current?.getBoundingClientRect(); if (rect) press(key, (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height) }}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [
+        "var(--glass-bg)",
+        "var(--glass-gap)",
+        "var(--glass-grid-width)",
+        "var(--glass-center-x)",
+        "var(--pointer-shift-x)",
+        "var(--glass-center-y)",
+        "var(--pointer-shift-y)",
+        "var(--glass-tilt)",
+        "var(--glass-angle)",
+        "var(--glass-height)",
+        "var(--glass-radius)",
+        "var(--glass-color)",
+        "var(--key-tint)",
+        "var(--glass-bevel-size)",
+        "var(--glass-glow-size)",
+        "var(--glass-light)",
+        "var(--glass-frost)",
+        "var(--key-depth)",
+        "var(--glass-rest-travel)",
+        "var(--light-x)",
+        "var(--light-y)",
+        "var(--glass-intensity-alpha)",
+        "var(--glass-backlight-alpha)",
+        "var(--key-refraction)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/glass-keys/glass-keys-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/glass-keys",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "seat-allocation-department-block",
+  "name": "Seat Allocation Department Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/seat-allocation-department-block",
+  "variants": [
+    {
+      "id": "seat-allocation-department-block",
+      "route": "#block/seat-allocation-department-block",
+      "label": "Seat Allocation Department Block",
+      "description": "Departmental seat budget breakdown with per-team cap steppers.",
+      "source": "components/blocks/examples/seat-allocation-department-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SeatAllocationDepartmentBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/seat-allocation-department-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/seat-allocation-department-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/seat-allocation-department-block",
+        "usage": "import { SeatAllocationDepartmentBlock } from \"velocity-ui-labs\"\n\n<SeatAllocationDepartmentBlock />",
+        "version": "0.1.0",
+        "purpose": "Departmental seat budget breakdown with per-team cap steppers.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/seat-allocation-department-block.tsx",
+          "url": "/examples/files/components/blocks/examples/seat-allocation-department-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/seat-allocation-department-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/seat-allocation-department-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/seat-allocation-department-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Departments\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Departments\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/seat-allocation-department-block.tsx",
+          "exports": [
+            {
+              "name": "SeatAllocationDepartmentBlockVariant",
+              "kind": "type",
+              "signature": "export type SeatAllocationDepartmentBlockVariant = \"Departments\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "SeatAllocationDepartmentBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Departments\",\n  className = \"\",\n}: SeatAllocationDepartmentBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SeatAllocationDepartmentBlockVariant",
+                  "required": false,
+                  "default": "\"Departments\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SeatAllocationDepartmentBlockProps",
+              "kind": "type",
+              "signature": "export interface SeatAllocationDepartmentBlockProps {\n  variant?: SeatAllocationDepartmentBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SeatAllocationDepartmentBlockVariant",
+                  "required": false,
+                  "default": "\"Departments\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SeatAllocationDepartmentBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SeatAllocationDepartmentBlock variant={variant as SeatAllocationDepartmentBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => adjustCap(d.id, -1)}",
+        "button onClick={() => adjustCap(d.id, 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/seat-allocation-department-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Departments\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Departments",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

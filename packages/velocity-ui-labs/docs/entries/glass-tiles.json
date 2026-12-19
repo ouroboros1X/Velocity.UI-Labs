@@ -1,0 +1,145 @@
+{
+  "id": "glass-tiles",
+  "description": "A canvas field of rounded glass tiles with traveling spectral folds, per-tile refraction and pointer-focused light.",
+  "usage": "<GlassTiles tileDensity={4} cursorLight={0.5} />",
+  "props": [
+    {
+      "name": "theme",
+      "type": "\"auto\" | \"light\" | \"dark\"",
+      "default": "\"auto\"",
+      "description": "Choose a light, dark or system-derived tile palette."
+    },
+    {
+      "name": "colorA",
+      "type": "string",
+      "default": "theme-derived",
+      "description": "Tint the sloping glass faces."
+    },
+    {
+      "name": "colorB",
+      "type": "string",
+      "default": "theme-derived",
+      "description": "Set the brighter color used in traveling light bands."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "theme-derived",
+      "description": "Set the field behind the tiles."
+    },
+    {
+      "name": "tileDensity",
+      "type": "number",
+      "default": "4",
+      "description": "Control the number of tile rows relative to the stage height."
+    },
+    {
+      "name": "rippleLayers",
+      "type": "number",
+      "default": "6",
+      "description": "Change the number and complexity of directional fold waves."
+    },
+    {
+      "name": "warpStrength",
+      "type": "number",
+      "default": "0.33",
+      "description": "Bend the traveling folds across the grid."
+    },
+    {
+      "name": "bandSharpness",
+      "type": "number",
+      "default": "3",
+      "description": "Concentrate light into narrower or broader crests."
+    },
+    {
+      "name": "chromaticSpread",
+      "type": "number",
+      "default": "0",
+      "description": "Offset red and cyan edge highlights for chromatic separation."
+    },
+    {
+      "name": "cornerRadius",
+      "type": "number",
+      "default": "0.07",
+      "description": "Set tile corner radius as a fraction of tile size."
+    },
+    {
+      "name": "seamWidth",
+      "type": "number",
+      "default": "0.012",
+      "description": "Set the gap between neighboring tiles as a fraction of tile size."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.34",
+      "description": "Set ambient fold animation speed; zero holds the current frame."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0.04",
+      "description": "Set the restrained surface grain amount."
+    },
+    {
+      "name": "cursorLight",
+      "type": "number",
+      "default": "0.35",
+      "description": "Control the soft light focused around the pointer."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Set the overall canvas opacity from zero to one."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "2",
+      "description": "Cap canvas pixel density for rendering performance."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable mouse-follow lighting; touch scrolling is unaffected."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause or resume the animated fold field."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Set the stage width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Set the stage height."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Render optional overlay content above the glass field."
+    }
+  ],
+  "variants": [
+    "Light and dark palettes",
+    "Rounded square tile density",
+    "Traveling spectral folds",
+    "Pointer-focused light",
+    "Optional chromatic edges and grain"
+  ],
+  "guidance": [
+    "Use a transparent or dark background to make the spectral folds stand out.",
+    "Set speed={0} or paused for a still canvas frame.",
+    "The canvas observes its container size and stops drawing when offscreen or when reduced motion is requested."
+  ]
+}

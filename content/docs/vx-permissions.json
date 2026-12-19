@@ -1,0 +1,95 @@
+{
+  "id": "vx-permissions",
+  "name": "Team Permissions",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/team-permissions",
+  "variants": [
+    {
+      "id": "vx-permissions",
+      "route": "#block/team-permissions",
+      "label": "Team Permissions",
+      "description": "Add members and change their workspace roles.",
+      "source": "components/velocity/kit/permissions.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/permissions.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/permissions.tsx",
+          "url": "/examples/files/components/velocity/kit/permissions.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/permissions.tsx",
+          "exports": [
+            {
+              "name": "PermissionsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Team Permissions\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Team Permissions\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Workspace access",
+        "Add member",
+        "Viewer",
+        "Editor",
+        "Admin",
+        "Remove"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input aria-label=\"Member name\"",
+        "input required=true",
+        "input value={name}",
+        "input onChange={(e) => type(e.target.value)}",
+        "select aria-label={\"Role for \" + m.name}",
+        "select value={m.role}",
+        "select onChange={(e) => set(members.map((x, j) => (i === j ? { ...x, role: e.target.value } : x)))}",
+        "button aria-label={\"Remove \" + m.name}",
+        "button onClick={() => set(members.filter((_, j) => j !== i))}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          if (name.trim()) {\n            set([...members, { name: name.trim(), role: \"Viewer\" }])\n            type(\"\")\n          }\n        }}",
+        "input onChange={(e) => type(e.target.value)}",
+        "select onChange={(e) => set(members.map((x, j) => (i === j ? { ...x, role: e.target.value } : x)))}",
+        "button onClick={() => set(members.filter((_, j) => j !== i))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/permissions\"\n\nexport default function Example() {\n  return <Demo title={\"Team Permissions\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

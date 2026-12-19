@@ -1,0 +1,138 @@
+{
+  "id": "liquid-glass-card",
+  "name": "Liquid Glass Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/liquid-glass-card",
+  "variants": [
+    {
+      "id": "liquid-glass-card",
+      "route": "#ui/liquid-glass-card",
+      "label": "Liquid Glass Card",
+      "description": "Refractive frosted glass surface with dynamic specular rim lighting tracking pointer movement.",
+      "source": "app/registry/liquid-glass-card/liquid-glass-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "LiquidGlassCard"
+          ],
+          "file": "components/spectrumui/liquid-glass-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/liquid-glass-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/liquid-glass-card",
+        "usage": "<LiquidGlassCard><p>Frosted glass</p></LiquidGlassCard>",
+        "version": "0.1.0",
+        "purpose": "Refractive frosted glass surface with dynamic specular rim lighting tracking pointer movement.",
+        "guidance": [
+          "Relies on backdrop-blur support for translucent layering.",
+          "Compose any nested card content or gradient background behind the glass panel."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/liquid-glass-card/liquid-glass-card-demo.tsx",
+          "url": "/examples/files/app/registry/liquid-glass-card/liquid-glass-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/liquid-glass-card.tsx",
+          "url": "/examples/files/components/spectrumui/liquid-glass-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/liquid-glass-card/liquid-glass-card-demo.tsx",
+          "exports": [
+            {
+              "name": "LiquidGlassCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/liquid-glass-card.tsx",
+          "exports": [
+            {
+              "name": "LiquidGlassCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, children, onPointerMove, onPointerLeave, ...props }: LiquidGlassCardProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LiquidGlassCardProps",
+              "kind": "type",
+              "signature": "export interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LiquidGlassCard"
+      ],
+      "sampleText": [
+        "Refractive Glass Surface",
+        "Move your pointer across the surface to shift the specular glass highlight."
+      ],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: ((e.clientX - r.left) / Math.max(1, r.width)) * 100,\n          y: ((e.clientY - r.top) / Math.max(1, r.height)) * 100,\n          active: true,\n        })\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPtr((p) => ({ ...p, active: false }))\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/liquid-glass-card/liquid-glass-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

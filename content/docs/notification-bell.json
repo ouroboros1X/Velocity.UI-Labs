@@ -1,0 +1,216 @@
+{
+  "id": "notification-bell",
+  "name": "Notification Bell",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/notification-bell",
+  "variants": [
+    {
+      "id": "notification-bell",
+      "route": "#ui/notification-bell",
+      "label": "Notification Bell",
+      "description": "A bell button that swings on new notifications with a rolling unread badge.",
+      "source": "app/registry/notification-bell/notification-bell-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "NotificationBell"
+          ],
+          "file": "components/spectrumui/notification-bell.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/notification-bell/notification-bell-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/notification-bell.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/notification-bell",
+        "usage": "\"use client\"\n\nimport { NotificationBell } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<NotificationBell count={3} onClick={() => alert(\"Notifications\")} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display an unread count on a bell button.",
+        "guidance": [
+          "Supply a click action that opens your notification view.",
+          "Use dot for a compact indicator."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/notification-bell/notification-bell-demo.tsx",
+          "url": "/examples/files/app/registry/notification-bell/notification-bell-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/notification-bell.tsx",
+          "url": "/examples/files/components/spectrumui/notification-bell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/notification-bell/notification-bell-demo.tsx",
+          "exports": [
+            {
+              "name": "NotificationBellDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/notification-bell.tsx",
+          "exports": [
+            {
+              "name": "NotificationBell",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  count = 0,\n  max = 99,\n  dot = false,\n  ringOnMount = false,\n  onClick,\n  size = \"md\",\n  className,\n}: NotificationBellProps)",
+              "fields": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "99"
+                },
+                {
+                  "name": "dot",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "ringOnMount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onClick",
+                  "type": "React.MouseEventHandler<HTMLButtonElement>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NotificationBellProps",
+              "kind": "type",
+              "signature": "export interface NotificationBellProps {\n  /** Number of unread notifications. Default 0 */\n  count?: number\n  /** Counts above this render as \"max+\". Default 99 */\n  max?: number\n  /** Show a small pinging dot instead of the numeric badge. Default false */\n  dot?: boolean\n  /** Play the ring swing once when the component mounts. Default false */\n  ringOnMount?: boolean\n  /** Click handler for the bell button */\n  onClick?: React.MouseEventHandler<HTMLButtonElement>\n  /** Visual size of the button. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "99"
+                },
+                {
+                  "name": "dot",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "ringOnMount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onClick",
+                  "type": "React.MouseEventHandler<HTMLButtonElement>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NotificationBell"
+      ],
+      "sampleText": [
+        "Send notification",
+        "Mark all read",
+        "Send a notification — the bell swings and the badge springs in with a rolling count"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setCount((current) => current + 1)}",
+        "button type=\"button\"",
+        "button onClick={() => setCount(0)}"
+      ],
+      "events": [
+        "button onClick={() => setCount((current) => current + 1)}",
+        "button onClick={() => setCount(0)}",
+        "motion.button onClick={onClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/notification-bell/notification-bell-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/notification-bell",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

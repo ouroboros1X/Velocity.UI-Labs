@@ -1,0 +1,147 @@
+{
+  "id": "team-role-assigner",
+  "name": "Team Role Assigner",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/team-role-assigner",
+  "variants": [
+    {
+      "id": "team-role-assigner",
+      "route": "#block/team-role-assigner",
+      "label": "Team Role Assigner",
+      "description": "Interactive Team Role Assigner block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/team-role-assigner.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TeamRoleAssigner"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/team-role-assigner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/team-role-assigner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/team-role-assigner",
+        "usage": "<TeamRoleAssigner />",
+        "version": "0.1.0",
+        "purpose": "Interactive Team Role Assigner block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/team-role-assigner.tsx",
+          "url": "/examples/files/components/blocks/examples/team-role-assigner.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/team-role-assigner.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/team-role-assigner.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-role-assigner.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/team-role-assigner.tsx",
+          "exports": [
+            {
+              "name": "TeamRoleAssigner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: TeamRoleAssignerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamRoleAssignerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TeamRoleAssignerProps",
+              "kind": "type",
+              "signature": "export interface TeamRoleAssignerProps {\n  variant?: TeamRoleAssignerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamRoleAssignerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TeamRoleAssigner"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TeamRoleAssigner variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-role-assigner\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

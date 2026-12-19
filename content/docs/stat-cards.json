@@ -1,0 +1,175 @@
+{
+  "id": "stat-cards",
+  "name": "Stat Cards",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/stat-cards",
+  "variants": [
+    {
+      "id": "stat-cards",
+      "route": "#block/stat-cards",
+      "label": "Stat Cards",
+      "description": "KPI cards with a big value, the delta written as a sentence, and a scrubbable sparkline beside it.",
+      "source": "components/blocks/examples/stat-cards.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BudgetStatCards",
+            "DefaultStatCards"
+          ],
+          "file": "app/registry/charts/stat-cards.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/stat-cards.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/stat-cards",
+        "usage": "\"use client\"\n\nimport { DefaultStatCards } from \"velocity-ui-labs/blocks/stat-cards\"\n\nexport default function Example() {\n  return (<DefaultStatCards />)\n}",
+        "version": "0.1.0",
+        "purpose": "KPI cards with a big value, the delta written as a sentence, and a scrubbable sparkline beside it.",
+        "guidance": [
+          "The DefaultStatCards example uses sample data. Use StatCards to supply your own series and settings. Preset exports include DefaultStatCards, BudgetStatCards.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/stat-cards.tsx",
+          "url": "/examples/files/components/blocks/examples/stat-cards.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/stat-cards.tsx",
+          "url": "/examples/files/app/registry/charts/stat-cards.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/stat-cards.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/stat-cards.tsx",
+          "exports": [
+            {
+              "name": "DefaultStatCards",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: StatCardsProps)",
+              "fields": []
+            },
+            {
+              "name": "BudgetStatCards",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: StatCardsProps)",
+              "fields": []
+            },
+            {
+              "name": "StatCardsProps",
+              "kind": "type",
+              "signature": "export interface StatCardsProps {\n  className?: string;\n  cards?: StatCardData[];\n  columns?: 1 | 2 | 3 | 4;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "cards",
+                  "type": "StatCardData[]",
+                  "required": false,
+                  "default": "STAT_CARDS"
+                },
+                {
+                  "name": "columns",
+                  "type": "1 | 2 | 3 | 4",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BudgetStatCards",
+        "DefaultStatCards"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={onKeyDown}",
+        "div onBlur={() => setHover(null)}",
+        "div onPointerMove={(e) => onMove(e.clientX)}",
+        "div onPointerDown={(e) => onMove(e.clientX)}",
+        "div onPointerLeave={() => setHover(null)}",
+        "ChartState onRetry={onRetry}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "lg:grid-cols-3",
+        "xl:grid-cols-4"
+      ],
+      "tokens": [
+        "var(--spectrum-series-2)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/stat-cards\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Budget"
+      ],
+      "control": null
+    }
+  ]
+}

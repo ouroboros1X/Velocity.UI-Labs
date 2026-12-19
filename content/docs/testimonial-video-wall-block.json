@@ -1,0 +1,156 @@
+{
+  "id": "testimonial-video-wall-block",
+  "name": "Testimonial Video Wall Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/testimonial-video-wall-block",
+  "variants": [
+    {
+      "id": "testimonial-video-wall-block",
+      "route": "#block/testimonial-video-wall-block",
+      "label": "Testimonial Video Wall Block",
+      "description": "Customer video story wall with spotlight player, mute/play controls, and selectable story cards.",
+      "source": "components/blocks/examples/testimonial-video-wall-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TestimonialVideoWallBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/testimonial-video-wall-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/testimonial-video-wall-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/testimonial-video-wall-block",
+        "usage": "import { TestimonialVideoWallBlock } from \"velocity-ui-labs\"\n\n<TestimonialVideoWallBlock />",
+        "version": "0.1.0",
+        "purpose": "Customer video story wall with spotlight player, mute/play controls, and selectable story cards.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/testimonial-video-wall-block.tsx",
+          "url": "/examples/files/components/blocks/examples/testimonial-video-wall-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/testimonial-video-wall-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/testimonial-video-wall-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/testimonial-video-wall-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Spotlight\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Spotlight\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/testimonial-video-wall-block.tsx",
+          "exports": [
+            {
+              "name": "TestimonialVideoWallBlockVariant",
+              "kind": "type",
+              "signature": "export type TestimonialVideoWallBlockVariant = \"Spotlight\" | \"Grid\";",
+              "fields": []
+            },
+            {
+              "name": "TestimonialVideoWallBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Spotlight\",\n  className = \"\",\n}: TestimonialVideoWallBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TestimonialVideoWallBlockVariant",
+                  "required": false,
+                  "default": "\"Spotlight\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TestimonialVideoWallBlockProps",
+              "kind": "type",
+              "signature": "export interface TestimonialVideoWallBlockProps {\n  variant?: TestimonialVideoWallBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TestimonialVideoWallBlockVariant",
+                  "required": false,
+                  "default": "\"Spotlight\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TestimonialVideoWallBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TestimonialVideoWallBlock variant={variant as TestimonialVideoWallBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setMuted((m) => !m)}",
+        "button onClick={() => setPlaying((p) => !p)}",
+        "button onClick={() => {\n                    setActiveId(story.id);\n                    setPlaying(true);\n                  }}",
+        "button onClick={() => {\n                      setActiveId(story.id);\n                      setPlaying((p) => (story.id === active.id ? !p : true));\n                    }}"
+      ],
+      "responsive": [
+        "lg:grid-cols-5",
+        "md:grid-cols-3",
+        "lg:col-span-3",
+        "lg:col-span-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/testimonial-video-wall-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Spotlight\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Spotlight",
+        "Grid"
+      ],
+      "control": null
+    }
+  ]
+}

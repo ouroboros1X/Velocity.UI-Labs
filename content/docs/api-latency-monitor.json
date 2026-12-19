@@ -1,0 +1,147 @@
+{
+  "id": "api-latency-monitor",
+  "name": "Api Latency Monitor",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/api-latency-monitor",
+  "variants": [
+    {
+      "id": "api-latency-monitor",
+      "route": "#block/api-latency-monitor",
+      "label": "Api Latency Monitor",
+      "description": "Interactive Api Latency Monitor block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/api-latency-monitor.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiLatencyMonitor"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/api-latency-monitor",
+        "usage": "<ApiLatencyMonitor />",
+        "version": "0.1.0",
+        "purpose": "Interactive Api Latency Monitor block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-latency-monitor.tsx",
+          "url": "/examples/files/components/blocks/examples/api-latency-monitor.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-latency-monitor.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
+          "exports": [
+            {
+              "name": "ApiLatencyMonitor",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ApiLatencyMonitorProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiLatencyMonitorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApiLatencyMonitorProps",
+              "kind": "type",
+              "signature": "export interface ApiLatencyMonitorProps {\n  variant?: ApiLatencyMonitorVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiLatencyMonitorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiLatencyMonitor"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiLatencyMonitor variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-latency-monitor\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

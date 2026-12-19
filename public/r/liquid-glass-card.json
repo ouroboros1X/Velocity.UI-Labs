@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-glass-card",
+  "type": "registry:component",
+  "title": "Liquid Glass Card",
+  "description": "Refractive frosted glass surface with dynamic specular rim lighting tracking pointer movement.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/liquid-glass-card/liquid-glass-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/liquid-glass-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  children: React.ReactNode\n}\n\n/** Refractive frosted glass surface with dynamic specular rim lighting tracking pointer movement. */\nexport function LiquidGlassCard({ className, children, onPointerMove, onPointerLeave, ...props }: LiquidGlassCardProps) {\n  const [ptr, setPtr] = React.useState({ x: 50, y: 20, active: false })\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: ((e.clientX - r.left) / Math.max(1, r.width)) * 100,\n          y: ((e.clientY - r.top) / Math.max(1, r.height)) * 100,\n          active: true,\n        })\n      }}\n      onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPtr((p) => ({ ...p, active: false }))\n      }}\n      className={[\n        \"relative overflow-hidden rounded-2xl border border-white/30 bg-white/15 p-6 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-white/5\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 transition-opacity duration-300\"\n        style={{\n          opacity: ptr.active ? 1 : 0.45,\n          background: `radial-gradient(220px circle at ${ptr.x}% ${ptr.y}%, rgba(255,255,255,0.34), transparent 72%)`,\n        }}\n      />\n      <div className=\"relative z-10\">{children}</div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

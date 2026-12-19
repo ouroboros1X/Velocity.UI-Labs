@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progressive-blur",
+  "type": "registry:component",
+  "title": "Progressive Blur",
+  "description": "Multi-step directional backdrop blur gradient overlay for smooth scroll edges and media captions.",
+  "files": [
+    {
+      "path": "app/registry/progressive-blur/progressive-blur.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/progressive-blur.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ProgressiveBlurProps extends React.HTMLAttributes<HTMLDivElement> {\n  position?: \"top\" | \"bottom\" | \"left\" | \"right\"\n  height?: string\n  blurLayers?: number\n  maxBlur?: number\n}\n\n/** Multi-step directional backdrop blur gradient overlay for smooth scroll edges and media captions. */\nexport function ProgressiveBlur({\n  position = \"bottom\",\n  height = \"38%\",\n  blurLayers = 6,\n  maxBlur = 14,\n  className,\n  style,\n  ...props\n}: ProgressiveBlurProps) {\n  const count = Math.max(2, Math.min(10, Math.round(blurLayers)))\n  const isVertical = position === \"top\" || position === \"bottom\"\n\n  const dir =\n    position === \"top\"\n      ? \"to top\"\n      : position === \"bottom\"\n        ? \"to bottom\"\n        : position === \"left\"\n          ? \"to left\"\n          : \"to right\"\n\n  const anchorStyle: React.CSSProperties =\n    position === \"top\"\n      ? { top: 0, left: 0, right: 0, height }\n      : position === \"bottom\"\n        ? { bottom: 0, left: 0, right: 0, height }\n        : position === \"left\"\n          ? { top: 0, bottom: 0, left: 0, width: height }\n          : { top: 0, bottom: 0, right: 0, width: height }\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={[\"pointer-events-none absolute z-10\", className].filter(Boolean).join(\" \")}\n      style={{ ...anchorStyle, ...style }}\n      {...props}\n    >\n      {Array.from({ length: count }, (_, idx) => {\n        const start = (idx / count) * 100\n        const mid = ((idx + 1) / count) * 100\n        const blur = ((idx + 1) / count) * maxBlur\n        const mask = `linear-gradient(${dir}, rgba(0,0,0,0) ${start}%, rgba(0,0,0,1) ${mid}%)`\n        return (\n          <div\n            key={idx}\n            style={{\n              position: \"absolute\",\n              inset: 0,\n              backdropFilter: `blur(${blur.toFixed(1)}px)`,\n              WebkitBackdropFilter: `blur(${blur.toFixed(1)}px)`,\n              maskImage: mask,\n              WebkitMaskImage: mask,\n              ...(isVertical ? {} : {}),\n            }}\n          />\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

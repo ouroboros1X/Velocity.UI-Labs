@@ -1,0 +1,91 @@
+{
+  "id": "vx-reviews",
+  "name": "Product Reviews",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/product-reviews",
+  "variants": [
+    {
+      "id": "vx-reviews",
+      "route": "#block/product-reviews",
+      "label": "Product Reviews",
+      "description": "Filter ratings and submit a local review.",
+      "source": "components/velocity/kit/reviews.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/reviews.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/reviews.tsx",
+          "url": "/examples/files/components/velocity/kit/reviews.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/reviews.tsx",
+          "exports": [
+            {
+              "name": "ReviewsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Product Reviews\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Product Reviews\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Product reviews",
+        "+ stars",
+        "·",
+        "Rating",
+        "Add review"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select aria-label=\"Minimum rating\"",
+        "select onChange={(e) => filter(+e.target.value)}",
+        "option value={n}",
+        "input type=\"number\"",
+        "input defaultValue=\"5\"",
+        "input required=true",
+        "textarea aria-label=\"Review\"",
+        "textarea required=true"
+      ],
+      "events": [
+        "select onChange={(e) => filter(+e.target.value)}",
+        "form onSubmit={(e) => {\n            e.preventDefault()\n            const form = new FormData(e.currentTarget)\n            set([{ n: Number(form.get(\"n\")), t: String(form.get(\"t\")) }, ...reviews])\n            filter(1)\n            e.currentTarget.reset()\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/reviews\"\n\nexport default function Example() {\n  return <Demo title={\"Product Reviews\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

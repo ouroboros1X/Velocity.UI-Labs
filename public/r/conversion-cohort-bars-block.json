@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversion-cohort-bars-block",
+  "type": "registry:block",
+  "title": "Conversion Cohort Bars Block",
+  "description": "Trial-to-paid conversion bar chart across acquisition channels.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/charts/conversion-cohort-bars-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/charts/conversion-cohort-bars-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { BarChart3 } from \"lucide-react\";\n\nexport type ConversionCohortBarsBlockVariant = \"Channels\" | \"Compact\";\n\nexport interface ConversionCohortBarsBlockProps {\n  variant?: ConversionCohortBarsBlockVariant;\n  className?: string;\n}\n\nconst CHANNELS = [\n  { name: \"Docs & Guides\", rate: 8.4 },\n  { name: \"Referral Links\", rate: 6.9 },\n  { name: \"Organic Search\", rate: 4.5 },\n];\n\nexport function ConversionCohortBarsBlock({\n  variant = \"Channels\",\n  className = \"\",\n}: ConversionCohortBarsBlockProps) {\n  const [selected, setSelected] = useState(CHANNELS[0].name);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-4 text-sm font-semibold\">\n        <BarChart3 className=\"h-4 w-4 text-emerald-500\" />\n        <span>Trial-to-Paid by Channel ({variant})</span>\n      </div>\n\n      <div className=\"space-y-3\">\n        {CHANNELS.map((c) => (\n          <button\n            key={c.name}\n            type=\"button\"\n            onClick={() => setSelected(c.name)}\n            className={`block w-full rounded-xl border p-2.5 text-left transition ${\n              selected === c.name\n                ? \"border-emerald-500 bg-emerald-500/10\"\n                : \"border-zinc-200 dark:border-zinc-800\"\n            }`}\n          >\n            <div className=\"flex justify-between\">\n              <span className=\"font-semibold\">{c.name}</span>\n              <span className=\"font-mono font-semibold\">{c.rate}%</span>\n            </div>\n            <div className=\"mt-1.5 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n              <div className=\"h-full rounded-full bg-emerald-500\" style={{ width: `${c.rate * 10}%` }} />\n            </div>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

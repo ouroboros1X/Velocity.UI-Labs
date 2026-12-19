@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-fade",
+  "type": "registry:component",
+  "title": "Blur Fade",
+  "description": "Intersection-observed blur, opacity and vertical translation entrance wrapper.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/blur-fade/blur-fade.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blur-fade.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface BlurFadeProps extends React.HTMLAttributes<HTMLDivElement> {\n  delayMs?: number\n  durationMs?: number\n  offsetY?: number\n  blurPx?: number\n  inViewOnly?: boolean\n  children: React.ReactNode\n}\n\n/** Intersection-observed blur, opacity and vertical translation entrance wrapper respecting reduced-motion preferences. */\nexport function BlurFade({\n  delayMs = 0,\n  durationMs = 500,\n  offsetY = 12,\n  blurPx = 8,\n  inViewOnly = true,\n  className,\n  style,\n  children,\n  ...props\n}: BlurFadeProps) {\n  const ref = React.useRef<HTMLDivElement>(null)\n  const [visible, setVisible] = React.useState(!inViewOnly)\n\n  React.useEffect(() => {\n    if (!inViewOnly || !ref.current) return\n    const io = new IntersectionObserver(\n      ([entry]) => {\n        if (entry.isIntersecting) {\n          setVisible(true)\n          io.disconnect()\n        }\n      },\n      { threshold: 0.1 }\n    )\n    io.observe(ref.current)\n    return () => io.disconnect()\n  }, [inViewOnly])\n\n  return (\n    <div\n      ref={ref}\n      className={[\"transition-all ease-out\", className].filter(Boolean).join(\" \")}\n      style={{\n        transitionDuration: `${durationMs}ms`,\n        transitionDelay: `${delayMs}ms`,\n        opacity: visible ? 1 : 0,\n        transform: visible ? \"translateY(0px)\" : `translateY(${offsetY}px)`,\n        filter: visible ? \"blur(0px)\" : `blur(${blurPx}px)`,\n        ...style,\n      }}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

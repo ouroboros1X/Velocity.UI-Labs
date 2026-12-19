@@ -1,0 +1,150 @@
+{
+  "id": "customer-nps-survey-block",
+  "name": "Customer NPS Survey Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/customer-nps-survey-block",
+  "variants": [
+    {
+      "id": "customer-nps-survey-block",
+      "route": "#block/customer-nps-survey-block",
+      "label": "Customer NPS Survey Block",
+      "description": "Interactive 0-10 Net Promoter Score survey with live segment classification.",
+      "source": "components/blocks/examples/customer-nps-survey-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CustomerNpsSurveyBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/customer-nps-survey-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/customer-nps-survey-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/customer-nps-survey-block",
+        "usage": "import { CustomerNpsSurveyBlock } from \"velocity-ui-labs\"\n\n<CustomerNpsSurveyBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive 0-10 Net Promoter Score survey with live segment classification.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/customer-nps-survey-block.tsx",
+          "url": "/examples/files/components/blocks/examples/customer-nps-survey-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/customer-nps-survey-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/customer-nps-survey-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/customer-nps-survey-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Standard\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Standard\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/customer-nps-survey-block.tsx",
+          "exports": [
+            {
+              "name": "CustomerNpsSurveyBlockVariant",
+              "kind": "type",
+              "signature": "export type CustomerNpsSurveyBlockVariant = \"Standard\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "CustomerNpsSurveyBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Standard\",\n  className = \"\",\n}: CustomerNpsSurveyBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CustomerNpsSurveyBlockVariant",
+                  "required": false,
+                  "default": "\"Standard\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CustomerNpsSurveyBlockProps",
+              "kind": "type",
+              "signature": "export interface CustomerNpsSurveyBlockProps {\n  variant?: CustomerNpsSurveyBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CustomerNpsSurveyBlockVariant",
+                  "required": false,
+                  "default": "\"Standard\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CustomerNpsSurveyBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CustomerNpsSurveyBlock variant={variant as CustomerNpsSurveyBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n              setScore(n);\n              setSubmitted(false);\n            }}",
+        "input onChange={(e) => setNote(e.target.value)}",
+        "button onClick={() => setSubmitted(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/customer-nps-survey-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Standard\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Standard",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

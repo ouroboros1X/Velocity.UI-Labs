@@ -1,0 +1,596 @@
+{
+  "id": "area",
+  "description": "Filled areas with gradient, hatch, dotted, stacked and dashed-stroke variants.",
+  "usage": "\"use client\"\n\nimport { DefaultAreaChart } from \"velocity-ui-labs/blocks/area\"\n\nexport default function Example() {\n  return (<DefaultAreaChart />)\n}",
+  "guidance": [
+    "The DefaultAreaChart example uses sample data. Use AreaChart to supply your own series and settings. Preset exports include DefaultAreaChart, HatchedAreaChart, DottedAreaChart, SolidAreaChart, StackedAreaChart, BumpAreaChart, DashedAreaChart.",
+    "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+  ],
+  "props": [
+    {
+      "name": "AreaChart",
+      "signature": "AreaChart({ className, data, variant, desktopVariant, mobileVariant, curveType, stackType, strokeVariant, glowing, isLoading, showLegend, }: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "MONTHLY_TRAFFIC"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "'gradient'"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "'monotone'"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "'none'"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "'solid'"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        }
+      ]
+    },
+    {
+      "name": "DefaultAreaChart",
+      "signature": "DefaultAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "HatchedAreaChart",
+      "signature": "HatchedAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "DottedAreaChart",
+      "signature": "DottedAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "SolidAreaChart",
+      "signature": "SolidAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "StackedAreaChart",
+      "signature": "StackedAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "BumpAreaChart",
+      "signature": "BumpAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "DashedAreaChart",
+      "signature": "DashedAreaChart(props: SpectrumAreaChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileVariant",
+          "type": "AreaFillVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "AreaCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "stackType",
+          "type": "AreaStackType | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "Default",
+    "Hatched",
+    "Dotted",
+    "Solid",
+    "Stacked",
+    "Bump",
+    "Dashed"
+  ]
+}

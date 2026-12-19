@@ -1,0 +1,232 @@
+{
+  "id": "inbox-empty",
+  "name": "Inbox Zero",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/inbox-zero",
+  "variants": [
+    {
+      "id": "inbox-empty",
+      "route": "#block/inbox-zero",
+      "label": "Inbox Zero",
+      "description": "A cleared inbox where the last three cards sweep out and the stats land.",
+      "source": "components/blocks/examples/inbox-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "InboxEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/inbox-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/inbox-empty.tsx",
+          "facts": [
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/inbox-empty",
+        "usage": "\"use client\"\n\nimport { InboxEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<InboxEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Inbox Zero block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/inbox-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/inbox-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/inbox-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/inbox-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/inbox-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Cleared\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Cleared\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/inbox-empty.tsx",
+          "exports": [
+            {
+              "name": "InboxEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Inbox',\n  title = 'You are at zero',\n  description = 'Nothing is waiting on you. Replies land here as they arrive, and anything you snooze comes back at the time you picked, not before.',\n  stats = STATS,\n  snoozedCount = 3,\n  archiveLabel = 'Open archive',\n  variant = 'Cleared',\n  className,\n}: InboxEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Inbox'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You are at zero'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing is waiting on you. Replies land here as they arrive, and anything you snooze comes back at the time you picked, not before.'"
+                },
+                {
+                  "name": "stats",
+                  "type": "InboxStat[]",
+                  "required": false,
+                  "default": "STATS"
+                },
+                {
+                  "name": "snoozedCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "archiveLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Open archive'"
+                },
+                {
+                  "name": "variant",
+                  "type": "InboxEmptyVariant",
+                  "required": false,
+                  "default": "'Cleared'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InboxEmptyProps",
+              "kind": "type",
+              "signature": "export interface InboxEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  stats?: InboxStat[];\n  snoozedCount?: number;\n  archiveLabel?: string;\n  variant?: InboxEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Inbox'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You are at zero'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing is waiting on you. Replies land here as they arrive, and anything you snooze comes back at the time you picked, not before.'"
+                },
+                {
+                  "name": "stats",
+                  "type": "InboxStat[]",
+                  "required": false,
+                  "default": "STATS"
+                },
+                {
+                  "name": "snoozedCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "archiveLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Open archive'"
+                },
+                {
+                  "name": "variant",
+                  "type": "InboxEmptyVariant",
+                  "required": false,
+                  "default": "'Cleared'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InboxEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InboxEmpty variant={variant as 'Cleared' | 'Snoozed' | 'Minimal'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/inbox-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Cleared\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Cleared",
+        "Snoozed",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

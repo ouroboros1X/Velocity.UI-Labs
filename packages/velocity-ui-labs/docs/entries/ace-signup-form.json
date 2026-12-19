@@ -1,0 +1,24 @@
+{
+  "id": "ace-signup-form",
+  "description": "Validate a name, email and password and submit registration data.",
+  "usage": "\"use client\"\n\nimport { RegistrationForm } from \"velocity-ui-labs/catalog/ace-signup-form\"\n\nexport default function Example() {\n  return (<RegistrationForm onRegister={async()=>console.log(\"Registered\")} />)\n}",
+  "guidance": [
+    "The password must have eight characters. Supply an async onRegister to handle account creation. An output announces completion.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "RegistrationForm",
+      "signature": "RegistrationForm({ onRegister }: { onRegister: (data: { name: string; email: string; password: string; }) => Promise<void>; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "onRegister",
+          "type": "(data: { name: string; email: string; password: string; }) => Promise<void>",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

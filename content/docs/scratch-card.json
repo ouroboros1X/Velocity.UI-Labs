@@ -1,0 +1,292 @@
+{
+  "id": "scratch-card",
+  "name": "Scratch Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/scratch-card",
+  "variants": [
+    {
+      "id": "scratch-card",
+      "route": "#ui/scratch-card",
+      "label": "Scratch Card",
+      "description": "A scratch-to-reveal card that wipes away a canvas foil overlay on drag.",
+      "source": "app/registry/scratch-card/scratch-card-demo.tsx",
+      "entry": "ScratchCardDemo",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ScratchCard"
+          ],
+          "file": "components/spectrumui/scratch-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/scratch-card/scratch-card-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/scratch-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/scratch-card",
+        "usage": "\"use client\"\n\nimport { ScratchCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ScratchCard>Project details</ScratchCard>)\n}",
+        "version": "0.1.0",
+        "purpose": "Reveal content by scratching a surface.",
+        "guidance": [
+          "Provide an accessible alternative to the gesture.",
+          "Use revealThreshold and brushSize to adjust interaction."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/scratch-card/scratch-card-demo.tsx",
+          "url": "/examples/files/app/registry/scratch-card/scratch-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/scratch-card.tsx",
+          "url": "/examples/files/components/spectrumui/scratch-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/scratch-card/scratch-card-demo.tsx",
+          "exports": [
+            {
+              "name": "ScratchCardDemo",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/scratch-card.tsx",
+          "exports": [
+            {
+              "name": "ScratchCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  onReveal,\n  onProgress,\n  revealThreshold = 0.5,\n  brushSize = 28,\n  overlayLabel = \"Scratch to reveal\",\n  overlayColor = \"#171717\",\n  overlayLabelColor = \"#737373\",\n  particleColor = \"#a3a3a3\",\n  ariaLabel = \"Scratch surface. Press Enter to reveal the hidden content.\",\n  revealAnnouncement = \"Hidden content revealed\",\n  className,\n}: ScratchCardProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onReveal",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onProgress",
+                  "type": "(progress: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "revealThreshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "brushSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "28"
+                },
+                {
+                  "name": "overlayLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scratch to reveal\""
+                },
+                {
+                  "name": "overlayColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#171717\""
+                },
+                {
+                  "name": "overlayLabelColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#737373\""
+                },
+                {
+                  "name": "particleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a3a3a3\""
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scratch surface. Press Enter to reveal the hidden content.\""
+                },
+                {
+                  "name": "revealAnnouncement",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hidden content revealed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ScratchCardProps",
+              "kind": "type",
+              "signature": "export interface ScratchCardProps {\n  /** Content hidden underneath the scratch foil */\n  children: ReactNode\n  /** Fires once when the cleared area passes revealThreshold */\n  onReveal?: () => void\n  /** Fires with the cleared ratio (0–1) while scratching */\n  onProgress?: (progress: number) => void\n  /** Cleared ratio (0–1) that triggers the full reveal. Default 0.5 */\n  revealThreshold?: number\n  /** Scratch brush diameter in pixels. Default 28 */\n  brushSize?: number\n  /** Text printed on the foil surface */\n  overlayLabel?: string\n  /** Foil surface color */\n  overlayColor?: string\n  /** Foil label color */\n  overlayLabelColor?: string\n  /** Dust particle color */\n  particleColor?: string\n  /** Accessible label for the scratch surface */\n  ariaLabel?: string\n  /** Announced to screen readers when the content is revealed */\n  revealAnnouncement?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onReveal",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onProgress",
+                  "type": "(progress: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "revealThreshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "brushSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "28"
+                },
+                {
+                  "name": "overlayLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scratch to reveal\""
+                },
+                {
+                  "name": "overlayColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#171717\""
+                },
+                {
+                  "name": "overlayLabelColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#737373\""
+                },
+                {
+                  "name": "particleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a3a3a3\""
+                },
+                {
+                  "name": "ariaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scratch surface. Press Enter to reveal the hidden content.\""
+                },
+                {
+                  "name": "revealAnnouncement",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hidden content revealed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScratchCard",
+        "Ticket",
+        "Check",
+        "Copy",
+        "RotateCcw"
+      ],
+      "sampleText": [
+        "Coupon unlocked",
+        "20% off",
+        "SPECTRUM20",
+        "Drag across the card to scratch off the foil",
+        "Scratch again"
+      ],
+      "attributes": [
+        "ScratchCard onReveal={() => setIsRevealed(true)}",
+        "button type=\"button\"",
+        "button onClick={handleCopy}",
+        "button type=\"button\"",
+        "button onClick={handleReset}"
+      ],
+      "events": [
+        "ScratchCard onReveal={() => setIsRevealed(true)}",
+        "button onClick={handleCopy}",
+        "button onClick={handleReset}",
+        "canvas onPointerDown={handlePointerDown}",
+        "canvas onPointerMove={handlePointerMove}",
+        "canvas onPointerUp={handlePointerUp}",
+        "canvas onPointerCancel={handlePointerUp}",
+        "canvas onKeyDown={handleKeyDown}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport { ScratchCardDemo as Demo } from \"@/app/registry/scratch-card/scratch-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/scratch-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

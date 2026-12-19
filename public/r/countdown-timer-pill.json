@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown-timer-pill",
+  "type": "registry:component",
+  "title": "Countdown Timer Pill",
+  "description": "Configurable launch countdown pill with live tick, pause/resume toggle, and reset control.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/countdown-timer-pill/countdown-timer-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/countdown-timer-pill.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Pause, Play, RotateCcw } from \"lucide-react\"\n\nexport interface CountdownTimerPillProps extends React.HTMLAttributes<HTMLDivElement> {\n  initialSeconds?: number\n}\n\n/** Live ticking countdown timer card formatted into Days, Hours, Minutes and Seconds with pause/reset controls. */\nexport function CountdownTimerPill({ initialSeconds = 93784, className, ...props }: CountdownTimerPillProps) {\n  const [secs, setSecs] = React.useState(initialSeconds)\n  const [running, setRunning] = React.useState(true)\n\n  React.useEffect(() => {\n    if (!running) return\n    const t = window.setInterval(() => setSecs((s) => (s > 0 ? s - 1 : 0)), 1000)\n    return () => window.clearInterval(t)\n  }, [running])\n\n  const d = Math.floor(secs / 86400)\n  const h = Math.floor((secs % 86400) / 3600)\n  const m = Math.floor((secs % 3600) / 60)\n  const s = secs % 60\n  const parts = [\n    { label: \"D\", val: d },\n    { label: \"H\", val: h },\n    { label: \"M\", val: m },\n    { label: \"S\", val: s },\n  ]\n\n  return (\n    <div\n      className={[\n        \"inline-flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center gap-2 font-mono\">\n        {parts.map((p) => (\n          <div key={p.label} className=\"rounded-lg bg-neutral-100 px-2 py-1 text-center dark:bg-neutral-900\">\n            <span className=\"text-sm font-bold text-neutral-900 dark:text-neutral-100\">\n              {String(p.val).padStart(2, \"0\")}\n            </span>\n            <span className=\"ml-0.5 text-[10px] text-neutral-500\">{p.label}</span>\n          </div>\n        ))}\n      </div>\n\n      <button\n        type=\"button\"\n        aria-label={running ? \"Pause\" : \"Resume\"}\n        onClick={() => setRunning((r) => !r)}\n        className=\"rounded-lg border border-neutral-200 p-1.5 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900\"\n      >\n        {running ? <Pause className=\"size-3.5\" /> : <Play className=\"size-3.5\" />}\n      </button>\n      <button\n        type=\"button\"\n        aria-label=\"Reset timer\"\n        onClick={() => setSecs(initialSeconds)}\n        className=\"rounded-lg border border-neutral-200 p-1.5 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900\"\n      >\n        <RotateCcw className=\"size-3.5\" />\n      </button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "macbook-scroll",
+  "name": "Macbook Scroll",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/macbook-scroll",
+  "variants": [
+    {
+      "id": "macbook-scroll",
+      "route": "#ui/macbook-scroll",
+      "label": "Interactive",
+      "description": "Interactive 3D perspective laptop showcase whose lid angle tilts smoothly with pointer scrub.",
+      "source": "app/registry/macbook-scroll/macbook-scroll-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MacbookScroll"
+          ],
+          "file": "components/spectrumui/macbook-scroll.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/macbook-scroll.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/macbook-scroll",
+        "usage": "<MacbookScroll><div className=\"p-8\">Viewport</div></MacbookScroll>",
+        "version": "0.1.0",
+        "purpose": "Interactive 3D perspective laptop showcase whose lid angle tilts smoothly with pointer scrub.",
+        "guidance": [
+          "Uses CSS 3D perspective transforms without heavy 3D canvas overhead.",
+          "Customize title, subtitle and nested screen viewport content."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/macbook-scroll/macbook-scroll-demo.tsx",
+          "url": "/examples/files/app/registry/macbook-scroll/macbook-scroll-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/macbook-scroll.tsx",
+          "url": "/examples/files/components/spectrumui/macbook-scroll.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/macbook-scroll/macbook-scroll-demo.tsx",
+          "exports": [
+            {
+              "name": "MacbookScrollDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/macbook-scroll.tsx",
+          "exports": [
+            {
+              "name": "MacbookScroll",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Zero-Config Component Architecture\",\n  subtitle = \"Scroll or hover to tilt the viewport\",\n  className,\n  children,\n  ...props\n}: MacbookScrollProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Zero-Config Component Architecture\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scroll or hover to tilt the viewport\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MacbookScrollProps",
+              "kind": "type",
+              "signature": "export interface MacbookScrollProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string\n  subtitle?: string\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Zero-Config Component Architecture\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Scroll or hover to tilt the viewport\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MacbookScroll"
+      ],
+      "sampleText": [
+        "Velocity Studio",
+        "Interactive 3D Viewport Frame"
+      ],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const ny = (e.clientY - r.top) / Math.max(1, r.height)\n        setTilt(Math.round(32 - ny * 32))\n      }}",
+        "div onPointerLeave={() => setTilt(14)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/macbook-scroll/macbook-scroll-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-macbook-scroll",
+      "route": "#ui/macbook-scroll/reference",
+      "label": "Reference",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/macbook-scroll",
+      "external": true,
+      "options": [],
+      "control": null
+    }
+  ]
+}

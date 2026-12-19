@@ -1,0 +1,147 @@
+{
+  "id": "component-collage-grid",
+  "name": "Component Collage Grid",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/component-collage-grid",
+  "variants": [
+    {
+      "id": "component-collage-grid",
+      "route": "#block/component-collage-grid",
+      "label": "Component Collage Grid",
+      "description": "Interactive Component Collage Grid block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/component-collage-grid.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ComponentCollageGrid"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/component-collage-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/component-collage-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/component-collage-grid",
+        "usage": "<ComponentCollageGrid />",
+        "version": "0.1.0",
+        "purpose": "Interactive Component Collage Grid block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/component-collage-grid.tsx",
+          "url": "/examples/files/components/blocks/examples/component-collage-grid.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/component-collage-grid.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/component-collage-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/component-collage-grid.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/component-collage-grid.tsx",
+          "exports": [
+            {
+              "name": "ComponentCollageGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ComponentCollageGridProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComponentCollageGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ComponentCollageGridProps",
+              "kind": "type",
+              "signature": "export interface ComponentCollageGridProps {\n  variant?: ComponentCollageGridVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComponentCollageGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ComponentCollageGrid"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ComponentCollageGrid variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/component-collage-grid\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

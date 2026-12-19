@@ -1,0 +1,14 @@
+{
+  "name": "dither-veil",
+  "type": "registry:component",
+  "title": "Dither Veil",
+  "description": "Reveal a full color image through a pointer controlled monochrome pixel mask.",
+  "files": [
+    {
+      "path": "components/spectrumui/dither-veil.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/dither-veil.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport interface DitherVeilProps { src:string; alt:string; cellSize?:number; revealRadius?:number; className?:string }\n/** Reveal full color through a pointer controlled pixel mask. */\nexport function DitherVeil({src,alt,cellSize=8,revealRadius=90,className=\"\"}:DitherVeilProps){\n const [point,setPoint]=React.useState<{x:number;y:number}|null>(null)\n const size=Math.max(2,cellSize), radius=Math.max(8,revealRadius)\n const mask=point ? `radial-gradient(circle ${radius}px at ${point.x}px ${point.y}px, transparent 0%, black 100%)` : \"none\"\n return <div className={`relative overflow-hidden ${className}`} onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();setPoint({x:e.clientX-r.left,y:e.clientY-r.top})}} onPointerLeave={()=>setPoint(null)}>\n <img src={src} alt={alt} className=\"block h-full w-full object-cover\"/>\n <img src={src} alt=\"\" aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 h-full w-full object-cover grayscale contrast-150\" style={{imageRendering:\"pixelated\",maskImage:mask,WebkitMaskImage:mask,maskSize:`${size}px ${size}px`}}/>\n </div>\n}\n"
+    }
+  ]
+}

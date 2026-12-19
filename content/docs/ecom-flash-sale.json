@@ -1,0 +1,151 @@
+{
+  "id": "ecom-flash-sale",
+  "name": "Limited Drop Countdown",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/limited-drop-countdown",
+  "variants": [
+    {
+      "id": "ecom-flash-sale",
+      "route": "#block/limited-drop-countdown",
+      "label": "Limited Drop Countdown",
+      "description": "High-urgency product release bar with numbered edition inventory.",
+      "source": "components/blocks/examples/ecom-flash-sale.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomFlashSale"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-flash-sale.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-flash-sale.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-flash-sale",
+        "usage": "<EcomFlashSale />",
+        "version": "0.1.0",
+        "purpose": "High-urgency product release bar with numbered edition inventory.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-flash-sale.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-flash-sale.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-flash-sale.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-flash-sale.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-flash-sale.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Drop\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Drop\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-flash-sale.tsx",
+          "exports": [
+            {
+              "name": "EcomFlashSale",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Drop\", className }: EcomFlashSaleProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomFlashSaleVariant",
+                  "required": false,
+                  "default": "\"Drop\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomFlashSaleProps",
+              "kind": "type",
+              "signature": "export interface EcomFlashSaleProps {\n  variant?: EcomFlashSaleVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomFlashSaleVariant",
+                  "required": false,
+                  "default": "\"Drop\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomFlashSale"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomFlashSale variant={variant as 'Drop' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-flash-sale\"\n\nexport default function Example() {\n  return <Demo variant={\"Drop\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Drop",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

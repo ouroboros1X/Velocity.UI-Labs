@@ -1,0 +1,147 @@
+{
+  "id": "tutorial-series-playlist",
+  "name": "Tutorial Series Playlist",
+  "category": "Blog-documentation",
+  "block": true,
+  "route": "#block/tutorial-series-playlist",
+  "variants": [
+    {
+      "id": "tutorial-series-playlist",
+      "route": "#block/tutorial-series-playlist",
+      "label": "Tutorial Series Playlist",
+      "description": "Interactive Tutorial Series Playlist block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/tutorial-series-playlist.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TutorialSeriesPlaylist"
+          ],
+          "file": "components/spectrumui/blocks/blog-documentation/tutorial-series-playlist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/tutorial-series-playlist.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/tutorial-series-playlist",
+        "usage": "<TutorialSeriesPlaylist />",
+        "version": "0.1.0",
+        "purpose": "Interactive Tutorial Series Playlist block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/tutorial-series-playlist.tsx",
+          "url": "/examples/files/components/blocks/examples/tutorial-series-playlist.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/blog-documentation/tutorial-series-playlist.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/blog-documentation/tutorial-series-playlist.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/tutorial-series-playlist.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/tutorial-series-playlist.tsx",
+          "exports": [
+            {
+              "name": "TutorialSeriesPlaylist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: TutorialSeriesPlaylistProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TutorialSeriesPlaylistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TutorialSeriesPlaylistProps",
+              "kind": "type",
+              "signature": "export interface TutorialSeriesPlaylistProps {\n  variant?: TutorialSeriesPlaylistVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TutorialSeriesPlaylistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TutorialSeriesPlaylist"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TutorialSeriesPlaylist variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/tutorial-series-playlist\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/blog-documentation",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

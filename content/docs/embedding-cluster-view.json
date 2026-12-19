@@ -1,0 +1,147 @@
+{
+  "id": "embedding-cluster-view",
+  "name": "Embedding Cluster View",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/embedding-cluster-view",
+  "variants": [
+    {
+      "id": "embedding-cluster-view",
+      "route": "#block/embedding-cluster-view",
+      "label": "Embedding Cluster View",
+      "description": "Interactive Embedding Cluster View block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/embedding-cluster-view.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EmbeddingClusterView"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/embedding-cluster-view.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/embedding-cluster-view.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/embedding-cluster-view",
+        "usage": "<EmbeddingClusterView />",
+        "version": "0.1.0",
+        "purpose": "Interactive Embedding Cluster View block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/embedding-cluster-view.tsx",
+          "url": "/examples/files/components/blocks/examples/embedding-cluster-view.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/embedding-cluster-view.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/embedding-cluster-view.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/embedding-cluster-view.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/embedding-cluster-view.tsx",
+          "exports": [
+            {
+              "name": "EmbeddingClusterView",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: EmbeddingClusterViewProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmbeddingClusterViewVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EmbeddingClusterViewProps",
+              "kind": "type",
+              "signature": "export interface EmbeddingClusterViewProps {\n  variant?: EmbeddingClusterViewVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmbeddingClusterViewVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EmbeddingClusterView"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EmbeddingClusterView variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/embedding-cluster-view\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

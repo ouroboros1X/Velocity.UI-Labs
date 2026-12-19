@@ -1,0 +1,257 @@
+{
+  "id": "search-empty",
+  "name": "No Search Results",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/no-search-results",
+  "variants": [
+    {
+      "id": "search-empty",
+      "route": "#block/no-search-results",
+      "label": "No Search Results",
+      "description": "A no-results state that echoes the query and resolves when a suggestion is taken.",
+      "source": "components/blocks/examples/search-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SearchEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/search-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/search-empty.tsx",
+          "facts": [
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/search-empty",
+        "usage": "\"use client\"\n\nimport { SearchEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SearchEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the No Search Results block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/search-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/search-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/search-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/search-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/search-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Suggestions\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Suggestions\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/search-empty.tsx",
+          "exports": [
+            {
+              "name": "SearchEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Search',\n  query = 'invocies',\n  title = 'No results',\n  description = 'Try one of the terms below, or widen the search to every project you belong to.',\n  suggestions = SUGGESTIONS,\n  results = RESULTS,\n  scopeLabel = 'Search all projects',\n  onSearch,\n  variant = 'Suggestions',\n  className,\n}: SearchEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search'"
+                },
+                {
+                  "name": "query",
+                  "type": "string",
+                  "required": false,
+                  "default": "'invocies'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No results'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try one of the terms below, or widen the search to every project you belong to.'"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "SUGGESTIONS"
+                },
+                {
+                  "name": "results",
+                  "type": "Record<string, SearchHit[]>",
+                  "required": false,
+                  "default": "RESULTS"
+                },
+                {
+                  "name": "scopeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search all projects'"
+                },
+                {
+                  "name": "onSearch",
+                  "type": "(term: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SearchEmptyVariant",
+                  "required": false,
+                  "default": "'Suggestions'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SearchEmptyProps",
+              "kind": "type",
+              "signature": "export interface SearchEmptyProps {\n  panelTitle?: string;\n  /** The term the reader typed. Echo it — a \"no results\" with no query is a shrug. */\n  query?: string;\n  title?: string;\n  /** The line after the echoed query. Keep it about what to do next. */\n  description?: string;\n  /** Terms that do return something. The first one is the one this demo resolves. */\n  suggestions?: string[];\n  results?: Record<string, SearchHit[]>;\n  scopeLabel?: string;\n  onSearch?: (term: string) => void;\n  variant?: SearchEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search'"
+                },
+                {
+                  "name": "query",
+                  "type": "string",
+                  "required": false,
+                  "default": "'invocies'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No results'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Try one of the terms below, or widen the search to every project you belong to.'"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "SUGGESTIONS"
+                },
+                {
+                  "name": "results",
+                  "type": "Record<string, SearchHit[]>",
+                  "required": false,
+                  "default": "RESULTS"
+                },
+                {
+                  "name": "scopeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search all projects'"
+                },
+                {
+                  "name": "onSearch",
+                  "type": "(term: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SearchEmptyVariant",
+                  "required": false,
+                  "default": "'Suggestions'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SearchEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SearchEmpty variant={variant as 'Suggestions' | 'Scoped' | 'Minimal'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => setTerm(query)}",
+        "motion.button onClick={() => pick(suggestion)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/search-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Suggestions\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Suggestions",
+        "Scoped",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

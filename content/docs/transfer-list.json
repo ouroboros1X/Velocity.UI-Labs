@@ -1,0 +1,233 @@
+{
+  "id": "transfer-list",
+  "name": "Transfer List",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/transfer-list",
+  "variants": [
+    {
+      "id": "transfer-list",
+      "route": "#ui/transfer-list",
+      "label": "Transfer List",
+      "description": "Dual-pane shuttle transfer list for moving multiple items between available and assigned lists.",
+      "source": "app/registry/transfer-list/transfer-list-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TransferList"
+          ],
+          "file": "components/spectrumui/transfer-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/transfer-list/transfer-list-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/transfer-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/transfer-list",
+        "usage": "<TransferList dataSource={[{key:\"a\",label:\"Analytics\"},{key:\"b\",label:\"Billing\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Dual-pane shuttle transfer list for moving multiple items between available and assigned lists.",
+        "guidance": [
+          "Use header checkboxes to select or clear all enabled items in either pane.",
+          "Disabled items remain locked in their current pane during bulk transfers.",
+          "Per-pane search filters work independently without clearing selections."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/transfer-list/transfer-list-demo.tsx",
+          "url": "/examples/files/app/registry/transfer-list/transfer-list-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/transfer-list.tsx",
+          "url": "/examples/files/components/spectrumui/transfer-list.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/transfer-list/transfer-list-demo.tsx",
+          "exports": [
+            {
+              "name": "TransferListDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/transfer-list.tsx",
+          "exports": [
+            {
+              "name": "TransferItem",
+              "kind": "type",
+              "signature": "export interface TransferItem {\n  key: string\n  label: string\n  description?: string\n  disabled?: boolean\n}",
+              "fields": [
+                {
+                  "name": "key",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TransferList",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  dataSource,\n  targetKeys,\n  defaultTargetKeys = [],\n  onChange,\n  titles = [\"Available\", \"Selected\"],\n  searchable = true,\n  className,\n  ...props\n}: TransferListProps)",
+              "fields": [
+                {
+                  "name": "dataSource",
+                  "type": "readonly TransferItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "targetKeys",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultTargetKeys",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(targetKeys: string[], direction: \"left\" | \"right\", movedKeys: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "titles",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"Available\", \"Selected\"]"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TransferListProps",
+              "kind": "type",
+              "signature": "export interface TransferListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  dataSource: readonly TransferItem[]\n  targetKeys?: readonly string[]\n  defaultTargetKeys?: readonly string[]\n  onChange?: (targetKeys: string[], direction: \"left\" | \"right\", movedKeys: string[]) => void\n  titles?: readonly [string, string]\n  searchable?: boolean\n}",
+              "fields": [
+                {
+                  "name": "dataSource",
+                  "type": "readonly TransferItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "targetKeys",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultTargetKeys",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(targetKeys: string[], direction: \"left\" | \"right\", movedKeys: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "titles",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"Available\", \"Selected\"]"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TransferList"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TransferList onChange={(next) => setTargetKeys(next)}"
+      ],
+      "events": [
+        "TransferList onChange={(next) => setTargetKeys(next)}",
+        "input onChange={() => toggleAll(items, checked, setChecked)}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "input onChange={() =>\n                    setChecked((prev) => {\n                      const next = new Set(prev)\n                      if (next.has(item.key)) next.delete(item.key)\n                      else next.add(item.key)\n                      return next\n                    })\n                  }",
+        "button onClick={moveRight}",
+        "button onClick={moveLeft}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:flex-col"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/transfer-list/transfer-list-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

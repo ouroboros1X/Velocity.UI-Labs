@@ -1,0 +1,147 @@
+{
+  "id": "invite-collaborator-sheet",
+  "name": "Invite Collaborator Sheet",
+  "category": "Modals-drawers",
+  "block": true,
+  "route": "#block/invite-collaborator-sheet",
+  "variants": [
+    {
+      "id": "invite-collaborator-sheet",
+      "route": "#block/invite-collaborator-sheet",
+      "label": "Invite Collaborator Sheet",
+      "description": "Interactive Invite Collaborator Sheet block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/invite-collaborator-sheet.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "InviteCollaboratorSheet"
+          ],
+          "file": "components/spectrumui/blocks/modals-drawers/invite-collaborator-sheet.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/invite-collaborator-sheet.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/invite-collaborator-sheet",
+        "usage": "<InviteCollaboratorSheet />",
+        "version": "0.1.0",
+        "purpose": "Interactive Invite Collaborator Sheet block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/invite-collaborator-sheet.tsx",
+          "url": "/examples/files/components/blocks/examples/invite-collaborator-sheet.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/modals-drawers/invite-collaborator-sheet.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/modals-drawers/invite-collaborator-sheet.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/invite-collaborator-sheet.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/invite-collaborator-sheet.tsx",
+          "exports": [
+            {
+              "name": "InviteCollaboratorSheet",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: InviteCollaboratorSheetProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InviteCollaboratorSheetVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InviteCollaboratorSheetProps",
+              "kind": "type",
+              "signature": "export interface InviteCollaboratorSheetProps {\n  variant?: InviteCollaboratorSheetVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "InviteCollaboratorSheetVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InviteCollaboratorSheet"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InviteCollaboratorSheet variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/invite-collaborator-sheet\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/modals-drawers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

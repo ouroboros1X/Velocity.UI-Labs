@@ -1,0 +1,272 @@
+{
+  "id": "cascader",
+  "name": "Cascader",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/cascader",
+  "variants": [
+    {
+      "id": "cascader",
+      "route": "#ui/cascader",
+      "label": "Cascader",
+      "description": "Hierarchical multi-column drill-down selector with path search, clear action and keyboard control.",
+      "source": "app/registry/cascader/cascader-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "Cascader"
+          ],
+          "file": "components/spectrumui/cascader.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/cascader/cascader-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/cascader.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cascader",
+        "usage": "<Cascader options={[{value:\"us\",label:\"US\",children:[{value:\"nyc\",label:\"New York\"}]}]} />",
+        "version": "0.1.0",
+        "purpose": "Hierarchical multi-column drill-down selector with path search, clear action and keyboard control.",
+        "guidance": [
+          "Use searchable for deep multi-level hierarchies so users can jump straight to leaf paths.",
+          "Disable specific branches by setting disabled: true on any option node.",
+          "Press Escape or click outside to dismiss the cascading columns."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cascader/cascader-demo.tsx",
+          "url": "/examples/files/app/registry/cascader/cascader-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cascader.tsx",
+          "url": "/examples/files/components/spectrumui/cascader.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cascader/cascader-demo.tsx",
+          "exports": [
+            {
+              "name": "CascaderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cascader.tsx",
+          "exports": [
+            {
+              "name": "CascaderOption",
+              "kind": "type",
+              "signature": "export interface CascaderOption {\n  value: string\n  label: string\n  disabled?: boolean\n  children?: readonly CascaderOption[]\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "readonly CascaderOption[]",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Cascader",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  options,\n  value,\n  defaultValue = [],\n  onChange,\n  placeholder = \"Select a path...\",\n  searchable = true,\n  clearable = true,\n  separator = \" / \",\n  disabled = false,\n  className,\n  ...props\n}: CascaderProps)",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "readonly CascaderOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(path: string[], selectedOptions: CascaderOption[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Select a path...\""
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clearable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "separator",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" / \""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CascaderProps",
+              "kind": "type",
+              "signature": "export interface CascaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  options: readonly CascaderOption[]\n  value?: string[]\n  defaultValue?: string[]\n  onChange?: (path: string[], selectedOptions: CascaderOption[]) => void\n  placeholder?: string\n  searchable?: boolean\n  clearable?: boolean\n  separator?: string\n  disabled?: boolean\n}",
+              "fields": [
+                {
+                  "name": "options",
+                  "type": "readonly CascaderOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(path: string[], selectedOptions: CascaderOption[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Select a path...\""
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "clearable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "separator",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" / \""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Cascader"
+      ],
+      "sampleText": [
+        "Path:"
+      ],
+      "attributes": [
+        "Cascader value={path}",
+        "Cascader onChange={(next) => setPath(next)}"
+      ],
+      "events": [
+        "Cascader onChange={(next) => setPath(next)}",
+        "button onClick={() => {\n            if (disabled) return\n            setActivePath(current)\n            setOpen((v) => !v)\n          }}",
+        "span onClick={(e) => {\n                  e.stopPropagation()\n                  commit([])\n                }}",
+        "span onKeyDown={(e) => {\n                  if (e.key === \"Enter\" || e.key === \" \") {\n                    e.preventDefault()\n                    e.stopPropagation()\n                    commit([])\n                  }\n                }}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={() => commit(entry.values)}",
+        "button onMouseEnter={() => {\n                          if (!opt.disabled && hasChildren) setActivePath(nextPath)\n                        }}",
+        "button onClick={() => {\n                          if (opt.disabled) return\n                          if (hasChildren) setActivePath(nextPath)\n                          else commit(nextPath)\n                        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cascader/cascader-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

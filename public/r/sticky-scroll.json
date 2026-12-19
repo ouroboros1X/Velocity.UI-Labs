@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-scroll",
+  "type": "registry:component",
+  "title": "Sticky Scroll",
+  "description": "Synchronized two-column narrative showcase pairing scrollable step triggers with a sticky visual preview stage.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/sticky-scroll/sticky-scroll.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/sticky-scroll.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface StickyScrollChapter {\n  id: string\n  title: string\n  description: string\n  preview: React.ReactNode\n}\n\nexport interface StickyScrollProps extends React.HTMLAttributes<HTMLDivElement> {\n  chapters: StickyScrollChapter[]\n}\n\n/** Synchronized two-column narrative showcase pairing scrollable step triggers with a sticky right visual preview stage. */\nexport function StickyScroll({ chapters, className, ...props }: StickyScrollProps) {\n  const [active, setActive] = React.useState(0)\n  const current = chapters[active] ?? chapters[0]\n\n  return (\n    <div\n      className={[\n        \"grid w-full grid-cols-1 gap-4 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950 md:grid-cols-2\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"max-h-72 space-y-2.5 overflow-y-auto pr-1\">\n        {chapters.map((ch, idx) => (\n          <button\n            key={ch.id}\n            type=\"button\"\n            onClick={() => setActive(idx)}\n            onMouseEnter={() => setActive(idx)}\n            className={`w-full rounded-xl border p-3.5 text-left transition ${\n              active === idx\n                ? \"border-sky-500/50 bg-sky-500/5 dark:bg-sky-500/10\"\n                : \"border-neutral-200/80 opacity-65 hover:opacity-100 dark:border-neutral-800\"\n            }`}\n          >\n            <h4 className=\"text-xs font-semibold text-neutral-900 dark:text-neutral-100\">{ch.title}</h4>\n            <p className=\"mt-1 text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400\">\n              {ch.description}\n            </p>\n          </button>\n        ))}\n      </div>\n\n      <div className=\"flex min-h-56 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-950 p-5 text-white dark:border-neutral-800\">\n        {current?.preview}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

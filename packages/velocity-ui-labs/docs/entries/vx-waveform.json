@@ -1,0 +1,47 @@
+{
+  "id": "vx-waveform",
+  "description": "Render normalized audio samples with an optional keyboard-operable progress slider.",
+  "usage": "\"use client\"\n\nimport { WaveformDemo } from \"velocity-ui-labs/catalog/vx-waveform\"\n\nexport default function Example() {\n  return (<WaveformDemo />)\n}",
+  "guidance": [
+    "Pass decoded amplitudes from your application. This renderer does not record, analyze or play audio.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "Waveform",
+      "signature": "Waveform({ samples, progress, onSeek, label }: { samples: number[]; progress?: number; onSeek?: (fraction: number) => void; label?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "samples",
+          "type": "number[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "progress",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "onSeek",
+          "type": "((fraction: number) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Audio waveform\""
+        }
+      ]
+    },
+    {
+      "name": "WaveformDemo",
+      "signature": "WaveformDemo(): import(\"react\").JSX.Element",
+      "fields": []
+    }
+  ],
+  "variants": []
+}

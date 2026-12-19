@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask-input",
+  "type": "registry:component",
+  "title": "Mask Input",
+  "description": "Pattern-masked input automatically formatting digits (0) and letters (A) into card, date, or license templates.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/mask-input/mask-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/mask-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MaskInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"onChange\"> {\n  mask?: string\n  value?: string\n  defaultValue?: string\n  onChange?: (masked: string, raw: string) => void\n  label?: string\n}\n\nfunction applyMask(rawInput: string, mask: string): { masked: string; raw: string } {\n  const clean = rawInput.replace(/[^a-zA-Z0-9]/g, \"\")\n  let out = \"\"\n  let raw = \"\"\n  let ci = 0\n  for (let i = 0; i < mask.length && ci < clean.length; i++) {\n    const m = mask[i]\n    if (m === \"0\") {\n      while (ci < clean.length && !/\\d/.test(clean[ci])) ci++\n      if (ci < clean.length) {\n        out += clean[ci]\n        raw += clean[ci]\n        ci++\n      }\n    } else if (m === \"A\") {\n      while (ci < clean.length && !/[a-zA-Z]/.test(clean[ci])) ci++\n      if (ci < clean.length) {\n        const up = clean[ci].toUpperCase()\n        out += up\n        raw += up\n        ci++\n      }\n    } else {\n      out += m\n    }\n  }\n  return { masked: out, raw }\n}\n\n/** Pattern-masked input automatically formatting digits (`0`) and letters (`A`) into card, date, or license templates. */\nexport function MaskInput({\n  mask = \"0000 0000 0000 0000\",\n  value,\n  defaultValue = \"4242 4242\",\n  onChange,\n  label = \"Pattern Mask\",\n  className,\n  ...props\n}: MaskInputProps) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const val = value ?? internal\n\n  return (\n    <label className={[\"block w-full max-w-sm space-y-1.5\", className].filter(Boolean).join(\" \")}>\n      {label ? (\n        <span className=\"flex items-center justify-between text-xs font-medium text-neutral-700 dark:text-neutral-300\">\n          <span>{label}</span>\n          <span className=\"font-mono text-[10px] text-neutral-400\">{mask}</span>\n        </span>\n      ) : null}\n      <input\n        type=\"text\"\n        value={val}\n        placeholder={mask}\n        onChange={(e) => {\n          const { masked, raw } = applyMask(e.target.value, mask)\n          if (!value) setInternal(masked)\n          onChange?.(masked, raw)\n        }}\n        className=\"w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-mono text-xs text-neutral-900 outline-none focus:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus:border-neutral-600\"\n        {...props}\n      />\n    </label>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "echo-text",
+  "type": "registry:component",
+  "title": "Echo Text",
+  "description": "Resolves layered, translucent text echoes into a single crisp title.",
+  "files": [
+    {
+      "path": "components/spectrumui/echo-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/echo-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface EchoTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  echoes?: number\n  distance?: number\n  duration?: number\n  color?: string\n  replayKey?: number\n}\n\n/** Staggers translucent word echoes inward until they resolve into one title. */\nexport function EchoText({ text, echoes = 5, distance = 0.42, duration = 850, color = \"#f97316\", replayKey = 0, className = \"\", ...props }: EchoTextProps) {\n  const [settled, setSettled] = React.useState(false)\n  const count = Math.max(1, Math.min(8, echoes))\n  React.useEffect(() => {\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    if (reduced) { setSettled(true); return }\n    setSettled(false)\n    const frame = requestAnimationFrame(() => setSettled(true))\n    return () => cancelAnimationFrame(frame)\n  }, [replayKey])\n  return <span {...props} className={`relative inline-grid ${className}`} aria-label={text}>\n    {Array.from({ length: count }, (_, index) => {\n      const layer = count - index\n      const direction = index % 2 === 0 ? 1 : -1\n      return <span key={`${replayKey}-${index}`} aria-hidden=\"true\" className=\"col-start-1 row-start-1\" style={{\n        color: index === 0 ? \"currentColor\" : color,\n        opacity: settled ? (index === 0 ? 1 : 0) : (1 - index / (count + 1)) * 0.52,\n        transform: settled ? \"translate3d(0,0,0) scale(1)\" : `translate3d(${direction * layer * distance}em,${(index % 3 - 1) * layer * distance * 0.55}em,0) scale(${1 + layer * 0.025})`,\n        filter: settled ? \"blur(0)\" : `blur(${Math.min(10, layer * 1.6)}px)`,\n        transition: `opacity ${duration}ms ease, transform ${duration}ms cubic-bezier(.16,.72,.28,1), filter ${duration}ms ease`,\n        transitionDelay: settled ? `${index * 48}ms` : \"0ms\",\n        whiteSpace: \"pre-wrap\",\n        pointerEvents: \"none\",\n      }}>{text}</span>\n    })}\n  </span>\n}\n"
+    }
+  ]
+}

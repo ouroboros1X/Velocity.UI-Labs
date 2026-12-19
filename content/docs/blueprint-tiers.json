@@ -1,0 +1,260 @@
+{
+  "id": "blueprint-tiers",
+  "name": "Blueprint Tiers",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/blueprint-tiers",
+  "variants": [
+    {
+      "id": "blueprint-tiers",
+      "route": "#block/blueprint-tiers",
+      "label": "Blueprint Tiers",
+      "description": "A Swiss-style pricing table with crop marks, mono labels, and a royal-blue accent.",
+      "source": "components/blocks/examples/blueprint-tiers.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BlueprintTiers"
+          ],
+          "file": "components/spectrumui/blocks/pricing/blueprint-tiers.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/blueprint-tiers.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/blueprint-tiers",
+        "usage": "\"use client\"\n\nimport { BlueprintTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BlueprintTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present pricing plans with a blueprint layout.",
+        "guidance": [
+          "Connect plan selection to your own checkout or navigation.",
+          "Supply plan data and choose a supported variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/blueprint-tiers.tsx",
+          "url": "/examples/files/components/blocks/examples/blueprint-tiers.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/blueprint-tiers.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/blueprint-tiers.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/price-figure.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/price-figure.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/reveal.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/reveal.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/_fixtures/plans.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/blueprint-tiers.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Marks\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Marks\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/blueprint-tiers.tsx",
+          "exports": [
+            {
+              "name": "BlueprintTiers",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  plans,\n  eyebrow = 'Simple and transparent',\n  heading,\n  subheading,\n  freeNote = 'No credit card required',\n  yearlyNote = '2 months free',\n  variant = 'Marks',\n  className,\n}: BlueprintTiersProps)",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Simple and transparent'"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "freeNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No credit card required'"
+                },
+                {
+                  "name": "yearlyNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'2 months free'"
+                },
+                {
+                  "name": "variant",
+                  "type": "BlueprintTiersVariant",
+                  "required": false,
+                  "default": "'Marks'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BlueprintTiersProps",
+              "kind": "type",
+              "signature": "export interface BlueprintTiersProps {\n  plans: Plan[];\n  eyebrow?: string;\n  heading: string;\n  subheading?: string;\n  freeNote?: string;\n  yearlyNote?: string;\n  variant?: BlueprintTiersVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Simple and transparent'"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "freeNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No credit card required'"
+                },
+                {
+                  "name": "yearlyNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'2 months free'"
+                },
+                {
+                  "name": "variant",
+                  "type": "BlueprintTiersVariant",
+                  "required": false,
+                  "default": "'Marks'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_PLANS",
+              "kind": "export",
+              "signature": "Plan[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BlueprintTiers"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BlueprintTiers variant={variant as 'Marks' | 'Clean'}"
+      ],
+      "events": [
+        "button onClick={onChange}",
+        "Toggle onChange={() =>\n                            setYearly((prior) => ({ ...prior, [plan.id]: !prior[plan.id] }))\n                          }"
+      ],
+      "responsive": [
+        "@sm:text-[34px]",
+        "@lg:text-[46px]",
+        "@3xl:grid-cols-3",
+        "@3xl:border-l",
+        "@3xl:border-t-0",
+        "@3xl:first:border-l-0",
+        "@3xl:block",
+        "@sm:px-8",
+        "@lg:px-10",
+        "@sm:text-[44px]",
+        "@lg:text-[52px]"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/blueprint-tiers\"\n\nexport default function Example() {\n  return <Demo variant={\"Marks\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Marks",
+        "Clean"
+      ],
+      "control": null
+    }
+  ]
+}

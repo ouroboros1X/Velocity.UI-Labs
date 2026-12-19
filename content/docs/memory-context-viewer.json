@@ -1,0 +1,147 @@
+{
+  "id": "memory-context-viewer",
+  "name": "Memory Context Viewer",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/memory-context-viewer",
+  "variants": [
+    {
+      "id": "memory-context-viewer",
+      "route": "#block/memory-context-viewer",
+      "label": "Memory Context Viewer",
+      "description": "Interactive Memory Context Viewer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/memory-context-viewer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MemoryContextViewer"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/memory-context-viewer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/memory-context-viewer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/memory-context-viewer",
+        "usage": "<MemoryContextViewer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Memory Context Viewer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/memory-context-viewer.tsx",
+          "url": "/examples/files/components/blocks/examples/memory-context-viewer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/memory-context-viewer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/memory-context-viewer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/memory-context-viewer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/memory-context-viewer.tsx",
+          "exports": [
+            {
+              "name": "MemoryContextViewer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: MemoryContextViewerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MemoryContextViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MemoryContextViewerProps",
+              "kind": "type",
+              "signature": "export interface MemoryContextViewerProps {\n  variant?: MemoryContextViewerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MemoryContextViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MemoryContextViewer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MemoryContextViewer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/memory-context-viewer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

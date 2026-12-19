@@ -1,0 +1,256 @@
+{
+  "id": "beam-search",
+  "name": "Beam Search",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/beam-search",
+  "variants": [
+    {
+      "id": "beam-search",
+      "route": "#ui/beam-search",
+      "label": "Beam Search Bar",
+      "description": "A search bar whose bottom edge lights up with a traveling beam while it has focus.",
+      "source": "app/registry/beam-search/beam-search-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "border-beam",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install border-beam@^1.3.0 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BeamSearch"
+          ],
+          "file": "components/spectrumui/beam-search.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/beam-search/beam-search-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/beam-search.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/beam-search",
+        "usage": "\"use client\"\n\nimport { BeamSearch } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BeamSearch />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Beam Search component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/beam-search/beam-search-demo.tsx",
+          "url": "/examples/files/app/registry/beam-search/beam-search-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/beam-search.tsx",
+          "url": "/examples/files/components/spectrumui/beam-search.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-surface-theme.ts",
+          "url": "/examples/files/components/spectrumui/use-surface-theme.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/beam-search/beam-search-demo.tsx",
+          "exports": [
+            {
+              "name": "BeamSearchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/beam-search.tsx",
+          "exports": [
+            {
+              "name": "BeamSearch",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = '',\n  onChange,\n  onSubmit,\n  placeholder = 'Search…',\n  alwaysOn = false,\n  colorVariant = 'colorful',\n  theme = 'auto',\n  trailing,\n  className,\n}: BeamSearchProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search…'"
+                },
+                {
+                  "name": "alwaysOn",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "colorVariant",
+                  "type": "BorderBeamColorVariant",
+                  "required": false,
+                  "default": "'colorful'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "trailing",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BeamSearchProps",
+              "kind": "type",
+              "signature": "export interface BeamSearchProps {\n  value?: string;\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  /** Fires on Enter with the current value */\n  onSubmit?: (value: string) => void;\n  placeholder?: string;\n  /** Keep the beam running even without focus. Default false */\n  alwaysOn?: boolean;\n  /** Palette: \"colorful\" | \"ocean\" | \"sunset\" | \"mono\". Default \"colorful\" */\n  colorVariant?: BorderBeamColorVariant;\n  /** \"auto\" follows a `.dark`/`.light` class on <html>, then the OS. Default \"auto\" */\n  theme?: SurfaceTheme;\n  /** Right-hand slot, e.g. a keyboard hint */\n  trailing?: React.ReactNode;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Search…'"
+                },
+                {
+                  "name": "alwaysOn",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "colorVariant",
+                  "type": "BorderBeamColorVariant",
+                  "required": false,
+                  "default": "'colorful'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "trailing",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BeamSearch"
+      ],
+      "sampleText": [
+        "⌘K",
+        "No matches",
+        "Focus the field — the beam travels along the bottom edge while you type."
+      ],
+      "attributes": [
+        "BeamSearch onChange={setQuery}"
+      ],
+      "events": [
+        "BeamSearch onChange={setQuery}",
+        "input onChange={(event) => update(event.target.value)}",
+        "input onFocus={() => setFocused(true)}",
+        "input onBlur={() => setFocused(false)}",
+        "input onKeyDown={(event) => {\n            if (event.key === 'Enter') onSubmit?.(current);\n            if (event.key === 'Escape') update('');\n          }}",
+        "button onMouseDown={(event) => event.preventDefault()}",
+        "button onClick={() => {\n              update('');\n              inputRef.current?.focus();\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/beam-search/beam-search-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/beam-search",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

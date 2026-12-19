@@ -1,0 +1,151 @@
+{
+  "id": "ecom-order-tracking",
+  "name": "Shipment Tracking Card",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/shipment-tracking-card",
+  "variants": [
+    {
+      "id": "ecom-order-tracking",
+      "route": "#block/shipment-tracking-card",
+      "label": "Shipment Tracking Card",
+      "description": "Live package transit milestones from warehouse dispatch to doorstep.",
+      "source": "components/blocks/examples/ecom-order-tracking.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomOrderTracking"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-tracking.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-tracking.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-order-tracking",
+        "usage": "<EcomOrderTracking />",
+        "version": "0.1.0",
+        "purpose": "Live package transit milestones from warehouse dispatch to doorstep.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-order-tracking.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-order-tracking.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-order-tracking.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-order-tracking.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-order-tracking.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Timeline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Timeline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-order-tracking.tsx",
+          "exports": [
+            {
+              "name": "EcomOrderTracking",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Timeline\", className }: EcomOrderTrackingProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomOrderTrackingVariant",
+                  "required": false,
+                  "default": "\"Timeline\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomOrderTrackingProps",
+              "kind": "type",
+              "signature": "export interface EcomOrderTrackingProps {\n  variant?: EcomOrderTrackingVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomOrderTrackingVariant",
+                  "required": false,
+                  "default": "\"Timeline\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomOrderTracking"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomOrderTracking variant={variant as 'Timeline' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-order-tracking\"\n\nexport default function Example() {\n  return <Demo variant={\"Timeline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Timeline",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

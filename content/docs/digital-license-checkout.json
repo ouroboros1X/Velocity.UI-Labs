@@ -1,0 +1,147 @@
+{
+  "id": "digital-license-checkout",
+  "name": "Digital License Checkout",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/digital-license-checkout",
+  "variants": [
+    {
+      "id": "digital-license-checkout",
+      "route": "#block/digital-license-checkout",
+      "label": "Digital License Checkout",
+      "description": "Interactive Digital License Checkout block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/digital-license-checkout.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DigitalLicenseCheckout"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/digital-license-checkout.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/digital-license-checkout.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/digital-license-checkout",
+        "usage": "<DigitalLicenseCheckout />",
+        "version": "0.1.0",
+        "purpose": "Interactive Digital License Checkout block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/digital-license-checkout.tsx",
+          "url": "/examples/files/components/blocks/examples/digital-license-checkout.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/digital-license-checkout.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/digital-license-checkout.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/digital-license-checkout.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/digital-license-checkout.tsx",
+          "exports": [
+            {
+              "name": "DigitalLicenseCheckout",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: DigitalLicenseCheckoutProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DigitalLicenseCheckoutVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DigitalLicenseCheckoutProps",
+              "kind": "type",
+              "signature": "export interface DigitalLicenseCheckoutProps {\n  variant?: DigitalLicenseCheckoutVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DigitalLicenseCheckoutVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DigitalLicenseCheckout"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DigitalLicenseCheckout variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/digital-license-checkout\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ecom-checkout-summary",
+  "name": "Checkout Order Summary",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/checkout-order-summary",
+  "variants": [
+    {
+      "id": "ecom-checkout-summary",
+      "route": "#block/checkout-order-summary",
+      "label": "Checkout Order Summary",
+      "description": "Order breakdown panel with shipping tier selection and promo confirmation.",
+      "source": "components/blocks/examples/ecom-checkout-summary.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomCheckoutSummary"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-checkout-summary.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-checkout-summary.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-checkout-summary",
+        "usage": "<EcomCheckoutSummary />",
+        "version": "0.1.0",
+        "purpose": "Order breakdown panel with shipping tier selection and promo confirmation.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-checkout-summary.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-checkout-summary.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-checkout-summary.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-checkout-summary.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-checkout-summary.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Summary\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Summary\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-checkout-summary.tsx",
+          "exports": [
+            {
+              "name": "EcomCheckoutSummary",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Summary\", className }: EcomCheckoutSummaryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomCheckoutSummaryVariant",
+                  "required": false,
+                  "default": "\"Summary\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomCheckoutSummaryProps",
+              "kind": "type",
+              "signature": "export interface EcomCheckoutSummaryProps {\n  variant?: EcomCheckoutSummaryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomCheckoutSummaryVariant",
+                  "required": false,
+                  "default": "\"Summary\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomCheckoutSummary"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomCheckoutSummary variant={variant as 'Summary' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-checkout-summary\"\n\nexport default function Example() {\n  return <Demo variant={\"Summary\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Summary",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

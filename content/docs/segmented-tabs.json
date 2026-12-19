@@ -1,0 +1,158 @@
+{
+  "id": "segmented-tabs",
+  "name": "Segmented Tabs",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/segmented-tabs",
+  "variants": [
+    {
+      "id": "segmented-tabs",
+      "route": "#ui/segmented-tabs",
+      "label": "Segmented Tabs",
+      "description": "Smooth segmented pill switcher with sliding indicator capsule and keyboard navigation.",
+      "source": "app/registry/segmented-tabs/segmented-tabs-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SegmentedTabs"
+          ],
+          "file": "components/spectrumui/segmented-tabs.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/segmented-tabs.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/segmented-tabs",
+        "usage": "<SegmentedTabs items={[{ id: \"a\", label: \"Preview\" }, { id: \"b\", label: \"Code\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Smooth segmented pill switcher with sliding indicator capsule and keyboard navigation.",
+        "guidance": [
+          "Assumes equal-width columns across segmented options.",
+          "Supply items array with optional badges, defaultValue or controlled value."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/segmented-tabs/segmented-tabs-demo.tsx",
+          "url": "/examples/files/app/registry/segmented-tabs/segmented-tabs-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/segmented-tabs.tsx",
+          "url": "/examples/files/components/spectrumui/segmented-tabs.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/segmented-tabs/segmented-tabs-demo.tsx",
+          "exports": [
+            {
+              "name": "SegmentedTabsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/segmented-tabs.tsx",
+          "exports": [
+            {
+              "name": "SegmentedTabs",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  value,\n  defaultValue,\n  onValueChange,\n  className,\n  ...props\n}: SegmentedTabsProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "SegmentedTabItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SegmentedTabsProps",
+              "kind": "type",
+              "signature": "export interface SegmentedTabsProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: SegmentedTabItem[]\n  value?: string\n  defaultValue?: string\n  onValueChange?: (id: string) => void\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "SegmentedTabItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SegmentedTabs"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => select(item.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/segmented-tabs/segmented-tabs-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

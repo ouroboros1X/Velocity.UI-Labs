@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-command-bar",
+  "type": "registry:component",
+  "title": "Copy Command Bar",
+  "description": "Package manager install command bar (npm/pnpm/yarn/bun) with copy.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/copy-command-bar/copy-command-bar.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/copy-command-bar.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy, Terminal } from \"lucide-react\";\n\nexport interface CopyCommandBarProps {\n  className?: string;\n}\n\nconst MANAGERS = {\n  npm: \"npx velocity-ui add cron-schedule-builder\",\n  pnpm: \"pnpm dlx velocity-ui add cron-schedule-builder\",\n  yarn: \"yarn dlx velocity-ui add cron-schedule-builder\",\n  bun: \"bunx velocity-ui add cron-schedule-builder\",\n} as const;\n\ntype Manager = keyof typeof MANAGERS;\n\nexport function CopyCommandBar({ className = \"\" }: CopyCommandBarProps) {\n  const [pm, setPm] = useState<Manager>(\"npm\");\n  const [copied, setCopied] = useState(false);\n\n  const cmd = MANAGERS[pm];\n\n  const copyCmd = () => {\n    navigator.clipboard?.writeText(cmd).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <div\n      className={`w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 text-zinc-100 shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      <div className=\"flex items-center justify-between border-b border-zinc-800 px-3 py-2\">\n        <div className=\"flex items-center gap-1\">\n          <Terminal className=\"mr-1.5 h-3.5 w-3.5 text-emerald-400\" />\n          {(Object.keys(MANAGERS) as Manager[]).map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => setPm(m)}\n              className={`rounded px-2 py-0.5 text-[11px] font-medium ${\n                pm === m ? \"bg-zinc-800 text-white\" : \"text-zinc-400 hover:text-zinc-200\"\n              }`}\n            >\n              {m}\n            </button>\n          ))}\n        </div>\n        <button\n          type=\"button\"\n          onClick={copyCmd}\n          className=\"inline-flex items-center gap-1 rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-200 hover:bg-zinc-700\"\n        >\n          {copied ? <Check className=\"h-3 w-3 text-emerald-400\" /> : <Copy className=\"h-3 w-3\" />}\n          {copied ? \"Copied\" : \"Copy\"}\n        </button>\n      </div>\n      <div className=\"px-3.5 py-2.5 font-mono text-xs text-emerald-300\">$ {cmd}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

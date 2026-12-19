@@ -1,0 +1,210 @@
+{
+  "id": "card-stack",
+  "name": "Card Stack",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/card-stack",
+  "variants": [
+    {
+      "id": "card-stack",
+      "route": "#ui/card-stack",
+      "label": "Interactive",
+      "description": "Interactive stacked and hover-fanned card deck with click-to-cycle ordering and spring depth transforms.",
+      "source": "app/registry/card-stack/card-stack-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CardStack"
+          ],
+          "file": "components/spectrumui/card-stack.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/card-stack/card-stack-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/card-stack.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/card-stack",
+        "usage": "<CardStack items={[{ id: \"1\", title: \"Card\", content: \"Interactive deck\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive stacked and hover-fanned card deck with click-to-cycle ordering and spring depth transforms.",
+        "guidance": [
+          "Cycle mode pauses auto-advance cleanly while hovered or focused.",
+          "Switch between cycle and fan modes, autoCycleMs and rich card content."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/card-stack/card-stack-demo.tsx",
+          "url": "/examples/files/app/registry/card-stack/card-stack-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/card-stack.tsx",
+          "url": "/examples/files/components/spectrumui/card-stack.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/card-stack/card-stack-demo.tsx",
+          "exports": [
+            {
+              "name": "CardStackDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/card-stack.tsx",
+          "exports": [
+            {
+              "name": "CardStackMode",
+              "kind": "type",
+              "signature": "export type CardStackMode = \"cycle\" | \"fan\"",
+              "fields": []
+            },
+            {
+              "name": "CardStack",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  mode = \"cycle\",\n  autoCycleMs = 4500,\n  className,\n  ...props\n}: CardStackProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "CardStackItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "mode",
+                  "type": "CardStackMode",
+                  "required": false,
+                  "default": "\"cycle\""
+                },
+                {
+                  "name": "autoCycleMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "4500"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CardStackProps",
+              "kind": "type",
+              "signature": "export interface CardStackProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: CardStackItem[]\n  mode?: CardStackMode\n  autoCycleMs?: number\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "CardStackItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "mode",
+                  "type": "CardStackMode",
+                  "required": false,
+                  "default": "\"cycle\""
+                },
+                {
+                  "name": "autoCycleMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "4500"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CardStack"
+      ],
+      "sampleText": [
+        "mode",
+        "Swipe or click the front card to cycle the deck."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerDownCapture={(event) => {\n        handledPointer.current = false\n        props.onPointerDownCapture?.(event)\n      }}",
+        "div onFocusCapture={() => setFocused(true)}",
+        "div onBlurCapture={(event) => {\n        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)\n      }}",
+        "div onMouseEnter={() => setHovered(true)}",
+        "div onMouseLeave={() => { setHovered(false); setHoveredCard(null) }}",
+        "div onClick={(event) => {\n              if (event.detail > 0 && handledPointer.current) return\n              if (!(event.target as Element).closest(\"a,button,input,select,textarea,[contenteditable]\")) advance()\n            }}",
+        "div onPointerDown={(event) => {\n              if (!canDrag || !event.isPrimary || event.button !== 0 || (event.target as Element).closest(\"a,button,input,select,textarea,[contenteditable]\")) return\n              drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY }\n              event.currentTarget.setPointerCapture(event.pointerId)\n            }}",
+        "div onPointerMove={(event) => {\n              const start = drag.current\n              if (start?.id !== event.pointerId) return\n              const x = event.clientX - start.x\n              const y = event.clientY - start.y\n              setDragOffset(Math.abs(x) > Math.abs(y) ? Math.max(-100, Math.min(100, x)) : 0)\n            }}",
+        "div onPointerUp={(event) => {\n              const start = drag.current\n              if (start?.id !== event.pointerId) return\n              drag.current = null\n              handledPointer.current = true\n              setDragOffset(0)\n              const x = Math.abs(event.clientX - start.x)\n              const y = Math.abs(event.clientY - start.y)\n              if ((x < 8 && y < 8) || (x >= 48 && x > y * 1.25)) advance()\n            }}",
+        "div onLostPointerCapture={(event) => {\n              if (drag.current?.id !== event.pointerId) return\n              drag.current = null\n              setDragOffset(0)\n            }}",
+        "div onMouseEnter={() => setHoveredCard(pos)}",
+        "div onFocus={() => setHoveredCard(pos)}",
+        "div onKeyDown={(e) => {\n              if (e.key === \"Enter\" || e.key === \" \") {\n                e.preventDefault()\n                advance()\n              }\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/card-stack/card-stack-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-card-stack",
+      "route": "#ui/card-stack/reference",
+      "label": "Reference",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/card-stack",
+      "external": true,
+      "options": [],
+      "control": null
+    }
+  ]
+}

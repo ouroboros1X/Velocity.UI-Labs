@@ -1,0 +1,147 @@
+{
+  "id": "dns-records-block",
+  "name": "DNS Records Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/dns-records-block",
+  "variants": [
+    {
+      "id": "dns-records-block",
+      "route": "#block/dns-records-block",
+      "label": "DNS Records Block",
+      "description": "Interactive DNS Zone Editor supporting record creation, type badges and row removal.",
+      "source": "components/blocks/examples/dns-records-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DnsRecordsBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/dns-records-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/dns-records-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/dns-records-block",
+        "usage": "<DnsRecordsBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive DNS Zone Editor supporting record creation, type badges and row removal.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/dns-records-block.tsx",
+          "url": "/examples/files/components/blocks/examples/dns-records-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/dns-records-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/dns-records-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/dns-records-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Zone\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Zone\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/dns-records-block.tsx",
+          "exports": [
+            {
+              "name": "DnsRecordsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Zone\", className }: DnsRecordsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DnsRecordsBlockVariant",
+                  "required": false,
+                  "default": "\"Zone\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DnsRecordsBlockProps",
+              "kind": "type",
+              "signature": "export interface DnsRecordsBlockProps {\n  variant?: DnsRecordsBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DnsRecordsBlockVariant",
+                  "required": false,
+                  "default": "\"Zone\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DnsRecordsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DnsRecordsBlock variant={variant as 'Zone' | 'Compact'}"
+      ],
+      "events": [
+        "form onSubmit={addRecord}",
+        "select onChange={(e) => setType(e.target.value as DnsRecord[\"type\"])}",
+        "input onChange={(e) => setHost(e.target.value)}",
+        "input onChange={(e) => setValue(e.target.value)}",
+        "button onClick={() => setRecords((prev) => prev.filter((x) => x.id !== r.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/dns-records-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Zone\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Zone",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

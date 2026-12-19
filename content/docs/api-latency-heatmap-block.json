@@ -1,0 +1,148 @@
+{
+  "id": "api-latency-heatmap-block",
+  "name": "API Latency Heatmap Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/api-latency-heatmap-block",
+  "variants": [
+    {
+      "id": "api-latency-heatmap-block",
+      "route": "#block/api-latency-heatmap-block",
+      "label": "API Latency Heatmap Block",
+      "description": "7-day regional latency heatmap grid with cell inspection.",
+      "source": "components/blocks/examples/api-latency-heatmap-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiLatencyHeatmapBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/api-latency-heatmap-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/api-latency-heatmap-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/api-latency-heatmap-block",
+        "usage": "import { ApiLatencyHeatmapBlock } from \"velocity-ui-labs\"\n\n<ApiLatencyHeatmapBlock />",
+        "version": "0.1.0",
+        "purpose": "7-day regional latency heatmap grid with cell inspection.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-latency-heatmap-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-latency-heatmap-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/api-latency-heatmap-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/api-latency-heatmap-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-latency-heatmap-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/api-latency-heatmap-block.tsx",
+          "exports": [
+            {
+              "name": "ApiLatencyHeatmapBlockVariant",
+              "kind": "type",
+              "signature": "export type ApiLatencyHeatmapBlockVariant = \"Grid\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ApiLatencyHeatmapBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Grid\",\n  className = \"\",\n}: ApiLatencyHeatmapBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiLatencyHeatmapBlockVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ApiLatencyHeatmapBlockProps",
+              "kind": "type",
+              "signature": "export interface ApiLatencyHeatmapBlockProps {\n  variant?: ApiLatencyHeatmapBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiLatencyHeatmapBlockVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiLatencyHeatmapBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiLatencyHeatmapBlock variant={variant as ApiLatencyHeatmapBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSelected({ region: r.name, ms })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-latency-heatmap-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Grid",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

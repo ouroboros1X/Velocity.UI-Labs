@@ -1,0 +1,234 @@
+{
+  "id": "scheduler",
+  "name": "Scheduler",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/scheduler",
+  "variants": [
+    {
+      "id": "scheduler",
+      "route": "#ui/scheduler",
+      "label": "Scheduler",
+      "description": "Interactive multi-view calendar and resource scheduler with Day, Week, Agenda and Timeline views.",
+      "source": "app/registry/scheduler/scheduler-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "Scheduler"
+          ],
+          "file": "components/spectrumui/scheduler.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/scheduler.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/scheduler",
+        "usage": "<Scheduler defaultView=\"week\" defaultEvents={[{id:\"1\",title:\"Sync\",dayIndex:0,startHour:9,endHour:10}]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive multi-view calendar and resource scheduler with Day, Week, Agenda and Timeline views.",
+        "guidance": [
+          "Click any empty time cell in Day, Week or Timeline views to create an event inline.",
+          "Click an existing event pill in Day or Week view to reveal its delete action."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/scheduler/scheduler-demo.tsx",
+          "url": "/examples/files/app/registry/scheduler/scheduler-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/scheduler.tsx",
+          "url": "/examples/files/components/spectrumui/scheduler.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/scheduler/scheduler-demo.tsx",
+          "exports": [
+            {
+              "name": "SchedulerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/scheduler.tsx",
+          "exports": [
+            {
+              "name": "SchedulerEvent",
+              "kind": "type",
+              "signature": "export interface SchedulerEvent {\n  id: string\n  title: string\n  dayIndex: number // 0 = Mon .. 6 = Sun\n  startHour: number // e.g. 9.5 = 09:30\n  endHour: number\n  resourceId?: string\n  color?: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "dayIndex",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "startHour",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "endHour",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "resourceId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Scheduler",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  events,\n  defaultEvents = [],\n  resources = [\n    { id: \"design\", name: \"Design Studio\" },\n    { id: \"eng\", name: \"Platform Team\" },\n    { id: \"qa\", name: \"Release Desk\" },\n  ],\n  defaultView = \"week\",\n  onEventsChange,\n  className,\n  ...props\n}: SchedulerProps)",
+              "fields": [
+                {
+                  "name": "events",
+                  "type": "readonly SchedulerEvent[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultEvents",
+                  "type": "readonly SchedulerEvent[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "resources",
+                  "type": "readonly SchedulerResource[]",
+                  "required": false,
+                  "default": "[\n    { id: \"design\", name: \"Design Studio\" },\n    { id: \"eng\", name: \"Platform Team\" },\n    { id: \"qa\", name: \"Release Desk\" },\n  ]"
+                },
+                {
+                  "name": "defaultView",
+                  "type": "SchedulerView",
+                  "required": false,
+                  "default": "\"week\""
+                },
+                {
+                  "name": "onEventsChange",
+                  "type": "(events: SchedulerEvent[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SchedulerProps",
+              "kind": "type",
+              "signature": "export interface SchedulerProps extends React.HTMLAttributes<HTMLDivElement> {\n  events?: readonly SchedulerEvent[]\n  defaultEvents?: readonly SchedulerEvent[]\n  resources?: readonly SchedulerResource[]\n  defaultView?: SchedulerView\n  onEventsChange?: (events: SchedulerEvent[]) => void\n}",
+              "fields": [
+                {
+                  "name": "events",
+                  "type": "readonly SchedulerEvent[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultEvents",
+                  "type": "readonly SchedulerEvent[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "resources",
+                  "type": "readonly SchedulerResource[]",
+                  "required": false,
+                  "default": "[\n    { id: \"design\", name: \"Design Studio\" },\n    { id: \"eng\", name: \"Platform Team\" },\n    { id: \"qa\", name: \"Release Desk\" },\n  ]"
+                },
+                {
+                  "name": "defaultView",
+                  "type": "SchedulerView",
+                  "required": false,
+                  "default": "\"week\""
+                },
+                {
+                  "name": "onEventsChange",
+                  "type": "(events: SchedulerEvent[]) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Scheduler"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "Scheduler defaultEvents={INITIAL_EVENTS}"
+      ],
+      "events": [
+        "button onClick={() => setActiveDay((d) => (d + 6) % 7)}",
+        "button onClick={() => setActiveDay((d) => (d + 1) % 7)}",
+        "button onClick={() => setView(v)}",
+        "form onSubmit={addDraftEvent}",
+        "input onChange={(e) => setDraftTitle(e.target.value)}",
+        "button onClick={() => setDraftSlot(null)}",
+        "button onClick={() => deleteEvent(evt.id)}",
+        "div onClick={() => !hit && setDraftSlot({ dayIndex: activeDay, startHour: h, resourceId: res.id })}",
+        "div onClick={() => slotEvents.length === 0 && setDraftSlot({ dayIndex: d, startHour: h })}",
+        "div onClick={(e) => {\n                              e.stopPropagation()\n                              setSelectedId(selectedId === evt.id ? null : evt.id)\n                            }}",
+        "button onClick={(e) => {\n                                  e.stopPropagation()\n                                  deleteEvent(evt.id)\n                                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/scheduler/scheduler-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

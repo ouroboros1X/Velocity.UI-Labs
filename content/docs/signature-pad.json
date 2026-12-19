@@ -1,0 +1,189 @@
+{
+  "id": "signature-pad",
+  "name": "Signature Pad",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/signature-pad",
+  "variants": [
+    {
+      "id": "signature-pad",
+      "route": "#ui/signature-pad",
+      "label": "Signature Pad",
+      "description": "Ink signature surface supporting smooth pointer drawing with undo/clear and animated ink-write replay mode.",
+      "source": "app/registry/signature-pad/signature-pad-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SignaturePad"
+          ],
+          "file": "components/spectrumui/signature-pad.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/signature-pad/signature-pad-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/signature-pad.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/signature-pad",
+        "usage": "<SignaturePad mode=\"draw\" />",
+        "version": "0.1.0",
+        "purpose": "Ink signature surface supporting smooth pointer drawing with undo/clear and animated ink-write replay mode.",
+        "guidance": [
+          "Uses pointer capture and touch-none so signatures work cleanly with mouse, stylus and touch.",
+          "Switch to mode=\"replay\" to animate an automated signature in contracts or welcome letters."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/signature-pad/signature-pad-demo.tsx",
+          "url": "/examples/files/app/registry/signature-pad/signature-pad-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/signature-pad.tsx",
+          "url": "/examples/files/components/spectrumui/signature-pad.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/signature-pad/signature-pad-demo.tsx",
+          "exports": [
+            {
+              "name": "SignaturePadDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/signature-pad.tsx",
+          "exports": [
+            {
+              "name": "SignaturePad",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"draw\",\n  strokeColor = \"currentColor\",\n  strokeWidth = 2.4,\n  replayPath = DEFAULT_REPLAY_PATH,\n  onSignatureChange,\n  className,\n  ...props\n}: SignaturePadProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"draw\" | \"replay\"",
+                  "required": false,
+                  "default": "\"draw\""
+                },
+                {
+                  "name": "strokeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "strokeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "replayPath",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_REPLAY_PATH"
+                },
+                {
+                  "name": "onSignatureChange",
+                  "type": "(paths: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SignaturePadProps",
+              "kind": "type",
+              "signature": "export interface SignaturePadProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: \"draw\" | \"replay\"\n  strokeColor?: string\n  strokeWidth?: number\n  replayPath?: string\n  onSignatureChange?: (paths: string[]) => void\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"draw\" | \"replay\"",
+                  "required": false,
+                  "default": "\"draw\""
+                },
+                {
+                  "name": "strokeColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "strokeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "replayPath",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_REPLAY_PATH"
+                },
+                {
+                  "name": "onSignatureChange",
+                  "type": "(paths: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SignaturePad"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "svg onPointerDown={onPointerDown}",
+        "svg onPointerMove={onPointerMove}",
+        "svg onPointerUp={finishStroke}",
+        "svg onPointerCancel={finishStroke}",
+        "button onClick={() => setReplayEpoch((v) => v + 1)}",
+        "button onClick={() => {\n                  const next = paths.slice(0, -1)\n                  setPaths(next)\n                  onSignatureChange?.(next)\n                }}",
+        "button onClick={() => {\n                  setPaths([])\n                  onSignatureChange?.([])\n                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/signature-pad/signature-pad-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mentions",
+  "name": "Mentions",
+  "description": "Auto-growing text input with inline trigger detection and keyboard-navigable autocomplete mentions.",
+  "usage": "<Mentions options={[{value:\"ada\",label:\"Ada\",trigger:\"@\"}]} />",
+  "props": [
+    { "name": "options", "type": "readonly MentionOption[]", "description": "Suggestion items filtered by active trigger." },
+    { "name": "triggers", "type": "readonly string[]", "description": "Trigger prefix tokens such as @, # or /." },
+    { "name": "onChange", "type": "(value: string, mentions: string[]) => void", "description": "Called with updated text and parsed mention tokens." },
+    { "name": "onMentionSelect", "type": "(option: MentionOption, trigger: string) => void", "description": "Called when a suggestion is inserted." }
+  ],
+  "guidance": [
+    "Use ArrowUp, ArrowDown and Enter or Tab to insert suggestions without leaving the keyboard.",
+    "Assign a trigger property per option to separate @people from #channels.",
+    "The second argument to onChange returns extracted tokens automatically."
+  ]
+}

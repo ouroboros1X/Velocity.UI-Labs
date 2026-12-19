@@ -1,0 +1,154 @@
+{
+  "id": "faq-search-accordion-block",
+  "name": "FAQ Search Accordion Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/faq-search-accordion-block",
+  "variants": [
+    {
+      "id": "faq-search-accordion-block",
+      "route": "#block/faq-search-accordion-block",
+      "label": "FAQ Search Accordion Block",
+      "description": "Searchable FAQ accordion with topic filters and accessible expanded/collapsed state.",
+      "source": "components/blocks/examples/faq-search-accordion-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FaqSearchAccordionBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/faq-search-accordion-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/faq-search-accordion-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/faq-search-accordion-block",
+        "usage": "import { FaqSearchAccordionBlock } from \"velocity-ui-labs\"\n\n<FaqSearchAccordionBlock />",
+        "version": "0.1.0",
+        "purpose": "Searchable FAQ accordion with topic filters and accessible expanded/collapsed state.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/faq-search-accordion-block.tsx",
+          "url": "/examples/files/components/blocks/examples/faq-search-accordion-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/faq-search-accordion-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/faq-search-accordion-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/faq-search-accordion-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Standard\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Standard\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/faq-search-accordion-block.tsx",
+          "exports": [
+            {
+              "name": "FaqSearchAccordionBlockVariant",
+              "kind": "type",
+              "signature": "export type FaqSearchAccordionBlockVariant = \"Standard\" | \"Categorized\";",
+              "fields": []
+            },
+            {
+              "name": "FaqSearchAccordionBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Standard\",\n  className = \"\",\n}: FaqSearchAccordionBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FaqSearchAccordionBlockVariant",
+                  "required": false,
+                  "default": "\"Standard\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FaqSearchAccordionBlockProps",
+              "kind": "type",
+              "signature": "export interface FaqSearchAccordionBlockProps {\n  variant?: FaqSearchAccordionBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FaqSearchAccordionBlockVariant",
+                  "required": false,
+                  "default": "\"Standard\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FaqSearchAccordionBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FaqSearchAccordionBlock variant={variant as FaqSearchAccordionBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={() => setTopic(t)}",
+        "button onClick={() => setOpenId(isOpen ? \"\" : item.id)}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/faq-search-accordion-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Standard\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Standard",
+        "Categorized"
+      ],
+      "control": null
+    }
+  ]
+}

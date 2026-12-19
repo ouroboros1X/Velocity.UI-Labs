@@ -1,0 +1,239 @@
+{
+  "id": "like-button",
+  "name": "Like Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/like-button",
+  "variants": [
+    {
+      "id": "like-button",
+      "route": "#ui/like-button",
+      "label": "Like Button",
+      "description": "A heart button that pops with a particle burst and rolling count.",
+      "source": "app/registry/like-button/like-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "LikeButton"
+          ],
+          "file": "components/spectrumui/like-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/like-button.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/like-button",
+        "usage": "\"use client\"\n\nimport { LikeButton } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<LikeButton count={128} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Toggle a like and display its count.",
+        "guidance": [
+          "The count excludes the current user.",
+          "Use liked and onLikedChange to control the state."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/like-button/like-button-demo.tsx",
+          "url": "/examples/files/app/registry/like-button/like-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/like-button.tsx",
+          "url": "/examples/files/components/spectrumui/like-button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/like-button/like-button-demo.tsx",
+          "exports": [
+            {
+              "name": "LikeButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/like-button.tsx",
+          "exports": [
+            {
+              "name": "LikeButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  liked: likedProp,\n  defaultLiked = false,\n  onLikedChange,\n  count,\n  showCount = true,\n  size = \"md\",\n  particleColors = DEFAULT_PARTICLE_COLORS,\n  disabled = false,\n  label = \"Like\",\n  className,\n}: LikeButtonProps)",
+              "fields": [
+                {
+                  "name": "liked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultLiked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onLikedChange",
+                  "type": "(liked: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "showCount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "particleColors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_PARTICLE_COLORS"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Like\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LikeButtonProps",
+              "kind": "type",
+              "signature": "export interface LikeButtonProps {\n  /** Controlled liked state. Leave undefined for uncontrolled usage */\n  liked?: boolean\n  /** Initial liked state when uncontrolled. Default false */\n  defaultLiked?: boolean\n  /** Fires with the next liked state on every toggle */\n  onLikedChange?: (liked: boolean) => void\n  /** Like total excluding the current user; +1 is shown while liked */\n  count?: number\n  /** Hide the rolling counter even when count is provided. Default true */\n  showCount?: boolean\n  /** Visual size of the button. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Colors cycled across the burst particles */\n  particleColors?: string[]\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  /** Accessible name of the action. Default \"Like\" */\n  label?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "liked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultLiked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onLikedChange",
+                  "type": "(liked: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "showCount",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "particleColors",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_PARTICLE_COLORS"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Like\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LikeButton"
+      ],
+      "sampleText": [
+        "Tap a heart — spring pop, ring pulse, particle burst and a rolling count"
+      ],
+      "attributes": [
+        "LikeButton defaultLiked=true"
+      ],
+      "events": [
+        "motion.button onClick={handleClick}",
+        "motion.span onAnimationComplete={() =>\n                setBurst((current) => (current === burst ? null : current))\n              }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/like-button/like-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/like-button",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

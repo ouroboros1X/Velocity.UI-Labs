@@ -1,0 +1,346 @@
+{
+  "id": "ask-docs-footer",
+  "name": "Ask Docs Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/ask-docs-footer",
+  "variants": [
+    {
+      "id": "ask-docs-footer",
+      "route": "#block/ask-docs-footer",
+      "label": "Ask Docs Footer",
+      "description": "A docs question box that streams a cited answer, over link columns.",
+      "source": "components/blocks/examples/ask-docs-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AskDocsFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/ask-docs-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/ask-docs-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ask-docs-footer",
+        "usage": "\"use client\"\n\nimport { AskDocsFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AskDocsFooter brand=\"Northstar\" answer=\"Find setup instructions in the guide.\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Ask Docs Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ask-docs-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/ask-docs-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/ask-docs-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/ask-docs-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ask-docs-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Inline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Inline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/ask-docs-footer.tsx",
+          "exports": [
+            {
+              "name": "AskDocsFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  headline = 'Ask the docs anything.',\n  placeholder = 'How do I stream a completion?',\n  suggestions = [],\n  groups = [],\n  answer,\n  citations = [],\n  chunk = 3,\n  links,\n  copyright,\n  variant = 'Inline',\n  className,\n}: AskDocsFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask the docs anything.'"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'How do I stream a completion?'"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "answer",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "citations",
+                  "type": "AskCitation[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "chunk",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AskDocsFooterVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AskDocsFooterProps",
+              "kind": "type",
+              "signature": "export interface AskDocsFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  headline?: string;\n  placeholder?: string;\n  suggestions?: string[];\n  /** Link columns under the ask surface. Without them this is a search box. */\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  answer: string;\n  citations?: AskCitation[];\n  chunk?: number;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  variant?: AskDocsFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask the docs anything.'"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'How do I stream a completion?'"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "answer",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "citations",
+                  "type": "AskCitation[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "chunk",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AskDocsFooterVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_ANSWER",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_CITATIONS",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_PROMPTS",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "AskDocsFooter",
+        "AskDocsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AskDocsFooter variant={variant}",
+        "AskDocsDemo variant={variant as 'Inline' | 'Expanded'}"
+      ],
+      "events": [
+        "form onSubmit={(event) => {\n            event.preventDefault();\n            ask(question);\n          }}",
+        "Input onChange={(event) => setQuestion(event.target.value)}",
+        "button onClick={() => ask(suggestion)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "lg:grid-cols-4",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ask-docs-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Inline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Inline",
+        "Expanded"
+      ],
+      "control": null
+    }
+  ]
+}

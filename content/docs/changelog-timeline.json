@@ -1,0 +1,148 @@
+{
+  "id": "changelog-timeline",
+  "name": "Release Changelog Feed",
+  "category": "Social-proof",
+  "block": true,
+  "route": "#block/release-changelog-feed",
+  "variants": [
+    {
+      "id": "changelog-timeline",
+      "route": "#block/release-changelog-feed",
+      "label": "Release Changelog Feed",
+      "description": "Chronological release notes documenting new components and fixes.",
+      "source": "components/blocks/examples/changelog-timeline.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChangelogTimeline"
+          ],
+          "file": "components/spectrumui/blocks/social-proof/changelog-timeline.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/social-proof/changelog-timeline.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/changelog-timeline",
+        "usage": "<ChangelogTimeline />",
+        "version": "0.1.0",
+        "purpose": "Chronological release notes documenting new components and fixes.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/changelog-timeline.tsx",
+          "url": "/examples/files/components/blocks/examples/changelog-timeline.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/social-proof/changelog-timeline.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/social-proof/changelog-timeline.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/changelog-timeline.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/social-proof/changelog-timeline.tsx",
+          "exports": [
+            {
+              "name": "ChangelogTimeline",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: ChangelogTimelineProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogTimelineVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChangelogTimelineProps",
+              "kind": "type",
+              "signature": "export interface ChangelogTimelineProps {\n  variant?: ChangelogTimelineVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogTimelineVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChangelogTimeline"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChangelogTimeline variant={variant as 'Grid' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenIdx((i) => (i + 1) % ENTRIES.length)}",
+        "button onClick={() => setOpenIdx(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/changelog-timeline\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/social-proof",
+      "external": false,
+      "options": [
+        "Grid",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

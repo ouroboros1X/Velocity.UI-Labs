@@ -1,0 +1,170 @@
+{
+  "id": "mask-input",
+  "name": "Mask Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/mask-input",
+  "variants": [
+    {
+      "id": "mask-input",
+      "route": "#ui/mask-input",
+      "label": "Mask Input",
+      "description": "Pattern-masked input automatically formatting digits (0) and letters (A) into card, date, or license templates.",
+      "source": "app/registry/mask-input/mask-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MaskInput"
+          ],
+          "file": "components/spectrumui/mask-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/mask-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/mask-input",
+        "usage": "<MaskInput mask=\"0000 0000 0000 0000\" label=\"Card Number\" />",
+        "version": "0.1.0",
+        "purpose": "Pattern-masked input automatically formatting digits (0) and letters (A) into card, date, or license templates.",
+        "guidance": [
+          "Strips non-matching characters cleanly while preserving cursor predictability.",
+          "Supply custom mask pattern, label and onChange handler receiving masked and raw values."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/mask-input/mask-input-demo.tsx",
+          "url": "/examples/files/app/registry/mask-input/mask-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/mask-input.tsx",
+          "url": "/examples/files/components/spectrumui/mask-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mask-input/mask-input-demo.tsx",
+          "exports": [
+            {
+              "name": "MaskInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/mask-input.tsx",
+          "exports": [
+            {
+              "name": "MaskInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mask = \"0000 0000 0000 0000\",\n  value,\n  defaultValue = \"4242 4242\",\n  onChange,\n  label = \"Pattern Mask\",\n  className,\n  ...props\n}: MaskInputProps)",
+              "fields": [
+                {
+                  "name": "mask",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0000 0000 0000 0000\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"4242 4242\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(masked: string, raw: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Pattern Mask\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MaskInputProps",
+              "kind": "type",
+              "signature": "export interface MaskInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"onChange\"> {\n  mask?: string\n  value?: string\n  defaultValue?: string\n  onChange?: (masked: string, raw: string) => void\n  label?: string\n}",
+              "fields": [
+                {
+                  "name": "mask",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0000 0000 0000 0000\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"4242 4242\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(masked: string, raw: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Pattern Mask\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MaskInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => {\n          const { masked, raw } = applyMask(e.target.value, mask)\n          if (!value) setInternal(masked)\n          onChange?.(masked, raw)\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mask-input/mask-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wave-lettering",
+  "description": "Render repeated text along an animated multi-row wave with depth fog, focus, and strum ripples.",
+  "usage": "<WaveLettering text=\"FORM FOLLOWS FEELING ·\" rows={24} amplitude={1.2} />",
+  "props": [
+    { "name": "text", "type": "string", "required": false, "description": "Phrase repeated along each animated row." },
+    { "name": "colors", "type": "[string, string]", "required": false, "description": "Text colors for near crests and distant troughs." },
+    { "name": "rows", "type": "number", "required": false, "default": "24", "description": "Number of text rows, clamped between 2 and 64." },
+    { "name": "glyphSize", "type": "number", "required": false, "default": "13", "description": "Size in pixels of the nearest line." },
+    { "name": "amplitude", "type": "number", "required": false, "default": "1.2", "description": "Wave height relative to each row gap." },
+    { "name": "wavelength", "type": "number", "required": false, "default": "0.7", "description": "Wave length relative to the canvas width." },
+    { "name": "focusDepth", "type": "number", "required": false, "default": "0.3", "description": "Resting depth of the sharp focus band." },
+    { "name": "interactive", "type": "boolean", "required": false, "default": "true", "description": "Move depth focus with pointer position." },
+    { "name": "clickStrum", "type": "boolean", "required": false, "default": "true", "description": "Send a ripple through rows after a pointer click." },
+    { "name": "paused", "type": "boolean", "required": false, "default": "false", "description": "Render a still frame without continuous animation." }
+  ],
+  "variants": ["Layered text waves", "Pointer depth focus", "Click strum ripple", "Reduced-motion still frame"],
+  "guidance": ["Set a parent height to control the wave viewport.", "Rows are drawn on a responsive canvas and capped at 64 to bound work."]
+}

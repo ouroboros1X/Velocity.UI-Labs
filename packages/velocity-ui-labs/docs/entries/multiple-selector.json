@@ -1,0 +1,72 @@
+{
+  "id": "multiple-selector",
+  "description": "Choose multiple options with filtering, grouping, creation and optional async search.",
+  "usage": "\"use client\"\n\nimport { MultipleSelector } from \"velocity-ui-labs/catalog/multiple-selector\"\n\nexport default function Example() {\n  return (<MultipleSelector label=\"Languages\" creatable options={[{value:\"ts\",label:\"TypeScript\",group:\"Web\"},{value:\"css\",label:\"CSS\",group:\"Web\"}]} />)\n}",
+  "guidance": [
+    "Arrow keys move through suggestions. Enter selects and removal buttons clear individual items. onSearch receives an AbortSignal. Supply value and onValueChange for controlled use.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "MultipleSelector",
+      "signature": "MultipleSelector({ label, options, defaultValue, value, onValueChange, onSearch, creatable, maxSelected, disabled }: { label: string; options?: MultiSelectOption[]; defaultValue?: MultiSelectOption[]; value?: MultiSelectOption[]; onValueChange?: (value: MultiSelectOption[]) => void; onSearch?: (query: string, signal: AbortSignal) => Promise<MultiSelectOption[]>; creatable?: boolean; maxSelected?: number; disabled?: boolean; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "options",
+          "type": "MultiSelectOption[] | undefined",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "defaultValue",
+          "type": "MultiSelectOption[] | undefined",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "value",
+          "type": "MultiSelectOption[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: MultiSelectOption[]) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onSearch",
+          "type": "((query: string, signal: AbortSignal) => Promise<MultiSelectOption[]>) | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "creatable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxSelected",
+          "type": "number | undefined",
+          "required": false,
+          "default": "Infinity"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

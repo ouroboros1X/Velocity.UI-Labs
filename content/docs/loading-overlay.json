@@ -1,0 +1,166 @@
+{
+  "id": "loading-overlay",
+  "name": "Loading Overlay",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/loading-overlay",
+  "variants": [
+    {
+      "id": "loading-overlay",
+      "route": "#ui/loading-overlay",
+      "label": "Loading Overlay",
+      "description": "Scoped translucent backdrop and centered spinner overlay blocking pointer actions during async transitions.",
+      "source": "app/registry/loading-overlay/loading-overlay-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LoadingOverlay"
+          ],
+          "file": "components/spectrumui/loading-overlay.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/loading-overlay/loading-overlay-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/loading-overlay",
+        "usage": "<LoadingOverlay visible><div>Panel</div></LoadingOverlay>",
+        "version": "0.1.0",
+        "purpose": "Scoped translucent backdrop and centered spinner overlay blocking pointer actions during async transitions.",
+        "guidance": [
+          "Sets aria-busy on host container while visible.",
+          "Toggle visible, customize status label and backdrop blurPx."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/loading-overlay/loading-overlay-demo.tsx",
+          "url": "/examples/files/app/registry/loading-overlay/loading-overlay-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/loading-overlay.tsx",
+          "url": "/examples/files/components/spectrumui/loading-overlay.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/loading-overlay/loading-overlay-demo.tsx",
+          "exports": [
+            {
+              "name": "LoadingOverlayDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/loading-overlay.tsx",
+          "exports": [
+            {
+              "name": "LoadingOverlay",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  visible,\n  label = \"Syncing registry...\",\n  blurPx = 3,\n  className,\n  children,\n  ...props\n}: LoadingOverlayProps)",
+              "fields": [
+                {
+                  "name": "visible",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Syncing registry...\""
+                },
+                {
+                  "name": "blurPx",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LoadingOverlayProps",
+              "kind": "type",
+              "signature": "export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {\n  visible: boolean\n  label?: string\n  blurPx?: number\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "visible",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Syncing registry...\""
+                },
+                {
+                  "name": "blurPx",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LoadingOverlay"
+      ],
+      "sampleText": [
+        "Protected Workspace Panel",
+        "Overlay blocks interaction with background controls while async requests settle."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setLoading((l) => !l)}"
+      ],
+      "events": [
+        "button onClick={() => setLoading((l) => !l)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/loading-overlay/loading-overlay-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

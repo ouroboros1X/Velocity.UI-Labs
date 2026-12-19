@@ -1,0 +1,120 @@
+{
+  "id": "cache-purge-pill",
+  "name": "Cache Purge Pill",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/cache-purge-pill",
+  "variants": [
+    {
+      "id": "cache-purge-pill",
+      "route": "#ui/cache-purge-pill",
+      "label": "Cache Purge Pill",
+      "description": "CDN edge cache purge control with target selector and confirmation state.",
+      "source": "app/registry/cache-purge-pill/cache-purge-pill-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CachePurgePill"
+          ],
+          "file": "components/spectrumui/cache-purge-pill.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/cache-purge-pill.tsx",
+          "facts": [
+            "Local React state",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cache-purge-pill",
+        "usage": "import { CachePurgePill } from \"velocity-ui-labs\"\n\n<CachePurgePill />",
+        "version": "0.1.0",
+        "purpose": "CDN edge cache purge control with target selector and confirmation state.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cache-purge-pill/cache-purge-pill-demo.tsx",
+          "url": "/examples/files/app/registry/cache-purge-pill/cache-purge-pill-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cache-purge-pill.tsx",
+          "url": "/examples/files/components/spectrumui/cache-purge-pill.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cache-purge-pill/cache-purge-pill-demo.tsx",
+          "exports": [
+            {
+              "name": "CachePurgePillDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cache-purge-pill.tsx",
+          "exports": [
+            {
+              "name": "CachePurgePill",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: CachePurgePillProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CachePurgePillProps",
+              "kind": "type",
+              "signature": "export interface CachePurgePillProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CachePurgePill"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => setTarget(e.target.value as (typeof TARGETS)[number])}",
+        "button onClick={handlePurge}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cache-purge-pill/cache-purge-pill-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

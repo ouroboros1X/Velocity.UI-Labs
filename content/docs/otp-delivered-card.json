@@ -1,0 +1,152 @@
+{
+  "id": "otp-delivered-card",
+  "name": "OTP Delivered Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/otp-delivered-card",
+  "variants": [
+    {
+      "id": "otp-delivered-card",
+      "route": "#ui/otp-delivered-card",
+      "label": "OTP Delivered Card",
+      "description": "Animated OTP delivery card displaying a 6-digit passcode with live expiry countdown, copy trigger and resend action.",
+      "source": "app/registry/otp-delivered-card/otp-delivered-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "OtpDeliveredCard"
+          ],
+          "file": "components/spectrumui/otp-delivered-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/otp-delivered-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/otp-delivered-card",
+        "usage": "<OtpDeliveredCard recipient=\"alex@velocity.ui\" />",
+        "version": "0.1.0",
+        "purpose": "Animated OTP delivery card displaying a 6-digit passcode with live expiry countdown, copy trigger and resend action.",
+        "guidance": [
+          "Countdown runs locally every second and resets on resend.",
+          "Provide recipient email, initialCode and ttlSeconds."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/otp-delivered-card/otp-delivered-card-demo.tsx",
+          "url": "/examples/files/app/registry/otp-delivered-card/otp-delivered-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/otp-delivered-card.tsx",
+          "url": "/examples/files/components/spectrumui/otp-delivered-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/otp-delivered-card/otp-delivered-card-demo.tsx",
+          "exports": [
+            {
+              "name": "OtpDeliveredCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/otp-delivered-card.tsx",
+          "exports": [
+            {
+              "name": "OtpDeliveredCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  recipient = \"alex@velocity.ui\",\n  initialCode = \"482915\",\n  ttlSeconds = 45,\n  className,\n  ...props\n}: OtpDeliveredCardProps)",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"alex@velocity.ui\""
+                },
+                {
+                  "name": "initialCode",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"482915\""
+                },
+                {
+                  "name": "ttlSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "45"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OtpDeliveredCardProps",
+              "kind": "type",
+              "signature": "export interface OtpDeliveredCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  recipient?: string\n  initialCode?: string\n  ttlSeconds?: number\n}",
+              "fields": [
+                {
+                  "name": "recipient",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"alex@velocity.ui\""
+                },
+                {
+                  "name": "initialCode",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"482915\""
+                },
+                {
+                  "name": "ttlSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "45"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OtpDeliveredCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={copy}",
+        "button onClick={resend}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/otp-delivered-card/otp-delivered-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/otp-delivered-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

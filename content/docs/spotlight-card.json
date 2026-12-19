@@ -1,0 +1,191 @@
+{
+  "id": "spotlight-card",
+  "name": "Spotlight Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/spotlight-card",
+  "variants": [
+    {
+      "id": "spotlight-card",
+      "route": "#ui/spotlight-card",
+      "label": "Spotlight Card",
+      "description": "Interactive pointer-lit card surface supporting radial spotlight glow, neon edge aura, 3D tilt glare and tracing glow borders.",
+      "source": "app/registry/spotlight-card/spotlight-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpotlightCard"
+          ],
+          "file": "components/spectrumui/spotlight-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spotlight-card/spotlight-card-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/spotlight-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spotlight-card",
+        "usage": "<SpotlightCard variant=\"spotlight\"><h3>Spotlight</h3></SpotlightCard>",
+        "version": "0.1.0",
+        "purpose": "Interactive pointer-lit card surface supporting radial spotlight glow, neon edge aura, 3D tilt glare and tracing glow borders.",
+        "guidance": [
+          "Tracks cursor position smoothly with zero WebGL overhead; preserves foreground interactivity.",
+          "Select variant (spotlight, neon, glare, glowing-border), spotlightColor and accentColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/spotlight-card/spotlight-card-demo.tsx",
+          "url": "/examples/files/app/registry/spotlight-card/spotlight-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/spotlight-card.tsx",
+          "url": "/examples/files/components/spectrumui/spotlight-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spotlight-card/spotlight-card-demo.tsx",
+          "exports": [
+            {
+              "name": "SpotlightCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/spotlight-card.tsx",
+          "exports": [
+            {
+              "name": "SpotlightCardVariant",
+              "kind": "type",
+              "signature": "export type SpotlightCardVariant = \"spotlight\" | \"neon\" | \"glare\" | \"glowing-border\"",
+              "fields": []
+            },
+            {
+              "name": "SpotlightCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"spotlight\",\n  spotlightColor = \"rgba(56, 189, 248, 0.22)\",\n  accentColor = \"#a855f7\",\n  className,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: SpotlightCardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SpotlightCardVariant",
+                  "required": false,
+                  "default": "\"spotlight\""
+                },
+                {
+                  "name": "spotlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(56, 189, 248, 0.22)\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpotlightCardProps",
+              "kind": "type",
+              "signature": "export interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: SpotlightCardVariant\n  spotlightColor?: string\n  accentColor?: string\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SpotlightCardVariant",
+                  "required": false,
+                  "default": "\"spotlight\""
+                },
+                {
+                  "name": "spotlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(56, 189, 248, 0.22)\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpotlightCard"
+      ],
+      "sampleText": [
+        "Interactive Surface (",
+        ")"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setVariant(v)}",
+        "SpotlightCard variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setVariant(v)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        const r = e.currentTarget.getBoundingClientRect()\n        const nx = (e.clientX - r.left) / Math.max(1, r.width)\n        const ny = (e.clientY - r.top) / Math.max(1, r.height)\n        setPos({\n          x: nx * 100,\n          y: ny * 100,\n          rx: (0.5 - ny) * 8,\n          ry: (nx - 0.5) * 8,\n          active: true,\n        })\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPos((p) => ({ ...p, rx: 0, ry: 0, active: false }))\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spotlight-card/spotlight-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/spotlight-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

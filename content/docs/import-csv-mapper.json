@@ -1,0 +1,147 @@
+{
+  "id": "import-csv-mapper",
+  "name": "Import Csv Mapper",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/import-csv-mapper",
+  "variants": [
+    {
+      "id": "import-csv-mapper",
+      "route": "#block/import-csv-mapper",
+      "label": "Import Csv Mapper",
+      "description": "Interactive Import Csv Mapper block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/import-csv-mapper.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ImportCsvMapper"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/import-csv-mapper.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/import-csv-mapper.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/import-csv-mapper",
+        "usage": "<ImportCsvMapper />",
+        "version": "0.1.0",
+        "purpose": "Interactive Import Csv Mapper block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/import-csv-mapper.tsx",
+          "url": "/examples/files/components/blocks/examples/import-csv-mapper.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/import-csv-mapper.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/import-csv-mapper.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/import-csv-mapper.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/import-csv-mapper.tsx",
+          "exports": [
+            {
+              "name": "ImportCsvMapper",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ImportCsvMapperProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ImportCsvMapperVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ImportCsvMapperProps",
+              "kind": "type",
+              "signature": "export interface ImportCsvMapperProps {\n  variant?: ImportCsvMapperVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ImportCsvMapperVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ImportCsvMapper"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ImportCsvMapper variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/import-csv-mapper\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

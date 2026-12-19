@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "result-state",
+  "type": "registry:component",
+  "title": "Result State",
+  "description": "Structured operation outcome and HTTP status feedback panel with semantic status tones, trace details box and action controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/result-state/result-state.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/result-state.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AlertTriangle, CheckCircle2, Info, ShieldAlert, XCircle } from \"lucide-react\"\n\nexport type ResultStateStatus = \"success\" | \"info\" | \"warning\" | \"error\" | \"404\" | \"403\" | \"500\"\n\nexport interface ResultStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n  status?: ResultStateStatus\n  title: React.ReactNode\n  subtitle?: React.ReactNode\n  icon?: React.ReactNode\n  actions?: React.ReactNode\n  details?: React.ReactNode\n}\n\nconst STATUS_STYLE: Record<ResultStateStatus, { bg: string; fg: string }> = {\n  success: { bg: \"bg-emerald-500/10\", fg: \"text-emerald-600 dark:text-emerald-400\" },\n  info: { bg: \"bg-sky-500/10\", fg: \"text-sky-600 dark:text-sky-400\" },\n  warning: { bg: \"bg-amber-500/10\", fg: \"text-amber-600 dark:text-amber-400\" },\n  error: { bg: \"bg-rose-500/10\", fg: \"text-rose-600 dark:text-rose-400\" },\n  \"404\": { bg: \"bg-neutral-500/10\", fg: \"text-neutral-600 dark:text-neutral-300\" },\n  \"403\": { bg: \"bg-amber-500/10\", fg: \"text-amber-600 dark:text-amber-400\" },\n  \"500\": { bg: \"bg-rose-500/10\", fg: \"text-rose-600 dark:text-rose-400\" },\n}\n\n/** Structured operation outcome and HTTP status feedback surface with status iconography, details block and action slot. */\nexport function ResultState({\n  status = \"success\",\n  title,\n  subtitle,\n  icon,\n  actions,\n  details,\n  className,\n  ...props\n}: ResultStateProps) {\n  const tone = STATUS_STYLE[status]\n\n  const defaultIcon = () => {\n    if (status === \"success\") return <CheckCircle2 className=\"size-7\" />\n    if (status === \"warning\") return <AlertTriangle className=\"size-7\" />\n    if (status === \"error\" || status === \"500\") return <XCircle className=\"size-7\" />\n    if (status === \"403\") return <ShieldAlert className=\"size-7\" />\n    if (status === \"404\") return <span className=\"font-mono text-base font-bold\">404</span>\n    return <Info className=\"size-7\" />\n  }\n\n  return (\n    <div\n      className={[\n        \"mx-auto flex w-full max-w-lg flex-col items-center rounded-2xl border border-neutral-200 bg-white px-6 py-8 text-center dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className={[\"flex size-14 items-center justify-center rounded-full\", tone.bg, tone.fg].join(\" \")}>\n        {icon ?? defaultIcon()}\n      </div>\n      <h3 className=\"mt-4 text-base font-semibold text-neutral-900 dark:text-neutral-100\">{title}</h3>\n      {subtitle ? (\n        <p className=\"mt-1.5 max-w-sm text-xs leading-relaxed text-neutral-600 dark:text-neutral-400\">\n          {subtitle}\n        </p>\n      ) : null}\n      {details ? (\n        <div className=\"mt-4 w-full rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-left text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400\">\n          {details}\n        </div>\n      ) : null}\n      {actions ? <div className=\"mt-5 flex flex-wrap items-center justify-center gap-2\">{actions}</div> : null}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

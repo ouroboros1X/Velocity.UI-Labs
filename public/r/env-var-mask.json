@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "env-var-mask",
+  "type": "registry:component",
+  "title": "Env Var Mask",
+  "description": "Secret environment variable row with reveal/mask toggle and copy action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/env-var-mask/env-var-mask.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/env-var-mask.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy, Eye, EyeOff } from \"lucide-react\";\n\nexport interface EnvVarMaskProps {\n  className?: string;\n}\n\nexport function EnvVarMask({ className = \"\" }: EnvVarMaskProps) {\n  const [revealed, setRevealed] = useState(false);\n  const [copied, setCopied] = useState(false);\n  const secret = \"sk_live_98c4f1a0e22b4d91a03f\";\n\n  const copyVal = () => {\n    navigator.clipboard?.writeText(secret).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <div\n      className={`flex w-full max-w-md items-center justify-between gap-2 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"min-w-0 flex-1\">\n        <div className=\"flex items-center gap-2\">\n          <span className=\"font-mono font-semibold\">STRIPE_SECRET_KEY</span>\n          <span className=\"rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400\">\n            Production\n          </span>\n        </div>\n        <div className=\"mt-1 truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400\">\n          {revealed ? secret : \"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\"}\n        </div>\n      </div>\n\n      <div className=\"flex items-center gap-1\">\n        <button\n          type=\"button\"\n          onClick={() => setRevealed((r) => !r)}\n          aria-label={revealed ? \"Hide value\" : \"Reveal value\"}\n          className=\"rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          {revealed ? <EyeOff className=\"h-3.5 w-3.5\" /> : <Eye className=\"h-3.5 w-3.5\" />}\n        </button>\n        <button\n          type=\"button\"\n          onClick={copyVal}\n          aria-label=\"Copy secret\"\n          className=\"rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-500\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

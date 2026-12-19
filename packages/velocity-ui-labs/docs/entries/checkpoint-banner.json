@@ -1,0 +1,18 @@
+{
+  "id": "checkpoint-banner",
+  "name": "Checkpoint Banner",
+  "description": "Inline conversation checkpoint marker allowing users to restore or branch from a saved thread state.",
+  "usage": "<CheckpointBanner label=\"Saved snapshot\" timestamp=\"2m ago\" filesChanged={3} />",
+  "props": [
+    { "name": "label", "type": "string", "description": "Checkpoint title label." },
+    { "name": "timestamp", "type": "string", "description": "Relative or absolute checkpoint time." },
+    { "name": "summary", "type": "string", "description": "Optional summary of the saved state." },
+    { "name": "filesChanged", "type": "number", "description": "Count of modified files at this checkpoint." },
+    { "name": "onRestore", "type": "() => void", "description": "Callback triggered when Restore is clicked." },
+    { "name": "onFork", "type": "() => void", "description": "Callback triggered when Branch is clicked." }
+  ],
+  "guidance": [
+    "Render between conversation turns to provide clear rollback points during agent sessions.",
+    "Only pass onRestore or onFork when those actions are supported by the thread runtime."
+  ]
+}

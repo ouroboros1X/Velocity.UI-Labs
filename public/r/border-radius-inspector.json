@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-radius-inspector",
+  "type": "registry:component",
+  "title": "Border Radius Inspector",
+  "description": "Interactive corner radius slider updating a live card and Tailwind class.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/border-radius-inspector/border-radius-inspector.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/border-radius-inspector.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface BorderRadiusInspectorProps {\n  className?: string;\n}\n\nexport function BorderRadiusInspector({ className = \"\" }: BorderRadiusInspectorProps) {\n  const [radius, setRadius] = useState(14);\n\n  return (\n    <div\n      className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"font-semibold\">Radius Scale</span>\n        <code className=\"font-mono text-[11px] text-indigo-600 dark:text-indigo-400\">{radius}px</code>\n      </div>\n\n      <div className=\"flex h-20 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-900\">\n        <div\n          className=\"flex h-12 w-28 items-center justify-center border-2 border-indigo-500 bg-indigo-500/15 font-mono text-[11px] font-semibold\"\n          style={{ borderRadius: radius }}\n        >\n          rounded-[{radius}px]\n        </div>\n      </div>\n\n      <input\n        type=\"range\"\n        min={0}\n        max={24}\n        step={2}\n        value={radius}\n        onChange={(e) => setRadius(Number(e.target.value))}\n        className=\"mt-3 w-full accent-indigo-500\"\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

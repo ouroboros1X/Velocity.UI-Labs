@@ -1,0 +1,259 @@
+{
+  "id": "offline-empty",
+  "name": "Offline",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/offline",
+  "variants": [
+    {
+      "id": "offline-empty",
+      "route": "#block/offline",
+      "label": "Offline",
+      "description": "An offline panel that counts down, retries itself and recovers on screen.",
+      "source": "components/blocks/examples/offline-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "OfflineEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/offline-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/offline-empty.tsx",
+          "facts": [
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/offline-empty",
+        "usage": "\"use client\"\n\nimport { OfflineEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<OfflineEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Offline block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/offline-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/offline-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/offline-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/offline-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/offline-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Offline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Offline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/offline-empty.tsx",
+          "exports": [
+            {
+              "name": "OfflineEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Dashboard',\n  title = 'You are offline',\n  description = 'The last data you saw is still on screen and still yours to read. Anything you change is queued and sent the moment the connection is back.',\n  retryIn = 5,\n  attempts = 2,\n  cachedNote = 'Showing data cached 4 minutes ago',\n  retryLabel = 'Retry now',\n  onRetry,\n  variant = 'Offline',\n  className,\n}: OfflineEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Dashboard'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You are offline'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The last data you saw is still on screen and still yours to read. Anything you change is queued and sent the moment the connection is back.'"
+                },
+                {
+                  "name": "retryIn",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "attempts",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "cachedNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Showing data cached 4 minutes ago'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Retry now'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "OfflineEmptyVariant",
+                  "required": false,
+                  "default": "'Offline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OfflineEmptyProps",
+              "kind": "type",
+              "signature": "export interface OfflineEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  /** Seconds on the clock before the next automatic attempt. */\n  retryIn?: number;\n  /** Attempts made before this screen appeared. */\n  attempts?: number;\n  cachedNote?: string;\n  retryLabel?: string;\n  onRetry?: () => void;\n  variant?: OfflineEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Dashboard'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You are offline'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The last data you saw is still on screen and still yours to read. Anything you change is queued and sent the moment the connection is back.'"
+                },
+                {
+                  "name": "retryIn",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "attempts",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "cachedNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Showing data cached 4 minutes ago'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Retry now'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "OfflineEmptyVariant",
+                  "required": false,
+                  "default": "'Offline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OfflineEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "OfflineEmpty variant={variant as 'Offline' | 'Reconnecting' | 'Restored'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => {\n                    setState('Offline');\n                    setSeconds(retryIn);\n                  }}",
+        "EmptyAction onClick={retry}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/offline-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Offline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Offline",
+        "Reconnecting",
+        "Restored"
+      ],
+      "control": null
+    }
+  ]
+}

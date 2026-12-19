@@ -1,0 +1,49 @@
+{
+  "id": "cursor-text",
+  "description": "Show named collaborator pointers, comments and a temporary selection frame around a phrase.",
+  "usage": "<CollaboratorCursorText text=\"Humans\" messages={[\"Nice work\", \"Ship it\"]} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Phrase shown beneath collaborator pointers."
+    },
+    {
+      "name": "people",
+      "type": "readonly CursorTextPerson[]",
+      "required": false,
+      "description": "Names, colors, anchors and starting offsets for pointer markers."
+    },
+    {
+      "name": "messages",
+      "type": "readonly string[]",
+      "required": false,
+      "description": "Comments rotated on activation."
+    },
+    {
+      "name": "alwaysVisible",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Keep collaborator pointers visible while inactive."
+    },
+    {
+      "name": "grabAfter",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "Rapid activations needed to show a temporary selection frame."
+    }
+  ],
+  "variants": [
+    "Named pointer group",
+    "Rotating comments",
+    "Selection frame",
+    "Always-visible mode"
+  ],
+  "guidance": [
+    "Pointer presence activates on hover or focus; click and keyboard activation rotate comments.",
+    "Provide an accessible phrase as text; pointer overlays are hidden from assistive technology."
+  ]
+}

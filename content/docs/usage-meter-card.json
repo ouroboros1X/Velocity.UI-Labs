@@ -1,0 +1,161 @@
+{
+  "id": "usage-meter-card",
+  "name": "Usage Meter Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/usage-meter-card",
+  "variants": [
+    {
+      "id": "usage-meter-card",
+      "route": "#ui/usage-meter-card",
+      "label": "Usage Meter Card",
+      "description": "Multi-segment hardware and API quota breakdown meter with interactive segment highlight and percentage readout.",
+      "source": "app/registry/usage-meter-card/usage-meter-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "UsageMeterCard"
+          ],
+          "file": "components/spectrumui/usage-meter-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/usage-meter-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/usage-meter-card",
+        "usage": "<UsageMeterCard />",
+        "version": "0.1.0",
+        "purpose": "Multi-segment hardware and API quota breakdown meter with interactive segment highlight and percentage readout.",
+        "guidance": [
+          "Sums segment values cleanly against totalLimit.",
+          "Configure title, totalLimit, unit and colored segments array."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/usage-meter-card/usage-meter-card-demo.tsx",
+          "url": "/examples/files/app/registry/usage-meter-card/usage-meter-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/usage-meter-card.tsx",
+          "url": "/examples/files/components/spectrumui/usage-meter-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/usage-meter-card/usage-meter-card-demo.tsx",
+          "exports": [
+            {
+              "name": "UsageMeterCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/usage-meter-card.tsx",
+          "exports": [
+            {
+              "name": "UsageMeterCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Monthly Workspace Quota\",\n  totalLimit = 100,\n  unit = \"GB\",\n  segments = DEFAULT_SEGMENTS,\n  className,\n  ...props\n}: UsageMeterCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Monthly Workspace Quota\""
+                },
+                {
+                  "name": "totalLimit",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"GB\""
+                },
+                {
+                  "name": "segments",
+                  "type": "UsageSegment[]",
+                  "required": false,
+                  "default": "DEFAULT_SEGMENTS"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "UsageMeterCardProps",
+              "kind": "type",
+              "signature": "export interface UsageMeterCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string\n  totalLimit?: number\n  unit?: string\n  segments?: UsageSegment[]\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Monthly Workspace Quota\""
+                },
+                {
+                  "name": "totalLimit",
+                  "type": "number",
+                  "required": false,
+                  "default": "100"
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"GB\""
+                },
+                {
+                  "name": "segments",
+                  "type": "UsageSegment[]",
+                  "required": false,
+                  "default": "DEFAULT_SEGMENTS"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UsageMeterCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseEnter={() => setHovered(seg.label)}",
+        "div onMouseLeave={() => setHovered(null)}",
+        "button onMouseEnter={() => setHovered(seg.label)}",
+        "button onMouseLeave={() => setHovered(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/usage-meter-card/usage-meter-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/usage-meter-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

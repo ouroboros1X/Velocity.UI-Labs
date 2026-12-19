@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown-badge-preview",
+  "type": "registry:component",
+  "title": "Markdown Badge Preview",
+  "description": "Shields-style status badge builder with Markdown snippet copy.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/markdown-badge-preview/markdown-badge-preview.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/markdown-badge-preview.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport interface MarkdownBadgePreviewProps {\n  className?: string;\n}\n\nconst BADGES = [\n  { label: \"build\", value: \"passing\", color: \"bg-emerald-600\" },\n  { label: \"coverage\", value: \"98%\", color: \"bg-sky-600\" },\n  { label: \"license\", value: \"MIT\", color: \"bg-violet-600\" },\n] as const;\n\nexport function MarkdownBadgePreview({ className = \"\" }: MarkdownBadgePreviewProps) {\n  const [idx, setIdx] = useState(0);\n  const [copied, setCopied] = useState(false);\n  const b = BADGES[idx];\n\n  const md = `![${b.label}](https://img.shields.io/badge/${b.label}-${b.value}-brightgreen)`;\n\n  const copyMd = () => {\n    navigator.clipboard?.writeText(md).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <div className=\"inline-flex overflow-hidden rounded-md font-mono text-[11px] text-white\">\n          <span className=\"bg-zinc-800 px-2 py-0.5\">{b.label}</span>\n          <span className={`${b.color} px-2 py-0.5 font-semibold`}>{b.value}</span>\n        </div>\n\n        <div className=\"flex gap-1\">\n          <button\n            type=\"button\"\n            onClick={() => setIdx((i) => (i + 1) % BADGES.length)}\n            className=\"rounded-md border border-zinc-200 px-2 py-1 text-[11px] dark:border-zinc-800\"\n          >\n            Cycle\n          </button>\n          <button\n            type=\"button\"\n            onClick={copyMd}\n            className=\"inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2 py-1 text-[11px] text-white dark:bg-zinc-100 dark:text-zinc-950\"\n          >\n            {copied ? <Check className=\"h-3 w-3 text-emerald-400\" /> : <Copy className=\"h-3 w-3\" />}\n            MD\n          </button>\n        </div>\n      </div>\n\n      <code className=\"block truncate rounded-lg bg-zinc-100 px-2.5 py-1.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\">\n        {md}\n      </code>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "id": "avatar-stack",
+  "name": "Avatar Stack",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/avatar-stack",
+  "variants": [
+    {
+      "id": "avatar-stack",
+      "route": "#ui/avatar-stack",
+      "label": "Stack",
+      "description": "An overlapping avatar row that fans apart on hover with springy name tooltips.",
+      "source": "app/registry/avatar-stack/avatar-stack-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AvatarStack"
+          ],
+          "file": "components/spectrumui/avatar-stack.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/avatar-stack.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/avatar-stack",
+        "usage": "\"use client\"\n\nimport { AvatarStack } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AvatarStack items={[{name: \"Ada Lee\"}, {name: \"Sam Patel\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Show a group of people with an expandable overflow.",
+        "guidance": [
+          "Provide names for initials and accessible labels.",
+          "Use max and size to adjust the stack."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/avatar-stack/avatar-stack-demo.tsx",
+          "url": "/examples/files/app/registry/avatar-stack/avatar-stack-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/avatar-stack.tsx",
+          "url": "/examples/files/components/spectrumui/avatar-stack.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/avatar-stack/avatar-stack-demo.tsx",
+          "exports": [
+            {
+              "name": "AvatarStackDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/avatar-stack.tsx",
+          "exports": [
+            {
+              "name": "AvatarItem",
+              "kind": "type",
+              "signature": "export interface AvatarItem {\n  /** Person's display name; also used for the tooltip and initials fallback */\n  name: string\n  /** Optional image URL; initials derived from the name are shown when omitted */\n  src?: string\n}",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "src",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AvatarStack",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  max = 4,\n  size = \"md\",\n  expandable = true,\n  onAvatarClick,\n  className,\n}: AvatarStackProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "AvatarItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "expandable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onAvatarClick",
+                  "type": "(item: AvatarItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AvatarStackProps",
+              "kind": "type",
+              "signature": "export interface AvatarStackProps {\n  /** People to render; the first `max` are visible, the rest sit behind \"+N\" */\n  items: AvatarItem[]\n  /** Number of avatars shown before overflowing into the \"+N\" pill. Default 4 */\n  max?: number\n  /** Avatar diameter: 28, 36 or 44px. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Whether the \"+N\" pill expands the hidden avatars on click. Default true */\n  expandable?: boolean\n  /** Fires when an avatar is clicked or activated with Enter/Space */\n  onAvatarClick?: (item: AvatarItem, index: number) => void\n  /** Additional classes merged onto the group container */\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "AvatarItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "expandable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onAvatarClick",
+                  "type": "(item: AvatarItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AvatarStack"
+      ],
+      "sampleText": [
+        "Project team",
+        "7 members · 3 online",
+        "Hover the stack — then hover a face"
+      ],
+      "attributes": [],
+      "events": [
+        "div onMouseEnter={() => setHovered(true)}",
+        "div onMouseLeave={() => setHovered(false)}",
+        "div onFocus={() => setFocusWithin(true)}",
+        "div onBlur={(event) => {\n        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {\n          setFocusWithin(false)\n        }\n      }}",
+        "div onKeyDown={handleKeyDown}",
+        "motion.button onClick={() => onAvatarClick?.(item, index)}",
+        "motion.button onMouseEnter={() => setActiveIndex(index)}",
+        "motion.button onMouseLeave={() =>\n                  setActiveIndex((current) => (current === index ? null : current))\n                }",
+        "motion.button onFocus={() => {\n                  setActiveIndex(index)\n                  setRovingIndex(index)\n                }}",
+        "motion.button onBlur={() =>\n                  setActiveIndex((current) => (current === index ? null : current))\n                }",
+        "motion.button onClick={() => setExpanded((current) => !current)}",
+        "motion.button onFocus={() => setRovingIndex(pillIndex)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/avatar-stack/avatar-stack-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/avatar-stack",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-avatar",
+      "route": "#ui/avatar-stack/single-group",
+      "label": "Single & group",
+      "description": null,
+      "source": "components/shadcn/avatar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "radix-ui",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 radix-ui@^1.8.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Avatar",
+            "AvatarFallback",
+            "AvatarImage"
+          ],
+          "file": "components/shadcn/avatar.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/avatar",
+        "usage": "\"use client\"\n\nimport { Avatar, AvatarFallback } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Avatar><AvatarFallback>VU</AvatarFallback></Avatar>)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Avatar Stack component.",
+        "guidance": [
+          "Provide accessible names and connect application actions where needed.",
+          "Compose the exported parts and pass their native attributes or component props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/avatar-demo.tsx",
+          "url": "/examples/files/components/shadcn/avatar-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/avatar.tsx",
+          "url": "/examples/files/components/shadcn/avatar.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/avatar-demo.tsx",
+          "exports": [
+            {
+              "name": "AvatarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/avatar.tsx",
+          "exports": [
+            {
+              "name": "Avatar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Root> & {\n  size?: \"default\" | \"sm\" | \"lg\"\n})",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                }
+              ]
+            },
+            {
+              "name": "AvatarImage",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Image>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AvatarFallback",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Fallback>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback"
+      ],
+      "sampleText": [
+        "CN",
+        "ER",
+        "LR"
+      ],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/avatar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/avatar",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-animated-tooltip",
+      "route": "#ui/avatar-stack/hover-labels",
+      "label": "Hover labels",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/animated-tooltip",
+      "external": true,
+      "options": [],
+      "control": null
+    }
+  ]
+}

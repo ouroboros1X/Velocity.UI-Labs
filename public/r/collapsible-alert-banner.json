@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-alert-banner",
+  "type": "registry:component",
+  "title": "Collapsible Alert Banner",
+  "description": "Expandable and dismissible alert banner with restore trigger.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/collapsible-alert-banner/collapsible-alert-banner.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/collapsible-alert-banner.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronDown, Info, X } from \"lucide-react\";\n\nexport interface CollapsibleAlertBannerProps {\n  className?: string;\n}\n\nexport function CollapsibleAlertBanner({ className = \"\" }: CollapsibleAlertBannerProps) {\n  const [expanded, setExpanded] = useState(true);\n  const [dismissed, setDismissed] = useState(false);\n\n  if (dismissed) {\n    return (\n      <button\n        type=\"button\"\n        onClick={() => setDismissed(false)}\n        className=\"rounded-xl border border-zinc-200 px-3 py-1.5 text-xs text-zinc-500 dark:border-zinc-800\"\n      >\n        Restore Alert Banner\n      </button>\n    );\n  }\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-sky-500/30 bg-sky-500/10 p-3.5 text-xs text-zinc-900 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex items-center gap-2 font-semibold text-sky-700 dark:text-sky-300\">\n          <Info className=\"h-4 w-4\" />\n          <span>Registry v2.22 Available</span>\n        </div>\n        <div className=\"flex items-center gap-1\">\n          <button\n            type=\"button\"\n            onClick={() => setExpanded((e) => !e)}\n            aria-label=\"Toggle details\"\n            className=\"rounded p-1 hover:bg-sky-500/15\"\n          >\n            <ChevronDown className={`h-3.5 w-3.5 transition ${expanded ? \"rotate-180\" : \"\"}`} />\n          </button>\n          <button\n            type=\"button\"\n            onClick={() => setDismissed(true)}\n            aria-label=\"Dismiss alert\"\n            className=\"rounded p-1 hover:bg-sky-500/15\"\n          >\n            <X className=\"h-3.5 w-3.5\" />\n          </button>\n        </div>\n      </div>\n      {expanded && (\n        <p className=\"mt-2 text-[11px] leading-relaxed text-zinc-700 dark:text-zinc-300\">\n          Includes 30 new standalone components with zero path-alias dependencies and full dark mode parity.\n        </p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

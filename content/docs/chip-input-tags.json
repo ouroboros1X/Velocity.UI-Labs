@@ -1,0 +1,121 @@
+{
+  "id": "chip-input-tags",
+  "name": "Chip Input Tags",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/chip-input-tags",
+  "variants": [
+    {
+      "id": "chip-input-tags",
+      "route": "#ui/chip-input-tags",
+      "label": "Chip Input Tags",
+      "description": "Interactive tag input supporting Enter to add and click to remove.",
+      "source": "app/registry/chip-input-tags/chip-input-tags-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChipInputTags"
+          ],
+          "file": "components/spectrumui/chip-input-tags.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/chip-input-tags.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/chip-input-tags",
+        "usage": "import { ChipInputTags } from \"velocity-ui-labs\"\n\n<ChipInputTags />",
+        "version": "0.1.0",
+        "purpose": "Interactive tag input supporting Enter to add and click to remove.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/chip-input-tags/chip-input-tags-demo.tsx",
+          "url": "/examples/files/app/registry/chip-input-tags/chip-input-tags-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/chip-input-tags.tsx",
+          "url": "/examples/files/components/spectrumui/chip-input-tags.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/chip-input-tags/chip-input-tags-demo.tsx",
+          "exports": [
+            {
+              "name": "ChipInputTagsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/chip-input-tags.tsx",
+          "exports": [
+            {
+              "name": "ChipInputTags",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: ChipInputTagsProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ChipInputTagsProps",
+              "kind": "type",
+              "signature": "export interface ChipInputTagsProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChipInputTags"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "form onSubmit={addTag}",
+        "button onClick={() => setTags((prev) => prev.filter((t) => t !== tag))}",
+        "input onChange={(e) => setDraft(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/chip-input-tags/chip-input-tags-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

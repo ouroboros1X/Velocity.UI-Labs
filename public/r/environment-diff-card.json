@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "environment-diff-card",
+  "type": "registry:component",
+  "title": "Environment Diff Card",
+  "description": "Side-by-side environment variable diff viewer comparing staging and production keys with secret masking.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/environment-diff-card/environment-diff-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/environment-diff-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Eye, EyeOff } from \"lucide-react\"\n\nexport interface EnvironmentDiffCardProps extends React.HTMLAttributes<HTMLDivElement> {}\n\nconst VARS = [\n  { key: \"MCP_PORT\", staging: \"3214\", prod: \"3214\", match: true },\n  { key: \"RATE_LIMIT\", staging: \"100/m\", prod: \"1000/m\", match: false },\n  { key: \"LOG_LEVEL\", staging: \"debug\", prod: \"warn\", match: false },\n]\n\n/** Staging vs Production environment variable diff table with secret value masking toggle. */\nexport function EnvironmentDiffCard({ className, ...props }: EnvironmentDiffCardProps) {\n  const [reveal, setReveal] = React.useState(true)\n\n  return (\n    <div\n      className={[\n        \"mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between border-b border-neutral-200 px-4 py-2.5 text-xs dark:border-neutral-800\">\n        <span className=\"font-semibold\">Environment Diff (Staging vs Prod)</span>\n        <button\n          type=\"button\"\n          onClick={() => setReveal((r) => !r)}\n          className=\"inline-flex items-center gap-1 rounded border border-neutral-200 px-2 py-0.5 text-[11px] dark:border-neutral-800\"\n        >\n          {reveal ? <EyeOff className=\"size-3\" /> : <Eye className=\"size-3\" />}\n          {reveal ? \"Mask\" : \"Reveal\"}\n        </button>\n      </div>\n\n      <div className=\"divide-y divide-neutral-200 font-mono text-[11px] dark:divide-neutral-800\">\n        {VARS.map((v) => (\n          <div key={v.key} className=\"grid grid-cols-3 items-center gap-2 px-4 py-2.5\">\n            <span className=\"font-semibold text-neutral-900 dark:text-neutral-100\">{v.key}</span>\n            <span className=\"text-neutral-500\">{reveal ? v.staging : \"\u2022\u2022\u2022\u2022\"}</span>\n            <span className={v.match ? \"text-emerald-600 dark:text-emerald-400\" : \"text-amber-600 dark:text-amber-400\"}>\n              {reveal ? v.prod : \"\u2022\u2022\u2022\u2022\"}\n            </span>\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

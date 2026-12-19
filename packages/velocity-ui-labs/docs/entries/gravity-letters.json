@@ -1,0 +1,58 @@
+{
+  "id": "gravity-letters",
+  "description": "Cut a headline into grains that fall, scatter, and rebuild into letters.",
+  "usage": "<GravityLetters text=\"MADE TO MOVE\" grain=\"glyph\" grainSize={7} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Phrase sampled from its rendered glyph mask."
+    },
+    {
+      "name": "grain",
+      "type": "\"glyph\" | \"dot\" | \"square\"",
+      "required": false,
+      "default": "\"glyph\"",
+      "description": "Visual form used for each grain."
+    },
+    {
+      "name": "grainSize",
+      "type": "number",
+      "required": false,
+      "default": "7",
+      "description": "Sampling interval and display size of grains."
+    },
+    {
+      "name": "cut",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Allow pointer swipes to release grains."
+    },
+    {
+      "name": "clickToCollapse",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Activate the full collapse and rebuild interaction."
+    },
+    {
+      "name": "grainRef",
+      "type": "React.Ref<GravityLettersHandle>",
+      "required": false,
+      "description": "Expose collapse and rebuild controls."
+    }
+  ],
+  "variants": [
+    "Glyph grains",
+    "Dot and square grains",
+    "Pointer cut",
+    "Collapse and rebuild",
+    "Reduced-motion static state"
+  ],
+  "guidance": [
+    "Use the imperative handle to trigger collapse or rebuild from external controls.",
+    "The canvas is sized responsively, capped at device pixel ratio 2, and paused when outside the viewport."
+  ]
+}

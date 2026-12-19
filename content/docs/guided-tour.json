@@ -1,0 +1,261 @@
+{
+  "id": "guided-tour",
+  "name": "Guided Tour",
+  "category": "Overlays",
+  "block": false,
+  "route": "#ui/guided-tour",
+  "variants": [
+    {
+      "id": "guided-tour",
+      "route": "#ui/guided-tour",
+      "label": "Guided Tour",
+      "description": "Interactive spotlight coachmark tour highlighting target DOM elements with step controls and keyboard navigation.",
+      "source": "app/registry/guided-tour/guided-tour-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GuidedTour"
+          ],
+          "file": "components/spectrumui/guided-tour.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/guided-tour/guided-tour-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/guided-tour.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/guided-tour",
+        "usage": "<GuidedTour open={false} steps={[{id:\"s1\",targetId:\"hero\",title:\"Welcome\",description:\"Start here.\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive spotlight coachmark tour highlighting target DOM elements with step controls and keyboard navigation.",
+        "guidance": [
+          "Pass containerRef when embedding tours inside bounded demo cards or panels.",
+          "Supports ArrowLeft, ArrowRight and Escape keyboard controls.",
+          "Automatically recalculates target bounds on window resize and scroll."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/guided-tour/guided-tour-demo.tsx",
+          "url": "/examples/files/app/registry/guided-tour/guided-tour-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/guided-tour.tsx",
+          "url": "/examples/files/components/spectrumui/guided-tour.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/guided-tour/guided-tour-demo.tsx",
+          "exports": [
+            {
+              "name": "GuidedTourDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/guided-tour.tsx",
+          "exports": [
+            {
+              "name": "TourStep",
+              "kind": "type",
+              "signature": "export interface TourStep {\n  id: string\n  targetId: string\n  title: string\n  description: string\n  placement?: \"top\" | \"bottom\"\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "targetId",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "placement",
+                  "type": "\"top\" | \"bottom\"",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GuidedTour",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  steps,\n  open,\n  currentStep,\n  defaultStep = 0,\n  onStepChange,\n  onClose,\n  onFinish,\n  containerRef,\n}: GuidedTourProps)",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "readonly TourStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "open",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currentStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onStepChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClose",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFinish",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "containerRef",
+                  "type": "React.RefObject<HTMLElement | null>",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GuidedTourProps",
+              "kind": "type",
+              "signature": "export interface GuidedTourProps {\n  steps: readonly TourStep[]\n  open: boolean\n  currentStep?: number\n  defaultStep?: number\n  onStepChange?: (index: number) => void\n  onClose?: () => void\n  onFinish?: () => void\n  containerRef?: React.RefObject<HTMLElement | null>\n}",
+              "fields": [
+                {
+                  "name": "steps",
+                  "type": "readonly TourStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "open",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currentStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultStep",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onStepChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClose",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFinish",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "containerRef",
+                  "type": "React.RefObject<HTMLElement | null>",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GuidedTour"
+      ],
+      "sampleText": [
+        "Filter components...",
+        "Start guided tour",
+        "Click Start guided tour to preview the anchored spotlight steps."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setOpen(true)}",
+        "GuidedTour onClose={() => setOpen(false)}"
+      ],
+      "events": [
+        "button onClick={() => setOpen(true)}",
+        "GuidedTour onClose={() => setOpen(false)}",
+        "button onClick={onClose}",
+        "button onClick={() => goTo(index - 1)}",
+        "button onClick={() => goTo(index + 1)}",
+        "button onClick={() => {\n                  onFinish?.()\n                  onClose?.()\n                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/guided-tour/guided-tour-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

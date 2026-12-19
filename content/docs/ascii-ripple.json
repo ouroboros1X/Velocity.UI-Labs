@@ -1,0 +1,490 @@
+{
+  "id": "ascii-ripple",
+  "name": "ASCII Ripple",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/ascii-ripple",
+  "variants": [
+    {
+      "id": "ascii-ripple",
+      "route": "#ui/ascii-ripple",
+      "label": "ASCII Ripple",
+      "description": "A damped wave field translates pointer ripples into changing ASCII glyphs.",
+      "source": "app/registry/ascii-ripple/ascii-ripple-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AsciiRipple"
+          ],
+          "file": "components/spectrumui/ascii-ripple.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/ascii-ripple.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ascii-ripple",
+        "usage": "<AsciiRipple text=\"Waves carry every letter ·\" />",
+        "version": "0.1.0",
+        "purpose": "Simulate damped surface waves and map height, slope, drag, and drops to ASCII glyphs.",
+        "guidance": [
+          "Set a containing height to size the surface.",
+          "The simulation grid follows the canvas cell count and runs only while visible."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ascii-ripple/ascii-ripple-demo.tsx",
+          "url": "/examples/files/app/registry/ascii-ripple/ascii-ripple-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/ascii-ripple.tsx",
+          "url": "/examples/files/components/spectrumui/ascii-ripple.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ascii-ripple/ascii-ripple-demo.tsx",
+          "exports": [
+            {
+              "name": "AsciiRippleDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/ascii-ripple.tsx",
+          "exports": [
+            {
+              "name": "AsciiRippleHandle",
+              "kind": "type",
+              "signature": "export interface AsciiRippleHandle {\n  drop: (x: number, y: number, strength?: number, radius?: number) => void\n  calm: () => void\n}",
+              "fields": [
+                {
+                  "name": "drop",
+                  "type": "(x: number, y: number, strength?: number, radius?: number) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "calm",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AsciiRipple",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"WAVES CARRY EVERY LETTER ·\",\n  chars = \"·.,:;-~=+*%#@\",\n  color = \"currentColor\",\n  rippleColor = \"#fb923c\",\n  troughColor = \"#9a3412\",\n  backgroundColor = \"transparent\",\n  fontSize = 16,\n  lineHeight = 1.2,\n  resolution = 3,\n  speed = .55,\n  damping = .045,\n  viscosity = .4,\n  dropStrength = 1.2,\n  dropRadius = 26,\n  dragStrength = .3,\n  dragRadius = 16,\n  rain = 0,\n  rainStrength = .6,\n  sensitivity = 2.2,\n  slopeGain = 1,\n  scramble = 1,\n  scrambleSpeed = 90,\n  interactive = true,\n  paused = false,\n  dpr = 2,\n  rippleRef,\n  className,\n  style,\n  onPointerDown,\n  onPointerMove,\n  onPointerUp,\n  onPointerLeave,\n  onClick,\n  ...props\n}: AsciiRippleProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"WAVES CARRY EVERY LETTER ·\""
+                },
+                {
+                  "name": "chars",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"·.,:;-~=+*%#@\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "rippleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#fb923c\""
+                },
+                {
+                  "name": "troughColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#9a3412\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "resolution",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "damping",
+                  "type": "number",
+                  "required": false,
+                  "default": ".045"
+                },
+                {
+                  "name": "viscosity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".4"
+                },
+                {
+                  "name": "dropStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "dropRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "26"
+                },
+                {
+                  "name": "dragStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "dragRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "rain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "rainStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "sensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.2"
+                },
+                {
+                  "name": "slopeGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scrambleSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "rippleRef",
+                  "type": "React.Ref<AsciiRippleHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AsciiRippleProps",
+              "kind": "type",
+              "signature": "export interface AsciiRippleProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  chars?: string\n  color?: string\n  rippleColor?: string\n  troughColor?: string\n  backgroundColor?: string\n  fontSize?: number\n  lineHeight?: number\n  resolution?: number\n  speed?: number\n  damping?: number\n  viscosity?: number\n  dropStrength?: number\n  dropRadius?: number\n  dragStrength?: number\n  dragRadius?: number\n  rain?: number\n  rainStrength?: number\n  sensitivity?: number\n  slopeGain?: number\n  scramble?: number\n  scrambleSpeed?: number\n  interactive?: boolean\n  paused?: boolean\n  dpr?: number\n  rippleRef?: React.Ref<AsciiRippleHandle>\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"WAVES CARRY EVERY LETTER ·\""
+                },
+                {
+                  "name": "chars",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"·.,:;-~=+*%#@\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "rippleColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#fb923c\""
+                },
+                {
+                  "name": "troughColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#9a3412\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "resolution",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "damping",
+                  "type": "number",
+                  "required": false,
+                  "default": ".045"
+                },
+                {
+                  "name": "viscosity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".4"
+                },
+                {
+                  "name": "dropStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.2"
+                },
+                {
+                  "name": "dropRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "26"
+                },
+                {
+                  "name": "dragStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "dragRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "rain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "rainStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "sensitivity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.2"
+                },
+                {
+                  "name": "slopeGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scramble",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "scrambleSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "rippleRef",
+                  "type": "React.Ref<AsciiRippleHandle>",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AsciiRipple"
+      ],
+      "sampleText": [
+        "Calm the surface"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => surface.current?.calm()}"
+      ],
+      "events": [
+        "button onClick={() => surface.current?.calm()}",
+        "div onPointerDown={pointerDown}",
+        "div onPointerMove={pointerMove}",
+        "div onPointerUp={pointerUp}",
+        "div onPointerCancel={pointerUp}",
+        "div onPointerLeave={pointerLeave}",
+        "div onClick={click}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ascii-ripple/ascii-ripple-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/ascii-ripple",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

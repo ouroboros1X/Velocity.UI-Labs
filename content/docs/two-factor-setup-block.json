@@ -1,0 +1,152 @@
+{
+  "id": "two-factor-setup-block",
+  "name": "Two-Factor Setup Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/two-factor-setup-block",
+  "variants": [
+    {
+      "id": "two-factor-setup-block",
+      "route": "#block/two-factor-setup-block",
+      "label": "Two-Factor Setup Block",
+      "description": "Guided 2FA enrollment block with secret key copy, code verification, and backup codes.",
+      "source": "components/blocks/examples/two-factor-setup-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TwoFactorSetupBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/two-factor-setup-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/two-factor-setup-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/two-factor-setup-block",
+        "usage": "import { TwoFactorSetupBlock } from \"velocity-ui-labs\"\n\n<TwoFactorSetupBlock />",
+        "version": "0.1.0",
+        "purpose": "Guided 2FA enrollment block with secret key copy, code verification, and backup codes.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/two-factor-setup-block.tsx",
+          "url": "/examples/files/components/blocks/examples/two-factor-setup-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/two-factor-setup-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/two-factor-setup-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/two-factor-setup-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Authenticator\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Authenticator\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/two-factor-setup-block.tsx",
+          "exports": [
+            {
+              "name": "TwoFactorSetupBlockVariant",
+              "kind": "type",
+              "signature": "export type TwoFactorSetupBlockVariant = \"Authenticator\" | \"BackupCodes\";",
+              "fields": []
+            },
+            {
+              "name": "TwoFactorSetupBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Authenticator\",\n  className = \"\",\n}: TwoFactorSetupBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TwoFactorSetupBlockVariant",
+                  "required": false,
+                  "default": "\"Authenticator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TwoFactorSetupBlockProps",
+              "kind": "type",
+              "signature": "export interface TwoFactorSetupBlockProps {\n  variant?: TwoFactorSetupBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TwoFactorSetupBlockVariant",
+                  "required": false,
+                  "default": "\"Authenticator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TwoFactorSetupBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TwoFactorSetupBlock variant={variant as TwoFactorSetupBlockVariant}"
+      ],
+      "events": [
+        "button onClick={copySecret}",
+        "input onChange={(e) => setCode(e.target.value)}",
+        "button onClick={() => setEnabled(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/two-factor-setup-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Authenticator\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Authenticator",
+        "BackupCodes"
+      ],
+      "control": null
+    }
+  ]
+}

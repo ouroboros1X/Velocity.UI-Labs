@@ -1,0 +1,149 @@
+{
+  "id": "workspace-danger-zone-block",
+  "name": "Workspace Danger Zone Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/workspace-danger-zone-block",
+  "variants": [
+    {
+      "id": "workspace-danger-zone-block",
+      "route": "#block/workspace-danger-zone-block",
+      "label": "Workspace Danger Zone Block",
+      "description": "Destructive workspace deletion block with typed confirmation guard.",
+      "source": "components/blocks/examples/workspace-danger-zone-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WorkspaceDangerZoneBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/workspace-danger-zone-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/workspace-danger-zone-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/workspace-danger-zone-block",
+        "usage": "import { WorkspaceDangerZoneBlock } from \"velocity-ui-labs\"\n\n<WorkspaceDangerZoneBlock />",
+        "version": "0.1.0",
+        "purpose": "Destructive workspace deletion block with typed confirmation guard.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/workspace-danger-zone-block.tsx",
+          "url": "/examples/files/components/blocks/examples/workspace-danger-zone-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/workspace-danger-zone-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/workspace-danger-zone-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/workspace-danger-zone-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Confirm\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Confirm\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/workspace-danger-zone-block.tsx",
+          "exports": [
+            {
+              "name": "WorkspaceDangerZoneBlockVariant",
+              "kind": "type",
+              "signature": "export type WorkspaceDangerZoneBlockVariant = \"Confirm\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "WorkspaceDangerZoneBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Confirm\",\n  className = \"\",\n}: WorkspaceDangerZoneBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WorkspaceDangerZoneBlockVariant",
+                  "required": false,
+                  "default": "\"Confirm\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "WorkspaceDangerZoneBlockProps",
+              "kind": "type",
+              "signature": "export interface WorkspaceDangerZoneBlockProps {\n  variant?: WorkspaceDangerZoneBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WorkspaceDangerZoneBlockVariant",
+                  "required": false,
+                  "default": "\"Confirm\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WorkspaceDangerZoneBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WorkspaceDangerZoneBlock variant={variant as WorkspaceDangerZoneBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n            setConfirmText(e.target.value);\n            setDeleted(false);\n          }}",
+        "button onClick={() => setDeleted(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/workspace-danger-zone-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Confirm\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Confirm",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

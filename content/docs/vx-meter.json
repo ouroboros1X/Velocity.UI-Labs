@@ -1,0 +1,101 @@
+{
+  "id": "vx-meter",
+  "name": "Meter",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/meter",
+  "variants": [
+    {
+      "id": "vx-meter",
+      "route": "#ui/meter",
+      "label": "Meter",
+      "description": "Compare a measured value with a fixed capacity.",
+      "source": "components/velocity/kit/meter.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@heroui/react"
+      ],
+      "install": "npm install @heroui/react@3.2.9",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/meter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/meter.tsx",
+          "url": "/examples/files/components/velocity/kit/meter.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/meter.tsx",
+          "exports": [
+            {
+              "name": "MeterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = \"Meter\",\n  initialValue = 68,\n}: {\n  title?: string\n  initialValue?: number\n})",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Meter\""
+                },
+                {
+                  "name": "initialValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "68"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Meter",
+        "Label",
+        "Meter.Output",
+        "Meter.Track",
+        "Meter.Fill"
+      ],
+      "sampleText": [
+        "Storage"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "Meter value={level}",
+        "input type=\"range\"",
+        "input aria-label=\"Storage used\"",
+        "input value={level}",
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "events": [
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/meter\"\n\nexport default function Example() {\n  return <Demo title={\"Meter\"} initialValue={68} />\n}",
+      "url": "https://heroui.com/en/docs/react/components/meter",
+      "external": false,
+      "options": [],
+      "control": {
+        "label": "Storage used (%)",
+        "value": 68,
+        "min": 0,
+        "max": 100
+      }
+    }
+  ]
+}

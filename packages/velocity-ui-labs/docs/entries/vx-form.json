@@ -1,0 +1,30 @@
+{
+  "id": "vx-form",
+  "description": "Validate a work email and required consent before submission.",
+  "usage": "\"use client\"\n\nimport { ConsentForm } from \"velocity-ui-labs/catalog/vx-form\"\n\nexport default function Example() {\n  return (<ConsentForm consent=\"Send updates\" onSubmit={email=>console.log(email)} />)\n}",
+  "guidance": [
+    "Native validation requires email and consent. The host receives a valid address on submission.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ConsentForm",
+      "signature": "ConsentForm({ onSubmit, consent }: { onSubmit: (email: string) => void; consent: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "onSubmit",
+          "type": "(email: string) => void",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "consent",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

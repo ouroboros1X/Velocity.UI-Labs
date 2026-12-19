@@ -1,0 +1,150 @@
+{
+  "id": "ai-system-prompt-editor-block",
+  "name": "AI System Prompt Editor Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-system-prompt-editor-block",
+  "variants": [
+    {
+      "id": "ai-system-prompt-editor-block",
+      "route": "#block/ai-system-prompt-editor-block",
+      "label": "AI System Prompt Editor Block",
+      "description": "System instruction editor with temperature slider and preset save.",
+      "source": "components/blocks/examples/ai-system-prompt-editor-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AiSystemPromptEditorBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ai-system-prompt-editor-block",
+        "usage": "import { AiSystemPromptEditorBlock } from \"velocity-ui-labs\"\n\n<AiSystemPromptEditorBlock />",
+        "version": "0.1.0",
+        "purpose": "System instruction editor with temperature slider and preset save.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-system-prompt-editor-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-system-prompt-editor-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-system-prompt-editor-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Editor\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Editor\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx",
+          "exports": [
+            {
+              "name": "AiSystemPromptEditorBlockVariant",
+              "kind": "type",
+              "signature": "export type AiSystemPromptEditorBlockVariant = \"Editor\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AiSystemPromptEditorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Editor\",\n  className = \"\",\n}: AiSystemPromptEditorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiSystemPromptEditorBlockVariant",
+                  "required": false,
+                  "default": "\"Editor\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AiSystemPromptEditorBlockProps",
+              "kind": "type",
+              "signature": "export interface AiSystemPromptEditorBlockProps {\n  variant?: AiSystemPromptEditorBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiSystemPromptEditorBlockVariant",
+                  "required": false,
+                  "default": "\"Editor\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiSystemPromptEditorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AiSystemPromptEditorBlock variant={variant as AiSystemPromptEditorBlockVariant}"
+      ],
+      "events": [
+        "textarea onChange={(e) => {\n          setPrompt(e.target.value);\n          setSaved(false);\n        }}",
+        "input onChange={(e) => setTemp(Number(e.target.value))}",
+        "button onClick={() => setSaved(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-system-prompt-editor-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Editor\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Editor",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "id": "neon-reveal",
+  "name": "Neon Reveal",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/neon-reveal",
+  "variants": [
+    {
+      "id": "neon-reveal",
+      "route": "#ui/neon-reveal",
+      "label": "Neon Reveal",
+      "description": "A glowing neon tube that flickers through ignition and pours colored light over foreground content.",
+      "source": "app/registry/neon-reveal/neon-reveal-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "NeonReveal"
+          ],
+          "file": "components/spectrumui/neon-reveal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/neon-reveal/neon-reveal-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/neon-reveal.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/neon-reveal",
+        "usage": "<NeonReveal color=\"#38bdf8\" mirrored={false} />",
+        "version": "0.1.0",
+        "purpose": "A glowing neon tube that flickers through ignition and pours colored light over foreground content.",
+        "guidance": [
+          "Call replay() on the ref to re-trigger the neon ignition sequence.",
+          "Enable mirrored for symmetric stage framing around product cards.",
+          "Renders immediately at full illumination when prefers-reduced-motion is active."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/neon-reveal/neon-reveal-demo.tsx",
+          "url": "/examples/files/app/registry/neon-reveal/neon-reveal-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/neon-reveal.tsx",
+          "url": "/examples/files/components/spectrumui/neon-reveal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/neon-reveal/neon-reveal-demo.tsx",
+          "exports": [
+            {
+              "name": "NeonRevealDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/neon-reveal.tsx",
+          "exports": [
+            {
+              "name": "NeonRevealHandle",
+              "kind": "type",
+              "signature": "export interface NeonRevealHandle {\n  replay(): void\n}",
+              "fields": []
+            },
+            {
+              "name": "NeonReveal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ref,\n  color = \"#38bdf8\",\n  secondaryColor = \"#a855f7\",\n  backgroundColor = \"#070911\",\n  reach = 0.72,\n  intensity = 1,\n  feather = 0.55,\n  inset = 18,\n  length = 0.78,\n  mirrored = false,\n  hum = 0.14,\n  flicker = 0.7,\n  interactive = true,\n  intro = true,\n  paused = false,\n  scrollThreshold = 0.15,\n  onStart,\n  onComplete,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: NeonRevealProps)",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<NeonRevealHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#070911\""
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.72"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "feather",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.55"
+                },
+                {
+                  "name": "inset",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "length",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.78"
+                },
+                {
+                  "name": "mirrored",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "hum",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.14"
+                },
+                {
+                  "name": "flicker",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.7"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scrollThreshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "onStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NeonRevealProps",
+              "kind": "type",
+              "signature": "export interface NeonRevealProps extends React.HTMLAttributes<HTMLDivElement> {\n  ref?: React.Ref<NeonRevealHandle>\n  color?: string\n  secondaryColor?: string\n  backgroundColor?: string\n  reach?: number\n  intensity?: number\n  feather?: number\n  inset?: number\n  length?: number\n  mirrored?: boolean\n  hum?: number\n  flicker?: number\n  interactive?: boolean\n  intro?: boolean\n  paused?: boolean\n  scrollThreshold?: number\n  onStart?: () => void\n  onComplete?: () => void\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<NeonRevealHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#070911\""
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.72"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "feather",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.55"
+                },
+                {
+                  "name": "inset",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "length",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.78"
+                },
+                {
+                  "name": "mirrored",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "hum",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.14"
+                },
+                {
+                  "name": "flicker",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.7"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "scrollThreshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "onStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NeonReveal"
+      ],
+      "sampleText": [
+        "Neon Reveal",
+        "Ignite the stage.",
+        "Gas-discharge ignition illuminating foreground content.",
+        "Replay ignition"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => neonRef.current?.replay()}",
+        "button type=\"button\"",
+        "button onClick={() => setMirrored((v) => !v)}"
+      ],
+      "events": [
+        "button onClick={() => neonRef.current?.replay()}",
+        "button onClick={() => setMirrored((v) => !v)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        setHoverX((e.clientX - r.left) / Math.max(1, r.width))\n        setHovered(true)\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setHovered(false)\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/neon-reveal/neon-reveal-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

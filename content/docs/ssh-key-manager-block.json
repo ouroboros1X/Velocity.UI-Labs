@@ -1,0 +1,151 @@
+{
+  "id": "ssh-key-manager-block",
+  "name": "SSH Key Manager Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/ssh-key-manager-block",
+  "variants": [
+    {
+      "id": "ssh-key-manager-block",
+      "route": "#block/ssh-key-manager-block",
+      "label": "SSH Key Manager Block",
+      "description": "Developer SSH public key manager with fingerprint display and revoke.",
+      "source": "components/blocks/examples/ssh-key-manager-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SshKeyManagerBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/ssh-key-manager-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/ssh-key-manager-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ssh-key-manager-block",
+        "usage": "import { SshKeyManagerBlock } from \"velocity-ui-labs\"\n\n<SshKeyManagerBlock />",
+        "version": "0.1.0",
+        "purpose": "Developer SSH public key manager with fingerprint display and revoke.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ssh-key-manager-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ssh-key-manager-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/ssh-key-manager-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/ssh-key-manager-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ssh-key-manager-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"List\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/ssh-key-manager-block.tsx",
+          "exports": [
+            {
+              "name": "SshKeyManagerBlockVariant",
+              "kind": "type",
+              "signature": "export type SshKeyManagerBlockVariant = \"List\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "SshKeyManagerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"List\",\n  className = \"\",\n}: SshKeyManagerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SshKeyManagerBlockVariant",
+                  "required": false,
+                  "default": "\"List\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SshKeyManagerBlockProps",
+              "kind": "type",
+              "signature": "export interface SshKeyManagerBlockProps {\n  variant?: SshKeyManagerBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SshKeyManagerBlockVariant",
+                  "required": false,
+                  "default": "\"List\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SshKeyManagerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SshKeyManagerBlock variant={variant as SshKeyManagerBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setKeys((prev) => prev.filter((x) => x.id !== k.id))}",
+        "form onSubmit={addKey}",
+        "input onChange={(e) => setLabel(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ssh-key-manager-block\"\n\nexport default function Example() {\n  return <Demo variant={\"List\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "List",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

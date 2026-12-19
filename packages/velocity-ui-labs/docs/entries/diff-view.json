@@ -1,0 +1,55 @@
+{
+  "id": "diff-view",
+  "description": "Review file changes.",
+  "usage": "\"use client\"\n\nimport { DiffView } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DiffView diffs={[{id: \"1\", path: \"notes.txt\", additions: 1, deletions: 0, lines: [{type: \"add\", text: \"Updated\"}]}]} />)\n}",
+  "guidance": [
+    "Supply diff data and handle accept or reject actions.",
+    "Use Summary to condense the display."
+  ],
+  "props": [
+    {
+      "name": "DiffView",
+      "signature": "DiffView({ diffs, onAccept, onReject, variant, className }: DiffViewProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "diffs",
+          "type": "FileDiff[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "onAccept",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onReject",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "DiffViewVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Default', 'Summary'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

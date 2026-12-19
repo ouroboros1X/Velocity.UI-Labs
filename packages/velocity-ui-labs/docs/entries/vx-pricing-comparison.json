@@ -1,0 +1,30 @@
+{
+  "id": "vx-pricing-comparison",
+  "description": "Compare features across monthly and annual plans.",
+  "usage": "\"use client\"\n\nimport { PlanComparison } from \"velocity-ui-labs/blocks/vx-pricing-comparison\"\n\nexport default function Example() {\n  return (<PlanComparison plans={[{name:\"Basic\",monthly:5,annual:50,features:[\"Notes\"]},{name:\"Plus\",monthly:8,annual:80,features:[\"Notes\",\"Exports\"]}]} />)\n}",
+  "guidance": [
+    "The billing switch uses the supplied annual total. An optional onSelect adds plan actions.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "PlanComparison",
+      "signature": "PlanComparison({ plans, onSelect }: { plans: Plan[]; onSelect?: (name: string, annual: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "plans",
+          "type": "Plan[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onSelect",
+          "type": "((name: string, annual: boolean) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

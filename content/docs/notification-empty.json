@@ -1,0 +1,248 @@
+{
+  "id": "notification-empty",
+  "name": "No Notifications",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/no-notifications",
+  "variants": [
+    {
+      "id": "notification-empty",
+      "route": "#block/no-notifications",
+      "label": "No Notifications",
+      "description": "An empty notification tray with working channel switches and a quiet-hours state.",
+      "source": "components/blocks/examples/notification-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 @radix-ui/react-switch@^1.1.1 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "NotificationEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/notification-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/notification-empty.tsx",
+          "facts": [
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/notification-empty",
+        "usage": "\"use client\"\n\nimport { NotificationEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<NotificationEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the No Notifications block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/notification-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/notification-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/notification-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/notification-empty.tsx.txt"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "url": "/examples/files/components/ui/switch.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/notification-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/notification-empty.tsx",
+          "exports": [
+            {
+              "name": "NotificationEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Notifications',\n  title = 'Nothing new',\n  description = 'You have read everything. What lands here is up to you, and everything you leave off stays quiet.',\n  channels = CHANNELS,\n  quietUntil = '09:00',\n  settingsLabel = 'Notification settings',\n  onToggle,\n  variant = 'Default',\n  className,\n}: NotificationEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Notifications'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing new'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You have read everything. What lands here is up to you, and everything you leave off stays quiet.'"
+                },
+                {
+                  "name": "channels",
+                  "type": "NotificationChannel[]",
+                  "required": false,
+                  "default": "CHANNELS"
+                },
+                {
+                  "name": "quietUntil",
+                  "type": "string",
+                  "required": false,
+                  "default": "'09:00'"
+                },
+                {
+                  "name": "settingsLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Notification settings'"
+                },
+                {
+                  "name": "onToggle",
+                  "type": "(id: string, enabled: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "NotificationEmptyVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NotificationEmptyProps",
+              "kind": "type",
+              "signature": "export interface NotificationEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  channels?: NotificationChannel[];\n  quietUntil?: string;\n  settingsLabel?: string;\n  onToggle?: (id: string, enabled: boolean) => void;\n  variant?: NotificationEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Notifications'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing new'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'You have read everything. What lands here is up to you, and everything you leave off stays quiet.'"
+                },
+                {
+                  "name": "channels",
+                  "type": "NotificationChannel[]",
+                  "required": false,
+                  "default": "CHANNELS"
+                },
+                {
+                  "name": "quietUntil",
+                  "type": "string",
+                  "required": false,
+                  "default": "'09:00'"
+                },
+                {
+                  "name": "settingsLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Notification settings'"
+                },
+                {
+                  "name": "onToggle",
+                  "type": "(id: string, enabled: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "NotificationEmptyVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NotificationEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "NotificationEmpty variant={variant as 'Default' | 'Quiet hours'}"
+      ],
+      "events": [
+        "Switch onCheckedChange={(next) => toggle(channel.id, next)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/notification-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Default",
+        "Quiet hours"
+      ],
+      "control": null
+    }
+  ]
+}

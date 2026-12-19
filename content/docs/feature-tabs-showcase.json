@@ -1,0 +1,152 @@
+{
+  "id": "feature-tabs-showcase",
+  "name": "Interactive Feature Tabs",
+  "category": "Features-bento",
+  "block": true,
+  "route": "#block/interactive-feature-tabs",
+  "variants": [
+    {
+      "id": "feature-tabs-showcase",
+      "route": "#block/interactive-feature-tabs",
+      "label": "Interactive Feature Tabs",
+      "description": "Tab-switched feature tour pairing capability summaries with configuration highlights.",
+      "source": "components/blocks/examples/feature-tabs-showcase.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureTabsShowcase"
+          ],
+          "file": "components/spectrumui/blocks/features-bento/feature-tabs-showcase.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-tabs-showcase.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/feature-tabs-showcase",
+        "usage": "<FeatureTabsShowcase />",
+        "version": "0.1.0",
+        "purpose": "Tab-switched feature tour pairing capability summaries with configuration highlights.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-tabs-showcase.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-tabs-showcase.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/features-bento/feature-tabs-showcase.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/features-bento/feature-tabs-showcase.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-tabs-showcase.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Tabs\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tabs\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-tabs-showcase.tsx",
+          "exports": [
+            {
+              "name": "FeatureTabsShowcase",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Tabs\", className }: FeatureTabsShowcaseProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureTabsShowcaseVariant",
+                  "required": false,
+                  "default": "\"Tabs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FeatureTabsShowcaseProps",
+              "kind": "type",
+              "signature": "export interface FeatureTabsShowcaseProps {\n  variant?: FeatureTabsShowcaseVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureTabsShowcaseVariant",
+                  "required": false,
+                  "default": "\"Tabs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureTabsShowcase"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FeatureTabsShowcase variant={variant as 'Tabs' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setActive((a) => (a + 1) % HIGHLIGHTS.length)}",
+        "button onClick={() => setActive(0)}",
+        "button onClick={() => setActive(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:flex-row",
+        "sm:items-end",
+        "sm:text-2xl",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-tabs-showcase\"\n\nexport default function Example() {\n  return <Demo variant={\"Tabs\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/features-bento",
+      "external": false,
+      "options": [
+        "Tabs",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

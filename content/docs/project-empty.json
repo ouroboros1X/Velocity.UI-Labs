@@ -1,0 +1,261 @@
+{
+  "id": "project-empty",
+  "name": "First Project",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/first-project",
+  "variants": [
+    {
+      "id": "project-empty",
+      "route": "#block/first-project",
+      "label": "First Project",
+      "description": "First-run project screen with selectable templates and a setup checklist.",
+      "source": "components/blocks/examples/project-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ProjectEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/project-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/project-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/project-empty",
+        "usage": "\"use client\"\n\nimport { ProjectEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ProjectEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the First Project block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/project-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/project-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/project-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/project-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/project-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Templates\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Templates\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/project-empty.tsx",
+          "exports": [
+            {
+              "name": "ProjectEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Projects',\n  title = 'No projects yet',\n  description = 'A project holds your sources, queries and everything built on top of them. Start from a template or an empty one.',\n  templates = TEMPLATES,\n  steps = STEPS,\n  createLabel = 'New project',\n  docsLabel = 'Read the guide',\n  onCreate,\n  variant = 'Templates',\n  className,\n}: ProjectEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Projects'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No projects yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A project holds your sources, queries and everything built on top of them. Start from a template or an empty one.'"
+                },
+                {
+                  "name": "templates",
+                  "type": "ProjectTemplate[]",
+                  "required": false,
+                  "default": "TEMPLATES"
+                },
+                {
+                  "name": "steps",
+                  "type": "SetupStep[]",
+                  "required": false,
+                  "default": "STEPS"
+                },
+                {
+                  "name": "createLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'New project'"
+                },
+                {
+                  "name": "docsLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Read the guide'"
+                },
+                {
+                  "name": "onCreate",
+                  "type": "(templateId: string | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ProjectEmptyVariant",
+                  "required": false,
+                  "default": "'Templates'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ProjectEmptyProps",
+              "kind": "type",
+              "signature": "export interface ProjectEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  templates?: ProjectTemplate[];\n  steps?: SetupStep[];\n  createLabel?: string;\n  docsLabel?: string;\n  onCreate?: (templateId: string | null) => void;\n  variant?: ProjectEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Projects'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'No projects yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A project holds your sources, queries and everything built on top of them. Start from a template or an empty one.'"
+                },
+                {
+                  "name": "templates",
+                  "type": "ProjectTemplate[]",
+                  "required": false,
+                  "default": "TEMPLATES"
+                },
+                {
+                  "name": "steps",
+                  "type": "SetupStep[]",
+                  "required": false,
+                  "default": "STEPS"
+                },
+                {
+                  "name": "createLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'New project'"
+                },
+                {
+                  "name": "docsLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Read the guide'"
+                },
+                {
+                  "name": "onCreate",
+                  "type": "(templateId: string | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ProjectEmptyVariant",
+                  "required": false,
+                  "default": "'Templates'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ProjectEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ProjectEmpty variant={variant as 'Templates' | 'Checklist' | 'Minimal'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => onCreate?.(selected)}",
+        "motion.button onClick={() => setSelected(active ? null : template.id)}",
+        "button onClick={() => toggleStep(step.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/project-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Templates\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Templates",
+        "Checklist",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

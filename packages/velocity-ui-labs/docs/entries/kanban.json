@@ -1,0 +1,42 @@
+{
+  "id": "kanban",
+  "description": "Move tasks between named columns by dragging or using a select.",
+  "usage": "\"use client\"\n\nimport { KanbanBoard } from \"velocity-ui-labs/catalog/kanban\"\n\nexport default function Example() {\n  return (<KanbanBoard initialColumns={[{id:\"a\",title:\"Queue\",tasks:[{id:\"one\",title:\"Review\"}]},{id:\"b\",title:\"Done\",tasks:[]}]} />)\n}",
+  "guidance": [
+    "Use unique IDs. Pass initialColumns for internal state or update columns from onMove(taskId, columnId). Optional onAdd receives the column ID.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "KanbanBoard",
+      "signature": "KanbanBoard({ initialColumns, columns, onMove, onAdd }: { initialColumns?: KanbanColumn[]; columns?: KanbanColumn[]; onMove?: (taskId: string, columnId: string) => void; onAdd?: (columnId: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialColumns",
+          "type": "KanbanColumn[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "columns",
+          "type": "KanbanColumn[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onMove",
+          "type": "((taskId: string, columnId: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onAdd",
+          "type": "((columnId: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

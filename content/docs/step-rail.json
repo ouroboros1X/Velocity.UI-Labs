@@ -1,0 +1,165 @@
+{
+  "id": "step-rail",
+  "name": "Step Rail",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/step-rail",
+  "variants": [
+    {
+      "id": "step-rail",
+      "route": "#ui/step-rail",
+      "label": "Step Rail",
+      "description": "Vertical numbered step progress rail with active and completed states.",
+      "source": "app/registry/step-rail/step-rail-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StepRail"
+          ],
+          "file": "components/spectrumui/step-rail.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/step-rail.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/step-rail",
+        "usage": "<StepRail />",
+        "version": "0.1.0",
+        "purpose": "Vertical numbered step progress rail with active and completed states.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/step-rail/step-rail-demo.tsx",
+          "url": "/examples/files/app/registry/step-rail/step-rail-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/step-rail.tsx",
+          "url": "/examples/files/components/spectrumui/step-rail.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/step-rail/step-rail-demo.tsx",
+          "exports": [
+            {
+              "name": "StepRailDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/step-rail.tsx",
+          "exports": [
+            {
+              "name": "StepRail",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Step Rail\",\n  value = \"Step 2\",\n  badge = \"of 4\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: StepRailProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Step Rail\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Step 2\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"of 4\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StepRailProps",
+              "kind": "type",
+              "signature": "export interface StepRailProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Step Rail\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Step 2\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"of 4\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StepRail"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/step-rail/step-rail-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

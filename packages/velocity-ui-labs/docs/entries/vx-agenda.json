@@ -1,0 +1,30 @@
+{
+  "id": "vx-agenda",
+  "description": "Browse a daily schedule and mark sessions attended.",
+  "usage": "\"use client\"\n\nimport { DailyAgenda } from \"velocity-ui-labs/catalog/vx-agenda\"\n\nexport default function Example() {\n  return (<DailyAgenda days={[{date:\"Monday\",sessions:[{id:\"a\",label:\"Review\"},{id:\"b\",label:\"Ship\"}]},{date:\"Tuesday\",sessions:[{id:\"c\",label:\"Standup\"}]}]} />)\n}",
+  "guidance": [
+    "Each date retains its checkbox states. onAttendance reports the date, session ID and selected state.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "DailyAgenda",
+      "signature": "DailyAgenda({ days, onAttendance }: { days: { date: string; sessions: Task[]; }[]; onAttendance?: (day: string, id: string, done: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "days",
+          "type": "{ date: string; sessions: Task[]; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onAttendance",
+          "type": "((day: string, id: string, done: boolean) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

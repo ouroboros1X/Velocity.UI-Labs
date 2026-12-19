@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "semver-range-checker",
+  "type": "registry:component",
+  "title": "Semver Range Checker",
+  "description": "Interactive npm semver range tester checking candidate versions.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/semver-range-checker/semver-range-checker.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/semver-range-checker.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { CheckCircle2, Package, XCircle } from \"lucide-react\";\n\nexport interface SemverRangeCheckerProps {\n  className?: string;\n}\n\nconst VERSIONS = [\"2.4.0\", \"2.4.7\", \"2.5.1\", \"3.0.0\"];\n\nexport function SemverRangeChecker({ className = \"\" }: SemverRangeCheckerProps) {\n  const [range, setRange] = useState<\"^2.4.0\" | \"~2.4.0\" | \">=2.5.0\">(\"^2.4.0\");\n\n  const results = useMemo(\n    () =>\n      VERSIONS.map((v) => {\n        const [maj, min] = v.split(\".\").map(Number);\n        let ok = false;\n        if (range === \"^2.4.0\") ok = maj === 2 && min >= 4;\n        if (range === \"~2.4.0\") ok = maj === 2 && min === 4;\n        if (range === \">=2.5.0\") ok = maj > 2 || (maj === 2 && min >= 5);\n        return { v, ok };\n      }),\n    [range]\n  );\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Package className=\"h-4 w-4 text-sky-500\" />\n          <span>Semver Range Tester</span>\n        </div>\n        <div className=\"flex gap-1\">\n          {([\"^2.4.0\", \"~2.4.0\", \">=2.5.0\"] as const).map((r) => (\n            <button\n              key={r}\n              type=\"button\"\n              onClick={() => setRange(r)}\n              className={`rounded px-2 py-0.5 font-mono text-[11px] font-medium ${\n                range === r\n                  ? \"bg-sky-600 text-white\"\n                  : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n              }`}\n            >\n              {r}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"grid grid-cols-2 gap-2\">\n        {results.map((item) => (\n          <div\n            key={item.v}\n            className=\"flex items-center justify-between rounded-lg bg-zinc-50 px-3 py-2 font-mono text-xs dark:bg-zinc-900\"\n          >\n            <span>{item.v}</span>\n            {item.ok ? (\n              <CheckCircle2 className=\"h-3.5 w-3.5 text-emerald-500\" />\n            ) : (\n              <XCircle className=\"h-3.5 w-3.5 text-zinc-400\" />\n            )}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "animatedchart",
+  "description": "Draws a labeled SVG line and shaded area from numeric samples.",
+  "usage": "\"use client\"\n\nimport { AnimatedLineChart } from \"velocity-ui-labs/catalog/animatedchart\"\n\nexport default function Example() {\n  return (<AnimatedLineChart label=\"Weekly orders\" values={[7,18,9,25]} />)\n}",
+  "guidance": [
+    "Pass values in order. Nonfinite samples are discarded. Point titles expose values and reduced motion skips the drawing effect.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AnimatedLineChart",
+      "signature": "AnimatedLineChart({ values, label, color }: { values: number[]; label: string; color?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "values",
+          "type": "number[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "color",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"currentColor\""
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

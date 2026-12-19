@@ -1,0 +1,218 @@
+{
+  "id": "3d-letter-swap",
+  "name": "3D Letter Swap",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/3d-letter-swap",
+  "variants": [
+    {
+      "id": "3d-letter-swap",
+      "route": "#ui/3d-letter-swap",
+      "label": "3D Letter Swap",
+      "description": "Flip individual text graphemes in a staggered 3D turn, triggered on hover or when the text enters view.",
+      "source": "app/registry/3d-letter-swap/3d-letter-swap-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ThreeDLetterSwap"
+          ],
+          "file": "components/spectrumui/3d-letter-swap.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/3d-letter-swap.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/3d-letter-swap",
+        "usage": "<ThreeDLetterSwap text=\"Turn the page\" direction=\"top\" />",
+        "version": "0.1.0",
+        "purpose": "Flip grapheme clusters in a staggered 3D face turn.",
+        "guidance": [
+          "Use short display phrases for a concise stagger.",
+          "Reduced-motion preferences disable the transform animation."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-letter-swap/3d-letter-swap-demo.tsx",
+          "url": "/examples/files/app/registry/3d-letter-swap/3d-letter-swap-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/3d-letter-swap.tsx",
+          "url": "/examples/files/components/spectrumui/3d-letter-swap.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-letter-swap/3d-letter-swap-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDLetterSwapDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/3d-letter-swap.tsx",
+          "exports": [
+            {
+              "name": "ThreeDLetterSwap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  direction = \"top\",\n  stagger = 35,\n  duration = 600,\n  playOnScroll = false,\n  onAnimationStart,\n  onAnimationComplete,\n  onPointerEnter,\n  className,\n  style,\n  ...props\n}: ThreeDLetterSwapProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"top\" | \"bottom\"",
+                  "required": false,
+                  "default": "\"top\""
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "35"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "playOnScroll",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onAnimationStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAnimationComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerEnter",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDLetterSwapProps",
+              "kind": "type",
+              "signature": "export interface ThreeDLetterSwapProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  direction?: \"top\" | \"bottom\"\n  stagger?: number\n  duration?: number\n  playOnScroll?: boolean\n  onAnimationStart?: () => void\n  onAnimationComplete?: () => void\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "direction",
+                  "type": "\"top\" | \"bottom\"",
+                  "required": false,
+                  "default": "\"top\""
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "35"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "playOnScroll",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onAnimationStart",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAnimationComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDLetterSwap"
+      ],
+      "sampleText": [
+        "Move your pointer over the text to flip each letter."
+      ],
+      "attributes": [],
+      "events": [
+        "span onPointerEnter={event => { onPointerEnter?.(event); if (!event.defaultPrevented) play() }}"
+      ],
+      "responsive": [
+        "sm:text-6xl"
+      ],
+      "tokens": [
+        "var(--swap-sign)",
+        "var(--swap-duration)",
+        "var(--swap-delay)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-letter-swap/3d-letter-swap-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/3d-letter-swap",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": "transfer-funds-card",
+  "name": "Transfer Funds Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/transfer-funds-card",
+  "variants": [
+    {
+      "id": "transfer-funds-card",
+      "route": "#ui/transfer-funds-card",
+      "label": "Transfer Funds Card",
+      "description": "A money transfer form card with account pickers, a summary and a confirm action.",
+      "source": "app/registry/transfer-funds-card/transfer-funds-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TransferFundsCard"
+          ],
+          "file": "components/spectrumui/transfer-funds-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/transfer-funds-card.tsx",
+          "facts": [
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/transfer-funds-card",
+        "usage": "\"use client\"\n\nimport { TransferFundsCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TransferFundsCard amount=\"25.00\" onConfirm={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present a transfer summary and confirmation.",
+        "guidance": [
+          "Connect confirmation to a validated payment flow.",
+          "Supply account labels and summary rows."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/transfer-funds-card/transfer-funds-card-demo.tsx",
+          "url": "/examples/files/app/registry/transfer-funds-card/transfer-funds-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/transfer-funds-card.tsx",
+          "url": "/examples/files/components/spectrumui/transfer-funds-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/transfer-funds-card/transfer-funds-card-demo.tsx",
+          "exports": [
+            {
+              "name": "TransferFundsCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/transfer-funds-card.tsx",
+          "exports": [
+            {
+              "name": "TransferFundsCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"Transfer Funds\",\n  description = \"Move money between your connected accounts.\",\n  amountLabel = \"Amount to Transfer\",\n  currencySymbol = \"$\",\n  amount = \"1,200.00\",\n  fromLabel = \"From Account\",\n  fromAccount = \"Main Checking (··8402) — $12,450.00\",\n  toLabel = \"To Account\",\n  toAccount = \"High Yield Savings (··1192) — $42,100.00\",\n  summary = DEFAULT_SUMMARY,\n  buttonLabel = \"Confirm Transfer\",\n  onConfirm,\n  onClose,\n  className,\n}: TransferFundsCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Transfer Funds\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move money between your connected accounts.\""
+                },
+                {
+                  "name": "amountLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Amount to Transfer\""
+                },
+                {
+                  "name": "currencySymbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$\""
+                },
+                {
+                  "name": "amount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"1,200.00\""
+                },
+                {
+                  "name": "fromLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"From Account\""
+                },
+                {
+                  "name": "fromAccount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Main Checking (··8402) — $12,450.00\""
+                },
+                {
+                  "name": "toLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"To Account\""
+                },
+                {
+                  "name": "toAccount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"High Yield Savings (··1192) — $42,100.00\""
+                },
+                {
+                  "name": "summary",
+                  "type": "TransferSummaryRow[]",
+                  "required": false,
+                  "default": "DEFAULT_SUMMARY"
+                },
+                {
+                  "name": "buttonLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Confirm Transfer\""
+                },
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClose",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TransferFundsCardProps",
+              "kind": "type",
+              "signature": "export interface TransferFundsCardProps {\n  title?: string;\n  description?: string;\n  amountLabel?: string;\n  currencySymbol?: string;\n  amount?: string;\n  fromLabel?: string;\n  fromAccount?: string;\n  toLabel?: string;\n  toAccount?: string;\n  summary?: TransferSummaryRow[];\n  buttonLabel?: string;\n  onConfirm?: () => void;\n  onClose?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Transfer Funds\""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Move money between your connected accounts.\""
+                },
+                {
+                  "name": "amountLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Amount to Transfer\""
+                },
+                {
+                  "name": "currencySymbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$\""
+                },
+                {
+                  "name": "amount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"1,200.00\""
+                },
+                {
+                  "name": "fromLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"From Account\""
+                },
+                {
+                  "name": "fromAccount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Main Checking (··8402) — $12,450.00\""
+                },
+                {
+                  "name": "toLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"To Account\""
+                },
+                {
+                  "name": "toAccount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"High Yield Savings (··1192) — $42,100.00\""
+                },
+                {
+                  "name": "summary",
+                  "type": "TransferSummaryRow[]",
+                  "required": false,
+                  "default": "DEFAULT_SUMMARY"
+                },
+                {
+                  "name": "buttonLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Confirm Transfer\""
+                },
+                {
+                  "name": "onConfirm",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onClose",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TransferFundsCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.button onClick={onClose}",
+        "motion.button onClick={onConfirm}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/transfer-funds-card/transfer-funds-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/transfer-funds-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

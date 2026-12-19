@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "realtime-visitors-map-block",
+  "type": "registry:block",
+  "title": "Realtime Visitors Map Block",
+  "description": "Live regional visitor breakdown with active session share bars.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Globe2 } from \"lucide-react\";\n\nexport type RealtimeVisitorsMapBlockVariant = \"Regions\" | \"Compact\";\n\nexport interface RealtimeVisitorsMapBlockProps {\n  variant?: RealtimeVisitorsMapBlockVariant;\n  className?: string;\n}\n\nconst REGIONS = [\n  { name: \"North America\", visitors: 1420, share: 48 },\n  { name: \"Europe\", visitors: 890, share: 30 },\n  { name: \"Asia Pacific\", visitors: 480, share: 16 },\n  { name: \"Latin America\", visitors: 175, share: 6 },\n];\n\nexport function RealtimeVisitorsMapBlock({\n  variant = \"Regions\",\n  className = \"\",\n}: RealtimeVisitorsMapBlockProps) {\n  const [selected, setSelected] = useState(REGIONS[0].name);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-4\">\n        <span className=\"inline-flex items-center gap-2 text-sm font-semibold\">\n          <Globe2 className=\"h-4 w-4 text-sky-500\" />\n          Realtime Active Visitors ({variant})\n        </span>\n        <span className=\"font-mono font-semibold text-emerald-500\">2,965 online</span>\n      </div>\n\n      <div className=\"space-y-2.5\">\n        {REGIONS.map((r) => (\n          <button\n            key={r.name}\n            type=\"button\"\n            onClick={() => setSelected(r.name)}\n            className={`block w-full rounded-xl border p-2.5 text-left transition ${\n              selected === r.name\n                ? \"border-sky-500 bg-sky-500/10\"\n                : \"border-zinc-200 dark:border-zinc-800\"\n            }`}\n          >\n            <div className=\"flex justify-between\">\n              <span className=\"font-semibold\">{r.name}</span>\n              <span className=\"font-mono\">{r.visitors.toLocaleString()} ({r.share}%)</span>\n            </div>\n            <div className=\"mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n              <div className=\"h-full rounded-full bg-sky-500\" style={{ width: `${r.share}%` }} />\n            </div>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "feedback",
+  "name": "Feedback Card",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/feedback-card",
+  "variants": [
+    {
+      "id": "feedback",
+      "route": "#ui/feedback-card",
+      "label": "Feedback Card",
+      "description": "A feedback card that collects ratings and comments with emoji reactions.",
+      "source": "app/registry/feedback/feedbackdemo.tsx",
+      "entry": "Feedback",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "app/registry/feedback/feedbackdemo.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/feedback/feedbackdemo.tsx",
+          "url": "/examples/files/app/registry/feedback/feedbackdemo.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/feedback/feedbackdemo.tsx",
+          "exports": [
+            {
+              "name": "Feedback",
+              "kind": "export",
+              "signature": "() "
+            }
+          ]
+        },
+        {
+          "file": "lib/utils.ts",
+          "exports": [
+            {
+              "name": "cn",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(...inputs: ClassValue[])",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EmojiIcon",
+        "AnimatePresence",
+        "Loader2",
+        "Check"
+      ],
+      "sampleText": [
+        "Like our service?",
+        "Loading",
+        "Your feedback has been received!",
+        "Thank you for your help."
+      ],
+      "attributes": [
+        "EmojiIcon size={18}",
+        "motion.div variants={container}",
+        "motion.div variants={item}",
+        "Check size={16}",
+        "motion.div variants={item}",
+        "motion.div variants={item}"
+      ],
+      "events": [
+        "button onClick={() =>\n                  setHappiness((prev) =>\n                    e.happiness === prev ? null : e.happiness,\n                  )\n                }",
+        "button onClick={() =>\n                    submitFeedback(happiness!, textRef.current!.value || \"\")\n                  }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport { Feedback as Demo } from \"@/app/registry/feedback/feedbackdemo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/feedback",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "vx-onboarding",
+  "name": "Workspace Onboarding",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/workspace-onboarding",
+  "variants": [
+    {
+      "id": "vx-onboarding",
+      "route": "#block/workspace-onboarding",
+      "label": "Workspace Onboarding",
+      "description": "Collect a workspace name and goal in three steps.",
+      "source": "components/velocity/kit/onboarding.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/onboarding.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/onboarding.tsx",
+          "url": "/examples/files/components/velocity/kit/onboarding.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/onboarding.tsx",
+          "exports": [
+            {
+              "name": "OnboardingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Workspace Onboarding\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Workspace Onboarding\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "GET STARTED / 0",
+        "Studio name",
+        "Goal",
+        "Prototype",
+        "Publish",
+        "Collaborate",
+        "·",
+        "Back"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "progress value={step + 1}",
+        "form onSubmit={(e) => {\n            e.preventDefault()\n            set((step + 1) % 3)\n          }}",
+        "input required=true",
+        "input value={name}",
+        "input onChange={(e) => type(e.target.value)}",
+        "select value={goal}",
+        "select onChange={(e) => choose(e.target.value)}",
+        "button type=\"button\"",
+        "button onClick={() => set(step - 1)}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n            e.preventDefault()\n            set((step + 1) % 3)\n          }}",
+        "input onChange={(e) => type(e.target.value)}",
+        "select onChange={(e) => choose(e.target.value)}",
+        "button onClick={() => set(step - 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/onboarding\"\n\nexport default function Example() {\n  return <Demo title={\"Workspace Onboarding\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

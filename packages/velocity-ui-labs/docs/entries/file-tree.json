@@ -1,0 +1,18 @@
+{
+  "id": "file-tree",
+  "name": "File Tree",
+  "description": "Collapsible, keyboard-navigable project file tree with search filtering and agent diff indicators.",
+  "usage": "<FileTree nodes={[{id:\"src\",name:\"src\",type:\"folder\",children:[{id:\"app\",name:\"app.tsx\",type:\"file\",status:\"modified\",additions:12}]}]} />",
+  "props": [
+    { "name": "nodes", "type": "readonly FileTreeNode[]", "description": "Hierarchical folder and file entries." },
+    { "name": "selectedId", "type": "string", "description": "Controlled selected node ID." },
+    { "name": "searchable", "type": "boolean", "description": "Display inline filename search input." },
+    { "name": "showDiffStats", "type": "boolean", "description": "Show additions/deletions counters next to file items." },
+    { "name": "onSelect", "type": "(node: FileTreeNode) => void", "description": "Called when a file or folder node is selected." }
+  ],
+  "guidance": [
+    "Arrow keys move focus up/down and expand or collapse folders using Right/Left.",
+    "Use status (created, modified, deleted, read) to highlight agent file mutations.",
+    "Searching automatically reveals ancestor folders of matching files."
+  ]
+}

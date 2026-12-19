@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-formatter",
+  "type": "registry:component",
+  "title": "Number Formatter",
+  "description": "Locale-aware numeric, currency, percentage and compact-notation formatter with tabular numeral alignment.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/number-formatter/number-formatter.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/number-formatter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface NumberFormatterProps extends React.HTMLAttributes<HTMLSpanElement> {\n  value: number\n  locale?: string\n  styleFormat?: \"decimal\" | \"currency\" | \"percent\"\n  currency?: string\n  notation?: \"standard\" | \"compact\"\n  maximumFractionDigits?: number\n}\n\n/** Locale-aware numeric, currency, percentage and compact-notation formatter with tabular numeral alignment. */\nexport function NumberFormatter({\n  value,\n  locale = \"en-US\",\n  styleFormat = \"decimal\",\n  currency = \"USD\",\n  notation = \"standard\",\n  maximumFractionDigits = 2,\n  className,\n  ...props\n}: NumberFormatterProps) {\n  const formatted = React.useMemo(() => {\n    try {\n      return new Intl.NumberFormat(locale, {\n        style: styleFormat,\n        currency: styleFormat === \"currency\" ? currency : undefined,\n        notation,\n        maximumFractionDigits,\n      }).format(value)\n    } catch {\n      return String(value)\n    }\n  }, [value, locale, styleFormat, currency, notation, maximumFractionDigits])\n\n  return (\n    <span className={[\"font-mono tabular-nums\", className].filter(Boolean).join(\" \")} {...props}>\n      {formatted}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

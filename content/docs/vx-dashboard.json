@@ -1,0 +1,90 @@
+{
+  "id": "vx-dashboard",
+  "name": "Studio Dashboard",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/studio-dashboard",
+  "variants": [
+    {
+      "id": "vx-dashboard",
+      "route": "#block/studio-dashboard",
+      "label": "Studio Dashboard",
+      "description": "Inspect project metrics, filter assignments and update tasks.",
+      "source": "components/velocity/kit/dashboard.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/dashboard.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/dashboard.tsx",
+          "url": "/examples/files/components/velocity/kit/dashboard.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/dashboard.tsx",
+          "exports": [
+            {
+              "name": "DashboardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Studio Dashboard\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Studio Dashboard\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Forma / Studio",
+        "PROJECT OVERVIEW",
+        "DELIVERY",
+        "%",
+        "remaining",
+        "Hide completed"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "progress value={count}",
+        "input type=\"checkbox\"",
+        "input checked={hide}",
+        "input onChange={() => filter(!hide)}",
+        "input type=\"checkbox\"",
+        "input checked={done}",
+        "input onChange={() => set(tasks.map((x, j) => (j === i ? { ...x, done: !done } : x)))}"
+      ],
+      "events": [
+        "input onChange={() => filter(!hide)}",
+        "input onChange={() => set(tasks.map((x, j) => (j === i ? { ...x, done: !done } : x)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/dashboard\"\n\nexport default function Example() {\n  return <Demo title={\"Studio Dashboard\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

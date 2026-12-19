@@ -1,0 +1,19 @@
+{
+  "id": "subagent-card",
+  "name": "Subagent Card",
+  "description": "Delegated AI subagent execution card displaying role, nested tool steps, live status and summary output.",
+  "usage": "<SubagentCard role=\"Auditor\" task=\"Verify exports\" status=\"completed\" />",
+  "props": [
+    { "name": "role", "type": "string", "description": "Role or job title of the delegated agent." },
+    { "name": "task", "type": "string", "description": "Summary of the assigned subtask." },
+    { "name": "status", "type": "\"running\" | \"completed\" | \"failed\"", "description": "Current execution state." },
+    { "name": "model", "type": "string", "description": "Optional model identifier badge." },
+    { "name": "steps", "type": "readonly SubagentToolStep[]", "description": "Nested tool calls performed by the subagent." },
+    { "name": "result", "type": "string", "description": "Optional final output summary." }
+  ],
+  "guidance": [
+    "Use nested steps to surface tool activity without cluttering the parent thread.",
+    "Set defaultOpen={false} for historical completed subagent runs.",
+    "Includes semantic status badges and collapsible toggle button."
+  ]
+}

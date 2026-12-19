@@ -1,0 +1,311 @@
+{
+  "id": "release-feed-footer",
+  "name": "Release Feed Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/release-feed-footer",
+  "variants": [
+    {
+      "id": "release-feed-footer",
+      "route": "#block/release-feed-footer",
+      "label": "Release Feed Footer",
+      "description": "A changelog list with version, kind and date on hairline rows.",
+      "source": "components/blocks/examples/release-feed-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ReleaseFeedFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/release-feed-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/release-feed-footer.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/release-feed-footer",
+        "usage": "\"use client\"\n\nimport { ReleaseFeedFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ReleaseFeedFooter brand=\"Northstar\" releases={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Release Feed Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/release-feed-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/release-feed-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/release-feed-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/release-feed-footer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/release-feed-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Feed\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Feed\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/release-feed-footer.tsx",
+          "exports": [
+            {
+              "name": "ReleaseFeedFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  links,\n  socials,\n  brand,\n  releases,\n  changelogHref = '#',\n  groups = [],\n  copyright,\n  variant = 'Feed',\n  className,\n}: ReleaseFeedFooterProps)",
+              "fields": [
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "releases",
+                  "type": "FooterRelease[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "changelogHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReleaseFeedFooterVariant",
+                  "required": false,
+                  "default": "'Feed'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReleaseFeedFooterProps",
+              "kind": "type",
+              "signature": "export interface ReleaseFeedFooterProps {\n  links?: { label: string; href: string }[];\n  socials?: FooterSocial[];\n  brand: string;\n  releases: FooterRelease[];\n  changelogHref?: string;\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  copyright?: string;\n  variant?: ReleaseFeedFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "releases",
+                  "type": "FooterRelease[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "changelogHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ReleaseFeedFooterVariant",
+                  "required": false,
+                  "default": "'Feed'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_RELEASES",
+              "kind": "export",
+              "signature": "ReleaseEntry[]"
+            },
+            {
+              "name": "ReleaseEntry",
+              "kind": "type",
+              "signature": "export interface ReleaseEntry {\n  version: string;\n  date: string;\n  title: string;\n  kind: 'model' | 'api' | 'platform';\n}",
+              "fields": [
+                {
+                  "name": "version",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "date",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "kind",
+                  "type": "'model' | 'api' | 'platform'",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "ReleaseFeedFooter",
+        "ReleaseFeedDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ReleaseFeedFooter variant={variant}",
+        "ReleaseFeedDemo variant={variant as 'Feed' | 'Compact'}"
+      ],
+      "events": [
+        "a onMouseEnter={() => setActive(release.version)}",
+        "a onFocus={() => setActive(release.version)}"
+      ],
+      "responsive": [
+        "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]",
+        "sm:grid-cols-2",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/release-feed-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Feed\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Feed",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

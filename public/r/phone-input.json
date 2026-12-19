@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input",
+  "type": "registry:component",
+  "title": "Phone Input",
+  "description": "International phone input pairing a country dial-code selector with automatic digit grouping.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/phone-input/phone-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/phone-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface CountryOption {\n  code: string\n  dial: string\n  label: string\n}\n\nexport interface PhoneInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string\n  defaultValue?: string\n  onChange?: (formatted: string, countryCode: string) => void\n  countries?: CountryOption[]\n}\n\nconst DEFAULT_COUNTRIES: CountryOption[] = [\n  { code: \"US\", dial: \"+1\", label: \"United States\" },\n  { code: \"GB\", dial: \"+44\", label: \"United Kingdom\" },\n  { code: \"IN\", dial: \"+91\", label: \"India\" },\n  { code: \"DE\", dial: \"+49\", label: \"Germany\" },\n  { code: \"JP\", dial: \"+81\", label: \"Japan\" },\n]\n\nfunction formatDigits(raw: string): string {\n  const d = raw.replace(/\\D/g, \"\").slice(0, 10)\n  if (d.length <= 3) return d\n  if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`\n  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`\n}\n\n/** International phone input pairing a country dial-code selector with automatic digit grouping. */\nexport function PhoneInput({\n  value,\n  defaultValue = \"(415) 555-0192\",\n  onChange,\n  countries = DEFAULT_COUNTRIES,\n  className,\n  ...props\n}: PhoneInputProps) {\n  const [country, setCountry] = React.useState(countries[0]?.code ?? \"US\")\n  const [internal, setInternal] = React.useState(defaultValue)\n  const val = value ?? internal\n\n  return (\n    <div\n      className={[\n        \"inline-flex w-full max-w-sm items-center overflow-hidden rounded-xl border border-neutral-200 bg-white focus-within:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:focus-within:border-neutral-600\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <select\n        aria-label=\"Country dial code\"\n        value={country}\n        onChange={(e) => {\n          setCountry(e.target.value)\n          onChange?.(val, e.target.value)\n        }}\n        className=\"border-r border-neutral-200 bg-neutral-50 px-2.5 py-2.5 text-xs font-medium text-neutral-800 outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200\"\n      >\n        {countries.map((c) => (\n          <option key={c.code} value={c.code}>\n            {c.code} {c.dial}\n          </option>\n        ))}\n      </select>\n      <input\n        type=\"tel\"\n        aria-label=\"Phone number\"\n        value={val}\n        onChange={(e) => {\n          const next = formatDigits(e.target.value)\n          if (!value) setInternal(next)\n          onChange?.(next, country)\n        }}\n        placeholder=\"(555) 123-4567\"\n        className=\"w-full bg-transparent px-3 py-2 text-xs font-mono text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100\"\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

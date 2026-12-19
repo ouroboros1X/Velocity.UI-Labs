@@ -1,0 +1,138 @@
+{
+  "id": "falling-text",
+  "name": "Falling Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/falling-text",
+  "variants": [
+    {
+      "id": "falling-text",
+      "route": "#ui/falling-text",
+      "label": "Falling Text",
+      "description": "Interactive gravity-drop word chips that tumble down on click or trigger and reset smoothly on demand.",
+      "source": "app/registry/falling-text/falling-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FallingText"
+          ],
+          "file": "components/spectrumui/falling-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/falling-text.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/falling-text",
+        "usage": "<FallingText text=\"React TypeScript Accessible\" />",
+        "version": "0.1.0",
+        "purpose": "Interactive gravity-drop word chips that tumble down on click or trigger and reset smoothly on demand.",
+        "guidance": [
+          "Uses staggered CSS transform gravity drops with reset control.",
+          "Provide space-separated text and initial click/auto trigger mode."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/falling-text/falling-text-demo.tsx",
+          "url": "/examples/files/app/registry/falling-text/falling-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/falling-text.tsx",
+          "url": "/examples/files/components/spectrumui/falling-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/falling-text/falling-text-demo.tsx",
+          "exports": [
+            {
+              "name": "FallingTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/falling-text.tsx",
+          "exports": [
+            {
+              "name": "FallingText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"React TypeScript Accessible Composable Registry MCP Dark Mode\",\n  trigger = \"click\",\n  className,\n  ...props\n}: FallingTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"React TypeScript Accessible Composable Registry MCP Dark Mode\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"click\" | \"auto\"",
+                  "required": false,
+                  "default": "\"click\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FallingTextProps",
+              "kind": "type",
+              "signature": "export interface FallingTextProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  trigger?: \"click\" | \"auto\"\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"React TypeScript Accessible Composable Registry MCP Dark Mode\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"click\" | \"auto\"",
+                  "required": false,
+                  "default": "\"click\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FallingText"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setDropped((d) => !d)}",
+        "div onClick={() => setDropped(true)}",
+        "div onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") setDropped((d) => !d)\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/falling-text/falling-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

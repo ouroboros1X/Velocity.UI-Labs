@@ -1,0 +1,144 @@
+{
+  "id": "notification-center-block",
+  "name": "Notification Center Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/notification-center-block",
+  "variants": [
+    {
+      "id": "notification-center-block",
+      "route": "#block/notification-center-block",
+      "label": "Notification Center Block",
+      "description": "Interactive notification inbox with All/Unread filters, read toggles and Mark All Read action.",
+      "source": "components/blocks/examples/notification-center-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "NotificationCenterBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/notification-center-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/notification-center-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/notification-center-block",
+        "usage": "<NotificationCenterBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive notification inbox with All/Unread filters, read toggles and Mark All Read action.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/notification-center-block.tsx",
+          "url": "/examples/files/components/blocks/examples/notification-center-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/notification-center-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/notification-center-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/notification-center-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Inbox\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Inbox\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/notification-center-block.tsx",
+          "exports": [
+            {
+              "name": "NotificationCenterBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Inbox\", className }: NotificationCenterBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NotificationCenterBlockVariant",
+                  "required": false,
+                  "default": "\"Inbox\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NotificationCenterBlockProps",
+              "kind": "type",
+              "signature": "export interface NotificationCenterBlockProps {\n  variant?: NotificationCenterBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NotificationCenterBlockVariant",
+                  "required": false,
+                  "default": "\"Inbox\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NotificationCenterBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "NotificationCenterBlock variant={variant as 'Inbox' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setItems((prev) => prev.map((x) => ({ ...x, unread: false })))}",
+        "button onClick={() => setFilter(f)}",
+        "button onClick={() => setItems((prev) => prev.map((x) => (x.id === item.id ? { ...x, unread: !x.unread } : x)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/notification-center-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Inbox\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Inbox",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

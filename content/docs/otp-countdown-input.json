@@ -1,0 +1,122 @@
+{
+  "id": "otp-countdown-input",
+  "name": "OTP Countdown Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/otp-countdown-input",
+  "variants": [
+    {
+      "id": "otp-countdown-input",
+      "route": "#ui/otp-countdown-input",
+      "label": "OTP Countdown Input",
+      "description": "6-digit verification code input with live resend timer and verify state.",
+      "source": "app/registry/otp-countdown-input/otp-countdown-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "OtpCountdownInput"
+          ],
+          "file": "components/spectrumui/otp-countdown-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/otp-countdown-input.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/otp-countdown-input",
+        "usage": "import { OtpCountdownInput } from \"velocity-ui-labs\"\n\n<OtpCountdownInput />",
+        "version": "0.1.0",
+        "purpose": "6-digit verification code input with live resend timer and verify state.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/otp-countdown-input/otp-countdown-input-demo.tsx",
+          "url": "/examples/files/app/registry/otp-countdown-input/otp-countdown-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/otp-countdown-input.tsx",
+          "url": "/examples/files/components/spectrumui/otp-countdown-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/otp-countdown-input/otp-countdown-input-demo.tsx",
+          "exports": [
+            {
+              "name": "OtpCountdownInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/otp-countdown-input.tsx",
+          "exports": [
+            {
+              "name": "OtpCountdownInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: OtpCountdownInputProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "OtpCountdownInputProps",
+              "kind": "type",
+              "signature": "export interface OtpCountdownInputProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OtpCountdownInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => updateDigit(idx, e.target.value)}",
+        "button onClick={() => {\n            setSecondsLeft(45);\n            setVerified(false);\n          }}",
+        "button onClick={() => setVerified(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/otp-countdown-input/otp-countdown-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

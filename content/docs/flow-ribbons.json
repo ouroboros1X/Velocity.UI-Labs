@@ -1,0 +1,151 @@
+{
+  "id": "flow-ribbons",
+  "name": "Flow Ribbons",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/flow-ribbons",
+  "variants": [
+    {
+      "id": "flow-ribbons",
+      "route": "#ui/flow-ribbons",
+      "label": "Flow Ribbons",
+      "description": "Pointer-reactive spring ribbons or merging liquid forms rendered on canvas.",
+      "source": "app/registry/flow-ribbons/flow-ribbons-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "FlowRibbons"
+          ],
+          "file": "components/spectrumui/flow-ribbons.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/flow-ribbons/flow-ribbons-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/flow-ribbons.tsx",
+          "facts": [
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/flow-ribbons/flow-ribbons-demo.tsx",
+          "url": "/examples/files/app/registry/flow-ribbons/flow-ribbons-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/flow-ribbons.tsx",
+          "url": "/examples/files/components/spectrumui/flow-ribbons.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/flow-ribbons/flow-ribbons-demo.tsx",
+          "exports": [
+            {
+              "name": "FlowRibbonsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/flow-ribbons.tsx",
+          "exports": [
+            {
+              "name": "FlowRibbons",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ mode = \"ribbons\", color = \"#f97316\", count = 4, className = \"\", ...props }: FlowRibbonsProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"ribbons\" | \"metaballs\" | \"cubes\" | \"splash\"",
+                  "required": false,
+                  "default": "\"ribbons\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FlowRibbonsProps",
+              "kind": "type",
+              "signature": "export interface FlowRibbonsProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: \"ribbons\" | \"metaballs\" | \"cubes\" | \"splash\"\n  color?: string\n  count?: number\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"ribbons\" | \"metaballs\" | \"cubes\" | \"splash\"",
+                  "required": false,
+                  "default": "\"ribbons\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FlowRibbons"
+      ],
+      "sampleText": [
+        "Move your pointer through the field"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={()=>setMode(x)}"
+      ],
+      "events": [
+        "button onClick={()=>setMode(x)}",
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;pointer.current.active=true;const r=e.currentTarget.getBoundingClientRect();pointer.current={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,active:true}}}",
+        "div onPointerLeave={()=>{pointer.current.active=false}}",
+        "div onPointerDown={e=>{if(mode===\"splash\"){const r=e.currentTarget.getBoundingClientRect();bursts.current.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,age:0,seed:Math.random()*6});pointer.current.active=true}}}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/flow-ribbons/flow-ribbons-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

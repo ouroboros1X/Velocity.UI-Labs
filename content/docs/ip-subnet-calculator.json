@@ -1,0 +1,119 @@
+{
+  "id": "ip-subnet-calculator",
+  "name": "IP Subnet Calculator",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/ip-subnet-calculator",
+  "variants": [
+    {
+      "id": "ip-subnet-calculator",
+      "route": "#ui/ip-subnet-calculator",
+      "label": "IP Subnet Calculator",
+      "description": "Interactive CIDR subnet inspector computing network, broadcast, netmask, and usable hosts.",
+      "source": "app/registry/ip-subnet-calculator/ip-subnet-calculator-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "IpSubnetCalculator"
+          ],
+          "file": "components/spectrumui/ip-subnet-calculator.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/ip-subnet-calculator.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ip-subnet-calculator",
+        "usage": "import { IpSubnetCalculator } from \"velocity-ui-labs\"\n\n<IpSubnetCalculator />",
+        "version": "0.1.0",
+        "purpose": "Interactive CIDR subnet inspector computing network, broadcast, netmask, and usable hosts.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ip-subnet-calculator/ip-subnet-calculator-demo.tsx",
+          "url": "/examples/files/app/registry/ip-subnet-calculator/ip-subnet-calculator-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/ip-subnet-calculator.tsx",
+          "url": "/examples/files/components/spectrumui/ip-subnet-calculator.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ip-subnet-calculator/ip-subnet-calculator-demo.tsx",
+          "exports": [
+            {
+              "name": "IpSubnetCalculatorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/ip-subnet-calculator.tsx",
+          "exports": [
+            {
+              "name": "IpSubnetCalculator",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: IpSubnetCalculatorProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "IpSubnetCalculatorProps",
+              "kind": "type",
+              "signature": "export interface IpSubnetCalculatorProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IpSubnetCalculator"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setIp(e.target.value)}",
+        "select onChange={(e) => setPrefix(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ip-subnet-calculator/ip-subnet-calculator-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

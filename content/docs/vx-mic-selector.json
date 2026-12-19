@@ -1,0 +1,84 @@
+{
+  "id": "vx-mic-selector",
+  "name": "Microphone Selector",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/microphone-selector",
+  "variants": [
+    {
+      "id": "vx-mic-selector",
+      "route": "#ui/microphone-selector",
+      "label": "Microphone Selector",
+      "description": "List audio inputs after permission and test the selected microphone.",
+      "source": "components/velocity/kit/mic-selector.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/mic-selector.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/mic-selector.tsx",
+          "url": "/examples/files/components/velocity/kit/mic-selector.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/mic-selector.tsx",
+          "exports": [
+            {
+              "name": "MicSelectorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Microphone Selector\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Microphone Selector\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [
+        "section aria-label={title}",
+        "select aria-label=\"Microphone\"",
+        "select onChange={(e) => start(e.target.value)}",
+        "option value={d.deviceId}",
+        "meter value={level}",
+        "meter aria-label=\"Signal level\""
+      ],
+      "events": [
+        "select onChange={(e) => start(e.target.value)}",
+        "button onClick={() => {\n          if (live) {\n            version.current++\n            stop.current()\n            mark(false)\n          } else void start()\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/mic-selector\"\n\nexport default function Example() {\n  return <Demo title={\"Microphone Selector\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-snippet-inline",
+  "type": "registry:component",
+  "title": "Copy Snippet Inline",
+  "description": "Inline terminal command snippet with prompt symbol and copy action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/copy-snippet-inline/copy-snippet-inline.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/copy-snippet-inline.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport interface CopySnippetInlineProps {\n  className?: string;\n}\n\nexport function CopySnippetInline({ className = \"\" }: CopySnippetInlineProps) {\n  const [copied, setCopied] = useState(false);\n  const cmd = \"npx velocity-ui init --yes\";\n\n  const copy = () => {\n    navigator.clipboard?.writeText(cmd).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-950 px-3.5 py-2 font-mono text-xs text-zinc-100 shadow-sm dark:border-zinc-800 ${className}`}\n    >\n      <span className=\"text-zinc-500\">$</span>\n      <span>{cmd}</span>\n      <button\n        type=\"button\"\n        onClick={copy}\n        aria-label=\"Copy command\"\n        className=\"rounded-md bg-zinc-800 p-1 text-zinc-200 hover:bg-zinc-700\"\n      >\n        {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-400\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

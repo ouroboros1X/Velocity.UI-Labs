@@ -1,0 +1,339 @@
+{
+  "id": "careers-footer",
+  "name": "Careers Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/careers-footer",
+  "variants": [
+    {
+      "id": "careers-footer",
+      "route": "#block/careers-footer",
+      "label": "Careers Footer",
+      "description": "A rolling three-role window with department filters, over link columns.",
+      "source": "components/blocks/examples/careers-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CareersFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/careers-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/careers-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/careers-footer",
+        "usage": "\"use client\"\n\nimport { CareersFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<CareersFooter brand=\"Northstar\" roles={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Careers Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/careers-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/careers-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/careers-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/careers-footer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/careers-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Ticker\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ticker\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/careers-footer.tsx",
+          "exports": [
+            {
+              "name": "CareersFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  headline = 'We are hiring across engineering, security and sales.',\n  roles,\n  allRolesHref = '#',\n  groups = [],\n  links,\n  copyright,\n  interval = 3400,\n  variant = 'Ticker',\n  className,\n}: CareersFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'We are hiring across engineering, security and sales.'"
+                },
+                {
+                  "name": "roles",
+                  "type": "CareersRole[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "allRolesHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "3400"
+                },
+                {
+                  "name": "variant",
+                  "type": "CareersFooterVariant",
+                  "required": false,
+                  "default": "'Ticker'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CareersFooterProps",
+              "kind": "type",
+              "signature": "export interface CareersFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  headline?: string;\n  roles: CareersRole[];\n  allRolesHref?: string;\n  /** Link columns. Without them a careers footer is a banner, not a footer. */\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  interval?: number;\n  variant?: CareersFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'We are hiring across engineering, security and sales.'"
+                },
+                {
+                  "name": "roles",
+                  "type": "CareersRole[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "allRolesHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "3400"
+                },
+                {
+                  "name": "variant",
+                  "type": "CareersFooterVariant",
+                  "required": false,
+                  "default": "'Ticker'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_ROLES",
+              "kind": "export",
+              "signature": "OpenRole[]"
+            },
+            {
+              "name": "OpenRole",
+              "kind": "type",
+              "signature": "export interface OpenRole {\n  title: string;\n  department: string;\n  location: string;\n  type: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "department",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "location",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "CareersFooter",
+        "CareersDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CareersFooter variant={variant}",
+        "CareersDemo variant={variant as 'Ticker' | 'List'}"
+      ],
+      "events": [
+        "button onClick={() => {\n                  setDepartment(name);\n                  setIndex(0);\n                }}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-end",
+        "sm:justify-between",
+        "sm:grid-cols-2",
+        "lg:grid-cols-4",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/careers-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Ticker\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Ticker",
+        "List"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "slack-integration-mapper-block",
+  "name": "Slack Integration Mapper Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/slack-integration-mapper-block",
+  "variants": [
+    {
+      "id": "slack-integration-mapper-block",
+      "route": "#block/slack-integration-mapper-block",
+      "label": "Slack Integration Mapper Block",
+      "description": "Channel-to-event Slack notification routing toggles.",
+      "source": "components/blocks/examples/slack-integration-mapper-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SlackIntegrationMapperBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/slack-integration-mapper-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/slack-integration-mapper-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/slack-integration-mapper-block",
+        "usage": "import { SlackIntegrationMapperBlock } from \"velocity-ui-labs\"\n\n<SlackIntegrationMapperBlock />",
+        "version": "0.1.0",
+        "purpose": "Channel-to-event Slack notification routing toggles.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/slack-integration-mapper-block.tsx",
+          "url": "/examples/files/components/blocks/examples/slack-integration-mapper-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/slack-integration-mapper-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/slack-integration-mapper-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/slack-integration-mapper-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Channels\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Channels\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/slack-integration-mapper-block.tsx",
+          "exports": [
+            {
+              "name": "SlackIntegrationMapperBlockVariant",
+              "kind": "type",
+              "signature": "export type SlackIntegrationMapperBlockVariant = \"Channels\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "SlackIntegrationMapperBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Channels\",\n  className = \"\",\n}: SlackIntegrationMapperBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlackIntegrationMapperBlockVariant",
+                  "required": false,
+                  "default": "\"Channels\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SlackIntegrationMapperBlockProps",
+              "kind": "type",
+              "signature": "export interface SlackIntegrationMapperBlockProps {\n  variant?: SlackIntegrationMapperBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SlackIntegrationMapperBlockVariant",
+                  "required": false,
+                  "default": "\"Channels\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SlackIntegrationMapperBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SlackIntegrationMapperBlock variant={variant as SlackIntegrationMapperBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggle(r.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/slack-integration-mapper-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Channels\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Channels",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

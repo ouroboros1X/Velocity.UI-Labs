@@ -1,0 +1,225 @@
+{
+  "id": "animated-list",
+  "name": "Animated List",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/animated-list",
+  "variants": [
+    {
+      "id": "animated-list",
+      "route": "#ui/animated-list",
+      "label": "Animated List",
+      "description": "Staggered live notification queue that sequentially reveals items with play/pause and enqueue controls.",
+      "source": "app/registry/animated-list/animated-list-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AnimatedList"
+          ],
+          "file": "components/spectrumui/animated-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/animated-list.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/animated-list",
+        "usage": "<AnimatedList items={[{ id: \"1\", title: \"Build passed\", description: \"0 errors\", time: \"now\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Staggered live notification queue that sequentially reveals items with play/pause and enqueue controls.",
+        "guidance": [
+          "Clamps displayed queue depth via maxVisible prop.",
+          "Customize items, intervalMs, maxVisible, autoPlay and showControls."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/animated-list/animated-list-demo.tsx",
+          "url": "/examples/files/app/registry/animated-list/animated-list-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/animated-list.tsx",
+          "url": "/examples/files/components/spectrumui/animated-list.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/animated-list/animated-list-demo.tsx",
+          "exports": [
+            {
+              "name": "AnimatedListDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/animated-list.tsx",
+          "exports": [
+            {
+              "name": "AnimatedList",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  intervalMs = 1300,\n  maxVisible = 4,\n  autoPlay = true,\n  showControls = true,\n  selectionMode = false,\n  selectedIndex,\n  onSelect,\n  listLabel = \"Animated items\",\n  className,\n  ...props\n}: AnimatedListProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "AnimatedListItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "intervalMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "1300"
+                },
+                {
+                  "name": "maxVisible",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "autoPlay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showControls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "selectionMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "selectedIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: AnimatedListItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "listLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Animated items\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnimatedListProps",
+              "kind": "type",
+              "signature": "export interface AnimatedListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\"> {\n  items: AnimatedListItem[]\n  intervalMs?: number\n  maxVisible?: number\n  autoPlay?: boolean\n  showControls?: boolean\n  selectionMode?: boolean\n  selectedIndex?: number\n  onSelect?: (item: AnimatedListItem, index: number) => void\n  listLabel?: string\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "AnimatedListItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "intervalMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "1300"
+                },
+                {
+                  "name": "maxVisible",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "autoPlay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showControls",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "selectionMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "selectedIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: AnimatedListItem, index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "listLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Animated items\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnimatedList"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setPlaying((p) => !p)}",
+        "button onClick={() => setCursor((c) => c + 1)}",
+        "div onClick={selectionMode ? () => { setActiveIndex(idx); onSelect?.(item, idx) } : undefined}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/animated-list/animated-list-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

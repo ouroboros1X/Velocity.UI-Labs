@@ -1,0 +1,256 @@
+{
+  "id": "upload-empty",
+  "name": "Drop Files",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/drop-files",
+  "variants": [
+    {
+      "id": "upload-empty",
+      "route": "#block/drop-files",
+      "label": "Drop Files",
+      "description": "A drop zone with real drag handling and per-file upload meters.",
+      "source": "components/blocks/examples/upload-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "UploadEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/upload-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/upload-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/upload-empty",
+        "usage": "\"use client\"\n\nimport { UploadEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<UploadEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Drop Files block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/upload-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/upload-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/upload-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/upload-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/upload-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Dropzone\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Dropzone\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/upload-empty.tsx",
+          "exports": [
+            {
+              "name": "UploadEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Files',\n  title = 'Nothing uploaded yet',\n  description = 'Drop files anywhere on this panel, or pick them from your machine. Uploads resume if the connection drops.',\n  accept = '.csv,.parquet,.sql,.json',\n  maxLabel = 'CSV, Parquet, SQL or JSON up to 2 GB',\n  browseLabel = 'Choose files',\n  onFiles,\n  variant = 'Dropzone',\n  className,\n}: UploadEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Files'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing uploaded yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Drop files anywhere on this panel, or pick them from your machine. Uploads resume if the connection drops.'"
+                },
+                {
+                  "name": "accept",
+                  "type": "string",
+                  "required": false,
+                  "default": "'.csv,.parquet,.sql,.json'"
+                },
+                {
+                  "name": "maxLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'CSV, Parquet, SQL or JSON up to 2 GB'"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Choose files'"
+                },
+                {
+                  "name": "onFiles",
+                  "type": "(files: File[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "UploadEmptyVariant",
+                  "required": false,
+                  "default": "'Dropzone'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "UploadEmptyProps",
+              "kind": "type",
+              "signature": "export interface UploadEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  accept?: string;\n  maxLabel?: string;\n  browseLabel?: string;\n  onFiles?: (files: File[]) => void;\n  variant?: UploadEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Files'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing uploaded yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Drop files anywhere on this panel, or pick them from your machine. Uploads resume if the connection drops.'"
+                },
+                {
+                  "name": "accept",
+                  "type": "string",
+                  "required": false,
+                  "default": "'.csv,.parquet,.sql,.json'"
+                },
+                {
+                  "name": "maxLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'CSV, Parquet, SQL or JSON up to 2 GB'"
+                },
+                {
+                  "name": "browseLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Choose files'"
+                },
+                {
+                  "name": "onFiles",
+                  "type": "(files: File[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "UploadEmptyVariant",
+                  "required": false,
+                  "default": "'Dropzone'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UploadEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "UploadEmpty variant={variant as 'Dropzone' | 'Compact' | 'Uploading'}"
+      ],
+      "events": [
+        "DropTarget onDragEnter={onDragEnter}",
+        "DropTarget onDragOver={(event) => event.preventDefault()}",
+        "DropTarget onDragLeave={onDragLeave}",
+        "DropTarget onDrop={onDrop}",
+        "EmptyAction onClick={() => inputRef.current?.click()}",
+        "EmptyAction onClick={() => setFiles([])}",
+        "input onChange={(event) => {\n            add(Array.from(event.target.files ?? []));\n            event.target.value = '';\n          }}"
+      ],
+      "responsive": [
+        "sm:p-4",
+        "sm:px-8"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/upload-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Dropzone\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Dropzone",
+        "Compact",
+        "Uploading"
+      ],
+      "control": null
+    }
+  ]
+}

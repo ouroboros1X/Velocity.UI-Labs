@@ -1,0 +1,209 @@
+{
+  "id": "error-state",
+  "name": "Error State",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/error-state",
+  "variants": [
+    {
+      "id": "error-state",
+      "route": "#block/error-state",
+      "label": "Error State",
+      "description": "A failed-generation state with a preserved prompt and retry.",
+      "source": "components/blocks/examples/error-state.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ErrorState"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/error-state.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/error-state.tsx",
+          "facts": [
+            "Local React state",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/error-state",
+        "usage": "\"use client\"\n\nimport { ErrorState } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ErrorState title=\"Could not load results\" onRetry={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present an error and optional retry action.",
+        "guidance": [
+          "Connect retry to your own request.",
+          "Use Inline for a compact message."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/error-state.tsx",
+          "url": "/examples/files/components/blocks/examples/error-state.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/error-state.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/error-state.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/error-state.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Card\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Card\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/error-state.tsx",
+          "exports": [
+            {
+              "name": "ErrorState",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = 'Generation failed',\n  message = 'The model timed out before finishing. Your prompt is preserved — retrying usually resolves this.',\n  retryLabel = 'Retry',\n  retrying: retryingProp,\n  onRetry,\n  variant = 'Card',\n  className,\n}: ErrorStateProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Generation failed'"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The model timed out before finishing. Your prompt is preserved — retrying usually resolves this.'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Retry'"
+                },
+                {
+                  "name": "retrying",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ErrorStateVariant",
+                  "required": false,
+                  "default": "'Card'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ErrorStateProps",
+              "kind": "type",
+              "signature": "export interface ErrorStateProps {\n  title?: string;\n  message?: string;\n  retryLabel?: string;\n  retrying?: boolean;\n  onRetry?: () => void;\n  variant?: ErrorStateVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Generation failed'"
+                },
+                {
+                  "name": "message",
+                  "type": "string",
+                  "required": false,
+                  "default": "'The model timed out before finishing. Your prompt is preserved — retrying usually resolves this.'"
+                },
+                {
+                  "name": "retryLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Retry'"
+                },
+                {
+                  "name": "retrying",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ErrorStateVariant",
+                  "required": false,
+                  "default": "'Card'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ErrorState"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ErrorState variant={variant as 'Card' | 'Inline'}"
+      ],
+      "events": [
+        "button onClick={retry}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/error-state\"\n\nexport default function Example() {\n  return <Demo variant={\"Card\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Card",
+        "Inline"
+      ],
+      "control": null
+    }
+  ]
+}

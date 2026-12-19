@@ -1,0 +1,257 @@
+{
+  "id": "dark-matrix",
+  "name": "Dark Matrix",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/dark-matrix",
+  "variants": [
+    {
+      "id": "dark-matrix",
+      "route": "#block/dark-matrix",
+      "label": "Dark Matrix",
+      "description": "A dark comparison table with dashed rows, mint checks, and per-plan CTA pills.",
+      "source": "components/blocks/examples/dark-matrix.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DarkMatrix"
+          ],
+          "file": "components/spectrumui/blocks/pricing/dark-matrix.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/dark-matrix.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/dark-matrix",
+        "usage": "\"use client\"\n\nimport { DarkMatrix } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DarkMatrix plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} groups={[{label: \"Features\", rows: [{label: \"Projects\", values: [true]}]}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present pricing plans with a feature matrix.",
+        "guidance": [
+          "Connect plan selection to your own checkout or navigation.",
+          "Supply plan data and choose a supported variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/dark-matrix.tsx",
+          "url": "/examples/files/components/blocks/examples/dark-matrix.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/dark-matrix.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/dark-matrix.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/reveal.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/reveal.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/_fixtures/plans.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/dark-matrix.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Sections\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Sections\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/dark-matrix.tsx",
+          "exports": [
+            {
+              "name": "DarkMatrix",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  plans,\n  groups,\n  eyebrow,\n  heading,\n  subheading,\n  hints = {},\n  variant = 'Sections',\n  className,\n}: DarkMatrixProps)",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "FeatureGroup[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "hints",
+                  "type": "Record<string, string>",
+                  "required": false,
+                  "default": "{}"
+                },
+                {
+                  "name": "variant",
+                  "type": "DarkMatrixVariant",
+                  "required": false,
+                  "default": "'Sections'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DarkMatrixProps",
+              "kind": "type",
+              "signature": "export interface DarkMatrixProps {\n  plans: Plan[];\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  groups: FeatureGroup[];\n  hints?: Record<string, string>;\n  variant?: DarkMatrixVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "FeatureGroup[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "hints",
+                  "type": "Record<string, string>",
+                  "required": false,
+                  "default": "{}"
+                },
+                {
+                  "name": "variant",
+                  "type": "DarkMatrixVariant",
+                  "required": false,
+                  "default": "'Sections'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_PLANS",
+              "kind": "export",
+              "signature": "Plan[]"
+            },
+            {
+              "name": "PORTSIDE_COMPARISON",
+              "kind": "export",
+              "signature": "FeatureGroup[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DarkMatrix"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DarkMatrix variant={variant as 'Sections' | 'Flat'}"
+      ],
+      "events": [
+        "select onChange={(event) => setShownPlan(Number(event.target.value))}"
+      ],
+      "responsive": [
+        "@3xl:table-cell",
+        "sm:p-8",
+        "@3xl:hidden",
+        "@3xl:min-w-[720px]",
+        "@3xl:block",
+        "@3xl:flex-row",
+        "@3xl:items-center",
+        "@3xl:justify-between",
+        "@3xl:gap-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/dark-matrix\"\n\nexport default function Example() {\n  return <Demo variant={\"Sections\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Sections",
+        "Flat"
+      ],
+      "control": null
+    }
+  ]
+}

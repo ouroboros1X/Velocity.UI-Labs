@@ -1,0 +1,149 @@
+{
+  "id": "dot-matrix-clock",
+  "name": "Dot Matrix Clock",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/dot-matrix-clock",
+  "variants": [
+    {
+      "id": "dot-matrix-clock",
+      "route": "#ui/dot-matrix-clock",
+      "label": "Dot Matrix Clock",
+      "description": "Live LED dot-matrix digital clock with pulsed colons and 12h/24h format switching.",
+      "source": "app/registry/dot-matrix-clock/dot-matrix-clock-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DotMatrixClock"
+          ],
+          "file": "components/spectrumui/dot-matrix-clock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/dot-matrix-clock.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/dot-matrix-clock",
+        "usage": "<DotMatrixClock use24Hour />",
+        "version": "0.1.0",
+        "purpose": "Live LED dot-matrix digital clock with pulsed colons and 12h/24h format switching.",
+        "guidance": [
+          "Updates once per second using client local time.",
+          "Configure initial use24Hour mode, dotColor and showSeconds."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/dot-matrix-clock/dot-matrix-clock-demo.tsx",
+          "url": "/examples/files/app/registry/dot-matrix-clock/dot-matrix-clock-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dot-matrix-clock.tsx",
+          "url": "/examples/files/components/spectrumui/dot-matrix-clock.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dot-matrix-clock/dot-matrix-clock-demo.tsx",
+          "exports": [
+            {
+              "name": "DotMatrixClockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dot-matrix-clock.tsx",
+          "exports": [
+            {
+              "name": "DotMatrixClock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  use24Hour: initial24h = true,\n  dotColor = \"#38bdf8\",\n  showSeconds = true,\n  className,\n  ...props\n}: DotMatrixClockProps)",
+              "fields": [
+                {
+                  "name": "use24Hour",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "showSeconds",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DotMatrixClockProps",
+              "kind": "type",
+              "signature": "export interface DotMatrixClockProps extends React.HTMLAttributes<HTMLDivElement> {\n  use24Hour?: boolean\n  dotColor?: string\n  showSeconds?: boolean\n}",
+              "fields": [
+                {
+                  "name": "use24Hour",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "showSeconds",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DotMatrixClock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIs24h((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dot-matrix-clock/dot-matrix-clock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

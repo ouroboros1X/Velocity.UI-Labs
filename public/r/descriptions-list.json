@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "descriptions-list",
+  "type": "registry:component",
+  "title": "Descriptions List",
+  "description": "Structured key-value metadata specification grid supporting responsive column spans, horizontal/vertical alignment and bordered divider style.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/descriptions-list/descriptions-list.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/descriptions-list.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface DescriptionsItem {\n  key?: string\n  label: React.ReactNode\n  value: React.ReactNode\n  span?: 1 | 2 | 3\n}\n\nexport interface DescriptionsListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\"> {\n  title?: React.ReactNode\n  extra?: React.ReactNode\n  items: DescriptionsItem[]\n  columns?: 1 | 2 | 3\n  layout?: \"horizontal\" | \"vertical\"\n  bordered?: boolean\n}\n\n/** Structured key-value metadata specification list supporting responsive column spans, horizontal/vertical alignment and bordered grid mode. */\nexport function DescriptionsList({\n  title,\n  extra,\n  items,\n  columns = 2,\n  layout = \"horizontal\",\n  bordered = true,\n  className,\n  ...props\n}: DescriptionsListProps) {\n  const colsClass =\n    columns === 1 ? \"grid-cols-1\" : columns === 3 ? \"grid-cols-1 sm:grid-cols-2 lg:grid-cols-3\" : \"grid-cols-1 sm:grid-cols-2\"\n\n  return (\n    <div\n      className={[\n        \"w-full rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {title || extra ? (\n        <div className=\"flex items-center justify-between gap-2 border-b border-neutral-200 px-5 py-3.5 dark:border-neutral-800\">\n          {title ? <h3 className=\"text-sm font-semibold text-neutral-900 dark:text-neutral-100\">{title}</h3> : <span />}\n          {extra ? <div className=\"text-xs text-neutral-500\">{extra}</div> : null}\n        </div>\n      ) : null}\n\n      <dl className={[\"grid\", colsClass, bordered ? \"divide-y divide-neutral-200 dark:divide-neutral-800\" : \"gap-4 p-5\"].join(\" \")}>\n        {items.map((item, idx) => {\n          const spanClass =\n            item.span === 3 ? \"sm:col-span-2 lg:col-span-3\" : item.span === 2 ? \"sm:col-span-2\" : \"\"\n          return (\n            <div\n              key={item.key ?? `${idx}`}\n              className={[\n                spanClass,\n                bordered ? \"px-5 py-3\" : \"\",\n                layout === \"horizontal\"\n                  ? \"flex items-baseline justify-between gap-4\"\n                  : \"flex flex-col gap-1\",\n              ]\n                .filter(Boolean)\n                .join(\" \")}\n            >\n              <dt className=\"shrink-0 text-xs font-medium text-neutral-500 dark:text-neutral-400\">\n                {item.label}\n              </dt>\n              <dd className=\"text-xs font-semibold text-neutral-900 dark:text-neutral-100 text-right\">\n                {item.value}\n              </dd>\n            </div>\n          )\n        })}\n      </dl>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

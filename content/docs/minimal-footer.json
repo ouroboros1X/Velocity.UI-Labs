@@ -1,0 +1,250 @@
+{
+  "id": "minimal-footer",
+  "name": "Minimal Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/minimal-footer",
+  "variants": [
+    {
+      "id": "minimal-footer",
+      "route": "#block/minimal-footer",
+      "label": "Minimal Footer",
+      "description": "A single-line footer with hover-expanding link clusters, status and socials.",
+      "source": "components/blocks/examples/minimal-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-popover@^1.1.2 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MinimalFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/minimal-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/minimal-footer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/minimal-footer",
+        "usage": "\"use client\"\n\nimport { MinimalFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MinimalFooter brand=\"Northstar\" clusters={[{title:\"Explore\",links:[{label:\"Guide\",href:\"/guide\"}]}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Minimal Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/minimal-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/minimal-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/minimal-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/minimal-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/popover.tsx",
+          "url": "/examples/files/components/ui/popover.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/minimal-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Bar\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bar\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/minimal-footer.tsx",
+          "exports": [
+            {
+              "name": "MinimalFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  brand,\n  socials,\n  clusters,\n  status = 'All systems normal',\n  copyright,\n  variant = 'Bar',\n  className,\n}: MinimalFooterProps)",
+              "fields": [
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "clusters",
+                  "type": "MinimalFooterCluster[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "string",
+                  "required": false,
+                  "default": "'All systems normal'"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MinimalFooterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MinimalFooterProps",
+              "kind": "type",
+              "signature": "export interface MinimalFooterProps {\n  brand: string;\n  socials?: FooterSocial[];\n  clusters: MinimalFooterCluster[];\n  status?: string;\n  copyright?: string;\n  variant?: MinimalFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "clusters",
+                  "type": "MinimalFooterCluster[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "string",
+                  "required": false,
+                  "default": "'All systems normal'"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MinimalFooterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "MinimalFooter",
+        "MinimalDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MinimalFooter variant={variant}",
+        "MinimalDemo variant={variant as 'Bar' | 'Centered'}"
+      ],
+      "events": [
+        "Popover onOpenChange={(next) => setOpen(next ? cluster.title : null)}",
+        "PopoverTrigger onPointerEnter={(event) => {\n                      if (event.pointerType === 'mouse') setOpen(cluster.title);\n                    }}",
+        "PopoverContent onOpenAutoFocus={(event) => event.preventDefault()}",
+        "PopoverContent onPointerLeave={() => setOpen(null)}"
+      ],
+      "responsive": [
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/minimal-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Bar\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Bar",
+        "Centered"
+      ],
+      "control": null
+    }
+  ]
+}

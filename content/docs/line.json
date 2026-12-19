@@ -1,0 +1,232 @@
+{
+  "id": "line",
+  "name": "Line Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/line-chart",
+  "variants": [
+    {
+      "id": "line",
+      "route": "#block/line-chart",
+      "label": "Line Chart",
+      "description": "Multi-series lines with solid, dashed, bump, step, gradient and glow strokes.",
+      "source": "components/blocks/examples/line.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BumpLineChart",
+            "DashedLineChart",
+            "DefaultLineChart",
+            "GlowingLineChart",
+            "GradientLineChart",
+            "StepLineChart"
+          ],
+          "file": "app/registry/charts/line-chart.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/line",
+        "usage": "\"use client\"\n\nimport { DefaultLineChart } from \"velocity-ui-labs/blocks/line\"\n\nexport default function Example() {\n  return (<DefaultLineChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Multi-series lines with solid, dashed, bump, step, gradient and glow strokes.",
+        "guidance": [
+          "The DefaultLineChart example uses sample data. Use LineChart to supply your own series and settings. Preset exports include DefaultLineChart, DashedLineChart, BumpLineChart, StepLineChart, GlowingLineChart, GradientLineChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/line.tsx",
+          "url": "/examples/files/components/blocks/examples/line.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/line-chart.tsx",
+          "url": "/examples/files/app/registry/charts/line-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/line.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/line-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DashedLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "BumpLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StepLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GlowingLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GradientLineChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumLineChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumLineChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumLineChartProps {\n  className?: string;\n  data?: typeof MONTHLY_TRAFFIC;\n  curveType?: LineCurve;\n  strokeVariant?: StrokeVariant;\n  desktopStroke?: StrokeVariant;\n  mobileStroke?: StrokeVariant;\n  glowing?: boolean;\n  gradientStroke?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n  showDots?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof MONTHLY_TRAFFIC",
+                  "required": false,
+                  "default": "MONTHLY_TRAFFIC"
+                },
+                {
+                  "name": "curveType",
+                  "type": "LineCurve",
+                  "required": false,
+                  "default": "'monotone'"
+                },
+                {
+                  "name": "strokeVariant",
+                  "type": "StrokeVariant",
+                  "required": false,
+                  "default": "'solid'"
+                },
+                {
+                  "name": "desktopStroke",
+                  "type": "StrokeVariant",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "mobileStroke",
+                  "type": "StrokeVariant",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "gradientStroke",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "showDots",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DashedLineChart",
+        "BumpLineChart",
+        "StepLineChart",
+        "GradientLineChart",
+        "GlowingLineChart",
+        "DefaultLineChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/line\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Dashed",
+        "Bump",
+        "Step",
+        "Gradient",
+        "Glowing"
+      ],
+      "control": null
+    }
+  ]
+}

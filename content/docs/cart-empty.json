@@ -1,0 +1,247 @@
+{
+  "id": "cart-empty",
+  "name": "Empty Cart",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-cart",
+  "variants": [
+    {
+      "id": "cart-empty",
+      "route": "#block/empty-cart",
+      "label": "Empty Cart",
+      "description": "An empty bag with three recently viewed products that add for real.",
+      "source": "components/blocks/examples/cart-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CartEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/cart-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/cart-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cart-empty",
+        "usage": "\"use client\"\n\nimport { CartEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<CartEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Empty Cart block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cart-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/cart-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/cart-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/cart-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cart-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Recent\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Recent\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/cart-empty.tsx",
+          "exports": [
+            {
+              "name": "CartEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Cart',\n  title = 'Your cart is empty',\n  description = 'Nothing in here yet. These are the three things you looked at last, and adding one puts it straight in the bag.',\n  products = PRODUCTS,\n  currency = '$',\n  shopLabel = 'Continue shopping',\n  onAdd,\n  variant = 'Recent',\n  className,\n}: CartEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Cart'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Your cart is empty'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing in here yet. These are the three things you looked at last, and adding one puts it straight in the bag.'"
+                },
+                {
+                  "name": "products",
+                  "type": "CartProduct[]",
+                  "required": false,
+                  "default": "PRODUCTS"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "shopLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Continue shopping'"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "CartEmptyVariant",
+                  "required": false,
+                  "default": "'Recent'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CartEmptyProps",
+              "kind": "type",
+              "signature": "export interface CartEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  /** What the reader was looking at. An empty cart with no way back is a dead end. */\n  products?: CartProduct[];\n  currency?: string;\n  shopLabel?: string;\n  onAdd?: (id: string) => void;\n  variant?: CartEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Cart'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Your cart is empty'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing in here yet. These are the three things you looked at last, and adding one puts it straight in the bag.'"
+                },
+                {
+                  "name": "products",
+                  "type": "CartProduct[]",
+                  "required": false,
+                  "default": "PRODUCTS"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "shopLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Continue shopping'"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "CartEmptyVariant",
+                  "required": false,
+                  "default": "'Recent'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CartEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CartEmpty variant={variant as 'Recent' | 'Minimal'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => setLines([])}",
+        "EmptyAction onClick={() => add(product.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cart-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Recent\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Recent",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

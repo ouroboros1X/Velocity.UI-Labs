@@ -1,0 +1,249 @@
+{
+  "id": "streaming-text",
+  "name": "Streaming Text",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/streaming-text",
+  "variants": [
+    {
+      "id": "streaming-text",
+      "route": "#block/streaming-text",
+      "label": "Streaming Text",
+      "description": "A streamed answer with inline citations, sources, and follow-ups.",
+      "source": "components/blocks/examples/streaming-text.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StreamingText"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/streaming-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/streaming-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/streaming-text.tsx",
+          "facts": [
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/streaming-text",
+        "usage": "\"use client\"\n\nimport { StreamingText } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<StreamingText text=\"Hello\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Streaming Text block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/streaming-text.tsx",
+          "url": "/examples/files/components/blocks/examples/streaming-text.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/streaming-text.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/streaming-text.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/streaming-text.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Answer\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Answer\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/streaming-text.tsx",
+          "exports": [
+            {
+              "name": "StreamingText",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  text,\n  streaming = false,\n  citations = [],\n  followUps = [],\n  onFollowUp,\n  variant = 'Answer',\n  className,\n}: StreamingTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "streaming",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "citations",
+                  "type": "Citation[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "followUps",
+                  "type": "SuggestedPrompt[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onFollowUp",
+                  "type": "(prompt: SuggestedPrompt) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "StreamingTextVariant",
+                  "required": false,
+                  "default": "'Answer'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StreamingTextProps",
+              "kind": "type",
+              "signature": "export interface StreamingTextProps {\n  text: string;\n  streaming?: boolean;\n  citations?: Citation[];\n  followUps?: SuggestedPrompt[];\n  onFollowUp?: (prompt: SuggestedPrompt) => void;\n  variant?: StreamingTextVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "streaming",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "citations",
+                  "type": "Citation[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "followUps",
+                  "type": "SuggestedPrompt[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onFollowUp",
+                  "type": "(prompt: SuggestedPrompt) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "StreamingTextVariant",
+                  "required": false,
+                  "default": "'Answer'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_SUGGESTED_PROMPTS",
+              "kind": "export",
+              "signature": "SuggestedPrompt[]"
+            },
+            {
+              "name": "PORTSIDE_CITATIONS",
+              "kind": "export",
+              "signature": "Citation[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StreamingText",
+        "StreamingTextDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StreamingText variant={variant}",
+        "StreamingTextDemo variant={variant as 'Answer' | 'Sources'}"
+      ],
+      "events": [
+        "button onClick={() => onFollowUp?.(prompt)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/streaming-text\"\n\nexport default function Example() {\n  return <Demo variant={\"Answer\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Answer",
+        "Sources"
+      ],
+      "control": null
+    }
+  ]
+}

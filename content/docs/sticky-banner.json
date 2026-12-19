@@ -1,0 +1,232 @@
+{
+  "id": "sticky-banner",
+  "name": "Sticky Banner",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/sticky-banner",
+  "variants": [
+    {
+      "id": "sticky-banner",
+      "route": "#ui/sticky-banner",
+      "label": "Interactive",
+      "description": "Dismissible sticky announcement banner with optional action trigger and light/dark styling.",
+      "source": "app/registry/sticky-banner/sticky-banner-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StickyBanner"
+          ],
+          "file": "components/spectrumui/sticky-banner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/sticky-banner/sticky-banner-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/sticky-banner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/sticky-banner",
+        "usage": "<StickyBanner actionLabel=\"Read more\">Release v2.0 is live.</StickyBanner>",
+        "version": "0.1.0",
+        "purpose": "Dismissible sticky announcement banner with optional action trigger and light/dark styling.",
+        "guidance": [
+          "Place near the top of an application layout or marketing shell.",
+          "Uses accessible landmark region and dismiss button labeling."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/sticky-banner/sticky-banner-demo.tsx",
+          "url": "/examples/files/app/registry/sticky-banner/sticky-banner-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/sticky-banner.tsx",
+          "url": "/examples/files/components/spectrumui/sticky-banner.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/sticky-banner/sticky-banner-demo.tsx",
+          "exports": [
+            {
+              "name": "StickyBannerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/sticky-banner.tsx",
+          "exports": [
+            {
+              "name": "StickyBanner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  dismissible = true,\n  defaultOpen = true,\n  onDismiss,\n  actionLabel,\n  actionHref,\n  onAction,\n  className,\n  children,\n  ...props\n}: StickyBannerProps)",
+              "fields": [
+                {
+                  "name": "dismissible",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actionLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actionHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StickyBannerProps",
+              "kind": "type",
+              "signature": "export interface StickyBannerProps extends React.HTMLAttributes<HTMLDivElement> {\n  dismissible?: boolean\n  defaultOpen?: boolean\n  onDismiss?: () => void\n  actionLabel?: string\n  actionHref?: string\n  onAction?: () => void\n}",
+              "fields": [
+                {
+                  "name": "dismissible",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actionLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "actionHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAction",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StickyBanner"
+      ],
+      "sampleText": [
+        "Velocity UI Labs now ships 480+ typed components and MCP metadata.",
+        "Reset banner"
+      ],
+      "attributes": [
+        "StickyBanner onAction={() => setKey((k) => k + 1)}",
+        "button type=\"button\"",
+        "button onClick={() => setKey((k) => k + 1)}"
+      ],
+      "events": [
+        "StickyBanner onAction={() => setKey((k) => k + 1)}",
+        "button onClick={() => setKey((k) => k + 1)}",
+        "button onClick={onAction}",
+        "button onClick={() => {\n            setOpen(false)\n            onDismiss?.()\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/sticky-banner/sticky-banner-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-sticky-banner",
+      "route": "#ui/sticky-banner/reference",
+      "label": "Reference",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/sticky-banner",
+      "external": true,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-faq-compact",
+  "type": "registry:component",
+  "title": "Accordion FAQ Compact",
+  "description": "Compact FAQ accordion with smooth chevron rotation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/accordion-faq-compact/accordion-faq-compact.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/accordion-faq-compact.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ChevronDown } from \"lucide-react\";\n\nexport interface AccordionFaqCompactProps {\n  className?: string;\n}\n\nconst ITEMS = [\n  { q: \"Are components tree-shakeable?\", a: \"Yes, each component is exported standalone with zero @/ path aliases.\" },\n  { q: \"Does it support Tailwind v4?\", a: \"All utilities and dark-mode variants work natively in Tailwind v3 and v4.\" },\n];\n\nexport function AccordionFaqCompact({ className = \"\" }: AccordionFaqCompactProps) {\n  const [open, setOpen] = useState(0);\n\n  return (\n    <div\n      className={`w-full max-w-md divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white text-xs text-zinc-900 shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      {ITEMS.map((item, idx) => (\n        <div key={item.q}>\n          <button\n            type=\"button\"\n            onClick={() => setOpen(open === idx ? -1 : idx)}\n            className=\"flex w-full items-center justify-between px-4 py-3 text-left font-semibold\"\n          >\n            <span>{item.q}</span>\n            <ChevronDown className={`h-4 w-4 transition ${open === idx ? \"rotate-180\" : \"\"}`} />\n          </button>\n          {open === idx && (\n            <div className=\"px-4 pb-3 text-zinc-500 dark:text-zinc-400\">{item.a}</div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

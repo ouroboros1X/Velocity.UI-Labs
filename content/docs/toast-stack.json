@@ -1,0 +1,509 @@
+{
+  "id": "toast-stack",
+  "name": "Toast",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/toast",
+  "variants": [
+    {
+      "id": "toast-stack",
+      "route": "#ui/toast",
+      "label": "Stack",
+      "description": "Stacked toasts with status morphs, swipe to dismiss, actions and layout-aware motion.",
+      "source": "app/registry/toast-stack/toast-stack-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AnimatedToastStack"
+          ],
+          "file": "components/motion/animated-toast-stack.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/toast-stack/toast-stack-demo.tsx",
+          "facts": [
+            "Browser APIs",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/motion/animated-toast-stack.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Portals",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/toast-stack/toast-stack-demo.tsx",
+          "url": "/examples/files/app/registry/toast-stack/toast-stack-demo.tsx.txt"
+        },
+        {
+          "path": "components/motion/animated-toast-stack.tsx",
+          "url": "/examples/files/components/motion/animated-toast-stack.tsx.txt"
+        },
+        {
+          "path": "lib/ease.ts",
+          "url": "/examples/files/lib/ease.ts.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/toast-stack/toast-stack-demo.tsx",
+          "exports": [
+            {
+              "name": "ToastStackDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/motion/animated-toast-stack.tsx",
+          "exports": [
+            {
+              "name": "useAnimatedToastStack",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  initialToasts = [],\n  defaultDuration = 4200,\n  limit,\n}: UseAnimatedToastStackOptions = {})",
+              "fields": [
+                {
+                  "name": "initialToasts",
+                  "type": "ToastInput[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "defaultDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "4200"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnimatedToastStack",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  toasts,\n  onDismiss,\n  position = \"bottom-right\",\n  placement,\n  fixed = false,\n  portal,\n  portalRoot,\n  maxVisible = 4,\n  className,\n  classNames,\n  icons,\n  renderToast,\n}: AnimatedToastStackProps)",
+              "fields": [
+                {
+                  "name": "toasts",
+                  "type": "AnimatedToast[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "position",
+                  "type": "ToastPosition",
+                  "required": false,
+                  "default": "\"bottom-right\""
+                },
+                {
+                  "name": "placement",
+                  "type": "\"static\" | \"fixed\" | \"absolute\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fixed",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "portal",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "portalRoot",
+                  "type": "Element | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "maxVisible",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "classNames",
+                  "type": "ToastClassNames",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "icons",
+                  "type": "Partial<Record<ToastStatus, ReactNode>>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderToast",
+                  "type": "(toast: AnimatedToast) => ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnimatedToast",
+              "kind": "type",
+              "signature": "export type AnimatedToast = {\n  id: string;\n  title: ReactNode;\n  description?: ReactNode;\n  status?: ToastStatus;\n  icon?: ReactNode;\n  action?: AnimatedToastAction;\n  duration?: number;\n  dismissible?: boolean;\n  createdAt?: number;\n};",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "description",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "ToastStatus",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "icon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "action",
+                  "type": "AnimatedToastAction",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "dismissible",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "createdAt",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnimatedToastStackProps",
+              "kind": "type",
+              "signature": "export interface AnimatedToastStackProps {\n  toasts: AnimatedToast[];\n  onDismiss?: (id: string) => void;\n  position?: ToastPosition;\n  placement?: \"static\" | \"fixed\" | \"absolute\";\n  fixed?: boolean;\n  portal?: boolean;\n  portalRoot?: Element | null;\n  maxVisible?: number;\n  className?: string;\n  classNames?: ToastClassNames;\n  icons?: Partial<Record<ToastStatus, ReactNode>>;\n  renderToast?: (toast: AnimatedToast) => ReactNode;\n}",
+              "fields": [
+                {
+                  "name": "toasts",
+                  "type": "AnimatedToast[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "position",
+                  "type": "ToastPosition",
+                  "required": false,
+                  "default": "\"bottom-right\""
+                },
+                {
+                  "name": "placement",
+                  "type": "\"static\" | \"fixed\" | \"absolute\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fixed",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "portal",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "portalRoot",
+                  "type": "Element | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "maxVisible",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "classNames",
+                  "type": "ToastClassNames",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "icons",
+                  "type": "Partial<Record<ToastStatus, ReactNode>>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "renderToast",
+                  "type": "(toast: AnimatedToast) => ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "UseAnimatedToastStackOptions",
+              "kind": "type",
+              "signature": "export interface UseAnimatedToastStackOptions {\n  initialToasts?: ToastInput[];\n  defaultDuration?: number;\n  limit?: number;\n}",
+              "fields": [
+                {
+                  "name": "initialToasts",
+                  "type": "ToastInput[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "defaultDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "4200"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PillButton",
+        "AnimatedToastStack"
+      ],
+      "sampleText": [
+        "Deploy",
+        "Info",
+        "Error",
+        "Neutral",
+        "Toasts stack, morph between statuses and swipe away."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={onClick}",
+        "PillButton onClick={deploy}",
+        "PillButton onClick={() => showToast({ status: 'neutral', title: 'Copied to clipboard' })}",
+        "AnimatedToastStack onDismiss={dismissToast}"
+      ],
+      "events": [
+        "button onClick={onClick}",
+        "PillButton onClick={deploy}",
+        "PillButton onClick={() =>\n            showToast({\n              status: 'info',\n              title: 'New comment',\n              description: 'Ava replied on “Empty states”.',\n            })\n          }",
+        "PillButton onClick={() =>\n            showToast({\n              status: 'error',\n              title: 'Payment failed',\n              description: 'Card declined. Try another method.',\n              action: { label: 'Retry', onClick: () => undefined },\n            })\n          }",
+        "PillButton onClick={() => showToast({ status: 'neutral', title: 'Copied to clipboard' })}",
+        "AnimatedToastStack onDismiss={dismissToast}",
+        "ToastItem onDismiss={onDismiss}",
+        "motion.li onDragEnd={(_, info) => {\n        if (!canDismiss || !onDismiss) return;\n        if (Math.abs(info.offset.x) > 72 || Math.abs(info.velocity.x) > 520) {\n          onDismiss(toast.id);\n        }\n      }}",
+        "button onClick={() => toast.action?.onClick(toast)}",
+        "button onClick={() => onDismiss?.(toast.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/toast-stack/toast-stack-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/toast-stack",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-toast",
+      "route": "#ui/toast/single",
+      "label": "Single",
+      "description": null,
+      "source": "components/shadcn/sonner-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "radix-ui",
+        "sonner",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 radix-ui@^1.8.4 sonner@^2.0.7 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Button"
+          ],
+          "file": "components/shadcn/button.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/shadcn/sonner-demo.tsx",
+          "url": "/examples/files/components/shadcn/sonner-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/button.tsx",
+          "url": "/examples/files/components/shadcn/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/sonner-demo.tsx",
+          "exports": [
+            {
+              "name": "SonnerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/button.tsx",
+          "exports": [
+            {
+              "name": "Button",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n  })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                },
+                {
+                  "name": "size",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                },
+                {
+                  "name": "asChild",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Button"
+      ],
+      "sampleText": [
+        "Show Toast"
+      ],
+      "attributes": [
+        "Button variant=\"outline\""
+      ],
+      "events": [
+        "Button onClick={() =>\n        toast(\"Event has been created\", {\n          description: \"Sunday, December 03, 2023 at 9:00 AM\",\n          action: {\n            label: \"Undo\",\n            onClick: () => console.log(\"Undo\"),\n          },\n        })\n      }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/sonner-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/toast",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

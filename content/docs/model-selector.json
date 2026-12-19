@@ -1,0 +1,207 @@
+{
+  "id": "model-selector",
+  "name": "Model Selector",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/model-selector",
+  "variants": [
+    {
+      "id": "model-selector",
+      "route": "#block/model-selector",
+      "label": "Model Selector",
+      "description": "A model picker as a radio list or segmented control, with badges and disabled states.",
+      "source": "components/blocks/examples/model-selector.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ModelSelector"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/model-selector.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/model-selector.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/model-selector",
+        "usage": "\"use client\"\n\nimport { ModelSelector } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ModelSelector models={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Model Selector block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/model-selector.tsx",
+          "url": "/examples/files/components/blocks/examples/model-selector.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/model-selector.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/model-selector.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/model-selector.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"List\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/model-selector.tsx",
+          "exports": [
+            {
+              "name": "ModelSelector",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  models,\n  value: valueProp,\n  onChange,\n  variant = 'List',\n  className,\n}: ModelSelectorProps)",
+              "fields": [
+                {
+                  "name": "models",
+                  "type": "ModelOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ModelSelectorVariant",
+                  "required": false,
+                  "default": "'List'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ModelSelectorProps",
+              "kind": "type",
+              "signature": "export interface ModelSelectorProps {\n  models: ModelOption[];\n  value?: string;\n  onChange?: (id: string) => void;\n  variant?: ModelSelectorVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "models",
+                  "type": "ModelOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ModelSelectorVariant",
+                  "required": false,
+                  "default": "'List'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_MODELS",
+              "kind": "export",
+              "signature": "ModelOption[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ModelSelector"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ModelSelector variant={variant as 'List' | 'Segmented'}"
+      ],
+      "events": [
+        "button onClick={() => select(model.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/model-selector\"\n\nexport default function Example() {\n  return <Demo variant={\"List\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "List",
+        "Segmented"
+      ],
+      "control": null
+    }
+  ]
+}

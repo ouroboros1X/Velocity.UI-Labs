@@ -1,0 +1,126 @@
+{
+  "id": "draggable-grid",
+  "name": "Draggable Grid",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/draggable-grid",
+  "variants": [
+    {
+      "id": "draggable-grid",
+      "route": "#ui/draggable-grid",
+      "label": "Draggable Grid",
+      "description": "Tactile drag-to-pan 2D canvas gallery with smooth velocity clamping and center reset button.",
+      "source": "app/registry/draggable-grid/draggable-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DraggableGrid"
+          ],
+          "file": "components/spectrumui/draggable-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/draggable-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/draggable-grid",
+        "usage": "<DraggableGrid items={[{ id: \"1\", title: \"Tile\", subtitle: \"UI\", accent: \"#38bdf8\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Tactile drag-to-pan 2D canvas gallery with smooth velocity clamping and center reset button.",
+        "guidance": [
+          "Clamps pan offset cleanly within bounded surface coordinates.",
+          "Customize grid card items with accent colors and subtitles."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/draggable-grid/draggable-grid-demo.tsx",
+          "url": "/examples/files/app/registry/draggable-grid/draggable-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/draggable-grid.tsx",
+          "url": "/examples/files/components/spectrumui/draggable-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/draggable-grid/draggable-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "DraggableGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/draggable-grid.tsx",
+          "exports": [
+            {
+              "name": "DraggableGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ items, className, ...props }: DraggableGridProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "DraggableGridItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DraggableGridProps",
+              "kind": "type",
+              "signature": "export interface DraggableGridProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: DraggableGridItem[]\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "DraggableGridItem[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DraggableGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerDown={(e) => {\n        drag.current = { active: true, sx: e.clientX, sy: e.clientY, ox: offset.x, oy: offset.y }\n      }}",
+        "div onPointerMove={(e) => {\n        if (!drag.current.active) return\n        const nx = Math.max(-180, Math.min(180, drag.current.ox + (e.clientX - drag.current.sx)))\n        const ny = Math.max(-110, Math.min(110, drag.current.oy + (e.clientY - drag.current.sy)))\n        setOffset({ x: nx, y: ny })\n      }}",
+        "div onPointerUp={() => {\n        drag.current.active = false\n      }}",
+        "div onPointerLeave={() => {\n        drag.current.active = false\n      }}",
+        "button onClick={(e) => {\n          e.stopPropagation()\n          setOffset({ x: 0, y: 0 })\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/draggable-grid/draggable-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

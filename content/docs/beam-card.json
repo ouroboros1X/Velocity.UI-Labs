@@ -1,0 +1,235 @@
+{
+  "id": "beam-card",
+  "name": "Beam Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/beam-card",
+  "variants": [
+    {
+      "id": "beam-card",
+      "route": "#ui/beam-card",
+      "label": "Beam Card",
+      "description": "A card wrapped in an animated border beam, traveling or breathing, in four color palettes.",
+      "source": "app/registry/beam-card/beam-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "border-beam",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install border-beam@^1.3.0 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BeamCard"
+          ],
+          "file": "components/spectrumui/beam-card.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/beam-card",
+        "usage": "\"use client\"\n\nimport { BeamCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BeamCard>Project overview</BeamCard>)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Beam Card component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/beam-card/beam-card-demo.tsx",
+          "url": "/examples/files/app/registry/beam-card/beam-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/beam-card.tsx",
+          "url": "/examples/files/components/spectrumui/beam-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-surface-theme.ts",
+          "url": "/examples/files/components/spectrumui/use-surface-theme.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/beam-card/beam-card-demo.tsx",
+          "exports": [
+            {
+              "name": "BeamCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/beam-card.tsx",
+          "exports": [
+            {
+              "name": "BeamCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  eyebrow,\n  title,\n  description,\n  children,\n  size = 'md',\n  colorVariant = 'colorful',\n  theme = 'auto',\n  active = true,\n  strength = 1,\n  className,\n}: BeamCardProps)",
+              "fields": [
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "Extract<BorderBeamSize, 'md' | 'sm' | 'pulse-inner' | 'pulse-outside'>",
+                  "required": false,
+                  "default": "'md'"
+                },
+                {
+                  "name": "colorVariant",
+                  "type": "BorderBeamColorVariant",
+                  "required": false,
+                  "default": "'colorful'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BeamCardProps",
+              "kind": "type",
+              "signature": "export interface BeamCardProps {\n  /** Small mono label above the title */\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  /** Body content rendered under the description */\n  children?: React.ReactNode;\n  /** Beam family: \"md\" travels, \"pulse-inner\" breathes inside, \"pulse-outside\" blooms out. Default \"md\" */\n  size?: Extract<BorderBeamSize, 'md' | 'sm' | 'pulse-inner' | 'pulse-outside'>;\n  /** Palette: \"colorful\" | \"ocean\" | \"sunset\" | \"mono\". Default \"colorful\" */\n  colorVariant?: BorderBeamColorVariant;\n  /** \"auto\" follows a `.dark`/`.light` class on <html>, then the OS. Default \"auto\" */\n  theme?: SurfaceTheme;\n  /** Play or fade the beam out. Default true */\n  active?: boolean;\n  /** Beam intensity 0–1. Default 1 */\n  strength?: number;\n  /** Classes for the inner card */\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "Extract<BorderBeamSize, 'md' | 'sm' | 'pulse-inner' | 'pulse-outside'>",
+                  "required": false,
+                  "default": "'md'"
+                },
+                {
+                  "name": "colorVariant",
+                  "type": "BorderBeamColorVariant",
+                  "required": false,
+                  "default": "'colorful'"
+                },
+                {
+                  "name": "theme",
+                  "type": "SurfaceTheme",
+                  "required": false,
+                  "default": "'auto'"
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "strength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BeamCard"
+      ],
+      "sampleText": [
+        "18",
+        "ms p95",
+        "Traveling and breathing beams that hug the radius of each card."
+      ],
+      "attributes": [
+        "BeamCard size=\"pulse-outside\""
+      ],
+      "events": [],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/beam-card/beam-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/beam-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

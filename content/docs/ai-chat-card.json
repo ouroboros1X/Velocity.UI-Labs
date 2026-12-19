@@ -1,0 +1,266 @@
+{
+  "id": "ai-chat-card",
+  "name": "AI Chat Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/ai-chat-card",
+  "variants": [
+    {
+      "id": "ai-chat-card",
+      "route": "#ui/ai-chat-card",
+      "label": "AI Chat Card",
+      "description": "An AI chat card that types prompts into its composer, with send, attach and reset actions.",
+      "source": "app/registry/ai-chat-card/ai-chat-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AIChatCard"
+          ],
+          "file": "components/spectrumui/ai-chat-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/ai-chat-card.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/ai-chat-card",
+        "usage": "\"use client\"\n\nimport { AIChatCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AIChatCard />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the AI Chat Card component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ai-chat-card/ai-chat-card-demo.tsx",
+          "url": "/examples/files/app/registry/ai-chat-card/ai-chat-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/ai-chat-card.tsx",
+          "url": "/examples/files/components/spectrumui/ai-chat-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-typewriter.ts",
+          "url": "/examples/files/components/spectrumui/use-typewriter.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ai-chat-card/ai-chat-card-demo.tsx",
+          "exports": [
+            {
+              "name": "AIChatCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/ai-chat-card.tsx",
+          "exports": [
+            {
+              "name": "AIChatCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  title = \"New Chat\",\n  subtitle = \"How can I help you today?\",\n  greeting = \"Morning, Arihant!\",\n  prompt = \"What are we working on today? Press send to start a new conversation\",\n  prompts = DEFAULT_PROMPTS,\n  autoType = true,\n  placeholder = \"Ask anything…\",\n  icon,\n  onSend,\n  onReset,\n  onAttach,\n  className,\n}: AIChatCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"New Chat\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"How can I help you today?\""
+                },
+                {
+                  "name": "greeting",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Morning, Arihant!\""
+                },
+                {
+                  "name": "prompt",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"What are we working on today? Press send to start a new conversation\""
+                },
+                {
+                  "name": "prompts",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_PROMPTS"
+                },
+                {
+                  "name": "autoType",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ask anything…\""
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSend",
+                  "type": "(message: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReset",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAttach",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AIChatCardProps",
+              "kind": "type",
+              "signature": "export interface AIChatCardProps {\n  title?: string;\n  subtitle?: string;\n  greeting?: string;\n  prompt?: string;\n  /** Prompts the composer types out on a loop. */\n  prompts?: string[];\n  /** Turn the prompt-typing animation off. */\n  autoType?: boolean;\n  placeholder?: string;\n  icon?: React.ReactNode;\n  onSend?: (message: string) => void;\n  onReset?: () => void;\n  onAttach?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"New Chat\""
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"How can I help you today?\""
+                },
+                {
+                  "name": "greeting",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Morning, Arihant!\""
+                },
+                {
+                  "name": "prompt",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"What are we working on today? Press send to start a new conversation\""
+                },
+                {
+                  "name": "prompts",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "DEFAULT_PROMPTS"
+                },
+                {
+                  "name": "autoType",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ask anything…\""
+                },
+                {
+                  "name": "icon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSend",
+                  "type": "(message: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReset",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAttach",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AIChatCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "motion.button onClick={() => {\n            setSpins((count) => count + 1);\n            setUserActive(false);\n            setUserMessage(\"\");\n            onReset?.();\n          }}",
+        "textarea onChange={(event) => setUserMessage(event.target.value)}",
+        "div onClick={takeOver}",
+        "motion.button onClick={onAttach}",
+        "motion.button onClick={() => onSend?.(message)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ai-chat-card/ai-chat-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/ai-chat-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

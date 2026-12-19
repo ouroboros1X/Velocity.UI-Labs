@@ -1,0 +1,321 @@
+{
+  "id": "speeding-text",
+  "name": "Speeding Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/speeding-text",
+  "variants": [
+    {
+      "id": "speeding-text",
+      "route": "#ui/speeding-text",
+      "label": "Speeding Text",
+      "description": "A locale-aware numeric count or rotating word sequence with a light blur transition.",
+      "source": "app/registry/speeding-text/speeding-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpeedingText"
+          ],
+          "file": "components/spectrumui/speeding-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/speeding-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/speeding-text",
+        "usage": "<SpeedingText value={20000} from={0} prefix=\"$\" />",
+        "version": "0.1.0",
+        "purpose": "Count to a formatted number or cycle short words with a directional blur transition.",
+        "guidance": [
+          "Use words for short phrases that fit the available width.",
+          "Set startOnView to false for values already visible on initial page load."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/speeding-text/speeding-text-demo.tsx",
+          "url": "/examples/files/app/registry/speeding-text/speeding-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/speeding-text.tsx",
+          "url": "/examples/files/components/spectrumui/speeding-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/speeding-text/speeding-text-demo.tsx",
+          "exports": [
+            {
+              "name": "SpeedingTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/speeding-text.tsx",
+          "exports": [
+            {
+              "name": "SpeedingText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value = 20000,\n  from = 0,\n  words,\n  duration = 2200,\n  interval = 1400,\n  prefix = \"\",\n  suffix = \"\",\n  locale = \"en-US\",\n  decimals = 0,\n  loop = true,\n  blurStrength = 1,\n  maxBlur = 14,\n  startOnView = true,\n  paused = false,\n  replayOnClick = false,\n  onClick,\n  onKeyDown,\n  className,\n  style,\n  ...props\n}: SpeedingTextProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "20000"
+                },
+                {
+                  "name": "from",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "2200"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "1400"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "decimals",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "blurStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "maxBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "startOnView",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "replayOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpeedingTextProps",
+              "kind": "type",
+              "signature": "export interface SpeedingTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  value?: number\n  from?: number\n  words?: string[]\n  duration?: number\n  interval?: number\n  prefix?: string\n  suffix?: string\n  locale?: string\n  decimals?: number\n  loop?: boolean\n  blurStrength?: number\n  maxBlur?: number\n  startOnView?: boolean\n  paused?: boolean\n  replayOnClick?: boolean\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "20000"
+                },
+                {
+                  "name": "from",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "words",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "2200"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "1400"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"en-US\""
+                },
+                {
+                  "name": "decimals",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "blurStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "maxBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "14"
+                },
+                {
+                  "name": "startOnView",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "replayOnClick",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpeedingText"
+      ],
+      "sampleText": [
+        "Click the words to replay"
+      ],
+      "attributes": [
+        "SpeedingText value={48250}"
+      ],
+      "events": [
+        "span onClick={handleClick}",
+        "span onKeyDown={event => {\n      onKeyDown?.(event)\n      if (replayOnClick && !event.defaultPrevented && (event.key === \"Enter\" || event.key === \" \")) {\n        event.preventDefault()\n        if (list) setWordIndex(0)\n        setReplay(key => key + 1)\n      }\n    }}"
+      ],
+      "responsive": [
+        "sm:text-7xl"
+      ],
+      "tokens": [
+        "var(--speed-blur)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/speeding-text/speeding-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/speeding-text",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

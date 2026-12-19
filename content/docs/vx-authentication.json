@@ -1,0 +1,94 @@
+{
+  "id": "vx-authentication",
+  "name": "Account Access",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/account-access",
+  "variants": [
+    {
+      "id": "vx-authentication",
+      "route": "#block/account-access",
+      "label": "Account Access",
+      "description": "Switch between sign in, registration, recovery and a simulated verification step.",
+      "source": "components/velocity/kit/authentication.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/authentication.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/authentication.tsx",
+          "url": "/examples/files/components/velocity/kit/authentication.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/authentication.tsx",
+          "exports": [
+            {
+              "name": "AuthenticationDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Account Access\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Account Access\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "ATELIER / MEMBERS",
+        "Welcome to the studio.",
+        "Local form demo. Use fictional details only.",
+        "Email",
+        "Password",
+        "Demo code · 204816",
+        "Demo complete",
+        "Continue"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "form onSubmit={(e) => {\n            e.preventDefault()\n            next(step + 1)\n          }}",
+        "input type=\"email\"",
+        "input required=true",
+        "input type=\"password\"",
+        "input required=true",
+        "input required=true",
+        "button type=\"button\"",
+        "button onClick={() => {\n                    set(x)\n                    next(0)\n                  }}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n            e.preventDefault()\n            next(step + 1)\n          }}",
+        "button onClick={() => {\n                    set(x)\n                    next(0)\n                  }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/authentication\"\n\nexport default function Example() {\n  return <Demo title={\"Account Access\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

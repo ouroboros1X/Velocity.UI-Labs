@@ -1,0 +1,48 @@
+{
+  "id": "badge",
+  "description": "Tilt and flip an event credential to read its reverse.",
+  "usage": "\"use client\"\n\nimport { EventBadge3D } from \"velocity-ui-labs/catalog/badge\"\n\nexport default function Example() {\n  return (<EventBadge3D event=\"Field Notes\" name=\"Alex\" role=\"Designer\" number=\"A-12\" />)\n}",
+  "guidance": [
+    "Uses CSS perspective and a keyboard button in place of external models and a simulated lanyard. onFlip receives the new face.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "EventBadge3D",
+      "signature": "EventBadge3D({ event, name, role, number, onFlip }: { event: string; name: string; role?: string; number?: string; onFlip?: (back: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "event",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "role",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "number",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "onFlip",
+          "type": "((back: boolean) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

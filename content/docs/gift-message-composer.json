@@ -1,0 +1,147 @@
+{
+  "id": "gift-message-composer",
+  "name": "Gift Message Composer",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/gift-message-composer",
+  "variants": [
+    {
+      "id": "gift-message-composer",
+      "route": "#block/gift-message-composer",
+      "label": "Gift Message Composer",
+      "description": "Interactive Gift Message Composer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/gift-message-composer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GiftMessageComposer"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/gift-message-composer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/gift-message-composer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/gift-message-composer",
+        "usage": "<GiftMessageComposer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Gift Message Composer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/gift-message-composer.tsx",
+          "url": "/examples/files/components/blocks/examples/gift-message-composer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/gift-message-composer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/gift-message-composer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/gift-message-composer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/gift-message-composer.tsx",
+          "exports": [
+            {
+              "name": "GiftMessageComposer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: GiftMessageComposerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GiftMessageComposerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GiftMessageComposerProps",
+              "kind": "type",
+              "signature": "export interface GiftMessageComposerProps {\n  variant?: GiftMessageComposerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GiftMessageComposerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GiftMessageComposer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "GiftMessageComposer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/gift-message-composer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "id": "message-actions",
+  "name": "Message Actions",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/message-actions",
+  "variants": [
+    {
+      "id": "message-actions",
+      "route": "#block/message-actions",
+      "label": "Message Actions",
+      "description": "Per-message controls — copy, regenerate, and thumb feedback.",
+      "source": "components/blocks/examples/message-actions.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MessageActions"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/message-actions.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/message-actions.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/message-actions",
+        "usage": "\"use client\"\n\nimport { MessageActions } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MessageActions content=\"Hello\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Message Actions block.",
+        "guidance": [
+          "Provide data and callbacks for application behavior.",
+          "Configure the component with its exported props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/message-actions.tsx",
+          "url": "/examples/files/components/blocks/examples/message-actions.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/message-actions.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/message-actions.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/message-actions.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Ghost\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ghost\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/message-actions.tsx",
+          "exports": [
+            {
+              "name": "MessageActions",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  content = '',\n  feedback: feedbackProp,\n  onCopy,\n  onRegenerate,\n  onFeedback,\n  onBranch,\n  variant = 'Ghost',\n  className,\n}: MessageActionsProps)",
+              "fields": [
+                {
+                  "name": "content",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "feedback",
+                  "type": "MessageFeedback | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCopy",
+                  "type": "(content: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRegenerate",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFeedback",
+                  "type": "(feedback: MessageFeedback | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onBranch",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MessageActionsVariant",
+                  "required": false,
+                  "default": "'Ghost'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MessageActionsProps",
+              "kind": "type",
+              "signature": "export interface MessageActionsProps {\n  content?: string;\n  feedback?: MessageFeedback | null;\n  onCopy?: (content: string) => void;\n  onRegenerate?: () => void;\n  onFeedback?: (feedback: MessageFeedback | null) => void;\n  onBranch?: () => void;\n  variant?: MessageActionsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "content",
+                  "type": "string",
+                  "required": false,
+                  "default": "''"
+                },
+                {
+                  "name": "feedback",
+                  "type": "MessageFeedback | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onCopy",
+                  "type": "(content: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onRegenerate",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onFeedback",
+                  "type": "(feedback: MessageFeedback | null) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onBranch",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MessageActionsVariant",
+                  "required": false,
+                  "default": "'Ghost'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MessageActions",
+        "MessageActionsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MessageActions onBranch={() => {}}",
+        "MessageActions variant={variant}",
+        "MessageActionsDemo variant={variant as 'Ghost' | 'Pill'}"
+      ],
+      "events": [
+        "MessageActions onBranch={() => {}}",
+        "ActionButton onClick={copy}",
+        "ActionButton onClick={regenerate}",
+        "ActionButton onClick={() => rate('positive')}",
+        "ActionButton onClick={() => rate('negative')}",
+        "ActionButton onClick={onBranch}",
+        "button onClick={onClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/message-actions\"\n\nexport default function Example() {\n  return <Demo variant={\"Ghost\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Ghost",
+        "Pill"
+      ],
+      "control": null
+    }
+  ]
+}

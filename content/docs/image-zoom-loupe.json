@@ -1,0 +1,119 @@
+{
+  "id": "image-zoom-loupe",
+  "name": "Image Zoom Loupe",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/image-zoom-loupe",
+  "variants": [
+    {
+      "id": "image-zoom-loupe",
+      "route": "#ui/image-zoom-loupe",
+      "label": "Image Zoom Loupe",
+      "description": "Pointer-tracking magnifier lens over a high-contrast surface.",
+      "source": "app/registry/image-zoom-loupe/image-zoom-loupe-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ImageZoomLoupe"
+          ],
+          "file": "components/spectrumui/image-zoom-loupe.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/image-zoom-loupe.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/image-zoom-loupe",
+        "usage": "import { ImageZoomLoupe } from \"velocity-ui-labs\"\n\n<ImageZoomLoupe />",
+        "version": "0.1.0",
+        "purpose": "Pointer-tracking magnifier lens over a high-contrast surface.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/image-zoom-loupe/image-zoom-loupe-demo.tsx",
+          "url": "/examples/files/app/registry/image-zoom-loupe/image-zoom-loupe-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/image-zoom-loupe.tsx",
+          "url": "/examples/files/components/spectrumui/image-zoom-loupe.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/image-zoom-loupe/image-zoom-loupe-demo.tsx",
+          "exports": [
+            {
+              "name": "ImageZoomLoupeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/image-zoom-loupe.tsx",
+          "exports": [
+            {
+              "name": "ImageZoomLoupe",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: ImageZoomLoupeProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ImageZoomLoupeProps",
+              "kind": "type",
+              "signature": "export interface ImageZoomLoupeProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ImageZoomLoupe"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n          const r = e.currentTarget.getBoundingClientRect();\n          setPos({\n            x: ((e.clientX - r.left) / Math.max(1, r.width)) * 100,\n            y: ((e.clientY - r.top) / Math.max(1, r.height)) * 100,\n            active: true,\n          });\n        }}",
+        "div onPointerLeave={() => setPos((p) => ({ ...p, active: false }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/image-zoom-loupe/image-zoom-loupe-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

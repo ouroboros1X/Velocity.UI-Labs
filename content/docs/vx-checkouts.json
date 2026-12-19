@@ -1,0 +1,91 @@
+{
+  "id": "vx-checkouts",
+  "name": "Checkout",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/checkout",
+  "variants": [
+    {
+      "id": "vx-checkouts",
+      "route": "#block/checkout",
+      "label": "Checkout",
+      "description": "Adjust quantities, delivery and order totals before a simulated checkout.",
+      "source": "components/velocity/kit/checkouts.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/checkouts.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/checkouts.tsx",
+          "url": "/examples/files/components/velocity/kit/checkouts.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/checkouts.tsx",
+          "exports": [
+            {
+              "name": "CheckoutsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Checkout\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Checkout\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Checkout",
+        "Prints",
+        "Express delivery · $8",
+        "ORDER SUMMARY",
+        "Paper studies ×",
+        "$",
+        "Confirmed locally · no charge"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "input type=\"number\"",
+        "input value={n}",
+        "input type=\"checkbox\"",
+        "input checked={fast}",
+        "input onChange={() => {\n                ship(!fast)\n                order(false)\n              }}",
+        "button onClick={() => order(!done)}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n                set(Math.max(1, Math.min(20, Math.floor(+e.target.value))))\n                order(false)\n              }}",
+        "input onChange={() => {\n                ship(!fast)\n                order(false)\n              }}",
+        "button onClick={() => order(!done)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/checkouts\"\n\nexport default function Example() {\n  return <Demo title={\"Checkout\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

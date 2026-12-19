@@ -1,0 +1,149 @@
+{
+  "id": "empty-webhooks-onboarding-block",
+  "name": "Empty Webhooks Onboarding Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-webhooks-onboarding-block",
+  "variants": [
+    {
+      "id": "empty-webhooks-onboarding-block",
+      "route": "#block/empty-webhooks-onboarding-block",
+      "label": "Empty Webhooks Onboarding Block",
+      "description": "Zero-webhooks empty state with endpoint URL input and quick add.",
+      "source": "components/blocks/examples/empty-webhooks-onboarding-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EmptyWebhooksOnboardingBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/empty-webhooks-onboarding-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-webhooks-onboarding-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/empty-webhooks-onboarding-block",
+        "usage": "import { EmptyWebhooksOnboardingBlock } from \"velocity-ui-labs\"\n\n<EmptyWebhooksOnboardingBlock />",
+        "version": "0.1.0",
+        "purpose": "Zero-webhooks empty state with endpoint URL input and quick add.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/empty-webhooks-onboarding-block.tsx",
+          "url": "/examples/files/components/blocks/examples/empty-webhooks-onboarding-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-webhooks-onboarding-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-webhooks-onboarding-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/empty-webhooks-onboarding-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Guided\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Guided\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-webhooks-onboarding-block.tsx",
+          "exports": [
+            {
+              "name": "EmptyWebhooksOnboardingBlockVariant",
+              "kind": "type",
+              "signature": "export type EmptyWebhooksOnboardingBlockVariant = \"Guided\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "EmptyWebhooksOnboardingBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Guided\",\n  className = \"\",\n}: EmptyWebhooksOnboardingBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptyWebhooksOnboardingBlockVariant",
+                  "required": false,
+                  "default": "\"Guided\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "EmptyWebhooksOnboardingBlockProps",
+              "kind": "type",
+              "signature": "export interface EmptyWebhooksOnboardingBlockProps {\n  variant?: EmptyWebhooksOnboardingBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptyWebhooksOnboardingBlockVariant",
+                  "required": false,
+                  "default": "\"Guided\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EmptyWebhooksOnboardingBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EmptyWebhooksOnboardingBlock variant={variant as EmptyWebhooksOnboardingBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => {\n            setUrl(e.target.value);\n            setCreated(false);\n          }}",
+        "button onClick={() => setCreated(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/empty-webhooks-onboarding-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Guided\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Guided",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

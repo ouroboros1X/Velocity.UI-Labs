@@ -1,0 +1,166 @@
+{
+  "id": "pixel-transition",
+  "name": "Pixel Transition",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/pixel-transition",
+  "variants": [
+    {
+      "id": "pixel-transition",
+      "route": "#ui/pixel-transition",
+      "label": "Pixel Transition",
+      "description": "Staggered pixel-block mosaic transition swapping between two content panels on click or Enter/Space.",
+      "source": "app/registry/pixel-transition/pixel-transition-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "PixelTransition"
+          ],
+          "file": "components/spectrumui/pixel-transition.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/pixel-transition.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/pixel-transition",
+        "usage": "<PixelTransition firstContent={<div>A</div>} secondContent={<div>B</div>} />",
+        "version": "0.1.0",
+        "purpose": "Staggered pixel-block mosaic transition swapping between two content panels on click or Enter/Space.",
+        "guidance": [
+          "Uses deterministic staggered cell opacity delays for lightweight transitions.",
+          "Configure gridSize, pixelColor and first/second layer JSX."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/pixel-transition/pixel-transition-demo.tsx",
+          "url": "/examples/files/app/registry/pixel-transition/pixel-transition-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/pixel-transition.tsx",
+          "url": "/examples/files/components/spectrumui/pixel-transition.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pixel-transition/pixel-transition-demo.tsx",
+          "exports": [
+            {
+              "name": "PixelTransitionDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/pixel-transition.tsx",
+          "exports": [
+            {
+              "name": "PixelTransition",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  firstContent,\n  secondContent,\n  gridSize = 6,\n  pixelColor = \"#38bdf8\",\n  className,\n  ...props\n}: PixelTransitionProps)",
+              "fields": [
+                {
+                  "name": "firstContent",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "secondContent",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "gridSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "pixelColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PixelTransitionProps",
+              "kind": "type",
+              "signature": "export interface PixelTransitionProps extends React.HTMLAttributes<HTMLDivElement> {\n  firstContent: React.ReactNode\n  secondContent: React.ReactNode\n  gridSize?: number\n  pixelColor?: string\n}",
+              "fields": [
+                {
+                  "name": "firstContent",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "secondContent",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "gridSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "pixelColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PixelTransition"
+      ],
+      "sampleText": [
+        "State A · Wireframe",
+        "Click anywhere to trigger pixel swap",
+        "State B · Rendered UI",
+        "Click again to swap back smoothly"
+      ],
+      "attributes": [],
+      "events": [
+        "div onClick={toggle}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          toggle()\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pixel-transition/pixel-transition-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/pixel-transition",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

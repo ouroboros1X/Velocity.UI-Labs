@@ -1,0 +1,140 @@
+{
+  "id": "spin-viewer-3d",
+  "name": "Spin Viewer 3D",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/spin-viewer-3d",
+  "variants": [
+    {
+      "id": "spin-viewer-3d",
+      "route": "#ui/spin-viewer-3d",
+      "label": "Spin Viewer 3D",
+      "description": "Drag-to-orbit 3D wireframe product viewer with inertia rotation, angle telemetry and pinned feature hotspots.",
+      "source": "app/registry/spin-viewer-3d/spin-viewer-3d-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpinViewer3D"
+          ],
+          "file": "components/spectrumui/spin-viewer-3d.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/spin-viewer-3d.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spin-viewer-3d",
+        "usage": "<SpinViewer3D />",
+        "version": "0.1.0",
+        "purpose": "Drag-to-orbit 3D wireframe product viewer with inertia rotation, angle telemetry and pinned feature hotspots.",
+        "guidance": [
+          "Supports horizontal pointer drag and clickable hotspot angle jumps.",
+          "Provide hotspots array and accentColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/spin-viewer-3d/spin-viewer-3d-demo.tsx",
+          "url": "/examples/files/app/registry/spin-viewer-3d/spin-viewer-3d-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/spin-viewer-3d.tsx",
+          "url": "/examples/files/components/spectrumui/spin-viewer-3d.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spin-viewer-3d/spin-viewer-3d-demo.tsx",
+          "exports": [
+            {
+              "name": "SpinViewer3DDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/spin-viewer-3d.tsx",
+          "exports": [
+            {
+              "name": "SpinViewer3D",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  hotspots = DEFAULT_HOTSPOTS,\n  accentColor = \"#38bdf8\",\n  className,\n  ...props\n}: SpinViewer3DProps)",
+              "fields": [
+                {
+                  "name": "hotspots",
+                  "type": "SpinHotspot[]",
+                  "required": false,
+                  "default": "DEFAULT_HOTSPOTS"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpinViewer3DProps",
+              "kind": "type",
+              "signature": "export interface SpinViewer3DProps extends React.HTMLAttributes<HTMLDivElement> {\n  hotspots?: SpinHotspot[]\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "hotspots",
+                  "type": "SpinHotspot[]",
+                  "required": false,
+                  "default": "DEFAULT_HOTSPOTS"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpinViewer3D"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerDown={(e) => {\n          dragRef.current = { active: true, lastX: e.clientX }\n        }}",
+        "div onPointerMove={(e) => {\n          if (!dragRef.current.active) return\n          const dx = e.clientX - dragRef.current.lastX\n          dragRef.current.lastX = e.clientX\n          setAngle((a) => a + dx * 0.9)\n        }}",
+        "div onPointerUp={() => {\n          dragRef.current.active = false\n        }}",
+        "div onPointerLeave={() => {\n          dragRef.current.active = false\n        }}",
+        "button onClick={() => {\n              setActiveSpot(spot.id)\n              setAngle(spot.angleDeg)\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spin-viewer-3d/spin-viewer-3d-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/spin-viewer-3d",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

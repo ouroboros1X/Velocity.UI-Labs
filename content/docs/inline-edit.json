@@ -1,0 +1,247 @@
+{
+  "id": "inline-edit",
+  "name": "Inline Edit",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/inline-edit",
+  "variants": [
+    {
+      "id": "inline-edit",
+      "route": "#block/inline-edit",
+      "label": "Inline Edit",
+      "description": "A selection-anchored AI edit: suggestion toolbar, word diff, accept or reject.",
+      "source": "components/blocks/examples/inline-edit.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "InlineEdit"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/inline-edit.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/inline-edit.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/inline-edit.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/inline-edit",
+        "usage": "\"use client\"\n\nimport { InlineEdit } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<InlineEdit before=\"Project \" selection=\"draft\" after=\" is ready.\" suggestion=\"proposal\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Review an inline text suggestion.",
+        "guidance": [
+          "Supply the text segments and handle acceptance.",
+          "Set phase to reflect the review state."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/inline-edit.tsx",
+          "url": "/examples/files/components/blocks/examples/inline-edit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/inline-edit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/inline-edit.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/inline-edit.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/inline-edit.tsx",
+          "exports": [
+            {
+              "name": "InlineEdit",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  before,\n  selection,\n  after,\n  suggestion,\n  actionLabel = 'Tighten this',\n  phase: phaseProp,\n  onAccept,\n  onReject,\n  className,\n}: InlineEditProps)",
+              "fields": [
+                {
+                  "name": "before",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "selection",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "after",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "actionLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Tighten this'"
+                },
+                {
+                  "name": "phase",
+                  "type": "InlineEditPhase",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAccept",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReject",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InlineEditProps",
+              "kind": "type",
+              "signature": "export interface InlineEditProps {\n  before: string;\n  selection: string;\n  after: string;\n  suggestion: string;\n  actionLabel?: string;\n  phase?: InlineEditPhase;\n  onAccept?: () => void;\n  onReject?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "before",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "selection",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "after",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "actionLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Tighten this'"
+                },
+                {
+                  "name": "phase",
+                  "type": "InlineEditPhase",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAccept",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReject",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InlineEdit",
+        "InlineEditDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InlineEdit onAccept={() => setManual(true)}",
+        "InlineEdit onReject={() => setManual(true)}"
+      ],
+      "events": [
+        "InlineEdit onAccept={() => setManual(true)}",
+        "InlineEdit onReject={() => setManual(true)}",
+        "button onClick={() => setPhaseState('reviewing')}",
+        "button onClick={reject}",
+        "button onClick={accept}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/inline-edit\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

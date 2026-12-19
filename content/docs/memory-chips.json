@@ -1,0 +1,225 @@
+{
+  "id": "memory-chips",
+  "name": "Memory Chips",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/memory-chips",
+  "variants": [
+    {
+      "id": "memory-chips",
+      "route": "#block/memory-chips",
+      "label": "Memory Chips",
+      "description": "What the assistant remembers, as removable chips.",
+      "source": "components/blocks/examples/memory-chips.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MemoryChips"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/memory-chips.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/memory-chips.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/memory-chips.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/memory-chips",
+        "usage": "\"use client\"\n\nimport { MemoryChips } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MemoryChips memories={[{id: \"1\", fact: \"Prefers concise replies\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display stored memory facts.",
+        "guidance": [
+          "Connect onRemove and onAdd to your memory store.",
+          "Use Row for a compact arrangement."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/memory-chips.tsx",
+          "url": "/examples/files/components/blocks/examples/memory-chips.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/memory-chips.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/memory-chips.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/memory-chips.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Panel\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Panel\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/memory-chips.tsx",
+          "exports": [
+            {
+              "name": "MemoryItem",
+              "kind": "type",
+              "signature": "export interface MemoryItem {\n  id: string;\n  fact: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "fact",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MemoryChips",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  memories: memoriesProp,\n  title = 'Assistant memory',\n  onRemove,\n  onAdd,\n  variant = 'Panel',\n  className,\n}: MemoryChipsProps)",
+              "fields": [
+                {
+                  "name": "memories",
+                  "type": "MemoryItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Assistant memory'"
+                },
+                {
+                  "name": "onRemove",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MemoryChipsVariant",
+                  "required": false,
+                  "default": "'Panel'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MemoryChipsProps",
+              "kind": "type",
+              "signature": "export interface MemoryChipsProps {\n  memories: MemoryItem[];\n  title?: string;\n  onRemove?: (id: string) => void;\n  onAdd?: () => void;\n  variant?: MemoryChipsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "memories",
+                  "type": "MemoryItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Assistant memory'"
+                },
+                {
+                  "name": "onRemove",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onAdd",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MemoryChipsVariant",
+                  "required": false,
+                  "default": "'Panel'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MemoryChips",
+        "MemoryChipsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MemoryChips variant={variant}",
+        "MemoryChipsDemo variant={variant as 'Panel' | 'Row'}"
+      ],
+      "events": [
+        "MemoryChips onAdd={() =>\n        setMemories((previous) =>\n          previous.some((memory) => memory.id === 'm5')\n            ? previous\n            : [...previous, { id: 'm5', fact: 'Flag Rotterdam lanes first' }],\n        )\n      }",
+        "button onClick={() => remove(memory.id)}",
+        "button onClick={onAdd}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/memory-chips\"\n\nexport default function Example() {\n  return <Demo variant={\"Panel\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Panel",
+        "Row"
+      ],
+      "control": null
+    }
+  ]
+}

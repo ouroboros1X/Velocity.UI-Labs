@@ -1,0 +1,247 @@
+{
+  "id": "swipe-to-delete",
+  "name": "Swipe to Delete",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/swipe-to-delete",
+  "variants": [
+    {
+      "id": "swipe-to-delete",
+      "route": "#ui/swipe-to-delete",
+      "label": "Swipe to Delete",
+      "description": "A swipeable list item that reveals an iOS-style delete action on drag.",
+      "source": "app/registry/swipe-to-delete/swipe-to-delete-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SwipeToDelete"
+          ],
+          "file": "components/spectrumui/swipe-to-delete.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/swipe-to-delete/swipe-to-delete-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/swipe-to-delete.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/swipe-to-delete",
+        "usage": "\"use client\"\n\nimport { SwipeToDelete } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SwipeToDelete label=\"Draft\" onDelete={() => {}}>Draft</SwipeToDelete>)\n}",
+        "version": "0.1.0",
+        "purpose": "Reveal a delete action on a draggable row.",
+        "guidance": [
+          "Connect onDelete to remove the row from your data.",
+          "Adjust threshold and actionWidth for the gesture."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/swipe-to-delete/swipe-to-delete-demo.tsx",
+          "url": "/examples/files/app/registry/swipe-to-delete/swipe-to-delete-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/swipe-to-delete.tsx",
+          "url": "/examples/files/components/spectrumui/swipe-to-delete.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/swipe-to-delete/swipe-to-delete-demo.tsx",
+          "exports": [
+            {
+              "name": "SwipeToDeleteDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/swipe-to-delete.tsx",
+          "exports": [
+            {
+              "name": "SwipeToDelete",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  onDelete,\n  children,\n  label = 'item',\n  actionWidth = 96,\n  threshold = 0.6,\n  revealOnHover = true,\n  hoverPeek = 56,\n  disabled = false,\n  className,\n}: SwipeToDeleteProps)",
+              "fields": [
+                {
+                  "name": "onDelete",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'item'"
+                },
+                {
+                  "name": "actionWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "96"
+                },
+                {
+                  "name": "threshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "revealOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "hoverPeek",
+                  "type": "number",
+                  "required": false,
+                  "default": "56"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SwipeToDeleteProps",
+              "kind": "type",
+              "signature": "export interface SwipeToDeleteProps {\n  /** Fires once the collapse animation finishes; remove the item here */\n  onDelete: () => void;\n  /** Row content rendered on the draggable surface */\n  children: ReactNode;\n  /** Accessible name of the row; also used for the delete button label. Default \"item\" */\n  label?: string;\n  /** Width in pixels of the revealed delete zone. Default 96 */\n  actionWidth?: number;\n  /** Fraction of actionWidth the drag must pass to commit. Default 0.6 */\n  threshold?: number;\n  /** Nudge the row on hover/focus to preview the delete zone (pointer devices). Default true */\n  revealOnHover?: boolean;\n  /** How far in pixels the row nudges left for the hover preview. Default 56 */\n  hoverPeek?: number;\n  /** Disables dragging, the delete zone and keyboard deletion */\n  disabled?: boolean;\n  /** Additional classes merged with the default wrapper styles */\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "onDelete",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'item'"
+                },
+                {
+                  "name": "actionWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "96"
+                },
+                {
+                  "name": "threshold",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.6"
+                },
+                {
+                  "name": "revealOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "hoverPeek",
+                  "type": "number",
+                  "required": false,
+                  "default": "56"
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SwipeToDelete"
+      ],
+      "sampleText": [
+        "Reset inbox",
+        "Drag a row left to delete — or hover to peek, then click the zone"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setEmails(EMAILS)}"
+      ],
+      "events": [
+        "SwipeToDelete onDelete={() =>\n              setEmails((current) =>\n                current.filter((item) => item.id !== email.id),\n              )\n            }",
+        "button onClick={() => setEmails(EMAILS)}",
+        "motion.div onKeyDown={handleKeyDown}",
+        "motion.div onPointerEnter={() => {\n        hoveredRef.current = true;\n        settle();\n      }}",
+        "motion.div onPointerLeave={() => {\n        hoveredRef.current = false;\n        settle();\n      }}",
+        "motion.div onFocus={() => {\n        focusedRef.current = true;\n        settle();\n      }}",
+        "motion.div onBlur={(event) => {\n        // Focus moving within the row (e.g. onto the zone) keeps the preview\n        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;\n        focusedRef.current = false;\n        settle();\n      }}",
+        "button onClick={() => void commit()}",
+        "motion.div onDragStart={() => {\n            draggingRef.current = true;\n          }}",
+        "motion.div onDragEnd={handleDragEnd}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/swipe-to-delete/swipe-to-delete-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/swipe-to-delete",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

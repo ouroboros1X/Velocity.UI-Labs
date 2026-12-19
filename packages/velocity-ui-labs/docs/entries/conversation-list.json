@@ -1,0 +1,61 @@
+{
+  "id": "conversation-list",
+  "description": "List conversations by group.",
+  "usage": "\"use client\"\n\nimport { ConversationList } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ConversationList conversations={[{id: \"1\", title: \"Project notes\", group: \"Today\"}]} />)\n}",
+  "guidance": [
+    "Connect onSelect and onTogglePin to your data.",
+    "Use activeId to identify the selected conversation."
+  ],
+  "props": [
+    {
+      "name": "ConversationList",
+      "signature": "ConversationList({ conversations, activeId: activeProp, onSelect, onTogglePin, variant, className, }: ConversationListProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "conversations",
+          "type": "ConversationEntry[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "activeId",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onSelect",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onTogglePin",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "ConversationListVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Default', 'Compact'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

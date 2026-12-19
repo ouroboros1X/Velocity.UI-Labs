@@ -1,0 +1,152 @@
+{
+  "id": "feature-workflow-steps",
+  "name": "3-Step Onboarding Grid",
+  "category": "Features-bento",
+  "block": true,
+  "route": "#block/3-step-onboarding-grid",
+  "variants": [
+    {
+      "id": "feature-workflow-steps",
+      "route": "#block/3-step-onboarding-grid",
+      "label": "3-Step Onboarding Grid",
+      "description": "Sequential developer workflow breakdown from install through production deployment.",
+      "source": "components/blocks/examples/feature-workflow-steps.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureWorkflowSteps"
+          ],
+          "file": "components/spectrumui/blocks/features-bento/feature-workflow-steps.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-workflow-steps.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/feature-workflow-steps",
+        "usage": "<FeatureWorkflowSteps />",
+        "version": "0.1.0",
+        "purpose": "Sequential developer workflow breakdown from install through production deployment.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-workflow-steps.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-workflow-steps.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/features-bento/feature-workflow-steps.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/features-bento/feature-workflow-steps.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-workflow-steps.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Steps\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Steps\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/features-bento/feature-workflow-steps.tsx",
+          "exports": [
+            {
+              "name": "FeatureWorkflowSteps",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Steps\", className }: FeatureWorkflowStepsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureWorkflowStepsVariant",
+                  "required": false,
+                  "default": "\"Steps\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FeatureWorkflowStepsProps",
+              "kind": "type",
+              "signature": "export interface FeatureWorkflowStepsProps {\n  variant?: FeatureWorkflowStepsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureWorkflowStepsVariant",
+                  "required": false,
+                  "default": "\"Steps\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureWorkflowSteps"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FeatureWorkflowSteps variant={variant as 'Steps' | 'Horizontal' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setActive((a) => (a + 1) % HIGHLIGHTS.length)}",
+        "button onClick={() => setActive(0)}",
+        "button onClick={() => setActive(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:flex-row",
+        "sm:items-end",
+        "sm:text-2xl",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-workflow-steps\"\n\nexport default function Example() {\n  return <Demo variant={\"Steps\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/features-bento",
+      "external": false,
+      "options": [
+        "Steps",
+        "Horizontal",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

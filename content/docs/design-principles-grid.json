@@ -1,0 +1,147 @@
+{
+  "id": "design-principles-grid",
+  "name": "Design Principles Grid",
+  "category": "Blog-documentation",
+  "block": true,
+  "route": "#block/design-principles-grid",
+  "variants": [
+    {
+      "id": "design-principles-grid",
+      "route": "#block/design-principles-grid",
+      "label": "Design Principles Grid",
+      "description": "Interactive Design Principles Grid block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/design-principles-grid.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DesignPrinciplesGrid"
+          ],
+          "file": "components/spectrumui/blocks/blog-documentation/design-principles-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/design-principles-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/design-principles-grid",
+        "usage": "<DesignPrinciplesGrid />",
+        "version": "0.1.0",
+        "purpose": "Interactive Design Principles Grid block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/design-principles-grid.tsx",
+          "url": "/examples/files/components/blocks/examples/design-principles-grid.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/blog-documentation/design-principles-grid.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/blog-documentation/design-principles-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/design-principles-grid.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/design-principles-grid.tsx",
+          "exports": [
+            {
+              "name": "DesignPrinciplesGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: DesignPrinciplesGridProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DesignPrinciplesGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DesignPrinciplesGridProps",
+              "kind": "type",
+              "signature": "export interface DesignPrinciplesGridProps {\n  variant?: DesignPrinciplesGridVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DesignPrinciplesGridVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DesignPrinciplesGrid"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DesignPrinciplesGrid variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/design-principles-grid\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/blog-documentation",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "currency-converter-widget",
+  "name": "Currency Converter Widget",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/currency-converter-widget",
+  "variants": [
+    {
+      "id": "currency-converter-widget",
+      "route": "#ui/currency-converter-widget",
+      "label": "Currency Converter Widget",
+      "description": "Live currency converter with quick swap, rate breakdown, and preset amount chips.",
+      "source": "app/registry/currency-converter-widget/currency-converter-widget-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CurrencyConverterWidget"
+          ],
+          "file": "components/spectrumui/currency-converter-widget.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/currency-converter-widget.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/currency-converter-widget",
+        "usage": "import { CurrencyConverterWidget } from \"velocity-ui-labs\"\n\n<CurrencyConverterWidget />",
+        "version": "0.1.0",
+        "purpose": "Live currency converter with quick swap, rate breakdown, and preset amount chips.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/currency-converter-widget/currency-converter-widget-demo.tsx",
+          "url": "/examples/files/app/registry/currency-converter-widget/currency-converter-widget-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/currency-converter-widget.tsx",
+          "url": "/examples/files/components/spectrumui/currency-converter-widget.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/currency-converter-widget/currency-converter-widget-demo.tsx",
+          "exports": [
+            {
+              "name": "CurrencyConverterWidgetDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/currency-converter-widget.tsx",
+          "exports": [
+            {
+              "name": "CurrencyConverterWidget",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: CurrencyConverterWidgetProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CurrencyConverterWidgetProps",
+              "kind": "type",
+              "signature": "export interface CurrencyConverterWidgetProps extends React.HTMLAttributes<HTMLDivElement> {}",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CurrencyConverterWidget"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))}",
+        "select onChange={(e) => setFrom(e.target.value)}",
+        "button onClick={swap}",
+        "select onChange={(e) => setTo(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/currency-converter-widget/currency-converter-widget-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

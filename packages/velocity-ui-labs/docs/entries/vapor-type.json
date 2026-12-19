@@ -1,0 +1,50 @@
+{
+  "id": "vapor-type",
+  "description": "Cycle headlines built from canvas particles that condense into readable text and disperse into vapor.",
+  "usage": "<VaporType words={[\"Imagine\", \"Create\", \"Inspire\"]} />",
+  "props": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "required": false,
+      "default": "[\"Imagine\", \"Create\", \"Inspire\"]",
+      "description": "Phrases to cycle through."
+    },
+    {
+      "name": "sweep",
+      "type": "\"left\" | \"right\" | \"center\" | \"top\" | \"scatter\"",
+      "required": false,
+      "default": "\"left\"",
+      "description": "Reveal order across the glyphs."
+    },
+    {
+      "name": "vaporRef",
+      "type": "React.Ref<{ next: () => void; replay: () => void }>",
+      "required": false,
+      "default": "—",
+      "description": "Imperative advance and replay controls."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Allow pointer movement to disturb nearby particles."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Freeze at a still readable word."
+    }
+  ],
+  "variants": [
+    "Left, right, center, top or scattered sweep",
+    "Looping and static modes"
+  ],
+  "guidance": [
+    "Use short phrases to keep the particle mask crisp.",
+    "Lower density for large headlines on slower devices."
+  ]
+}

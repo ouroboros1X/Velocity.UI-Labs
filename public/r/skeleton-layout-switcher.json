@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-layout-switcher",
+  "type": "registry:component",
+  "title": "Skeleton Layout Switcher",
+  "description": "Interactive skeleton placeholder previewer switching Card, Table, and Profile.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/skeleton-layout-switcher/skeleton-layout-switcher.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/skeleton-layout-switcher.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SkeletonLayoutSwitcherProps {\n  className?: string;\n}\n\nexport function SkeletonLayoutSwitcher({ className = \"\" }: SkeletonLayoutSwitcherProps) {\n  const [mode, setMode] = useState<\"Card\" | \"Table\" | \"Profile\">(\"Card\");\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"font-semibold\">Skeleton Preview</span>\n        <div className=\"flex gap-1\">\n          {([\"Card\", \"Table\", \"Profile\"] as const).map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => setMode(m)}\n              className={`rounded px-2 py-0.5 text-[11px] font-medium ${\n                mode === m\n                  ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                  : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n              }`}\n            >\n              {m}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      {mode === \"Card\" && (\n        <div className=\"space-y-2 animate-pulse\">\n          <div className=\"h-16 rounded-xl bg-zinc-200 dark:bg-zinc-800\" />\n          <div className=\"h-3 w-2/3 rounded bg-zinc-200 dark:bg-zinc-800\" />\n          <div className=\"h-3 w-1/2 rounded bg-zinc-200 dark:bg-zinc-800\" />\n        </div>\n      )}\n      {mode === \"Table\" && (\n        <div className=\"space-y-2 animate-pulse\">\n          {[1, 2, 3].map((r) => (\n            <div key={r} className=\"h-6 rounded-lg bg-zinc-200 dark:bg-zinc-800\" />\n          ))}\n        </div>\n      )}\n      {mode === \"Profile\" && (\n        <div className=\"flex items-center gap-3 animate-pulse\">\n          <div className=\"h-11 w-11 rounded-full bg-zinc-200 dark:bg-zinc-800\" />\n          <div className=\"flex-1 space-y-2\">\n            <div className=\"h-3 w-1/2 rounded bg-zinc-200 dark:bg-zinc-800\" />\n            <div className=\"h-3 w-3/4 rounded bg-zinc-200 dark:bg-zinc-800\" />\n          </div>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

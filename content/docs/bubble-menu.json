@@ -1,0 +1,163 @@
+{
+  "id": "bubble-menu",
+  "name": "Bubble Menu",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/bubble-menu",
+  "variants": [
+    {
+      "id": "bubble-menu",
+      "route": "#ui/bubble-menu",
+      "label": "Bubble Menu",
+      "description": "Floating action menu that expands into circular, staggered links and actions.",
+      "source": "app/registry/bubble-menu/bubble-menu-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "BubbleMenu"
+          ],
+          "file": "components/spectrumui/bubble-menu.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/bubble-menu/bubble-menu-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/bubble-menu.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/bubble-menu/bubble-menu-demo.tsx",
+          "url": "/examples/files/app/registry/bubble-menu/bubble-menu-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/bubble-menu.tsx",
+          "url": "/examples/files/components/spectrumui/bubble-menu.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/bubble-menu/bubble-menu-demo.tsx",
+          "exports": [
+            {
+              "name": "BubbleMenuDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/bubble-menu.tsx",
+          "exports": [
+            {
+              "name": "BubbleMenu",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ items, label = \"Open actions\", radius = 112, onSelect, className = \"\", ...props }: BubbleMenuProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "BubbleMenuItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Open actions\""
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "112"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: BubbleMenuItem) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "BubbleMenuProps",
+              "kind": "type",
+              "signature": "export interface BubbleMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\"> { items: BubbleMenuItem[]; label?: string; radius?: number; onSelect?: (item: BubbleMenuItem) => void }",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "BubbleMenuItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Open actions\""
+                },
+                {
+                  "name": "radius",
+                  "type": "number",
+                  "required": false,
+                  "default": "112"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: BubbleMenuItem) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BubbleMenu"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BubbleMenu onSelect={item => setLast(item.label)}"
+      ],
+      "events": [
+        "BubbleMenu onSelect={item => setLast(item.label)}",
+        "button onClick={() => setOpen(value => !value)}",
+        "a onClick={() => { onSelect?.(item); item.onSelect?.(); setOpen(false) }}",
+        "button onClick={() => { onSelect?.(item); item.onSelect?.(); setOpen(false) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/bubble-menu/bubble-menu-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

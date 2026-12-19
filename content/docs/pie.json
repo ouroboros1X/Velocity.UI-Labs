@@ -1,0 +1,222 @@
+{
+  "id": "pie",
+  "name": "Pie Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/pie-chart",
+  "variants": [
+    {
+      "id": "pie",
+      "route": "#block/pie-chart",
+      "label": "Pie Chart",
+      "description": "Pie and donut charts with padded sectors, labels and optional sector glow.",
+      "source": "components/blocks/examples/pie.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultPieChart",
+            "DonutPieChart",
+            "GlowingPieChart",
+            "LabeledPieChart",
+            "PaddedPieChart"
+          ],
+          "file": "app/registry/charts/pie-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/pie-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/pie",
+        "usage": "\"use client\"\n\nimport { DefaultPieChart } from \"velocity-ui-labs/blocks/pie\"\n\nexport default function Example() {\n  return (<DefaultPieChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Pie and donut charts with padded sectors, labels and optional sector glow.",
+        "guidance": [
+          "The DefaultPieChart example uses sample data. Use PieChart to supply your own series and settings. Preset exports include DefaultPieChart, DonutPieChart, PaddedPieChart, LabeledPieChart, GlowingPieChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/pie.tsx",
+          "url": "/examples/files/components/blocks/examples/pie.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/pie-chart.tsx",
+          "url": "/examples/files/app/registry/charts/pie-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/pie.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/pie-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultPieChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPieChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DonutPieChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPieChartProps)",
+              "fields": []
+            },
+            {
+              "name": "PaddedPieChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPieChartProps)",
+              "fields": []
+            },
+            {
+              "name": "LabeledPieChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPieChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GlowingPieChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumPieChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumPieChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumPieChartProps {\n  className?: string;\n  data?: typeof BROWSER_SHARE;\n  innerRadius?: number;\n  paddingAngle?: number;\n  cornerRadius?: number;\n  showLabels?: boolean;\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof BROWSER_SHARE",
+                  "required": false,
+                  "default": "BROWSER_SHARE"
+                },
+                {
+                  "name": "innerRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "paddingAngle",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "cornerRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "showLabels",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DonutPieChart",
+        "PaddedPieChart",
+        "LabeledPieChart",
+        "GlowingPieChart",
+        "DefaultPieChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "Pie onMouseLeave={() => setActiveName(null)}",
+        "Cell onMouseEnter={() => setActiveName(item.name)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-chart-surface)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/pie\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Donut",
+        "Padded",
+        "Labels",
+        "Glowing"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ssl-certificate-list",
+  "name": "Ssl Certificate List",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/ssl-certificate-list",
+  "variants": [
+    {
+      "id": "ssl-certificate-list",
+      "route": "#block/ssl-certificate-list",
+      "label": "Ssl Certificate List",
+      "description": "Interactive Ssl Certificate List block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/ssl-certificate-list.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SslCertificateList"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/ssl-certificate-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/ssl-certificate-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ssl-certificate-list",
+        "usage": "<SslCertificateList />",
+        "version": "0.1.0",
+        "purpose": "Interactive Ssl Certificate List block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ssl-certificate-list.tsx",
+          "url": "/examples/files/components/blocks/examples/ssl-certificate-list.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/ssl-certificate-list.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/ssl-certificate-list.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ssl-certificate-list.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/ssl-certificate-list.tsx",
+          "exports": [
+            {
+              "name": "SslCertificateList",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SslCertificateListProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SslCertificateListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SslCertificateListProps",
+              "kind": "type",
+              "signature": "export interface SslCertificateListProps {\n  variant?: SslCertificateListVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SslCertificateListVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SslCertificateList"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SslCertificateList variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ssl-certificate-list\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

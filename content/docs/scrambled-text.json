@@ -1,0 +1,138 @@
+{
+  "id": "scrambled-text",
+  "name": "Scrambled Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/scrambled-text",
+  "variants": [
+    {
+      "id": "scrambled-text",
+      "route": "#ui/scrambled-text",
+      "label": "Scrambled Text",
+      "description": "Interactive text line that scrambles hovered characters before resolving back cleanly.",
+      "source": "app/registry/scrambled-text/scrambled-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ScrambledText"
+          ],
+          "file": "components/spectrumui/scrambled-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/scrambled-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/scrambled-text",
+        "usage": "<ScrambledText text=\"HOVER TO SCRAMBLE\" />",
+        "version": "0.1.0",
+        "purpose": "Interactive text line that scrambles hovered characters before resolving back cleanly.",
+        "guidance": [
+          "Focus-accessible so keyboard users trigger the decode sweep too.",
+          "Customize text and scramble glyph charset."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/scrambled-text/scrambled-text-demo.tsx",
+          "url": "/examples/files/app/registry/scrambled-text/scrambled-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/scrambled-text.tsx",
+          "url": "/examples/files/components/spectrumui/scrambled-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/scrambled-text/scrambled-text-demo.tsx",
+          "exports": [
+            {
+              "name": "ScrambledTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/scrambled-text.tsx",
+          "exports": [
+            {
+              "name": "ScrambledText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  charset = \"!@#$%^&*0123456789ABCDEF\",\n  className,\n  ...props\n}: ScrambledTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"!@#$%^&*0123456789ABCDEF\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ScrambledTextProps",
+              "kind": "type",
+              "signature": "export interface ScrambledTextProps extends React.HTMLAttributes<HTMLParagraphElement> {\n  text: string\n  charset?: string\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"!@#$%^&*0123456789ABCDEF\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScrambledText"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "p onMouseEnter={trigger}",
+        "p onFocus={trigger}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/scrambled-text/scrambled-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

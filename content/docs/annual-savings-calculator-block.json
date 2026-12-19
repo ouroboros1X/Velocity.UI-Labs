@@ -1,0 +1,148 @@
+{
+  "id": "annual-savings-calculator-block",
+  "name": "Annual Savings Calculator Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/annual-savings-calculator-block",
+  "variants": [
+    {
+      "id": "annual-savings-calculator-block",
+      "route": "#block/annual-savings-calculator-block",
+      "label": "Annual Savings Calculator Block",
+      "description": "Interactive annual billing savings calculator by workspace seat count.",
+      "source": "components/blocks/examples/annual-savings-calculator-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AnnualSavingsCalculatorBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/annual-savings-calculator-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/annual-savings-calculator-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/annual-savings-calculator-block",
+        "usage": "import { AnnualSavingsCalculatorBlock } from \"velocity-ui-labs\"\n\n<AnnualSavingsCalculatorBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive annual billing savings calculator by workspace seat count.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/annual-savings-calculator-block.tsx",
+          "url": "/examples/files/components/blocks/examples/annual-savings-calculator-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/annual-savings-calculator-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/annual-savings-calculator-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/annual-savings-calculator-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Calculator\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Calculator\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/annual-savings-calculator-block.tsx",
+          "exports": [
+            {
+              "name": "AnnualSavingsCalculatorBlockVariant",
+              "kind": "type",
+              "signature": "export type AnnualSavingsCalculatorBlockVariant = \"Calculator\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AnnualSavingsCalculatorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Calculator\",\n  className = \"\",\n}: AnnualSavingsCalculatorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnnualSavingsCalculatorBlockVariant",
+                  "required": false,
+                  "default": "\"Calculator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AnnualSavingsCalculatorBlockProps",
+              "kind": "type",
+              "signature": "export interface AnnualSavingsCalculatorBlockProps {\n  variant?: AnnualSavingsCalculatorBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnnualSavingsCalculatorBlockVariant",
+                  "required": false,
+                  "default": "\"Calculator\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnnualSavingsCalculatorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AnnualSavingsCalculatorBlock variant={variant as AnnualSavingsCalculatorBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setSeats(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/annual-savings-calculator-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Calculator\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Calculator",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

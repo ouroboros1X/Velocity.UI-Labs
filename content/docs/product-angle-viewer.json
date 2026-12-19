@@ -1,0 +1,147 @@
+{
+  "id": "product-angle-viewer",
+  "name": "Product Angle Viewer",
+  "category": "Media-galleries",
+  "block": true,
+  "route": "#block/product-angle-viewer",
+  "variants": [
+    {
+      "id": "product-angle-viewer",
+      "route": "#block/product-angle-viewer",
+      "label": "Product Angle Viewer",
+      "description": "Interactive Product Angle Viewer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/product-angle-viewer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ProductAngleViewer"
+          ],
+          "file": "components/spectrumui/blocks/media-galleries/product-angle-viewer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/media-galleries/product-angle-viewer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/product-angle-viewer",
+        "usage": "<ProductAngleViewer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Product Angle Viewer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/product-angle-viewer.tsx",
+          "url": "/examples/files/components/blocks/examples/product-angle-viewer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/media-galleries/product-angle-viewer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/media-galleries/product-angle-viewer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/product-angle-viewer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/media-galleries/product-angle-viewer.tsx",
+          "exports": [
+            {
+              "name": "ProductAngleViewer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ProductAngleViewerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ProductAngleViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ProductAngleViewerProps",
+              "kind": "type",
+              "signature": "export interface ProductAngleViewerProps {\n  variant?: ProductAngleViewerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ProductAngleViewerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ProductAngleViewer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ProductAngleViewer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/product-angle-viewer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/media-galleries",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "team-members-table",
+  "name": "Team Members Table",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/team-members-table",
+  "variants": [
+    {
+      "id": "team-members-table",
+      "route": "#block/team-members-table",
+      "label": "Team Members Table",
+      "description": "Workspace member management with roles, two-factor status, last activity and a remove action.",
+      "source": "components/blocks/examples/team-members-table.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TeamMembersTable"
+          ],
+          "file": "components/spectrumui/blocks/tables/team-members-table.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/team-members-table.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/team-members-table",
+        "usage": "\"use client\"\n\nimport { TeamMembersTable } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TeamMembersTable />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Team Members Table block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/team-members-table.tsx",
+          "url": "/examples/files/components/blocks/examples/team-members-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/team-members-table.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/team-members-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/data-table.tsx",
+          "url": "/examples/files/components/spectrumui/data-table.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-members-table.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Comfortable\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Comfortable\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/team-members-table.tsx",
+          "exports": [
+            {
+              "name": "TeamMembersTable",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = 'Comfortable',\n}: {\n  variant?: 'Comfortable' | 'Compact';\n})",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "'Comfortable' | 'Compact'",
+                  "required": false,
+                  "default": "'Comfortable'"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TeamMembersTable"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TeamMembersTable variant={variant as 'Comfortable' | 'Compact'}"
+      ],
+      "events": [
+        "DataTable onDelete={(ids) => setMembers((current) => current.filter((row) => !ids.includes(row.id)))}",
+        "button onClick={() => setMembers(MEMBERS)}",
+        "button onClick={remove}"
+      ],
+      "responsive": [
+        "sm:px-6"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-members-table\"\n\nexport default function Example() {\n  return <Demo variant={\"Comfortable\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Comfortable",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

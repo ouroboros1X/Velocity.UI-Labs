@@ -1,0 +1,36 @@
+{
+  "id": "vx-list-view",
+  "description": "Filter and select rows in an inbox-style collection.",
+  "usage": "\"use client\"\n\nimport { SearchableList } from \"velocity-ui-labs/catalog/vx-list-view\"\n\nexport default function Example() {\n  return (<SearchableList label=\"Topics\" options={[\"Design\",\"Research\"]} />)\n}",
+  "guidance": [
+    "Filter by substring without losing checked items. The output announces the selected count.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "SearchableList",
+      "signature": "SearchableList({ label, options, onChange }: Group): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onChange",
+          "type": "((values: string[]) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

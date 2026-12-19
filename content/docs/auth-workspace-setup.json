@@ -1,0 +1,147 @@
+{
+  "id": "auth-workspace-setup",
+  "name": "Workspace Creation",
+  "category": "Authentication",
+  "block": true,
+  "route": "#block/workspace-creation",
+  "variants": [
+    {
+      "id": "auth-workspace-setup",
+      "route": "#block/workspace-creation",
+      "label": "Workspace Creation",
+      "description": "Initial organization slug and region selector for new tenants.",
+      "source": "components/blocks/examples/auth-workspace-setup.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuthWorkspaceSetup"
+          ],
+          "file": "components/spectrumui/blocks/authentication/auth-workspace-setup.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-workspace-setup.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/auth-workspace-setup",
+        "usage": "<AuthWorkspaceSetup />",
+        "version": "0.1.0",
+        "purpose": "Initial organization slug and region selector for new tenants.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/auth-workspace-setup.tsx",
+          "url": "/examples/files/components/blocks/examples/auth-workspace-setup.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/authentication/auth-workspace-setup.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/authentication/auth-workspace-setup.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/auth-workspace-setup.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Centered\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/authentication/auth-workspace-setup.tsx",
+          "exports": [
+            {
+              "name": "AuthWorkspaceSetup",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Centered\", className }: AuthWorkspaceSetupProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthWorkspaceSetupVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AuthWorkspaceSetupProps",
+              "kind": "type",
+              "signature": "export interface AuthWorkspaceSetupProps {\n  variant?: AuthWorkspaceSetupVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuthWorkspaceSetupVariant",
+                  "required": false,
+                  "default": "\"Centered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuthWorkspaceSetup"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuthWorkspaceSetup variant={variant as 'Centered' | 'Split' | 'Minimal'}"
+      ],
+      "events": [
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          setSubmitted(true)\n        }}",
+        "input onChange={(e) => {\n              setEmail(e.target.value)\n              setSubmitted(false)\n            }}"
+      ],
+      "responsive": [
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/auth-workspace-setup\"\n\nexport default function Example() {\n  return <Demo variant={\"Centered\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/authentication",
+      "external": false,
+      "options": [
+        "Centered",
+        "Split",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

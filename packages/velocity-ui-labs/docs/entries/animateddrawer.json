@@ -1,0 +1,53 @@
+{
+  "id": "animateddrawer",
+  "description": "Open a titled drawer from one of four edges.",
+  "usage": "\"use client\"\n\nimport { AnimatedDrawerPanel } from \"velocity-ui-labs/catalog/animateddrawer\"\n\nexport default function Example() {\n  return (<AnimatedDrawerPanel title=\"Preferences\" description=\"Edit workspace settings\"><label><input type=\"checkbox\"/> Weekly summary</label></AnimatedDrawerPanel>)\n}",
+  "guidance": [
+    "The trigger opens a modal. Escape closes the panel. Supply the title and description for assistive technology.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AnimatedDrawerPanel",
+      "signature": "AnimatedDrawerPanel({ title, description, trigger, children, side }: { title: string; description: string; trigger?: ReactNode; children: ReactNode; side?: \"bottom\" | \"top\" | \"left\" | \"right\"; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"Open panel\""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\" | \"left\" | \"right\" | undefined",
+          "required": false,
+          "default": "\"bottom\""
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "bottom",
+    "top",
+    "left",
+    "right"
+  ]
+}

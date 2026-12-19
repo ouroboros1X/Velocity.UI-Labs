@@ -1,0 +1,148 @@
+{
+  "id": "kanban-sprint-board",
+  "name": "Kanban Sprint Board",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/kanban-sprint-board",
+  "variants": [
+    {
+      "id": "kanban-sprint-board",
+      "route": "#block/kanban-sprint-board",
+      "label": "Kanban Sprint Board",
+      "description": "Interactive 3-column sprint Kanban board supporting moving cards across columns and quick task creation.",
+      "source": "components/blocks/examples/kanban-sprint-board.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "KanbanSprintBoard"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/kanban-sprint-board.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/kanban-sprint-board.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/kanban-sprint-board",
+        "usage": "<KanbanSprintBoard />",
+        "version": "0.1.0",
+        "purpose": "Interactive 3-column sprint Kanban board supporting moving cards across columns and quick task creation.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/kanban-sprint-board.tsx",
+          "url": "/examples/files/components/blocks/examples/kanban-sprint-board.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/kanban-sprint-board.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/kanban-sprint-board.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/kanban-sprint-board.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"ThreeColumn\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"ThreeColumn\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/kanban-sprint-board.tsx",
+          "exports": [
+            {
+              "name": "KanbanSprintBoard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"ThreeColumn\", className }: KanbanSprintBoardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "KanbanSprintBoardVariant",
+                  "required": false,
+                  "default": "\"ThreeColumn\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "KanbanSprintBoardProps",
+              "kind": "type",
+              "signature": "export interface KanbanSprintBoardProps {\n  variant?: KanbanSprintBoardVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "KanbanSprintBoardVariant",
+                  "required": false,
+                  "default": "\"ThreeColumn\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "KanbanSprintBoard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "KanbanSprintBoard variant={variant as 'ThreeColumn' | 'Compact'}"
+      ],
+      "events": [
+        "form onSubmit={addTask}",
+        "input onChange={(e) => setDraft(e.target.value)}",
+        "button onClick={() => move(t.id, -1)}",
+        "button onClick={() => move(t.id, 1)}"
+      ],
+      "responsive": [
+        "md:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/kanban-sprint-board\"\n\nexport default function Example() {\n  return <Demo variant={\"ThreeColumn\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "ThreeColumn",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

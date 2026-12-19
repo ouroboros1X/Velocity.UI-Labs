@@ -1,0 +1,118 @@
+{
+  "id": "latency-sparkline-card",
+  "name": "Latency Sparkline Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/latency-sparkline-card",
+  "variants": [
+    {
+      "id": "latency-sparkline-card",
+      "route": "#ui/latency-sparkline-card",
+      "label": "Latency Sparkline Card",
+      "description": "Live p50/p95/p99 API latency card with region selector and SVG sparkline.",
+      "source": "app/registry/latency-sparkline-card/latency-sparkline-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LatencySparklineCard"
+          ],
+          "file": "components/spectrumui/latency-sparkline-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/latency-sparkline-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/latency-sparkline-card",
+        "usage": "import { LatencySparklineCard } from \"velocity-ui-labs\"\n\n<LatencySparklineCard />",
+        "version": "0.1.0",
+        "purpose": "Live p50/p95/p99 API latency card with region selector and SVG sparkline.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/latency-sparkline-card/latency-sparkline-card-demo.tsx",
+          "url": "/examples/files/app/registry/latency-sparkline-card/latency-sparkline-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/latency-sparkline-card.tsx",
+          "url": "/examples/files/components/spectrumui/latency-sparkline-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/latency-sparkline-card/latency-sparkline-card-demo.tsx",
+          "exports": [
+            {
+              "name": "LatencySparklineCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/latency-sparkline-card.tsx",
+          "exports": [
+            {
+              "name": "LatencySparklineCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: LatencySparklineCardProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LatencySparklineCardProps",
+              "kind": "type",
+              "signature": "export interface LatencySparklineCardProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LatencySparklineCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => setRegion(e.target.value as RegionKey)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/latency-sparkline-card/latency-sparkline-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

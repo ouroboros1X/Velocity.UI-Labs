@@ -1,0 +1,120 @@
+{
+  "id": "token-usage-meter",
+  "name": "Token Usage Meter",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/token-usage-meter",
+  "variants": [
+    {
+      "id": "token-usage-meter",
+      "route": "#ui/token-usage-meter",
+      "label": "Token Usage Meter",
+      "description": "LLM context window and input/output token meter with model selector and cost estimate.",
+      "source": "app/registry/token-usage-meter/token-usage-meter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TokenUsageMeter"
+          ],
+          "file": "components/spectrumui/token-usage-meter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/token-usage-meter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/token-usage-meter",
+        "usage": "import { TokenUsageMeter } from \"velocity-ui-labs\"\n\n<TokenUsageMeter />",
+        "version": "0.1.0",
+        "purpose": "LLM context window and input/output token meter with model selector and cost estimate.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/token-usage-meter/token-usage-meter-demo.tsx",
+          "url": "/examples/files/app/registry/token-usage-meter/token-usage-meter-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/token-usage-meter.tsx",
+          "url": "/examples/files/components/spectrumui/token-usage-meter.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/token-usage-meter/token-usage-meter-demo.tsx",
+          "exports": [
+            {
+              "name": "TokenUsageMeterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/token-usage-meter.tsx",
+          "exports": [
+            {
+              "name": "TokenUsageMeter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: TokenUsageMeterProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TokenUsageMeterProps",
+              "kind": "type",
+              "signature": "export interface TokenUsageMeterProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TokenUsageMeter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => setModelId(e.target.value)}",
+        "input onChange={(e) => setInputTokens(Number(e.target.value))}",
+        "input onChange={(e) => setOutputTokens(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/token-usage-meter/token-usage-meter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

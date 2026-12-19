@@ -1,0 +1,390 @@
+{
+  "id": "cursor-text",
+  "name": "Cursor Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/cursor-text",
+  "variants": [
+    {
+      "id": "cursor-text",
+      "route": "#ui/cursor-text",
+      "label": "Cursor Text",
+      "description": "Show named collaborator pointers, comments and a temporary selection frame around a phrase.",
+      "source": "app/registry/cursor-text/cursor-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CursorText"
+          ],
+          "file": "components/spectrumui/cursor-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/cursor-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cursor-text",
+        "usage": "<CollaboratorCursorText text=\"Humans\" messages={[\"Nice work\", \"Ship it\"]} />",
+        "version": "0.1.0",
+        "purpose": "Show named collaborator pointers, comments and a temporary selection frame around a phrase.",
+        "guidance": [
+          "Pointer presence activates on hover or focus; click and keyboard activation rotate comments.",
+          "Provide an accessible phrase as text; pointer overlays are hidden from assistive technology."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cursor-text/cursor-text-demo.tsx",
+          "url": "/examples/files/app/registry/cursor-text/cursor-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cursor-text.tsx",
+          "url": "/examples/files/components/spectrumui/cursor-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cursor-text/cursor-text-demo.tsx",
+          "exports": [
+            {
+              "name": "CursorTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cursor-text.tsx",
+          "exports": [
+            {
+              "name": "CollaboratorCursorText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"Humans\",\n  people = DEFAULT_CURSOR_PEOPLE,\n  messages = [\"Nice work\", \"Ship it\", \"This is lovely\"],\n  cursorScale = 1,\n  stagger = .1,\n  drift = 1,\n  follow = 1,\n  showNames = true,\n  alwaysVisible = false,\n  commentDuration = 1.8,\n  grabAfter = 4,\n  frameDuration = 1.3,\n  frameColor = \"#f97316\",\n  as = \"span\",\n  fontSize = \"clamp(2.125rem,5vw,3.375rem)\",\n  fontWeight = 600,\n  letterSpacing = \"-.04em\",\n  lineHeight = 1.06,\n  color = \"inherit\",\n  className,\n  style,\n  onClick,\n  onKeyDown,\n  onPointerEnter,\n  onPointerLeave,\n  onPointerMove,\n  ...props\n}: CursorTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Humans\""
+                },
+                {
+                  "name": "people",
+                  "type": "readonly CursorTextPerson[]",
+                  "required": false,
+                  "default": "DEFAULT_CURSOR_PEOPLE"
+                },
+                {
+                  "name": "messages",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"Nice work\", \"Ship it\", \"This is lovely\"]"
+                },
+                {
+                  "name": "cursorScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "follow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "showNames",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "alwaysVisible",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "commentDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "grabAfter",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "frameDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "frameColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2.125rem,5vw,3.375rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"-.04em\""
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "1.06"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"inherit\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onKeyDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerEnter",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CursorTextProps",
+              "kind": "type",
+              "signature": "export interface CursorTextProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  people?: readonly CursorTextPerson[]\n  messages?: readonly string[]\n  cursorScale?: number\n  stagger?: number\n  drift?: number\n  follow?: number\n  showNames?: boolean\n  alwaysVisible?: boolean\n  commentDuration?: number\n  grabAfter?: number\n  frameDuration?: number\n  frameColor?: string\n  as?: \"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"\n  fontSize?: number | string\n  fontWeight?: number | string\n  letterSpacing?: string\n  lineHeight?: number | string\n  color?: string\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Humans\""
+                },
+                {
+                  "name": "people",
+                  "type": "readonly CursorTextPerson[]",
+                  "required": false,
+                  "default": "DEFAULT_CURSOR_PEOPLE"
+                },
+                {
+                  "name": "messages",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"Nice work\", \"Ship it\", \"This is lovely\"]"
+                },
+                {
+                  "name": "cursorScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "drift",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "follow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "showNames",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "alwaysVisible",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "commentDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.8"
+                },
+                {
+                  "name": "grabAfter",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "frameDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "frameColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2.125rem,5vw,3.375rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "600"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"-.04em\""
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "1.06"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"inherit\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CursorText"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={handleClick}",
+        "div onKeyDown={handleKeyDown}",
+        "div onPointerMove={move}",
+        "div onPointerEnter={event => { onPointerEnter?.(event); if (!event.defaultPrevented) setActive(true) }}",
+        "div onPointerLeave={event => { onPointerLeave?.(event); if (!alwaysVisible) setActive(false) }}",
+        "div onFocus={() => setActive(true)}",
+        "div onBlur={blur}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--cursor-color)",
+        "var(--cursor-from)",
+        "var(--cursor-delay)",
+        "var(--cursor-scale)",
+        "var(--cursor-ink)",
+        "var(--cursor-frame-color)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cursor-text/cursor-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/cursor-text",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

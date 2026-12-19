@@ -1,0 +1,242 @@
+{
+  "id": "undo-pill",
+  "name": "Undo Pill",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/undo-pill",
+  "variants": [
+    {
+      "id": "undo-pill",
+      "route": "#ui/undo-pill",
+      "label": "Undo Pill",
+      "description": "An inline undo pill with a draining countdown ring that pauses on hover.",
+      "source": "app/registry/undo-pill/undo-pill-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "UndoPill"
+          ],
+          "file": "components/spectrumui/undo-pill.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/undo-pill/undo-pill-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/undo-pill.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/undo-pill",
+        "usage": "\"use client\"\n\nimport { UndoPill } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<UndoPill open onUndo={() => {}} onExpire={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Offer a time-limited undo action.",
+        "guidance": [
+          "Handle undo and expiry in the application.",
+          "Control visibility with open and set duration in seconds."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/undo-pill/undo-pill-demo.tsx",
+          "url": "/examples/files/app/registry/undo-pill/undo-pill-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/undo-pill.tsx",
+          "url": "/examples/files/components/spectrumui/undo-pill.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/undo-pill/undo-pill-demo.tsx",
+          "exports": [
+            {
+              "name": "UndoPillDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/undo-pill.tsx",
+          "exports": [
+            {
+              "name": "UndoPill",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  open,\n  label = \"Deleted\",\n  duration = 5,\n  onUndo,\n  onExpire,\n  pauseOnHover = true,\n  undoLabel = \"Undo\",\n  className,\n}: UndoPillProps)",
+              "fields": [
+                {
+                  "name": "open",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Deleted\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "onUndo",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onExpire",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "undoLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Undo\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "UndoPillProps",
+              "kind": "type",
+              "signature": "export interface UndoPillProps {\n  /** Controls whether the pill is shown. Fully controlled */\n  open: boolean\n  /** Message shown inside the pill. Default \"Deleted\" */\n  label?: string\n  /** Countdown length in seconds. Default 5 */\n  duration?: number\n  /** Fires when the Undo button is clicked or Escape is pressed within */\n  onUndo: () => void\n  /** Fires once when the countdown completes */\n  onExpire: () => void\n  /** Pause the countdown while hovered or focused. Default true */\n  pauseOnHover?: boolean\n  /** Text of the undo button. Default \"Undo\" */\n  undoLabel?: string\n  /** Additional classes merged with the default pill styles */\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "open",
+                  "type": "boolean",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Deleted\""
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "onUndo",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onExpire",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pauseOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "undoLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Undo\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnimatePresence",
+        "Trash2",
+        "UndoPill"
+      ],
+      "sampleText": [
+        "All messages deleted",
+        "Reset list"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => handleDelete(message.id)}",
+        "button aria-label={`Delete message from ${message.sender}`}",
+        "Trash2 size={16}",
+        "button type=\"button\"",
+        "button onClick={() => setDeletedIds([])}",
+        "UndoPill onUndo={handleUndo}",
+        "UndoPill onExpire={handleExpire}"
+      ],
+      "events": [
+        "button onClick={() => handleDelete(message.id)}",
+        "button onClick={() => setDeletedIds([])}",
+        "UndoPill onUndo={handleUndo}",
+        "UndoPill onExpire={handleExpire}",
+        "motion.div onPointerEnter={() => {\n            hoveredRef.current = true\n            syncPaused()\n          }}",
+        "motion.div onPointerLeave={() => {\n            hoveredRef.current = false\n            syncPaused()\n          }}",
+        "motion.div onFocus={() => {\n            focusedRef.current = true\n            syncPaused()\n          }}",
+        "motion.div onBlur={(event) => {\n            if (!event.currentTarget.contains(event.relatedTarget as Node)) {\n              focusedRef.current = false\n              syncPaused()\n            }\n          }}",
+        "motion.div onKeyDown={handleKeyDown}",
+        "button onClick={handleUndo}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/undo-pill/undo-pill-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/undo-pill",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

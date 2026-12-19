@@ -1,0 +1,164 @@
+{
+  "id": "access-attestation",
+  "name": "Access Attestation",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/access-attestation",
+  "variants": [
+    {
+      "id": "access-attestation",
+      "route": "#block/access-attestation",
+      "label": "Access Attestation",
+      "description": "Review access grants, require a reason for removals, and submit a batch of decisions.",
+      "source": "components/blocks/examples/access-attestation.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AccessAttestation"
+          ],
+          "file": "components/spectrumui/blocks/tables/access-attestation.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/access-attestation.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/access-attestation.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/access-attestation.tsx",
+          "url": "/examples/files/components/blocks/examples/access-attestation.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/access-attestation.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/access-attestation.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/access-attestation.tsx",
+          "exports": [
+            {
+              "name": "AccessAttestationDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "(_props: { variant?: string })",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/access-attestation.tsx",
+          "exports": [
+            {
+              "name": "AccessDecision",
+              "kind": "type",
+              "signature": "export interface AccessDecision {\n  grantId: string\n  disposition: \"retain\" | \"remove\"\n  note: string\n}",
+              "fields": [
+                {
+                  "name": "grantId",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "disposition",
+                  "type": "\"retain\" | \"remove\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "note",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AccessAttestation",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ grants, onSubmit }: AccessAttestationProps)",
+              "fields": [
+                {
+                  "name": "grants",
+                  "type": "AccessGrant[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(decisions: AccessDecision[]) => Promise<void>",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AccessAttestationProps",
+              "kind": "type",
+              "signature": "export interface AccessAttestationProps {\n  grants: AccessGrant[]\n  onSubmit: (decisions: AccessDecision[]) => Promise<void>\n}",
+              "fields": [
+                {
+                  "name": "grants",
+                  "type": "AccessGrant[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onSubmit",
+                  "type": "(decisions: AccessDecision[]) => Promise<void>",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AccessAttestation"
+      ],
+      "sampleText": [
+        "Sample grants. Submitting saves decisions only in this preview.",
+        "marked for removal"
+      ],
+      "attributes": [
+        "AccessAttestation onSubmit={async decisions => { setSubmitted(decisions) }}"
+      ],
+      "events": [
+        "AccessAttestation onSubmit={async decisions => { setSubmitted(decisions) }}",
+        "form onSubmit={submit}",
+        "input onChange={() => update({ grantId: grant.id, disposition, note: decision?.note ?? \"\" })}",
+        "textarea onChange={event => update({ ...decision, note: event.target.value })}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/access-attestation\"\n\nexport default function Example() {\n  return <Demo variant={\"Review\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Review"
+      ],
+      "control": null
+    }
+  ]
+}

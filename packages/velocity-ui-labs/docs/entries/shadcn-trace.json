@@ -1,0 +1,83 @@
+{
+  "id": "shadcn-trace",
+  "description": "Provides Trace controls.",
+  "usage": "\"use client\"\n\nimport { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent } from \"velocity-ui-labs/trace\"\n\nexport default function Example() { return (<Trace><TraceLine><TraceIcon>1</TraceIcon><div><TraceTitle>Review</TraceTitle><TraceCollapsible><TraceCollapsibleTrigger>Details</TraceCollapsibleTrigger><TraceCollapsibleContent>Check changes</TraceCollapsibleContent></TraceCollapsible></div></TraceLine></Trace>) }",
+  "guidance": [
+    "Supply accessible labels and application actions.",
+    "Configure the component with its exported props."
+  ],
+  "props": [
+    {
+      "name": "Trace",
+      "signature": "Trace({ className, ...props }: React.ComponentProps<\"div\">): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TraceLine",
+      "signature": "TraceLine({ status, className, ...props }: React.ComponentProps<\"div\"> & { status?: \"running\" | \"error\" | \"pending\"; }): React.JSX.Element",
+      "fields": [
+        {
+          "name": "status",
+          "type": "\"error\" | \"running\" | \"pending\" | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    },
+    {
+      "name": "TraceIcon",
+      "signature": "TraceIcon({ className, ...props }: React.ComponentProps<\"span\">): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TraceTitle",
+      "signature": "TraceTitle({ className, ...props }: React.ComponentProps<\"span\">): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TraceDescription",
+      "signature": "TraceDescription({ className, ...props }: React.ComponentProps<\"div\">): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TraceCollapsible",
+      "signature": "TraceCollapsible({ open, defaultOpen, onOpenChange, children, ...props }: Omit<React.ComponentProps<\"div\">, \"onChange\"> & { open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; }): React.JSX.Element",
+      "fields": [
+        {
+          "name": "open",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    },
+    {
+      "name": "TraceCollapsibleTrigger",
+      "signature": "TraceCollapsibleTrigger({ onClick, ...props }: React.ComponentProps<\"button\">): React.JSX.Element",
+      "fields": []
+    },
+    {
+      "name": "TraceCollapsibleContent",
+      "signature": "TraceCollapsibleContent(props: React.ComponentProps<\"div\">): React.JSX.Element",
+      "fields": []
+    }
+  ],
+  "variants": [],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4"
+  ]
+}

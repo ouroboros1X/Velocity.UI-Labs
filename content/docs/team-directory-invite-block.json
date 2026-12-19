@@ -1,0 +1,155 @@
+{
+  "id": "team-directory-invite-block",
+  "name": "Team Directory Invite Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/team-directory-invite-block",
+  "variants": [
+    {
+      "id": "team-directory-invite-block",
+      "route": "#block/team-directory-invite-block",
+      "label": "Team Directory Invite Block",
+      "description": "Workspace member directory with live email invite form, role assignment, and member removal.",
+      "source": "components/blocks/examples/team-directory-invite-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TeamDirectoryInviteBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/team-directory-invite-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/team-directory-invite-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/team-directory-invite-block",
+        "usage": "import { TeamDirectoryInviteBlock } from \"velocity-ui-labs\"\n\n<TeamDirectoryInviteBlock />",
+        "version": "0.1.0",
+        "purpose": "Workspace member directory with live email invite form, role assignment, and member removal.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/team-directory-invite-block.tsx",
+          "url": "/examples/files/components/blocks/examples/team-directory-invite-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/team-directory-invite-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/team-directory-invite-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-directory-invite-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Directory\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Directory\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/team-directory-invite-block.tsx",
+          "exports": [
+            {
+              "name": "TeamDirectoryInviteBlockVariant",
+              "kind": "type",
+              "signature": "export type TeamDirectoryInviteBlockVariant = \"Directory\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "TeamDirectoryInviteBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Directory\",\n  className = \"\",\n}: TeamDirectoryInviteBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamDirectoryInviteBlockVariant",
+                  "required": false,
+                  "default": "\"Directory\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TeamDirectoryInviteBlockProps",
+              "kind": "type",
+              "signature": "export interface TeamDirectoryInviteBlockProps {\n  variant?: TeamDirectoryInviteBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamDirectoryInviteBlockVariant",
+                  "required": false,
+                  "default": "\"Directory\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TeamDirectoryInviteBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TeamDirectoryInviteBlock variant={variant as TeamDirectoryInviteBlockVariant}"
+      ],
+      "events": [
+        "form onSubmit={inviteMember}",
+        "input onChange={(e) => setEmail(e.target.value)}",
+        "select onChange={(e) => setRole(e.target.value as Member[\"role\"])}",
+        "select onChange={(e) => updateRole(member.id, e.target.value as Member[\"role\"])}",
+        "button onClick={() => removeMember(member.id)}"
+      ],
+      "responsive": [
+        "sm:flex-row"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-directory-invite-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Directory\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Directory",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reading-time-badge",
+  "type": "registry:component",
+  "title": "Reading Time Badge",
+  "description": "Word count and reading-speed estimator badge with WPM selector.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/reading-time-badge/reading-time-badge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/reading-time-badge.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { BookOpen } from \"lucide-react\";\n\nexport interface ReadingTimeBadgeProps {\n  className?: string;\n}\n\nconst PRESETS = [180, 220, 260] as const;\n\nexport function ReadingTimeBadge({ className = \"\" }: ReadingTimeBadgeProps) {\n  const [words, setWords] = useState(1120);\n  const [wpm, setWpm] = useState<(typeof PRESETS)[number]>(220);\n\n  const minutes = Math.max(1, Math.ceil(words / wpm));\n\n  return (\n    <div\n      className={`inline-flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <span className=\"inline-flex items-center gap-1.5 font-semibold\">\n        <BookOpen className=\"h-3.5 w-3.5 text-amber-500\" />\n        {minutes} min read\n      </span>\n      <span className=\"text-zinc-400\">\u00b7</span>\n      <button\n        type=\"button\"\n        onClick={() => setWords((w) => (w === 1120 ? 2450 : 1120))}\n        className=\"font-mono text-[11px] text-zinc-600 hover:underline dark:text-zinc-300\"\n      >\n        {words.toLocaleString()} words\n      </button>\n      <div className=\"flex items-center gap-1 rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-900\">\n        {PRESETS.map((speed) => (\n          <button\n            key={speed}\n            type=\"button\"\n            onClick={() => setWpm(speed)}\n            className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${\n              wpm === speed\n                ? \"bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-zinc-100\"\n                : \"text-zinc-500\"\n            }`}\n          >\n            {speed}wpm\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

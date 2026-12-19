@@ -1,0 +1,152 @@
+{
+  "id": "audit-trail-filter-block",
+  "name": "Audit Trail Filter Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/audit-trail-filter-block",
+  "variants": [
+    {
+      "id": "audit-trail-filter-block",
+      "route": "#block/audit-trail-filter-block",
+      "label": "Audit Trail Filter Block",
+      "description": "SOC2 security audit trail table with actor/action search, severity filter, and JSON export.",
+      "source": "components/blocks/examples/audit-trail-filter-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AuditTrailFilterBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/audit-trail-filter-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/audit-trail-filter-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/audit-trail-filter-block",
+        "usage": "import { AuditTrailFilterBlock } from \"velocity-ui-labs\"\n\n<AuditTrailFilterBlock />",
+        "version": "0.1.0",
+        "purpose": "SOC2 security audit trail table with actor/action search, severity filter, and JSON export.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/audit-trail-filter-block.tsx",
+          "url": "/examples/files/components/blocks/examples/audit-trail-filter-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/audit-trail-filter-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/audit-trail-filter-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/audit-trail-filter-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Detailed\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Detailed\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/audit-trail-filter-block.tsx",
+          "exports": [
+            {
+              "name": "AuditTrailFilterBlockVariant",
+              "kind": "type",
+              "signature": "export type AuditTrailFilterBlockVariant = \"Detailed\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AuditTrailFilterBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Detailed\",\n  className = \"\",\n}: AuditTrailFilterBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuditTrailFilterBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AuditTrailFilterBlockProps",
+              "kind": "type",
+              "signature": "export interface AuditTrailFilterBlockProps {\n  variant?: AuditTrailFilterBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AuditTrailFilterBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AuditTrailFilterBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AuditTrailFilterBlock variant={variant as AuditTrailFilterBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "select onChange={(e) => setSeverity(e.target.value as typeof severity)}",
+        "button onClick={exportJson}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/audit-trail-filter-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Detailed\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Detailed",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

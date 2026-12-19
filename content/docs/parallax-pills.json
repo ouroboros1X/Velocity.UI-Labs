@@ -1,0 +1,123 @@
+{
+  "id": "parallax-pills",
+  "name": "Parallax Pills",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/parallax-pills",
+  "variants": [
+    {
+      "id": "parallax-pills",
+      "route": "#ui/parallax-pills",
+      "label": "Parallax Pills",
+      "description": "Staggered interactive pill cloud shifting at distinct depth multipliers as the pointer moves across the surface.",
+      "source": "app/registry/parallax-pills/parallax-pills-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ParallaxPills"
+          ],
+          "file": "components/spectrumui/parallax-pills.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/parallax-pills.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/parallax-pills",
+        "usage": "<ParallaxPills pills={[{ label: \"React\", depth: 1.2 }]} />",
+        "version": "0.1.0",
+        "purpose": "Staggered interactive pill cloud shifting at distinct depth multipliers as the pointer moves across the surface.",
+        "guidance": [
+          "Resets smoothly to neutral center on pointer leave.",
+          "Configure individual pill depth weights and indicator colors."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/parallax-pills/parallax-pills-demo.tsx",
+          "url": "/examples/files/app/registry/parallax-pills/parallax-pills-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/parallax-pills.tsx",
+          "url": "/examples/files/components/spectrumui/parallax-pills.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/parallax-pills/parallax-pills-demo.tsx",
+          "exports": [
+            {
+              "name": "ParallaxPillsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/parallax-pills.tsx",
+          "exports": [
+            {
+              "name": "ParallaxPills",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ pills, className, ...props }: ParallaxPillsProps)",
+              "fields": [
+                {
+                  "name": "pills",
+                  "type": "ParallaxPillItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ParallaxPillsProps",
+              "kind": "type",
+              "signature": "export interface ParallaxPillsProps extends React.HTMLAttributes<HTMLDivElement> {\n  pills: ParallaxPillItem[]\n}",
+              "fields": [
+                {
+                  "name": "pills",
+                  "type": "ParallaxPillItem[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ParallaxPills"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPtr({\n          x: (e.clientX - r.left) / Math.max(1, r.width) - 0.5,\n          y: (e.clientY - r.top) / Math.max(1, r.height) - 0.5,\n        })\n      }}",
+        "div onPointerLeave={() => setPtr({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/parallax-pills/parallax-pills-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

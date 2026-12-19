@@ -1,0 +1,523 @@
+{
+  "id": "line",
+  "description": "Multi-series lines with solid, dashed, bump, step, gradient and glow strokes.",
+  "usage": "\"use client\"\n\nimport { DefaultLineChart } from \"velocity-ui-labs/blocks/line\"\n\nexport default function Example() {\n  return (<DefaultLineChart />)\n}",
+  "guidance": [
+    "The DefaultLineChart example uses sample data. Use LineChart to supply your own series and settings. Preset exports include DefaultLineChart, DashedLineChart, BumpLineChart, StepLineChart, GlowingLineChart, GradientLineChart.",
+    "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+  ],
+  "props": [
+    {
+      "name": "LineChart",
+      "signature": "LineChart({ className, data, curveType, strokeVariant, desktopStroke, mobileStroke, glowing, gradientStroke, isLoading, showLegend, showDots, }: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "MONTHLY_TRAFFIC"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "'monotone'"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "'solid'"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        }
+      ]
+    },
+    {
+      "name": "DefaultLineChart",
+      "signature": "DefaultLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "DashedLineChart",
+      "signature": "DashedLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "BumpLineChart",
+      "signature": "BumpLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "StepLineChart",
+      "signature": "StepLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "GlowingLineChart",
+      "signature": "GlowingLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    },
+    {
+      "name": "GradientLineChart",
+      "signature": "GradientLineChart(props: SpectrumLineChartProps): React.JSX.Element",
+      "fields": [
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "data",
+          "type": "{ month: string; desktop: number; mobile: number; }[] | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "curveType",
+          "type": "LineCurve | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "strokeVariant",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "desktopStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "mobileStroke",
+          "type": "StrokeVariant | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "glowing",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "gradientStroke",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "Default",
+    "Dashed",
+    "Bump",
+    "Step",
+    "Gradient",
+    "Glowing"
+  ]
+}

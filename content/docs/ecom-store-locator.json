@@ -1,0 +1,151 @@
+{
+  "id": "ecom-store-locator",
+  "name": "Retail Pickup Locations",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/retail-pickup-locations",
+  "variants": [
+    {
+      "id": "ecom-store-locator",
+      "route": "#block/retail-pickup-locations",
+      "label": "Retail Pickup Locations",
+      "description": "Local store inventory availability and same-day pickup selector.",
+      "source": "components/blocks/examples/ecom-store-locator.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomStoreLocator"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-store-locator.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-store-locator.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-store-locator",
+        "usage": "<EcomStoreLocator />",
+        "version": "0.1.0",
+        "purpose": "Local store inventory availability and same-day pickup selector.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-store-locator.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-store-locator.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-store-locator.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-store-locator.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-store-locator.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Locations\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Locations\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-store-locator.tsx",
+          "exports": [
+            {
+              "name": "EcomStoreLocator",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Locations\", className }: EcomStoreLocatorProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomStoreLocatorVariant",
+                  "required": false,
+                  "default": "\"Locations\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomStoreLocatorProps",
+              "kind": "type",
+              "signature": "export interface EcomStoreLocatorProps {\n  variant?: EcomStoreLocatorVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomStoreLocatorVariant",
+                  "required": false,
+                  "default": "\"Locations\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomStoreLocator"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomStoreLocator variant={variant as 'Locations' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-store-locator\"\n\nexport default function Example() {\n  return <Demo variant={\"Locations\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Locations",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

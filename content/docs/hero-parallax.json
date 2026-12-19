@@ -1,0 +1,173 @@
+{
+  "id": "hero-parallax",
+  "name": "Hero Parallax",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/hero-parallax",
+  "variants": [
+    {
+      "id": "hero-parallax",
+      "route": "#ui/hero-parallax",
+      "label": "Interactive",
+      "description": "Counter-scrolling multi-row tilted showcase responding smoothly to horizontal pointer scrub.",
+      "source": "app/registry/hero-parallax/hero-parallax-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "HeroParallax"
+          ],
+          "file": "components/spectrumui/hero-parallax.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/hero-parallax.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/hero-parallax",
+        "usage": "<HeroParallax items={[{ id: \"1\", title: \"Module\", category: \"UI\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Counter-scrolling multi-row tilted showcase responding smoothly to horizontal pointer scrub.",
+        "guidance": [
+          "Splits items across two opposing horizontal tracks.",
+          "Supply heading, subheading and items array with optional category and accent color."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/hero-parallax/hero-parallax-demo.tsx",
+          "url": "/examples/files/app/registry/hero-parallax/hero-parallax-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/hero-parallax.tsx",
+          "url": "/examples/files/components/spectrumui/hero-parallax.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/hero-parallax/hero-parallax-demo.tsx",
+          "exports": [
+            {
+              "name": "HeroParallaxDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/hero-parallax.tsx",
+          "exports": [
+            {
+              "name": "HeroParallax",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  heading = \"Ship Interfaces Faster\",\n  subheading = \"Counter-sliding multi-row showcase\",\n  items,\n  className,\n  ...props\n}: HeroParallaxProps)",
+              "fields": [
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ship Interfaces Faster\""
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Counter-sliding multi-row showcase\""
+                },
+                {
+                  "name": "items",
+                  "type": "HeroParallaxItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HeroParallaxProps",
+              "kind": "type",
+              "signature": "export interface HeroParallaxProps extends React.HTMLAttributes<HTMLDivElement> {\n  heading?: string\n  subheading?: string\n  items: HeroParallaxItem[]\n}",
+              "fields": [
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ship Interfaces Faster\""
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Counter-sliding multi-row showcase\""
+                },
+                {
+                  "name": "items",
+                  "type": "HeroParallaxItem[]",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HeroParallax"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5\n        setShift(nx * 64)\n      }}",
+        "div onPointerLeave={() => setShift(0)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/hero-parallax/hero-parallax-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "ace-hero-parallax",
+      "route": "#ui/hero-parallax/reference",
+      "label": "Reference",
+      "description": null,
+      "source": null,
+      "entry": null,
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [],
+      "packageInfo": null,
+      "files": [],
+      "interfaces": [],
+      "elements": [],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": null,
+      "url": "https://ui.aceternity.com/components/hero-parallax",
+      "external": true,
+      "options": [],
+      "control": null
+    }
+  ]
+}

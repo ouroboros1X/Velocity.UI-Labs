@@ -1,0 +1,147 @@
+{
+  "id": "store-credit-balance",
+  "name": "Store Credit Balance",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/store-credit-balance",
+  "variants": [
+    {
+      "id": "store-credit-balance",
+      "route": "#block/store-credit-balance",
+      "label": "Store Credit Balance",
+      "description": "Interactive Store Credit Balance block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/store-credit-balance.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StoreCreditBalance"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/store-credit-balance.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/store-credit-balance.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/store-credit-balance",
+        "usage": "<StoreCreditBalance />",
+        "version": "0.1.0",
+        "purpose": "Interactive Store Credit Balance block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/store-credit-balance.tsx",
+          "url": "/examples/files/components/blocks/examples/store-credit-balance.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/store-credit-balance.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/store-credit-balance.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/store-credit-balance.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/store-credit-balance.tsx",
+          "exports": [
+            {
+              "name": "StoreCreditBalance",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: StoreCreditBalanceProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StoreCreditBalanceVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StoreCreditBalanceProps",
+              "kind": "type",
+              "signature": "export interface StoreCreditBalanceProps {\n  variant?: StoreCreditBalanceVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "StoreCreditBalanceVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StoreCreditBalance"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StoreCreditBalance variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/store-credit-balance\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

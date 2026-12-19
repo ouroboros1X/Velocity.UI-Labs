@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "maintenance-status-banner-block",
+  "type": "registry:block",
+  "title": "Maintenance Status Banner Block",
+  "description": "Scheduled maintenance notice with regional impact details and reminder toggle.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/empty-states/maintenance-status-banner-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Bell, CalendarClock } from \"lucide-react\";\n\nexport type MaintenanceStatusBannerBlockVariant = \"Scheduled\" | \"Live\";\n\nexport interface MaintenanceStatusBannerBlockProps {\n  variant?: MaintenanceStatusBannerBlockVariant;\n  className?: string;\n}\n\nexport function MaintenanceStatusBannerBlock({\n  variant = \"Scheduled\",\n  className = \"\",\n}: MaintenanceStatusBannerBlockProps) {\n  const [reminded, setReminded] = useState(false);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-sky-500/30 bg-sky-500/5 p-5 text-zinc-900 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3\">\n        <div className=\"flex items-start gap-3\">\n          <div className=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400\">\n            <CalendarClock className=\"h-4 w-4\" />\n          </div>\n          <div>\n            <h3 className=\"text-sm font-semibold\">\n              {variant} Database Upgrade \u2014 Sunday 02:00 UTC\n            </h3>\n            <p className=\"mt-0.5 text-xs text-zinc-600 dark:text-zinc-400\">\n              Read replicas stay online. Write operations pause for ~90 seconds in eu-west-1.\n            </p>\n          </div>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => setReminded((r) => !r)}\n          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${\n            reminded\n              ? \"bg-emerald-600 text-white\"\n              : \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n          }`}\n        >\n          <Bell className=\"h-3.5 w-3.5\" />\n          {reminded ? \"Reminder Set\" : \"Notify Me\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

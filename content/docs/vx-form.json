@@ -1,0 +1,96 @@
+{
+  "id": "vx-form",
+  "name": "Validated Form",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/validated-form",
+  "variants": [
+    {
+      "id": "vx-form",
+      "route": "#ui/validated-form",
+      "label": "Validated Form",
+      "description": "Validate a work email and required consent before submission.",
+      "source": "components/velocity/kit/form.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@heroui/react"
+      ],
+      "install": "npm install @heroui/react@3.2.9",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/form.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/form.tsx",
+          "url": "/examples/files/components/velocity/kit/form.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/form.tsx",
+          "exports": [
+            {
+              "name": "FormDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Validated Form\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Validated Form\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Form",
+        "TextField",
+        "Label",
+        "Input",
+        "FieldError",
+        "Button"
+      ],
+      "sampleText": [
+        "Work email",
+        "I accept the invitation",
+        "Check details"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "Form onSubmit={(e) => {\n          e.preventDefault()\n          set(true)\n        }}",
+        "TextField onChange={() => set(false)}",
+        "TextField type=\"email\"",
+        "input type=\"checkbox\"",
+        "input required=true",
+        "Button type=\"submit\""
+      ],
+      "events": [
+        "Form onSubmit={(e) => {\n          e.preventDefault()\n          set(true)\n        }}",
+        "TextField onChange={() => set(false)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/form\"\n\nexport default function Example() {\n  return <Demo title={\"Validated Form\"} />\n}",
+      "url": "https://heroui.com/en/docs/react/components/form",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

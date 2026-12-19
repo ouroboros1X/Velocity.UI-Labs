@@ -1,0 +1,147 @@
+{
+  "id": "fine-tune-job-card",
+  "name": "Fine Tune Job Card",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/fine-tune-job-card",
+  "variants": [
+    {
+      "id": "fine-tune-job-card",
+      "route": "#block/fine-tune-job-card",
+      "label": "Fine Tune Job Card",
+      "description": "Interactive Fine Tune Job Card block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/fine-tune-job-card.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FineTuneJobCard"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/fine-tune-job-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/fine-tune-job-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/fine-tune-job-card",
+        "usage": "<FineTuneJobCard />",
+        "version": "0.1.0",
+        "purpose": "Interactive Fine Tune Job Card block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/fine-tune-job-card.tsx",
+          "url": "/examples/files/components/blocks/examples/fine-tune-job-card.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/fine-tune-job-card.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/fine-tune-job-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/fine-tune-job-card.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/fine-tune-job-card.tsx",
+          "exports": [
+            {
+              "name": "FineTuneJobCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: FineTuneJobCardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FineTuneJobCardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FineTuneJobCardProps",
+              "kind": "type",
+              "signature": "export interface FineTuneJobCardProps {\n  variant?: FineTuneJobCardVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FineTuneJobCardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FineTuneJobCard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FineTuneJobCard variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/fine-tune-job-card\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "id": "starfield-cosmos",
+  "name": "Starfield Cosmos",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/starfield-cosmos",
+  "variants": [
+    {
+      "id": "starfield-cosmos",
+      "route": "#ui/starfield-cosmos",
+      "label": "Starfield Cosmos",
+      "description": "3D star globe, spiral galaxy, wave ring field, circular star trails, spectral particle drape and radial star bursts on Canvas2D.",
+      "source": "app/registry/starfield-cosmos/starfield-cosmos-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StarfieldCosmos"
+          ],
+          "file": "components/spectrumui/starfield-cosmos.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/starfield-cosmos/starfield-cosmos-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/starfield-cosmos.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/starfield-cosmos",
+        "usage": "<StarfieldCosmos mode=\"astral-shell\" count={140} interactive />",
+        "version": "0.1.0",
+        "purpose": "3D star globe, spiral galaxy, wave ring field, circular star trails, spectral particle drape and radial star bursts on Canvas2D.",
+        "guidance": [
+          "Switch between astral-shell for connected constellations and star-burst for launch headers.",
+          "Respects prefers-reduced-motion and pauses automatically when offscreen."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/starfield-cosmos/starfield-cosmos-demo.tsx",
+          "url": "/examples/files/app/registry/starfield-cosmos/starfield-cosmos-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/starfield-cosmos.tsx",
+          "url": "/examples/files/components/spectrumui/starfield-cosmos.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/starfield-cosmos/starfield-cosmos-demo.tsx",
+          "exports": [
+            {
+              "name": "StarfieldCosmosDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/starfield-cosmos.tsx",
+          "exports": [
+            {
+              "name": "StarfieldCosmosMode",
+              "kind": "type",
+              "signature": "export type StarfieldCosmosMode =\n  | \"astral-shell\"\n  | \"spiral-galaxy\"\n  | \"ring-field\"\n  | \"rotating-trails\"\n  | \"spectral-drape\"\n  | \"star-burst\"",
+              "fields": []
+            },
+            {
+              "name": "StarfieldCosmos",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"astral-shell\",\n  primaryColor = \"#38bdf8\",\n  secondaryColor = \"#c084fc\",\n  backgroundColor = \"#04060d\",\n  count = 140,\n  speed = 1,\n  interactive = true,\n  paused = false,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: StarfieldCosmosProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "StarfieldCosmosMode",
+                  "required": false,
+                  "default": "\"astral-shell\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#c084fc\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#04060d\""
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "140"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StarfieldCosmosProps",
+              "kind": "type",
+              "signature": "export interface StarfieldCosmosProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"color\"> {\n  mode?: StarfieldCosmosMode\n  primaryColor?: string\n  secondaryColor?: string\n  backgroundColor?: string\n  count?: number\n  speed?: number\n  interactive?: boolean\n  paused?: boolean\n  width?: number | string\n  height?: number | string\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "StarfieldCosmosMode",
+                  "required": false,
+                  "default": "\"astral-shell\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#c084fc\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#04060d\""
+                },
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "140"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StarfieldCosmos"
+      ],
+      "sampleText": [
+        "Starfield Cosmos ·",
+        "Move pointer to orbit 3D projection &amp; emit bursts"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        ptr.current = {\n          x: (e.clientX - r.left) / Math.max(1, r.width),\n          y: (e.clientY - r.top) / Math.max(1, r.height),\n          active: true,\n        }\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        ptr.current.active = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/starfield-cosmos/starfield-cosmos-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

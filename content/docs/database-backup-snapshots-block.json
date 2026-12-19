@@ -1,0 +1,149 @@
+{
+  "id": "database-backup-snapshots-block",
+  "name": "Database Backup Snapshots Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/database-backup-snapshots-block",
+  "variants": [
+    {
+      "id": "database-backup-snapshots-block",
+      "route": "#block/database-backup-snapshots-block",
+      "label": "Database Backup Snapshots Block",
+      "description": "Automated Postgres snapshot table with manual trigger and restore rehearsal.",
+      "source": "components/blocks/examples/database-backup-snapshots-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DatabaseBackupSnapshotsBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/database-backup-snapshots-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/database-backup-snapshots-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/database-backup-snapshots-block",
+        "usage": "import { DatabaseBackupSnapshotsBlock } from \"velocity-ui-labs\"\n\n<DatabaseBackupSnapshotsBlock />",
+        "version": "0.1.0",
+        "purpose": "Automated Postgres snapshot table with manual trigger and restore rehearsal.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/database-backup-snapshots-block.tsx",
+          "url": "/examples/files/components/blocks/examples/database-backup-snapshots-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/database-backup-snapshots-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/database-backup-snapshots-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/database-backup-snapshots-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Snapshots\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Snapshots\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/database-backup-snapshots-block.tsx",
+          "exports": [
+            {
+              "name": "DatabaseBackupSnapshotsBlockVariant",
+              "kind": "type",
+              "signature": "export type DatabaseBackupSnapshotsBlockVariant = \"Snapshots\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "DatabaseBackupSnapshotsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Snapshots\",\n  className = \"\",\n}: DatabaseBackupSnapshotsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DatabaseBackupSnapshotsBlockVariant",
+                  "required": false,
+                  "default": "\"Snapshots\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DatabaseBackupSnapshotsBlockProps",
+              "kind": "type",
+              "signature": "export interface DatabaseBackupSnapshotsBlockProps {\n  variant?: DatabaseBackupSnapshotsBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DatabaseBackupSnapshotsBlockVariant",
+                  "required": false,
+                  "default": "\"Snapshots\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DatabaseBackupSnapshotsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DatabaseBackupSnapshotsBlock variant={variant as DatabaseBackupSnapshotsBlockVariant}"
+      ],
+      "events": [
+        "button onClick={createSnapshot}",
+        "button onClick={() => setRestoredId(s.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/database-backup-snapshots-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Snapshots\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Snapshots",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

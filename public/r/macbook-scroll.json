@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "macbook-scroll",
+  "type": "registry:component",
+  "title": "Macbook Scroll",
+  "description": "Interactive 3D perspective laptop showcase whose lid angle tilts smoothly with pointer scrub.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/macbook-scroll/macbook-scroll.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/macbook-scroll.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MacbookScrollProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string\n  subtitle?: string\n  children: React.ReactNode\n}\n\n/** Interactive 3D perspective laptop frame whose lid angle tilts smoothly with scroll progress or hover scrubbing. */\nexport function MacbookScroll({\n  title = \"Zero-Config Component Architecture\",\n  subtitle = \"Scroll or hover to tilt the viewport\",\n  className,\n  children,\n  ...props\n}: MacbookScrollProps) {\n  const [tilt, setTilt] = React.useState(18)\n\n  return (\n    <div\n      onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const ny = (e.clientY - r.top) / Math.max(1, r.height)\n        setTilt(Math.round(32 - ny * 32))\n      }}\n      onPointerLeave={() => setTilt(14)}\n      className={[\n        \"mx-auto flex w-full max-w-xl flex-col items-center rounded-2xl border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"mb-4 text-center\">\n        <h3 className=\"text-sm font-semibold text-neutral-900 dark:text-neutral-100\">{title}</h3>\n        <p className=\"text-xs text-neutral-500\">{subtitle}</p>\n      </div>\n\n      {/* Screen Lid */}\n      <div\n        className=\"w-full max-w-md rounded-t-2xl border-4 border-neutral-800 bg-neutral-900 p-2 shadow-xl transition-transform duration-200\"\n        style={{\n          transformOrigin: \"bottom center\",\n          transform: `perspective(1000px) rotateX(${tilt}deg)`,\n        }}\n      >\n        <div className=\"mx-auto mb-1.5 h-1 w-8 rounded-full bg-neutral-700\" />\n        <div className=\"overflow-hidden rounded-lg bg-neutral-950 text-white\">{children}</div>\n      </div>\n\n      {/* Unibody Base */}\n      <div className=\"relative h-3.5 w-full max-w-lg rounded-b-xl bg-gradient-to-b from-neutral-300 to-neutral-400 shadow-md dark:from-neutral-700 dark:to-neutral-800\">\n        <div className=\"mx-auto h-1 w-14 rounded-b-md bg-neutral-500/50\" />\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "vx-notifications",
+  "description": "Manage read status, filter updates and change summary settings.",
+  "usage": "\"use client\"\n\nimport { AlertInbox } from \"velocity-ui-labs/blocks/vx-notifications\"\n\nexport default function Example() {\n  return (<AlertInbox updates={[{id:\"a\",title:\"One update\"}]} onDigest={enabled=>console.log(enabled)} />)\n}",
+  "guidance": [
+    "Toggle read status and unread filtering locally. The digest checkbox emits its state.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "AlertInbox",
+      "signature": "AlertInbox({ updates, onDigest }: { updates: { id: string; title: string; }[]; onDigest?: (enabled: boolean) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "updates",
+          "type": "{ id: string; title: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onDigest",
+          "type": "((enabled: boolean) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

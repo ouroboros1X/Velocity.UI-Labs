@@ -1,0 +1,147 @@
+{
+  "id": "order-confirmed-receipt",
+  "name": "Order Confirmed Receipt",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/order-confirmed-receipt",
+  "variants": [
+    {
+      "id": "order-confirmed-receipt",
+      "route": "#block/order-confirmed-receipt",
+      "label": "Order Confirmed Receipt",
+      "description": "Interactive Order Confirmed Receipt block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/order-confirmed-receipt.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "OrderConfirmedReceipt"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/order-confirmed-receipt.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/order-confirmed-receipt.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/order-confirmed-receipt",
+        "usage": "<OrderConfirmedReceipt />",
+        "version": "0.1.0",
+        "purpose": "Interactive Order Confirmed Receipt block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/order-confirmed-receipt.tsx",
+          "url": "/examples/files/components/blocks/examples/order-confirmed-receipt.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/order-confirmed-receipt.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/order-confirmed-receipt.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/order-confirmed-receipt.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/order-confirmed-receipt.tsx",
+          "exports": [
+            {
+              "name": "OrderConfirmedReceipt",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: OrderConfirmedReceiptProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OrderConfirmedReceiptVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OrderConfirmedReceiptProps",
+              "kind": "type",
+              "signature": "export interface OrderConfirmedReceiptProps {\n  variant?: OrderConfirmedReceiptVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OrderConfirmedReceiptVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OrderConfirmedReceipt"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "OrderConfirmedReceipt variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/order-confirmed-receipt\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,1309 @@
+{
+  "id": "chroma-waves",
+  "name": "Chroma Waves",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/chroma-waves",
+  "variants": [
+    {
+      "id": "chroma-waves",
+      "route": "#ui/chroma-waves",
+      "label": "Chroma Waves",
+      "description": "Five procedural Canvas2D modes: prismatic radial waves, loops, ripples, liquid contours and layered shader waves.",
+      "source": "app/registry/chroma-waves/chroma-waves-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ChromaWaves"
+          ],
+          "file": "components/spectrumui/chroma-waves.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/chroma-waves/chroma-waves-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/chroma-waves.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/chroma-waves",
+        "usage": "<ChromaWaves mode=\"shader\" shaderColors={[\"#5227ff\", \"#7548ff\", \"#9a68ff\", \"#c88cff\"]} shaderScale={2} shaderFrequency={0.9} shaderComplexity={0.55} shaderRotation={12} />",
+        "version": "0.1.0",
+        "purpose": "A procedural Canvas2D background with six modes: prismatic radial waves, color loops, minimal ripples, radial liquid and layered flowing shader waves.",
+        "guidance": [
+          "Use mode=\"liquid\" for layered radial fluid contours with distortion, refraction, Fresnel and position controls.",
+          "Use mode=\"minimal\" for thin concentric rings with radius fade, brightness decay, pulse, grain and pointer-follow controls.",
+          "Use mode=\"waves\" for distorted prismatic rings or mode=\"loops\" for smooth concentric color bands.",
+          "In loops mode, loopColors, centerX, centerY, ringCount, ringWidth, glow, interference and depth control the pattern.",
+          "Pointer hover briefly brightens and quickens loops; pointer presses emit pulses when cursorInteraction is enabled.",
+          "Use a translucent background over textured sections.",
+          "Set chromaShift to zero for monochrome waves.",
+          "For flowing silk-like bands, set mode=\"shader\" and tune shaderColors, shaderScale, shaderDistortion, shaderCurve, shaderRotation and offsets.",
+          "Use a multi-stop shaderColors list for a richer gradient; shaderContrast and shaderBrightness control edge separation and luminance."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/chroma-waves/chroma-waves-demo.tsx",
+          "url": "/examples/files/app/registry/chroma-waves/chroma-waves-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/chroma-waves.tsx",
+          "url": "/examples/files/components/spectrumui/chroma-waves.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/chroma-waves/chroma-waves-demo.tsx",
+          "exports": [
+            {
+              "name": "ChromaWavesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/chroma-waves.tsx",
+          "exports": [
+            {
+              "name": "ChromaWaves",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"waves\", watercolorColors = [\"#f973a4\", \"#6578ef\"], watercolorScale = .6, watercolorOctaves = 6, watercolorPersistence = .6, watercolorLacunarity = 2.4, watercolorDriftSpeed = .04, watercolorWarpSpeed = .08, watercolorGain = 1, watercolorSaturation = 1, watercolorBrightness = .15, watercolorCursorIntensity = 1, watercolorOpacity = 1, shaderColors = [\"#5227ff\", \"#7548ff\", \"#9a68ff\", \"#c88cff\", \"#6f7cff\", \"#39b9ff\", \"#7be7ed\", \"#161522\"], shaderFrequency = .9, shaderComplexity = .55, shaderIntensity = .72, shaderScale = 2, shaderDistortion = 1, shaderCurve = 1, shaderContrast = 1, shaderRotation = 0, shaderOffsetX = 0, shaderOffsetY = 0, shaderBrightness = 1, shaderTransparent = true, shaderBackgroundColor = \"#0a0a0a\", liquidColors = [\"#ffffff\", \"#5d7187\", \"#09111f\"], liquidIterations = 4, liquidPosition = \"bottom\", liquidOpacity = 1, liquidWaveSize = 5, liquidEdgeSoftness = .08, liquidScale = 1.1, liquidDistortionType = \"plasma\", liquidDistortionScale = .2, liquidChromaShift = 0, liquidRefractionStrength = 1, liquidEdgeWidth = .5, liquidWaveSpeed = 1.5, liquidWaveFrequency = 10, liquidFresnelIntensity = .5, liquidEdgeHighlight = .5, rippleSpeed = 4, rippleFrequency = 26, rippleThickness = .07, rippleSoftness = .02, rippleRadius = .95, rippleFade = .05, rippleDecay = .8, rippleGain = 1.3, rippleContrast = 1, ripplePulse = .15, ripplePulseRate = .6, rippleGrain = .05, rippleGrainSize = 1, rippleGrainRate = 24, rippleHotColor = \"#a5f3fc\", cursorFollow = .9, loopColors = [\"#5227ff\", \"#ff9ffc\"], centerX = .5, centerY = .5,\n  ringCount = 7, ringWidth = .85, glow: loopGlow = 1, interference = .3, depth = .6,\n  intensity = .5, hoverStrength = 1, pulseStrength = 1, intro = true,\n  color, glowColor, backgroundColor = \"transparent\", speed = .5, waveFrequency = .2, waveAmplitude = .3,\n  distortion = 1.5, chromaShift = .25, noiseLevel = .1, flatness = 1, opacity = 1, theme = \"auto\",\n  cursorInteraction = true, cursorStrength = 1, cursorRadius = 200, paused = false, quality = \"high\",\n  adaptiveQuality = true, dpr = 2, width = \"100%\", height = \"100%\", className, style, children,\n  onPointerMove, onPointerLeave, onPointerDown, onPointerUp, ...props\n}: ChromaWavesProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"waves\" | \"loops\" | \"minimal\" | \"liquid\" | \"shader\" | \"watercolor\"",
+                  "required": false,
+                  "default": "\"waves\""
+                },
+                {
+                  "name": "watercolorColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#f973a4\", \"#6578ef\"]"
+                },
+                {
+                  "name": "watercolorScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "watercolorOctaves",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "watercolorPersistence",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "watercolorLacunarity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "watercolorDriftSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".04"
+                },
+                {
+                  "name": "watercolorWarpSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "watercolorGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorSaturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "watercolorCursorIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderColors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#7548ff\", \"#9a68ff\", \"#c88cff\", \"#6f7cff\", \"#39b9ff\", \"#7be7ed\", \"#161522\"]"
+                },
+                {
+                  "name": "shaderFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "shaderComplexity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "shaderIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "shaderScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "shaderDistortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderContrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderRotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderOffsetX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderOffsetY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderTransparent",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "shaderBackgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#0a0a0a\""
+                },
+                {
+                  "name": "liquidColors",
+                  "type": "readonly [string, string, string]",
+                  "required": false,
+                  "default": "[\"#ffffff\", \"#5d7187\", \"#09111f\"]"
+                },
+                {
+                  "name": "liquidIterations",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "liquidPosition",
+                  "type": "\"center\" | \"top\" | \"bottom\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"bottom\""
+                },
+                {
+                  "name": "liquidOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "liquidWaveSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "liquidEdgeSoftness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "liquidScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "liquidDistortionType",
+                  "type": "\"lava\" | \"plasma\"",
+                  "required": false,
+                  "default": "\"plasma\""
+                },
+                {
+                  "name": "liquidDistortionScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "liquidChromaShift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "liquidRefractionStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "liquidEdgeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "liquidWaveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "liquidWaveFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "liquidFresnelIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "liquidEdgeHighlight",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "rippleSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "rippleFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": "26"
+                },
+                {
+                  "name": "rippleThickness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".07"
+                },
+                {
+                  "name": "rippleSoftness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".02"
+                },
+                {
+                  "name": "rippleRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": ".95"
+                },
+                {
+                  "name": "rippleFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "rippleDecay",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "rippleGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "rippleContrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "ripplePulse",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "ripplePulseRate",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "rippleGrain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "rippleGrainSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "rippleGrainRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "rippleHotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a5f3fc\""
+                },
+                {
+                  "name": "cursorFollow",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "loopColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#ff9ffc\"]"
+                },
+                {
+                  "name": "centerX",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "centerY",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "ringCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "ringWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".85"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interference",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "hoverStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pulseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "waveFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "waveAmplitude",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "distortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "chromaShift",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "noiseLevel",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "flatness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "200"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "quality",
+                  "type": "\"low\" | \"medium\" | \"high\"",
+                  "required": false,
+                  "default": "\"high\""
+                },
+                {
+                  "name": "adaptiveQuality",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChromaWavesProps",
+              "kind": "type",
+              "signature": "export interface ChromaWavesProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Draw the classic prismatic wave field or the smooth concentric Color Loops variant. */\n  mode?: \"waves\" | \"loops\" | \"minimal\" | \"liquid\" | \"shader\" | \"watercolor\"\n  /** Watercolor controls for a softly pooled, multi-octave pigment field. */\n  watercolorColors?: readonly [string, string]\n  watercolorScale?: number\n  watercolorOctaves?: number\n  watercolorPersistence?: number\n  watercolorLacunarity?: number\n  watercolorDriftSpeed?: number\n  watercolorWarpSpeed?: number\n  watercolorGain?: number\n  watercolorSaturation?: number\n  watercolorBrightness?: number\n  watercolorCursorIntensity?: number\n  watercolorOpacity?: number\n  /** Shader Waves controls for layered horizontal flow bands. */\n  shaderColors?: readonly string[]\n  shaderScale?: number\n  shaderDistortion?: number\n  shaderCurve?: number\n  shaderContrast?: number\n  shaderRotation?: number\n  shaderOffsetX?: number\n  shaderOffsetY?: number\n  shaderBrightness?: number\n  shaderFrequency?: number\n  shaderComplexity?: number\n  shaderIntensity?: number\n  shaderTransparent?: boolean\n  shaderBackgroundColor?: string\n  /** Radial Liquid controls for layered, distorted rings with refraction edges. */\n  liquidColors?: readonly [string, string, string]\n  liquidIterations?: number\n  liquidPosition?: \"center\" | \"top\" | \"bottom\" | \"left\" | \"right\"\n  liquidOpacity?: number\n  liquidWaveSize?: number\n  liquidEdgeSoftness?: number\n  liquidScale?: number\n  liquidDistortionType?: \"lava\" | \"plasma\"\n  liquidDistortionScale?: number\n  liquidChromaShift?: number\n  liquidRefractionStrength?: number\n  liquidEdgeWidth?: number\n  liquidWaveSpeed?: number\n  liquidWaveFrequency?: number\n  liquidFresnelIntensity?: number\n  liquidEdgeHighlight?: number\n  /** Minimal Ripple controls used by the restrained concentric ring mode. */\n  rippleSpeed?: number\n  rippleFrequency?: number\n  rippleThickness?: number\n  rippleSoftness?: number\n  rippleRadius?: number\n  rippleFade?: number\n  rippleDecay?: number\n  rippleGain?: number\n  rippleContrast?: number\n  ripplePulse?: number\n  ripplePulseRate?: number\n  rippleGrain?: number\n  rippleGrainSize?: number\n  rippleGrainRate?: number\n  rippleHotColor?: string\n  cursorFollow?: number\n  /** Paired colors cycled around the rings in loops mode. */\n  loopColors?: readonly [string, string]\n  /** Normalized center position for loops mode. */\n  centerX?: number\n  centerY?: number\n  /** Number of loops visible between the center and farthest corner. */\n  ringCount?: number\n  /** Ring body width relative to the gap between rings. */\n  ringWidth?: number\n  /** Soft halo strength in loops mode. */\n  glow?: number\n  /** Ring-edge breakup in loops mode. */\n  interference?: number\n  /** Edge gathering and dimming in loops mode. */\n  depth?: number\n  /** Brightness from zero to one in loops mode. */\n  intensity?: number\n  /** Hover speed and brightness response in loops mode. */\n  hoverStrength?: number\n  /** Click pulse strength in loops mode. */\n  pulseStrength?: number\n  /** Rush outward on mount in loops mode. */\n  intro?: boolean\n  color?: string\n  glowColor?: string\n  backgroundColor?: string\n  speed?: number\n  waveFrequency?: number\n  waveAmplitude?: number\n  distortion?: number\n  chromaShift?: number\n  noiseLevel?: number\n  flatness?: number\n  opacity?: number\n  theme?: \"auto\" | \"light\" | \"dark\"\n  cursorInteraction?: boolean\n  cursorStrength?: number\n  cursorRadius?: number\n  paused?: boolean\n  quality?: \"low\" | \"medium\" | \"high\"\n  adaptiveQuality?: boolean\n  dpr?: number\n  width?: number | string\n  height?: number | string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "\"waves\" | \"loops\" | \"minimal\" | \"liquid\" | \"shader\" | \"watercolor\"",
+                  "required": false,
+                  "default": "\"waves\""
+                },
+                {
+                  "name": "watercolorColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#f973a4\", \"#6578ef\"]"
+                },
+                {
+                  "name": "watercolorScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "watercolorOctaves",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "watercolorPersistence",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "watercolorLacunarity",
+                  "type": "number",
+                  "required": false,
+                  "default": "2.4"
+                },
+                {
+                  "name": "watercolorDriftSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".04"
+                },
+                {
+                  "name": "watercolorWarpSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "watercolorGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorSaturation",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "watercolorCursorIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "watercolorOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderColors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#7548ff\", \"#9a68ff\", \"#c88cff\", \"#6f7cff\", \"#39b9ff\", \"#7be7ed\", \"#161522\"]"
+                },
+                {
+                  "name": "shaderScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "shaderDistortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderCurve",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderContrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderRotation",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderOffsetX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderOffsetY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "shaderBrightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "shaderFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "shaderComplexity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "shaderIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".72"
+                },
+                {
+                  "name": "shaderTransparent",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "shaderBackgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#0a0a0a\""
+                },
+                {
+                  "name": "liquidColors",
+                  "type": "readonly [string, string, string]",
+                  "required": false,
+                  "default": "[\"#ffffff\", \"#5d7187\", \"#09111f\"]"
+                },
+                {
+                  "name": "liquidIterations",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "liquidPosition",
+                  "type": "\"center\" | \"top\" | \"bottom\" | \"left\" | \"right\"",
+                  "required": false,
+                  "default": "\"bottom\""
+                },
+                {
+                  "name": "liquidOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "liquidWaveSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "liquidEdgeSoftness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".08"
+                },
+                {
+                  "name": "liquidScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "liquidDistortionType",
+                  "type": "\"lava\" | \"plasma\"",
+                  "required": false,
+                  "default": "\"plasma\""
+                },
+                {
+                  "name": "liquidDistortionScale",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "liquidChromaShift",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "liquidRefractionStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "liquidEdgeWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "liquidWaveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "liquidWaveFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "liquidFresnelIntensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "liquidEdgeHighlight",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "rippleSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "rippleFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": "26"
+                },
+                {
+                  "name": "rippleThickness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".07"
+                },
+                {
+                  "name": "rippleSoftness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".02"
+                },
+                {
+                  "name": "rippleRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": ".95"
+                },
+                {
+                  "name": "rippleFade",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "rippleDecay",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "rippleGain",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.3"
+                },
+                {
+                  "name": "rippleContrast",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "ripplePulse",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "ripplePulseRate",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "rippleGrain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".05"
+                },
+                {
+                  "name": "rippleGrainSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "rippleGrainRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "rippleHotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a5f3fc\""
+                },
+                {
+                  "name": "cursorFollow",
+                  "type": "number",
+                  "required": false,
+                  "default": ".9"
+                },
+                {
+                  "name": "loopColors",
+                  "type": "readonly [string, string]",
+                  "required": false,
+                  "default": "[\"#5227ff\", \"#ff9ffc\"]"
+                },
+                {
+                  "name": "centerX",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "centerY",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "ringCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "ringWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".85"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interference",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "intensity",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "hoverStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "pulseStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "glowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "waveFrequency",
+                  "type": "number",
+                  "required": false,
+                  "default": ".2"
+                },
+                {
+                  "name": "waveAmplitude",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "distortion",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.5"
+                },
+                {
+                  "name": "chromaShift",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "noiseLevel",
+                  "type": "number",
+                  "required": false,
+                  "default": ".1"
+                },
+                {
+                  "name": "flatness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "theme",
+                  "type": "\"auto\" | \"light\" | \"dark\"",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "cursorStrength",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "200"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "quality",
+                  "type": "\"low\" | \"medium\" | \"high\"",
+                  "required": false,
+                  "default": "\"high\""
+                },
+                {
+                  "name": "adaptiveQuality",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChromaWaves"
+      ],
+      "sampleText": [
+        "A little more vivid.",
+        "Mode:",
+        "Scale",
+        "Complexity",
+        "Rotation",
+        "Speed"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button type=\"button\"",
+        "button onClick={() => setPaused(value => !value)}",
+        "input aria-label=\"Shader wave scale\"",
+        "input type=\"range\"",
+        "input value={shaderScale}",
+        "input onChange={event => setShaderScale(Number(event.target.value))}",
+        "input aria-label=\"Shader wave complexity\"",
+        "input type=\"range\"",
+        "input value={shaderComplexity}",
+        "input onChange={event => setShaderComplexity(Number(event.target.value))}",
+        "input aria-label=\"Shader wave rotation\"",
+        "input type=\"range\"",
+        "input value={shaderRotation}",
+        "input onChange={event => setShaderRotation(Number(event.target.value))}",
+        "input aria-label=\"Animation speed\"",
+        "input type=\"range\"",
+        "input value={mode === \"minimal\" ? rippleSpeed : speed}"
+      ],
+      "events": [
+        "button onClick={() => setMode(value => value === \"waves\" ? \"loops\" : value === \"loops\" ? \"minimal\" : value === \"minimal\" ? \"liquid\" : value === \"liquid\" ? \"shader\" : value === \"shader\" ? \"watercolor\" : \"waves\")}",
+        "button onClick={() => setPaused(value => !value)}",
+        "input onChange={event => setShaderScale(Number(event.target.value))}",
+        "input onChange={event => setShaderComplexity(Number(event.target.value))}",
+        "input onChange={event => setShaderRotation(Number(event.target.value))}",
+        "input onChange={event => mode === \"minimal\" ? setRippleSpeed(Number(event.target.value)) : setSpeed(Number(event.target.value))}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}",
+        "div onPointerDown={down}",
+        "div onPointerUp={up}"
+      ],
+      "responsive": [
+        "sm:px-4"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/chroma-waves/chroma-waves-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

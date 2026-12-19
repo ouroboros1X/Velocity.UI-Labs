@@ -1,0 +1,85 @@
+{
+  "id": "circle-stack",
+  "description": "A tilted stack of circular image discs that lifts the active item and cycles through an image collection.",
+  "usage": "<CircleStack items={[{image:\"/disc-a.jpg\",alt:\"First disc\"},{image:\"/disc-b.jpg\",alt:\"Second disc\"}]} interval={4000} tilt={58} />",
+  "props": [
+    {
+      "name": "items",
+      "type": "CircleStackItem[]",
+      "default": "required",
+      "description": "Disc images with optional IDs and alternative text."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "410",
+      "description": "Maximum disc diameter in pixels; the stage scales down responsively."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "60",
+      "description": "Disc tilt in degrees, clamped below edge-on."
+    },
+    {
+      "name": "stackGap",
+      "type": "number",
+      "default": "45",
+      "description": "Vertical separation between discs in pixels."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "4000",
+      "description": "Milliseconds between active index changes."
+    },
+    {
+      "name": "transitionDuration",
+      "type": "number",
+      "default": ".9",
+      "description": "Lift and settle transition duration in seconds."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause automatic cycling."
+    },
+    {
+      "name": "surfaceColor",
+      "type": "string",
+      "default": "#f7f6f2",
+      "description": "Disc surface base color."
+    },
+    {
+      "name": "borderColor",
+      "type": "string",
+      "default": "#171717",
+      "description": "Disc edge color."
+    },
+    {
+      "name": "borderWidth",
+      "type": "number",
+      "default": "1",
+      "description": "Disc border thickness in pixels."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number) => void",
+      "default": "—",
+      "description": "Called when a different disc becomes active."
+    }
+  ],
+  "variants": [
+    "Timed cycling stack",
+    "Paused stack",
+    "Direct selection",
+    "Keyboard index changes"
+  ],
+  "guidance": [
+    "Use square or portrait images for the circular crop.",
+    "Pass alt text for each item; the disc button announces its image and active status.",
+    "Select a visible disc or focus the stack and use arrow keys to change the active disc.",
+    "The stack does not auto-cycle when the page requests reduced motion."
+  ]
+}

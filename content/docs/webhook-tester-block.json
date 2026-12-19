@@ -1,0 +1,144 @@
+{
+  "id": "webhook-tester-block",
+  "name": "Webhook Tester Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/webhook-tester-block",
+  "variants": [
+    {
+      "id": "webhook-tester-block",
+      "route": "#block/webhook-tester-block",
+      "label": "Webhook Tester Block",
+      "description": "Interactive webhook event dispatcher sending simulated signed deliveries and logging HTTP status responses.",
+      "source": "components/blocks/examples/webhook-tester-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WebhookTesterBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-tester-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-tester-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/webhook-tester-block",
+        "usage": "<WebhookTesterBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive webhook event dispatcher sending simulated signed deliveries and logging HTTP status responses.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-tester-block.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-tester-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/webhook-tester-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/webhook-tester-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-tester-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Console\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Console\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-tester-block.tsx",
+          "exports": [
+            {
+              "name": "WebhookTesterBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Console\", className }: WebhookTesterBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookTesterBlockVariant",
+                  "required": false,
+                  "default": "\"Console\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebhookTesterBlockProps",
+              "kind": "type",
+              "signature": "export interface WebhookTesterBlockProps {\n  variant?: WebhookTesterBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookTesterBlockVariant",
+                  "required": false,
+                  "default": "\"Console\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebhookTesterBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebhookTesterBlock variant={variant as 'Console' | 'Compact'}"
+      ],
+      "events": [
+        "select onChange={(e) => setEvent(e.target.value)}",
+        "input onChange={(e) => setUrl(e.target.value)}",
+        "button onClick={dispatch}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-tester-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Console\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Console",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

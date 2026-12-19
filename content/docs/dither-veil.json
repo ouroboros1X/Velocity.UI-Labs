@@ -1,0 +1,156 @@
+{
+  "id": "dither-veil",
+  "name": "Dither Veil",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/dither-veil",
+  "variants": [
+    {
+      "id": "dither-veil",
+      "route": "#ui/dither-veil",
+      "label": "Dither Veil",
+      "description": "Reveal a full color image through a pointer controlled monochrome pixel mask.",
+      "source": "app/registry/dither-veil/dither-veil-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DitherVeil"
+          ],
+          "file": "components/spectrumui/dither-veil.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/dither-veil.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/dither-veil/dither-veil-demo.tsx",
+          "url": "/examples/files/app/registry/dither-veil/dither-veil-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dither-veil.tsx",
+          "url": "/examples/files/components/spectrumui/dither-veil.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dither-veil/dither-veil-demo.tsx",
+          "exports": [
+            {
+              "name": "DitherVeilDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dither-veil.tsx",
+          "exports": [
+            {
+              "name": "DitherVeil",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({src,alt,cellSize=8,revealRadius=90,className=\"\"}:DitherVeilProps)",
+              "fields": [
+                {
+                  "name": "src",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "alt",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "revealRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DitherVeilProps",
+              "kind": "type",
+              "signature": "export interface DitherVeilProps { src:string; alt:string; cellSize?:number; revealRadius?:number; className?:string }",
+              "fields": [
+                {
+                  "name": "src",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "alt",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "revealRadius",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DitherVeil"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();setPoint({x:e.clientX-r.left,y:e.clientY-r.top})}}",
+        "div onPointerLeave={()=>setPoint(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dither-veil/dither-veil-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

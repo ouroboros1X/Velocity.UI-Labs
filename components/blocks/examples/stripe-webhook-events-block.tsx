@@ -1,0 +1,9 @@
+"use client"
+
+import { StripeWebhookEventsBlock, type StripeWebhookEventsBlockVariant } from "@/components/spectrumui/blocks/tables/stripe-webhook-events-block"
+
+export function Demo({ variant = "Stream" }: { variant?: string }) {
+  return <StripeWebhookEventsBlock variant={variant as StripeWebhookEventsBlockVariant} />
+}
+
+export default Demo

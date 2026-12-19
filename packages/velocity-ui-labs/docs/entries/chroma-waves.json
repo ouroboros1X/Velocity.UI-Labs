@@ -1,0 +1,472 @@
+{
+  "id": "chroma-waves",
+  "description": "A procedural Canvas2D background with six modes: prismatic radial waves, color loops, minimal ripples, radial liquid and layered flowing shader waves.",
+  "usage": "<ChromaWaves mode=\"shader\" shaderColors={[\"#5227ff\", \"#7548ff\", \"#9a68ff\", \"#c88cff\"]} shaderScale={2} shaderFrequency={0.9} shaderComplexity={0.55} shaderRotation={12} />",
+  "props": [
+    {
+      "name": "mode",
+      "type": "\"waves\" | \"loops\" | \"minimal\" | \"liquid\"",
+      "default": "\"waves\"",
+      "description": "Choose the prismatic wave field, Color Loops, or a restrained Minimal Ripple ring field."
+    },
+    {
+      "name": "liquidColors",
+      "type": "readonly [string, string, string]",
+      "default": "[\"#ffffff\", \"#5d7187\", \"#09111f\"]",
+      "description": "Three layered liquid tints."
+    },
+    {
+      "name": "liquidIterations",
+      "type": "number",
+      "default": "4",
+      "description": "Number of nested liquid shapes, clamped to 1\u20135."
+    },
+    {
+      "name": "liquidPosition",
+      "type": "\"center\" | \"top\" | \"bottom\" | \"left\" | \"right\"",
+      "default": "\"bottom\"",
+      "description": "Anchor position of the radial field."
+    },
+    {
+      "name": "liquidOpacity",
+      "type": "number",
+      "default": "1",
+      "description": "Opacity for the liquid rendering."
+    },
+    {
+      "name": "liquidWaveSize",
+      "type": "number",
+      "default": "5",
+      "description": "Amplitude of the fluid contour displacement."
+    },
+    {
+      "name": "liquidEdgeSoftness",
+      "type": "number",
+      "default": "0.08",
+      "description": "Blur around liquid contours."
+    },
+    {
+      "name": "liquidScale",
+      "type": "number",
+      "default": "1.1",
+      "description": "Overall radial field scale."
+    },
+    {
+      "name": "liquidDistortionType",
+      "type": "\"lava\" | \"plasma\"",
+      "default": "\"plasma\"",
+      "description": "Choose the contour distortion pattern."
+    },
+    {
+      "name": "liquidDistortionScale",
+      "type": "number",
+      "default": "0.2",
+      "description": "Spatial scale of contour distortion."
+    },
+    {
+      "name": "liquidChromaShift",
+      "type": "number",
+      "default": "0",
+      "description": "Amount of colored edge separation."
+    },
+    {
+      "name": "liquidRefractionStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Refraction edge intensity."
+    },
+    {
+      "name": "liquidEdgeWidth",
+      "type": "number",
+      "default": "0.5",
+      "description": "Width of the lit contour edge."
+    },
+    {
+      "name": "liquidWaveSpeed",
+      "type": "number",
+      "default": "1.5",
+      "description": "Speed of the flowing radial field."
+    },
+    {
+      "name": "liquidWaveFrequency",
+      "type": "number",
+      "default": "10",
+      "description": "Frequency of the liquid contour waves."
+    },
+    {
+      "name": "liquidFresnelIntensity",
+      "type": "number",
+      "default": "0.5",
+      "description": "Fresnel rim strength."
+    },
+    {
+      "name": "liquidEdgeHighlight",
+      "type": "number",
+      "default": "0.5",
+      "description": "Brightness of the contour highlight."
+    },
+    {
+      "name": "rippleSpeed",
+      "type": "number",
+      "default": "4",
+      "description": "How fast minimal ripple rings travel outward."
+    },
+    {
+      "name": "rippleFrequency",
+      "type": "number",
+      "default": "26",
+      "description": "Number of rings packed into the field, clamped to 2\u201380."
+    },
+    {
+      "name": "rippleThickness",
+      "type": "number",
+      "default": "0.07",
+      "description": "Ring-core strength and width."
+    },
+    {
+      "name": "rippleSoftness",
+      "type": "number",
+      "default": "0.02",
+      "description": "Softness of the ring falloff."
+    },
+    {
+      "name": "rippleRadius",
+      "type": "number",
+      "default": "0.95",
+      "description": "Maximum radius as a fraction of the smaller canvas dimension."
+    },
+    {
+      "name": "rippleFade",
+      "type": "number",
+      "default": "0.05",
+      "description": "Start of the outer fade as a fraction of radius."
+    },
+    {
+      "name": "rippleDecay",
+      "type": "number",
+      "default": "0.8",
+      "description": "Exponential dimming with distance."
+    },
+    {
+      "name": "rippleGain",
+      "type": "number",
+      "default": "1.3",
+      "description": "Overall ring brightness."
+    },
+    {
+      "name": "rippleContrast",
+      "type": "number",
+      "default": "1",
+      "description": "Tone response curve for ring spacing."
+    },
+    {
+      "name": "ripplePulse",
+      "type": "number",
+      "default": "0.15",
+      "description": "Depth of the slow brightness breath; zero disables it."
+    },
+    {
+      "name": "ripplePulseRate",
+      "type": "number",
+      "default": "0.6",
+      "description": "Speed of the brightness breath."
+    },
+    {
+      "name": "rippleGrain",
+      "type": "number",
+      "default": "0.05",
+      "description": "Film grain strength from zero to one."
+    },
+    {
+      "name": "rippleGrainSize",
+      "type": "number",
+      "default": "1",
+      "description": "Grain cell size in CSS pixels."
+    },
+    {
+      "name": "rippleGrainRate",
+      "type": "number",
+      "default": "24",
+      "description": "Grain refresh rate per second."
+    },
+    {
+      "name": "rippleHotColor",
+      "type": "string",
+      "default": "\"#a5f3fc\"",
+      "description": "Highlight color at each ring core."
+    },
+    {
+      "name": "cursorFollow",
+      "type": "number",
+      "default": "0.9",
+      "description": "How far the ring origin follows the pointer, from zero to one."
+    },
+    {
+      "name": "loopColors",
+      "type": "readonly [string, string]",
+      "default": "[\"#5227ff\", \"#ff9ffc\"]",
+      "description": "Paired colors cycled around loop rings."
+    },
+    {
+      "name": "centerX",
+      "type": "number",
+      "default": "0.5",
+      "description": "Normalized horizontal loop center."
+    },
+    {
+      "name": "centerY",
+      "type": "number",
+      "default": "0.5",
+      "description": "Normalized vertical loop center."
+    },
+    {
+      "name": "ringCount",
+      "type": "number",
+      "default": "7",
+      "description": "Number of loops between center and farthest corner."
+    },
+    {
+      "name": "ringWidth",
+      "type": "number",
+      "default": "0.85",
+      "description": "Loop body width relative to ring spacing."
+    },
+    {
+      "name": "glow",
+      "type": "number",
+      "default": "1",
+      "description": "Loop halo strength."
+    },
+    {
+      "name": "interference",
+      "type": "number",
+      "default": "0.3",
+      "description": "Fine variation along each loop edge."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "0.6",
+      "description": "How strongly rings dim and narrow near the edge."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "default": "0.5",
+      "description": "Overall loop brightness."
+    },
+    {
+      "name": "hoverStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Hover acceleration and brightness when interaction is enabled."
+    },
+    {
+      "name": "pulseStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of an outward ring emitted by each pointer press."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Rush loops outward briefly on mount before settling."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "description": "Color at the wave crests."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "description": "Tint used for soft wave edges."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"transparent\"",
+      "description": "Backdrop between the waves."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "0.5",
+      "description": "Wave drift speed."
+    },
+    {
+      "name": "waveFrequency",
+      "type": "number",
+      "default": "0.2",
+      "description": "Number of rings in the radial wave field."
+    },
+    {
+      "name": "waveAmplitude",
+      "type": "number",
+      "default": "0.3",
+      "description": "Ring spacing multiplier."
+    },
+    {
+      "name": "distortion",
+      "type": "number",
+      "default": "1.5",
+      "description": "Noise-like sideways bending strength."
+    },
+    {
+      "name": "chromaShift",
+      "type": "number",
+      "default": "0.25",
+      "description": "Amount of spectral color split along the wave edges."
+    },
+    {
+      "name": "noiseLevel",
+      "type": "number",
+      "default": "0.1",
+      "description": "Fine grain amount."
+    },
+    {
+      "name": "flatness",
+      "type": "number",
+      "default": "1",
+      "description": "Wave crest broadening."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Overall component opacity."
+    },
+    {
+      "name": "theme",
+      "type": "\"auto\" | \"light\" | \"dark\"",
+      "default": "\"auto\"",
+      "description": "Choose light or dark blending."
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable the pointer prism lens."
+    },
+    {
+      "name": "cursorStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Pointer lens strength, increased while pressing."
+    },
+    {
+      "name": "cursorRadius",
+      "type": "number",
+      "default": "200",
+      "description": "Pointer lens radius in pixels."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Freeze wave movement."
+    },
+    {
+      "name": "quality",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "default": "\"high\"",
+      "description": "Canvas resolution preset."
+    },
+    {
+      "name": "adaptiveQuality",
+      "type": "boolean",
+      "default": "true",
+      "description": "Reduce pixel ratio when the frame rate drops."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "2",
+      "description": "Maximum device pixel ratio."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Component width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Component height."
+    },
+    {
+      "name": "shaderScale",
+      "type": "number",
+      "default": "2",
+      "description": "Zoom level of the wave pattern, clamped to 0.25\u20135."
+    },
+    {
+      "name": "shaderDistortion",
+      "type": "number",
+      "default": "1",
+      "description": "Controls wave height and flow distortion."
+    },
+    {
+      "name": "shaderCurve",
+      "type": "number",
+      "default": "1",
+      "description": "Controls how animation phase bends through each band."
+    },
+    {
+      "name": "shaderContrast",
+      "type": "number",
+      "default": "1",
+      "description": "Adjusts how quickly lower bands fade."
+    },
+    {
+      "name": "shaderRotation",
+      "type": "number",
+      "default": "0",
+      "description": "Rotates the wave phase direction in degrees."
+    },
+    {
+      "name": "shaderOffsetX",
+      "type": "number",
+      "default": "0",
+      "description": "Pans the wave pattern horizontally."
+    },
+    {
+      "name": "shaderOffsetY",
+      "type": "number",
+      "default": "0",
+      "description": "Pans the wave pattern vertically."
+    },
+    {
+      "name": "shaderBrightness",
+      "type": "number",
+      "default": "1",
+      "description": "Brightness multiplier for flowing bands."
+    }
+  ],
+  "variants": [
+    "Prismatic radial waves",
+    "Concentric color loops",
+    "Chromatic edge fringe",
+    "Pointer lens and click pulses",
+    "Adaptive canvas quality",
+    "Reduced-motion still frame",
+    "Minimal Ripple with pointer-following rings and adjustable grain",
+    "Radial Liquid with multi-layer refraction and edge highlights",
+    "Shader Waves: layered horizontal bands with palette, pan, scale, rotation, curve, contrast and brightness controls",
+    "Silk Waves: multi-harmonic flowing bands with eight-color gradients and transform controls"
+  ],
+  "guidance": [
+    "Use mode=\"liquid\" for layered radial fluid contours with distortion, refraction, Fresnel and position controls.",
+    "Use mode=\"minimal\" for thin concentric rings with radius fade, brightness decay, pulse, grain and pointer-follow controls.",
+    "Use mode=\"waves\" for distorted prismatic rings or mode=\"loops\" for smooth concentric color bands.",
+    "In loops mode, loopColors, centerX, centerY, ringCount, ringWidth, glow, interference and depth control the pattern.",
+    "Pointer hover briefly brightens and quickens loops; pointer presses emit pulses when cursorInteraction is enabled.",
+    "Use a translucent background over textured sections.",
+    "Set chromaShift to zero for monochrome waves.",
+    "For flowing silk-like bands, set mode=\"shader\" and tune shaderColors, shaderScale, shaderDistortion, shaderCurve, shaderRotation and offsets.",
+    "Use a multi-stop shaderColors list for a richer gradient; shaderContrast and shaderBrightness control edge separation and luminance."
+  ]
+}

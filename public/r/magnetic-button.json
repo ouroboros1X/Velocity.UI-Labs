@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic-button",
+  "type": "registry:component",
+  "title": "Magnetic Button",
+  "description": "Tactile magnetic button that subtly pulls toward the pointer and springs back on release.",
+  "files": [
+    {
+      "path": "app/registry/magnetic-button/magnetic-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/magnetic-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  strength?: number\n  range?: number\n  shimmer?: boolean\n}\n\n/** Tactile magnetic button that subtly pulls toward the pointer and springs back on release. */\nexport function MagneticButton({\n  strength = 0.35,\n  range = 90,\n  shimmer = true,\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: MagneticButtonProps) {\n  const btnRef = React.useRef<HTMLButtonElement>(null)\n  const [offset, setOffset] = React.useState({ x: 0, y: 0 })\n\n  const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {\n    onPointerMove?.(e)\n    if (e.pointerType === \"touch\") return\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\")\n    if (reduced.matches) return\n    const el = btnRef.current\n    if (!el) return\n    const r = el.getBoundingClientRect()\n    const dx = e.clientX - (r.left + r.width / 2)\n    const dy = e.clientY - (r.top + r.height / 2)\n    if (Math.hypot(dx, dy) <= range) {\n      setOffset({ x: dx * strength, y: dy * strength })\n    }\n  }\n\n  const handleLeave = (e: React.PointerEvent<HTMLButtonElement>) => {\n    onPointerLeave?.(e)\n    setOffset({ x: 0, y: 0 })\n  }\n\n  return (\n    <button\n      ref={btnRef}\n      type={props.type ?? \"button\"}\n      onPointerMove={handleMove}\n      onPointerLeave={handleLeave}\n      style={{\n        transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,\n        transition: offset.x === 0 && offset.y === 0 ? \"transform 280ms cubic-bezier(0.22, 1, 0.36, 1)\" : \"transform 80ms linear\",\n        ...style,\n      }}\n      className={[\n        \"group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-neutral-900 px-5 py-2.5 text-xs font-medium text-white shadow-sm hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 disabled:opacity-50 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {shimmer ? (\n        <span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full dark:via-black/15\"\n        />\n      ) : null}\n      <span className=\"relative z-10 inline-flex items-center gap-2\">{children}</span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

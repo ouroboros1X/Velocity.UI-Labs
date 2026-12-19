@@ -1,0 +1,198 @@
+{
+  "id": "shadcn-textarea",
+  "name": "Text Area",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/text-area",
+  "variants": [
+    {
+      "id": "shadcn-textarea",
+      "route": "#ui/text-area",
+      "label": "Basic",
+      "description": null,
+      "source": "components/shadcn/textarea-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Textarea"
+          ],
+          "file": "components/shadcn/textarea.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/textarea",
+        "usage": "\"use client\"\n\nimport { Textarea } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Textarea aria-label=\"Notes\" placeholder=\"Add notes\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Collects multiline text using a native textarea.",
+        "guidance": [
+          "Provide a label and validation appropriate to the input.",
+          "Pass native textarea attributes such as rows and maxLength."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/textarea-demo.tsx",
+          "url": "/examples/files/components/shadcn/textarea-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/textarea.tsx",
+          "url": "/examples/files/components/shadcn/textarea.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/textarea-demo.tsx",
+          "exports": [
+            {
+              "name": "TextareaDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/textarea.tsx",
+          "exports": [
+            {
+              "name": "Textarea",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: React.ComponentProps<\"textarea\">)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Textarea"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [
+        "md:text-sm"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/textarea-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/textarea",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "autosize-textarea",
+      "route": "#ui/text-area/auto-resize",
+      "label": "Auto resize",
+      "description": "A textarea that automatically grows and shrinks to fit its content.",
+      "source": "app/registry/autosize-textarea/autosize-textarea-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AutosizeTextarea"
+          ],
+          "file": "app/registry/spectrumui/autosize-textarea.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spectrumui/autosize-textarea.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/autosize-textarea",
+        "usage": "\"use client\"\n\nimport { AutosizeTextarea } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AutosizeTextarea placeholder=\"Write a note\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Text Area component.",
+        "guidance": [
+          "Review the exported API before integrating. Some entries use the catalog’s built-in example data.",
+          "Configure available props or compose the exported component in your application."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/autosize-textarea/autosize-textarea-demo.tsx",
+          "url": "/examples/files/app/registry/autosize-textarea/autosize-textarea-demo.tsx.txt"
+        },
+        {
+          "path": "components/ui/autosize-textarea.tsx",
+          "url": "/examples/files/components/ui/autosize-textarea.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/spectrumui/autosize-textarea.tsx",
+          "url": "/examples/files/app/registry/spectrumui/autosize-textarea.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/autosize-textarea/autosize-textarea-demo.tsx",
+          "exports": [
+            {
+              "name": "AutosizeTextareaDemo",
+              "kind": "export",
+              "signature": "() "
+            }
+          ]
+        },
+        {
+          "file": "app/registry/spectrumui/autosize-textarea.tsx",
+          "exports": [
+            {
+              "name": "AutosizeTextarea",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AutosizeTextarea"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "textarea onChange={(e) => {\n          setTriggerAutoSize(e.target.value);\n          onChange?.(e);\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/autosize-textarea/autosize-textarea-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/autosize-textarea",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

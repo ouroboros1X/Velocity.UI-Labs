@@ -1,0 +1,128 @@
+{
+  "id": "countdown-timer-pill",
+  "name": "Countdown Timer Pill",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/countdown-timer-pill",
+  "variants": [
+    {
+      "id": "countdown-timer-pill",
+      "route": "#ui/countdown-timer-pill",
+      "label": "Countdown Timer Pill",
+      "description": "Configurable launch countdown pill with live tick, pause/resume toggle, and reset control.",
+      "source": "app/registry/countdown-timer-pill/countdown-timer-pill-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CountdownTimerPill"
+          ],
+          "file": "components/spectrumui/countdown-timer-pill.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/countdown-timer-pill.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/countdown-timer-pill",
+        "usage": "import { CountdownTimerPill } from \"velocity-ui-labs\"\n\n<CountdownTimerPill />",
+        "version": "0.1.0",
+        "purpose": "Configurable launch countdown pill with live tick, pause/resume toggle, and reset control.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/countdown-timer-pill/countdown-timer-pill-demo.tsx",
+          "url": "/examples/files/app/registry/countdown-timer-pill/countdown-timer-pill-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/countdown-timer-pill.tsx",
+          "url": "/examples/files/components/spectrumui/countdown-timer-pill.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/countdown-timer-pill/countdown-timer-pill-demo.tsx",
+          "exports": [
+            {
+              "name": "CountdownTimerPillDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/countdown-timer-pill.tsx",
+          "exports": [
+            {
+              "name": "CountdownTimerPill",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ initialSeconds = 93784, className, ...props }: CountdownTimerPillProps)",
+              "fields": [
+                {
+                  "name": "initialSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "93784"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CountdownTimerPillProps",
+              "kind": "type",
+              "signature": "export interface CountdownTimerPillProps extends React.HTMLAttributes<HTMLDivElement> {\n  initialSeconds?: number\n}",
+              "fields": [
+                {
+                  "name": "initialSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "93784"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CountdownTimerPill"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setRunning((r) => !r)}",
+        "button onClick={() => setSecs(initialSeconds)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/countdown-timer-pill/countdown-timer-pill-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

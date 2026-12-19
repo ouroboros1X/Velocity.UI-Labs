@@ -1,0 +1,147 @@
+{
+  "id": "mcp-tool-directory",
+  "name": "Mcp Tool Directory",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/mcp-tool-directory",
+  "variants": [
+    {
+      "id": "mcp-tool-directory",
+      "route": "#block/mcp-tool-directory",
+      "label": "Mcp Tool Directory",
+      "description": "Interactive Mcp Tool Directory block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/mcp-tool-directory.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "McpToolDirectory"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/mcp-tool-directory.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/mcp-tool-directory.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/mcp-tool-directory",
+        "usage": "<McpToolDirectory />",
+        "version": "0.1.0",
+        "purpose": "Interactive Mcp Tool Directory block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/mcp-tool-directory.tsx",
+          "url": "/examples/files/components/blocks/examples/mcp-tool-directory.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/mcp-tool-directory.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/mcp-tool-directory.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/mcp-tool-directory.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/mcp-tool-directory.tsx",
+          "exports": [
+            {
+              "name": "McpToolDirectory",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: McpToolDirectoryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "McpToolDirectoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "McpToolDirectoryProps",
+              "kind": "type",
+              "signature": "export interface McpToolDirectoryProps {\n  variant?: McpToolDirectoryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "McpToolDirectoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "McpToolDirectory"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "McpToolDirectory variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/mcp-tool-directory\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "agent-plan",
+  "description": "Review and select steps before running a plan.",
+  "usage": "\"use client\"\n\nimport { AgentPlan } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AgentPlan steps={[{id: \"review\", title: \"Review changes\"}]} onRun={() => {}} />)\n}",
+  "guidance": [
+    "Connect onRun to your application workflow.",
+    "Use the Compact variant for a denser layout."
+  ],
+  "props": [
+    {
+      "name": "AgentPlan",
+      "signature": "AgentPlan({ title, steps, runLabel, onRun, variant, className, }: AgentPlanProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "steps",
+          "type": "PlanStep[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "runLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onRun",
+          "type": "((enabledStepIds: string[]) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "AgentPlanVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Default', 'Compact'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

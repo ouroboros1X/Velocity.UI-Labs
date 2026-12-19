@@ -1,0 +1,161 @@
+{
+  "id": "loading-state",
+  "name": "Loading State",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/loading-state",
+  "variants": [
+    {
+      "id": "loading-state",
+      "route": "#block/loading-state",
+      "label": "Loading State",
+      "description": "A pixel-grid loader with a shimmering label and live elapsed timer.",
+      "source": "components/blocks/examples/loading-state.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "LoadingState"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/loading-state.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/loading-state.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/loading-state",
+        "usage": "\"use client\"\n\nimport { LoadingState } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<LoadingState label=\"Loading\" variant=\"Dots\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display an animated loading indicator with elapsed time.",
+        "guidance": [
+          "Remove the indicator when work completes.",
+          "Choose Drive, Dots or Orbit with variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/loading-state.tsx",
+          "url": "/examples/files/components/blocks/examples/loading-state.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/loading-state.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/loading-state.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/loading-state.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Drive\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Drive\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/loading-state.tsx",
+          "exports": [
+            {
+              "name": "LoadingState",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  label = \"Churning\",\n  variant = \"Drive\",\n  className,\n}: LoadingStateProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Churning\""
+                },
+                {
+                  "name": "variant",
+                  "type": "LoadingStateVariant",
+                  "required": false,
+                  "default": "\"Drive\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "LoadingStateProps",
+              "kind": "type",
+              "signature": "export interface LoadingStateProps {\n  label?: string;\n  variant?: LoadingStateVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Churning\""
+                },
+                {
+                  "name": "variant",
+                  "type": "LoadingStateVariant",
+                  "required": false,
+                  "default": "\"Drive\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LoadingState"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "LoadingState variant={variant as 'Drive' | 'Dots' | 'Orbit'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/loading-state\"\n\nexport default function Example() {\n  return <Demo variant={\"Drive\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Drive",
+        "Dots",
+        "Orbit"
+      ],
+      "control": null
+    }
+  ]
+}

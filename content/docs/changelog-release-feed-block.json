@@ -1,0 +1,149 @@
+{
+  "id": "changelog-release-feed-block",
+  "name": "Changelog Release Feed Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/changelog-release-feed-block",
+  "variants": [
+    {
+      "id": "changelog-release-feed-block",
+      "route": "#block/changelog-release-feed-block",
+      "label": "Changelog Release Feed Block",
+      "description": "Filterable product changelog feed with release category pills, version tags, and expandable highlights.",
+      "source": "components/blocks/examples/changelog-release-feed-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ChangelogReleaseFeedBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/changelog-release-feed-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/changelog-release-feed-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/changelog-release-feed-block",
+        "usage": "import { ChangelogReleaseFeedBlock } from \"velocity-ui-labs\"\n\n<ChangelogReleaseFeedBlock />",
+        "version": "0.1.0",
+        "purpose": "Filterable product changelog feed with release category pills, version tags, and expandable highlights.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/changelog-release-feed-block.tsx",
+          "url": "/examples/files/components/blocks/examples/changelog-release-feed-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/changelog-release-feed-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/changelog-release-feed-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/changelog-release-feed-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Timeline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Timeline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/changelog-release-feed-block.tsx",
+          "exports": [
+            {
+              "name": "ChangelogReleaseFeedBlockVariant",
+              "kind": "type",
+              "signature": "export type ChangelogReleaseFeedBlockVariant = \"Timeline\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ChangelogReleaseFeedBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Timeline\",\n  className = \"\",\n}: ChangelogReleaseFeedBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogReleaseFeedBlockVariant",
+                  "required": false,
+                  "default": "\"Timeline\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ChangelogReleaseFeedBlockProps",
+              "kind": "type",
+              "signature": "export interface ChangelogReleaseFeedBlockProps {\n  variant?: ChangelogReleaseFeedBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ChangelogReleaseFeedBlockVariant",
+                  "required": false,
+                  "default": "\"Timeline\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChangelogReleaseFeedBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChangelogReleaseFeedBlock variant={variant as ChangelogReleaseFeedBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setFilter(cat)}",
+        "button onClick={() => setExpanded(expanded === release.version ? \"\" : release.version)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/changelog-release-feed-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Timeline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Timeline",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

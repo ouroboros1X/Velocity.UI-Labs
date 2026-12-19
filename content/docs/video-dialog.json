@@ -1,0 +1,197 @@
+{
+  "id": "video-dialog",
+  "name": "Video Dialog",
+  "category": "Overlays",
+  "block": false,
+  "route": "#ui/video-dialog",
+  "variants": [
+    {
+      "id": "video-dialog",
+      "route": "#ui/video-dialog",
+      "label": "Video Dialog",
+      "description": "Accessible hero video preview trigger opening a modal playback dialog with Escape dismissal.",
+      "source": "app/registry/video-dialog/video-dialog-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "VideoDialog"
+          ],
+          "file": "components/spectrumui/video-dialog.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/video-dialog.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/video-dialog",
+        "usage": "<VideoDialog title=\"Product walkthrough\" />",
+        "version": "0.1.0",
+        "purpose": "Accessible hero video preview trigger opening a modal playback dialog with Escape dismissal.",
+        "guidance": [
+          "Pressing Escape or clicking outside the player dismisses the modal cleanly.",
+          "Use renderPlayer to embed custom iframe or interactive media players."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/video-dialog/video-dialog-demo.tsx",
+          "url": "/examples/files/app/registry/video-dialog/video-dialog-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/video-dialog.tsx",
+          "url": "/examples/files/components/spectrumui/video-dialog.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/video-dialog/video-dialog-demo.tsx",
+          "exports": [
+            {
+              "name": "VideoDialogDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/video-dialog.tsx",
+          "exports": [
+            {
+              "name": "VideoDialog",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  thumbnailSrc,\n  thumbnailAlt = \"Video preview thumbnail\",\n  videoSrc,\n  title = \"Product walkthrough\",\n  aspectClassName = \"aspect-video\",\n  renderPlayer,\n  className,\n  children,\n  ...props\n}: VideoDialogProps)",
+              "fields": [
+                {
+                  "name": "thumbnailSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "thumbnailAlt",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Video preview thumbnail\""
+                },
+                {
+                  "name": "videoSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Product walkthrough\""
+                },
+                {
+                  "name": "aspectClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"aspect-video\""
+                },
+                {
+                  "name": "renderPlayer",
+                  "type": "() => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VideoDialogProps",
+              "kind": "type",
+              "signature": "export interface VideoDialogProps extends React.HTMLAttributes<HTMLDivElement> {\n  thumbnailSrc?: string\n  thumbnailAlt?: string\n  videoSrc?: string\n  title?: string\n  aspectClassName?: string\n  renderPlayer?: () => React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "thumbnailSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "thumbnailAlt",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Video preview thumbnail\""
+                },
+                {
+                  "name": "videoSrc",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Product walkthrough\""
+                },
+                {
+                  "name": "aspectClassName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"aspect-video\""
+                },
+                {
+                  "name": "renderPlayer",
+                  "type": "() => React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VideoDialog"
+      ],
+      "sampleText": [
+        "Watch overview · 1:42"
+      ],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setOpen(true)}",
+        "div onClick={() => setOpen(false)}",
+        "div onClick={(e) => e.stopPropagation()}",
+        "button onClick={() => setOpen(false)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/video-dialog/video-dialog-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

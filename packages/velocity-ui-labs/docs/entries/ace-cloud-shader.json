@@ -1,0 +1,151 @@
+{
+  "id": "ace-cloud-shader",
+  "description": "A shaded procedural cloud bank with anchored formations and pointer-driven wind.",
+  "usage": "<CloudField colors={[\"#ffffff\", \"#92b4d0\"]} backgroundColor=\"#9cd4ed\" wind={0.3} style={{height:340}}>Above the clouds</CloudField>",
+  "props": [
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Legacy highlight color; colors takes priority."
+    },
+    {
+      "name": "colors",
+      "type": "readonly [string, string]",
+      "required": false,
+      "description": "Lit edges and shaded cores; accepts CSS colors."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "required": false,
+      "default": "\"var(--cloud-sky, transparent)\"",
+      "description": "Sky fill, including transparent."
+    },
+    {
+      "name": "anchor",
+      "type": "\"bottom\" | \"top\"",
+      "required": false,
+      "default": "\"bottom\"",
+      "description": "Edge supporting the cloud bank."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "default": "0.9",
+      "description": "Fractional reach of the cloud bank; use style.height for element size."
+    },
+    {
+      "name": "coverage",
+      "type": "number",
+      "required": false,
+      "default": "0.45",
+      "description": "Amount of cloud in the bank."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "required": false,
+      "default": "0.55",
+      "description": "Optical thickness of the cloud."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Cloud formation size."
+    },
+    {
+      "name": "towers",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Variation in cloud skyline height."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "required": false,
+      "default": "0.7",
+      "description": "Cloud opacity, independent of content."
+    },
+    {
+      "name": "wind",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Horizontal drift; negative moves right."
+    },
+    {
+      "name": "billow",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Internal cloud churning."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Animation clock multiplier; zero freezes atmospheric motion."
+    },
+    {
+      "name": "resolution",
+      "type": "number",
+      "required": false,
+      "default": "0.36",
+      "description": "Render scale clamped from 0.1 to 1; device ratio capped at 2."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Enable pointer-driven displacement. Touch scrolling remains native."
+    },
+    {
+      "name": "cursorStrength",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Pointer wind strength."
+    },
+    {
+      "name": "cursorRadius",
+      "type": "number",
+      "required": false,
+      "default": "0.16",
+      "description": "Pointer wind reach relative to element height."
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Deterministic formation seed."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Stop drift and displacement decay."
+    }
+  ],
+  "variants": [
+    "Day or night cloud colors",
+    "Top or bottom anchored bank",
+    "Pointer wind",
+    "Seeded formation",
+    "Paused and reduced-motion sky"
+  ],
+  "guidance": [
+    "CloudField retains the existing velocity-ui-labs/catalog/ace-cloud-shader import.",
+    "Set --cloud-light, --cloud-shade and --cloud-sky for theme defaults, or supply colors/backgroundColor explicitly.",
+    "WebGL is required for procedural detail. An unavailable/lost context retains children above a static fallback; restoration rebuilds GPU resources.",
+    "This original two-dimensional density field is an alternative, not source or shader parity with the premium reference."
+  ]
+}

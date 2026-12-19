@@ -1,0 +1,198 @@
+{
+  "id": "candlestick",
+  "name": "Candlestick Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/candlestick-chart",
+  "variants": [
+    {
+      "id": "candlestick",
+      "route": "#block/candlestick-chart",
+      "label": "Candlestick Chart",
+      "description": "OHLC candles with optional volume and hollow-up bodies, for stocks and any market pair.",
+      "source": "components/blocks/examples/candlestick.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultCandlestickChart",
+            "HollowCandlestickChart",
+            "StockCandlestickChart",
+            "VolumeCandlestickChart"
+          ],
+          "file": "app/registry/charts/candlestick-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/candlestick-chart.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/candlestick",
+        "usage": "\"use client\"\n\nimport { DefaultCandlestickChart } from \"velocity-ui-labs/blocks/candlestick\"\n\nexport default function Example() {\n  return (<DefaultCandlestickChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "OHLC candles with optional volume and hollow-up bodies, for stocks and any market pair.",
+        "guidance": [
+          "The DefaultCandlestickChart example uses sample data. Use CandlestickChart to supply your own series and settings. Preset exports include DefaultCandlestickChart, StockCandlestickChart, VolumeCandlestickChart, HollowCandlestickChart, GlowingCandlestickChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/candlestick.tsx",
+          "url": "/examples/files/components/blocks/examples/candlestick.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/candlestick-chart.tsx",
+          "url": "/examples/files/app/registry/charts/candlestick-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/candlestick.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/candlestick-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultCandlestickChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumCandlestickChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StockCandlestickChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumCandlestickChartProps)",
+              "fields": []
+            },
+            {
+              "name": "VolumeCandlestickChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumCandlestickChartProps)",
+              "fields": []
+            },
+            {
+              "name": "HollowCandlestickChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumCandlestickChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumCandlestickChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumCandlestickChartProps {\n  className?: string;\n  data?: CandlePoint[];\n  showVolume?: boolean;\n  hollowUp?: boolean;\n  glowing?: boolean;\n  isLoading?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "CandlePoint[]",
+                  "required": false,
+                  "default": "SOL_CANDLES"
+                },
+                {
+                  "name": "showVolume",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "hollowUp",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StockCandlestickChart",
+        "VolumeCandlestickChart",
+        "HollowCandlestickChart",
+        "DefaultCandlestickChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "ComposedChart onMouseMove={(state) => {\n                  const next = readActiveTooltipIndex(state);\n                  setActiveIndex((current) => (current === next ? current : next));\n                }}",
+        "ComposedChart onMouseLeave={() => setActiveIndex(null)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spectrum-chart-up)",
+        "var(--spectrum-chart-down)",
+        "var(--spectrum-chart-surface)",
+        "var(--spectrum-chart-3)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/candlestick\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Stock",
+        "Volume",
+        "Hollow"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "sdk-upgrade-notes",
+  "name": "Sdk Upgrade Notes",
+  "category": "Blog-documentation",
+  "block": true,
+  "route": "#block/sdk-upgrade-notes",
+  "variants": [
+    {
+      "id": "sdk-upgrade-notes",
+      "route": "#block/sdk-upgrade-notes",
+      "label": "Sdk Upgrade Notes",
+      "description": "Interactive Sdk Upgrade Notes block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/sdk-upgrade-notes.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SdkUpgradeNotes"
+          ],
+          "file": "components/spectrumui/blocks/blog-documentation/sdk-upgrade-notes.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/sdk-upgrade-notes.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/sdk-upgrade-notes",
+        "usage": "<SdkUpgradeNotes />",
+        "version": "0.1.0",
+        "purpose": "Interactive Sdk Upgrade Notes block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sdk-upgrade-notes.tsx",
+          "url": "/examples/files/components/blocks/examples/sdk-upgrade-notes.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/blog-documentation/sdk-upgrade-notes.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/blog-documentation/sdk-upgrade-notes.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sdk-upgrade-notes.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/sdk-upgrade-notes.tsx",
+          "exports": [
+            {
+              "name": "SdkUpgradeNotes",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SdkUpgradeNotesProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SdkUpgradeNotesVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SdkUpgradeNotesProps",
+              "kind": "type",
+              "signature": "export interface SdkUpgradeNotesProps {\n  variant?: SdkUpgradeNotesVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SdkUpgradeNotesVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SdkUpgradeNotes"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SdkUpgradeNotes variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sdk-upgrade-notes\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/blog-documentation",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

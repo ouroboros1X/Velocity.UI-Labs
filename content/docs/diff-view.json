@@ -1,0 +1,199 @@
+{
+  "id": "diff-view",
+  "name": "Diff View",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/diff-view",
+  "variants": [
+    {
+      "id": "diff-view",
+      "route": "#block/diff-view",
+      "label": "Diff View",
+      "description": "Proposed file changes with per-file accept and reject.",
+      "source": "components/blocks/examples/diff-view.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DiffView"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/diff-view.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/diff-view.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/diff-view.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/diff-view",
+        "usage": "\"use client\"\n\nimport { DiffView } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DiffView diffs={[{id: \"1\", path: \"notes.txt\", additions: 1, deletions: 0, lines: [{type: \"add\", text: \"Updated\"}]}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Review file changes.",
+        "guidance": [
+          "Supply diff data and handle accept or reject actions.",
+          "Use Summary to condense the display."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/diff-view.tsx",
+          "url": "/examples/files/components/blocks/examples/diff-view.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/diff-view.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/diff-view.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/diff-view.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/diff-view.tsx",
+          "exports": [
+            {
+              "name": "DiffView",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ diffs, onAccept, onReject, variant = 'Default', className }: DiffViewProps)",
+              "fields": [
+                {
+                  "name": "diffs",
+                  "type": "FileDiff[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onAccept",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReject",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "DiffViewVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DiffViewProps",
+              "kind": "type",
+              "signature": "export interface DiffViewProps {\n  diffs: FileDiff[];\n  onAccept?: (id: string) => void;\n  onReject?: (id: string) => void;\n  variant?: DiffViewVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "diffs",
+                  "type": "FileDiff[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onAccept",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onReject",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "DiffViewVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DiffView",
+        "DiffViewDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DiffView variant={variant}",
+        "DiffView onAccept={() => setDecidedAt(Date.now())}",
+        "DiffView onReject={() => setDecidedAt(Date.now())}",
+        "DiffViewDemo variant={variant as 'Default' | 'Summary'}"
+      ],
+      "events": [
+        "DiffView onAccept={() => setDecidedAt(Date.now())}",
+        "DiffView onReject={() => setDecidedAt(Date.now())}",
+        "button onClick={() => decide(diff.id, 'rejected')}",
+        "button onClick={() => decide(diff.id, 'accepted')}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/diff-view\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Summary"
+      ],
+      "control": null
+    }
+  ]
+}

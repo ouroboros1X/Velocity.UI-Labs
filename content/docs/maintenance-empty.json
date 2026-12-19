@@ -1,0 +1,255 @@
+{
+  "id": "maintenance-empty",
+  "name": "Scheduled Maintenance",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/scheduled-maintenance",
+  "variants": [
+    {
+      "id": "maintenance-empty",
+      "route": "#block/scheduled-maintenance",
+      "label": "Scheduled Maintenance",
+      "description": "A maintenance window with a ticking ETA, a stage rail and a notify-me field.",
+      "source": "components/blocks/examples/maintenance-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MaintenanceEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/maintenance-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/maintenance-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/maintenance-empty",
+        "usage": "\"use client\"\n\nimport { MaintenanceEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MaintenanceEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Scheduled Maintenance block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/maintenance-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/maintenance-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/maintenance-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/maintenance-empty.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/maintenance-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"In progress\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"In progress\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/maintenance-empty.tsx",
+          "exports": [
+            {
+              "name": "MaintenanceEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Reports',\n  title = 'Down for scheduled maintenance',\n  description = 'We are moving the primary database. Reads are paused, writes are queued, and nothing you submitted has been dropped.',\n  stages = STAGES,\n  etaMinutes = 24,\n  statusLabel = 'Live status page',\n  onSubscribe,\n  variant = 'In progress',\n  className,\n}: MaintenanceEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Reports'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Down for scheduled maintenance'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'We are moving the primary database. Reads are paused, writes are queued, and nothing you submitted has been dropped.'"
+                },
+                {
+                  "name": "stages",
+                  "type": "MaintenanceStage[]",
+                  "required": false,
+                  "default": "STAGES"
+                },
+                {
+                  "name": "etaMinutes",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "statusLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Live status page'"
+                },
+                {
+                  "name": "onSubscribe",
+                  "type": "(email: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MaintenanceEmptyVariant",
+                  "required": false,
+                  "default": "'In progress'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MaintenanceEmptyProps",
+              "kind": "type",
+              "signature": "export interface MaintenanceEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  stages?: MaintenanceStage[];\n  /** Minutes left, counted down on the client so the server render stays stable. */\n  etaMinutes?: number;\n  statusLabel?: string;\n  onSubscribe?: (email: string) => void;\n  variant?: MaintenanceEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Reports'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Down for scheduled maintenance'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'We are moving the primary database. Reads are paused, writes are queued, and nothing you submitted has been dropped.'"
+                },
+                {
+                  "name": "stages",
+                  "type": "MaintenanceStage[]",
+                  "required": false,
+                  "default": "STAGES"
+                },
+                {
+                  "name": "etaMinutes",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "statusLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Live status page'"
+                },
+                {
+                  "name": "onSubscribe",
+                  "type": "(email: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "MaintenanceEmptyVariant",
+                  "required": false,
+                  "default": "'In progress'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MaintenanceEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MaintenanceEmpty variant={variant as 'In progress' | 'Scheduled' | 'Done'}"
+      ],
+      "events": [
+        "motion.form onSubmit={submit}",
+        "Input onChange={(event) => {\n                          setEmail(event.target.value);\n                          if (error) setError(false);\n                        }}"
+      ],
+      "responsive": [
+        "sm:flex-row"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/maintenance-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"In progress\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "In progress",
+        "Scheduled",
+        "Done"
+      ],
+      "control": null
+    }
+  ]
+}

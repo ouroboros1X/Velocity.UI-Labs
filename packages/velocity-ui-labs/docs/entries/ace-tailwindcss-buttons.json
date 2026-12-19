@@ -1,0 +1,29 @@
+{
+  "id": "ace-tailwindcss-buttons",
+  "description": "Group styled action buttons with independent callbacks.",
+  "usage": "\"use client\"\n\nimport { ButtonPalette } from \"velocity-ui-labs/catalog/ace-tailwindcss-buttons\"\n\nexport default function Example() {\n  return (<ButtonPalette actions={[{id:\"publish\",label:\"Preview\",style:\"rounded\",onClick:()=>console.log(\"Previewed\")}]} />)\n}",
+  "guidance": [
+    "Each action needs a unique ID and an accessible label. Disabled actions skip keyboard navigation.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ButtonPalette",
+      "signature": "ButtonPalette({ actions }: { actions: { id: string; label: string; style?: \"solid\" | \"outline\" | \"soft\" | \"rounded\"; onClick: () => void; disabled?: boolean; }[]; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "actions",
+          "type": "{ id: string; label: string; style?: \"solid\" | \"outline\" | \"soft\" | \"rounded\"; onClick: () => void; disabled?: boolean; }[]",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "solid",
+    "outline",
+    "soft",
+    "rounded"
+  ]
+}

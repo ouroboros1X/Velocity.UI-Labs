@@ -1,0 +1,148 @@
+{
+  "id": "realtime-visitors-map-block",
+  "name": "Realtime Visitors Map Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/realtime-visitors-map-block",
+  "variants": [
+    {
+      "id": "realtime-visitors-map-block",
+      "route": "#block/realtime-visitors-map-block",
+      "label": "Realtime Visitors Map Block",
+      "description": "Live regional visitor breakdown with active session share bars.",
+      "source": "components/blocks/examples/realtime-visitors-map-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RealtimeVisitorsMapBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/realtime-visitors-map-block",
+        "usage": "import { RealtimeVisitorsMapBlock } from \"velocity-ui-labs\"\n\n<RealtimeVisitorsMapBlock />",
+        "version": "0.1.0",
+        "purpose": "Live regional visitor breakdown with active session share bars.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/realtime-visitors-map-block.tsx",
+          "url": "/examples/files/components/blocks/examples/realtime-visitors-map-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/realtime-visitors-map-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Regions\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Regions\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/realtime-visitors-map-block.tsx",
+          "exports": [
+            {
+              "name": "RealtimeVisitorsMapBlockVariant",
+              "kind": "type",
+              "signature": "export type RealtimeVisitorsMapBlockVariant = \"Regions\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "RealtimeVisitorsMapBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Regions\",\n  className = \"\",\n}: RealtimeVisitorsMapBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeVisitorsMapBlockVariant",
+                  "required": false,
+                  "default": "\"Regions\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RealtimeVisitorsMapBlockProps",
+              "kind": "type",
+              "signature": "export interface RealtimeVisitorsMapBlockProps {\n  variant?: RealtimeVisitorsMapBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RealtimeVisitorsMapBlockVariant",
+                  "required": false,
+                  "default": "\"Regions\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RealtimeVisitorsMapBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RealtimeVisitorsMapBlock variant={variant as RealtimeVisitorsMapBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSelected(r.name)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/realtime-visitors-map-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Regions\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Regions",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "shatter-type",
+  "description": "Break a glassy headline into spinning facets that crack under the pointer and assemble again.",
+  "usage": "<ShatterType text=\"Shatter\" shatterRadius={0.55} force={1} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Headline rasterized into responsive glass facets."
+    },
+    {
+      "name": "shardSize",
+      "type": "number",
+      "required": false,
+      "default": "0.1",
+      "description": "Facet size as a fraction of the fitted font size."
+    },
+    {
+      "name": "crackRadius",
+      "type": "number",
+      "required": false,
+      "default": "0.5",
+      "description": "Pointer crack influence radius relative to font size."
+    },
+    {
+      "name": "shatterRadius",
+      "type": "number",
+      "required": false,
+      "default": "0.55",
+      "description": "Area around the click that receives the burst."
+    },
+    {
+      "name": "force",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Outward force applied to nearby facets."
+    },
+    {
+      "name": "intro",
+      "type": "\"assemble\" | \"drop\" | \"fade\" | \"none\"",
+      "required": false,
+      "default": "\"assemble\"",
+      "description": "Entrance effect when the canvas initializes."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Periodically trigger a random shatter."
+    },
+    {
+      "name": "shardRef",
+      "type": "React.Ref<ShatterTypeHandle>",
+      "required": false,
+      "description": "Expose shatter and assemble controls."
+    }
+  ],
+  "variants": [
+    "Assembling glass facets",
+    "Pointer cracks",
+    "Click shatter and reassembly",
+    "Reduced-motion still headline"
+  ],
+  "guidance": [
+    "Use the imperative handle to shatter from pixel coordinates or reassemble the facets.",
+    "Set quality lower to reduce canvas resolution on constrained devices."
+  ]
+}

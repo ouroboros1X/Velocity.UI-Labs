@@ -1,0 +1,156 @@
+{
+  "id": "role-permission-matrix-block",
+  "name": "Role Permission Matrix Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/role-permission-matrix-block",
+  "variants": [
+    {
+      "id": "role-permission-matrix-block",
+      "route": "#block/role-permission-matrix-block",
+      "label": "Role Permission Matrix Block",
+      "description": "Interactive RBAC permission matrix with scope filtering, owner lock, and dirty-state tracking.",
+      "source": "components/blocks/examples/role-permission-matrix-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RolePermissionMatrixBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/role-permission-matrix-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/role-permission-matrix-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/role-permission-matrix-block",
+        "usage": "import { RolePermissionMatrixBlock } from \"velocity-ui-labs\"\n\n<RolePermissionMatrixBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive RBAC permission matrix with scope filtering, owner lock, and dirty-state tracking.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/role-permission-matrix-block.tsx",
+          "url": "/examples/files/components/blocks/examples/role-permission-matrix-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/role-permission-matrix-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/role-permission-matrix-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/role-permission-matrix-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/role-permission-matrix-block.tsx",
+          "exports": [
+            {
+              "name": "RolePermissionMatrixBlockVariant",
+              "kind": "type",
+              "signature": "export type RolePermissionMatrixBlockVariant = \"Default\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "RolePermissionMatrixBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Default\",\n  className = \"\",\n}: RolePermissionMatrixBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RolePermissionMatrixBlockVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RolePermissionMatrixBlockProps",
+              "kind": "type",
+              "signature": "export interface RolePermissionMatrixBlockProps {\n  variant?: RolePermissionMatrixBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RolePermissionMatrixBlockVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RolePermissionMatrixBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RolePermissionMatrixBlock variant={variant as RolePermissionMatrixBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={resetAll}",
+        "button onClick={() => setSavedNotice(true)}",
+        "button onClick={() => setScopeFilter(scope)}",
+        "button onClick={() => toggleCell(row.id, role.key)}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/role-permission-matrix-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

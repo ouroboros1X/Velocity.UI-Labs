@@ -1,0 +1,199 @@
+{
+  "id": "agent-plan",
+  "name": "Agent Plan",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/agent-plan",
+  "variants": [
+    {
+      "id": "agent-plan",
+      "route": "#block/agent-plan",
+      "label": "Agent Plan",
+      "description": "An editable plan checklist the agent proposes before running.",
+      "source": "components/blocks/examples/agent-plan.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AgentPlan"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/agent-plan.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/agent-plan.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/agent-plan",
+        "usage": "\"use client\"\n\nimport { AgentPlan } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AgentPlan steps={[{id: \"review\", title: \"Review changes\"}]} onRun={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Review and select steps before running a plan.",
+        "guidance": [
+          "Connect onRun to your application workflow.",
+          "Use the Compact variant for a denser layout."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/agent-plan.tsx",
+          "url": "/examples/files/components/blocks/examples/agent-plan.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/agent-plan.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/agent-plan.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/agent-plan.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/agent-plan.tsx",
+          "exports": [
+            {
+              "name": "AgentPlan",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = 'Proposed plan',\n  steps,\n  runLabel = 'Run plan',\n  onRun,\n  variant = 'Default',\n  className,\n}: AgentPlanProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Proposed plan'"
+                },
+                {
+                  "name": "steps",
+                  "type": "PlanStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "runLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Run plan'"
+                },
+                {
+                  "name": "onRun",
+                  "type": "(enabledStepIds: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AgentPlanVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AgentPlanProps",
+              "kind": "type",
+              "signature": "export interface AgentPlanProps {\n  title?: string;\n  steps: PlanStep[];\n  runLabel?: string;\n  onRun?: (enabledStepIds: string[]) => void;\n  variant?: AgentPlanVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Proposed plan'"
+                },
+                {
+                  "name": "steps",
+                  "type": "PlanStep[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "runLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Run plan'"
+                },
+                {
+                  "name": "onRun",
+                  "type": "(enabledStepIds: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "AgentPlanVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AgentPlan"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AgentPlan variant={variant as 'Default' | 'Compact'}",
+        "AgentPlan onRun={() => {}}"
+      ],
+      "events": [
+        "AgentPlan onRun={() => {}}",
+        "button onClick={() => toggle(step.id)}",
+        "button onClick={() => onRun?.(steps.filter((step) => !disabled.has(step.id)).map((step) => step.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/agent-plan\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "particle-text",
+  "description": "Render text as particles that scatter from pointer movement and return with spring easing.",
+  "usage": "<ParticleText text=\"brilliant.\" mouseRadius={150} mouseStrength={5} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Phrase drawn into a responsive particle mask."
+    },
+    {
+      "name": "colors",
+      "type": "readonly string[]",
+      "required": false,
+      "description": "Particle colors interpolated across text or assigned randomly."
+    },
+    {
+      "name": "colorMode",
+      "type": "\"gradient\" | \"random\"",
+      "required": false,
+      "default": "\"gradient\"",
+      "description": "Choose a spatial palette or stable per-particle color."
+    },
+    {
+      "name": "letterSpacing",
+      "type": "string",
+      "required": false,
+      "default": "\"-.02em\"",
+      "description": "Canvas glyph tracking applied while sampling the text mask."
+    },
+    {
+      "name": "particleGap",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "Sampling interval controlling particle density."
+    },
+    {
+      "name": "mouseRadius",
+      "type": "number",
+      "required": false,
+      "default": "150",
+      "description": "Pointer influence radius in pixels."
+    },
+    {
+      "name": "clickBurst",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Send nearby particles outward on click."
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "required": false,
+      "default": "0.75",
+      "description": "Velocity retained between animation frames."
+    },
+    {
+      "name": "ease",
+      "type": "number",
+      "required": false,
+      "default": "0.05",
+      "description": "Spring force returning particles to their original text positions."
+    }
+  ],
+  "variants": [
+    "Gradient palette",
+    "Random particle colors",
+    "Pointer wake",
+    "Click burst",
+    "Reduced-motion static state"
+  ],
+  "guidance": [
+    "Increase particleGap to reduce rendering work and create a sparser texture.",
+    "The component redraws only while visible and respects reduced motion."
+  ]
+}

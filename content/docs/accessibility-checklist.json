@@ -1,0 +1,147 @@
+{
+  "id": "accessibility-checklist",
+  "name": "Accessibility Checklist",
+  "category": "Blog-documentation",
+  "block": true,
+  "route": "#block/accessibility-checklist",
+  "variants": [
+    {
+      "id": "accessibility-checklist",
+      "route": "#block/accessibility-checklist",
+      "label": "Accessibility Checklist",
+      "description": "Interactive Accessibility Checklist block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/accessibility-checklist.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AccessibilityChecklist"
+          ],
+          "file": "components/spectrumui/blocks/blog-documentation/accessibility-checklist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/accessibility-checklist.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/accessibility-checklist",
+        "usage": "<AccessibilityChecklist />",
+        "version": "0.1.0",
+        "purpose": "Interactive Accessibility Checklist block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/accessibility-checklist.tsx",
+          "url": "/examples/files/components/blocks/examples/accessibility-checklist.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/blog-documentation/accessibility-checklist.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/blog-documentation/accessibility-checklist.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/accessibility-checklist.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/blog-documentation/accessibility-checklist.tsx",
+          "exports": [
+            {
+              "name": "AccessibilityChecklist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: AccessibilityChecklistProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AccessibilityChecklistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AccessibilityChecklistProps",
+              "kind": "type",
+              "signature": "export interface AccessibilityChecklistProps {\n  variant?: AccessibilityChecklistVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AccessibilityChecklistVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AccessibilityChecklist"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AccessibilityChecklist variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/accessibility-checklist\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/blog-documentation",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

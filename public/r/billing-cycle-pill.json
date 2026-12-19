@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "billing-cycle-pill",
+  "type": "registry:component",
+  "title": "Billing Cycle Pill",
+  "description": "Monthly/Annual billing toggle pill with savings badge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/billing-cycle-pill/billing-cycle-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/billing-cycle-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface BillingCyclePillProps {\n  className?: string;\n}\n\nexport function BillingCyclePill({ className = \"\" }: BillingCyclePillProps) {\n  const [annual, setAnnual] = useState(true);\n\n  return (\n    <div\n      className={`inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-100 p-1 text-xs dark:border-zinc-800 dark:bg-zinc-900 ${className}`}\n    >\n      <button\n        type=\"button\"\n        onClick={() => setAnnual(false)}\n        className={`rounded-full px-3 py-1 font-medium transition ${\n          !annual\n            ? \"bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100\"\n            : \"text-zinc-500\"\n        }`}\n      >\n        Monthly\n      </button>\n      <button\n        type=\"button\"\n        onClick={() => setAnnual(true)}\n        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition ${\n          annual\n            ? \"bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100\"\n            : \"text-zinc-500\"\n        }`}\n      >\n        <span>Annual</span>\n        <span className=\"rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400\">\n          Save 20%\n        </span>\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

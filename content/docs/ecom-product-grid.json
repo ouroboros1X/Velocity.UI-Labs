@@ -1,0 +1,151 @@
+{
+  "id": "ecom-product-grid",
+  "name": "Product Catalog Grid",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/product-catalog-grid",
+  "variants": [
+    {
+      "id": "ecom-product-grid",
+      "route": "#block/product-catalog-grid",
+      "label": "Product Catalog Grid",
+      "description": "Interactive storefront grid with SKU selection, stock indicator and add-to-bag state.",
+      "source": "components/blocks/examples/ecom-product-grid.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomProductGrid"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-product-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-product-grid.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-product-grid",
+        "usage": "<EcomProductGrid />",
+        "version": "0.1.0",
+        "purpose": "Interactive storefront grid with SKU selection, stock indicator and add-to-bag state.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-product-grid.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-product-grid.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-product-grid.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-product-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-product-grid.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-product-grid.tsx",
+          "exports": [
+            {
+              "name": "EcomProductGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: EcomProductGridProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomProductGridVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomProductGridProps",
+              "kind": "type",
+              "signature": "export interface EcomProductGridProps {\n  variant?: EcomProductGridVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomProductGridVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomProductGrid"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomProductGrid variant={variant as 'Grid' | 'TwoColumn' | 'List'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-product-grid\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Grid",
+        "TwoColumn",
+        "List"
+      ],
+      "control": null
+    }
+  ]
+}

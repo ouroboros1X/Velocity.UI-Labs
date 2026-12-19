@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "webhook-signature-badge",
+  "type": "registry:component",
+  "title": "Webhook Signature Badge",
+  "description": "HMAC-SHA256 webhook signature verifier pill with valid/expired simulation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/webhook-signature-badge/webhook-signature-badge.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/webhook-signature-badge.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ShieldAlert, ShieldCheck } from \"lucide-react\";\n\nexport interface WebhookSignatureBadgeProps {\n  className?: string;\n}\n\nexport function WebhookSignatureBadge({ className = \"\" }: WebhookSignatureBadgeProps) {\n  const [valid, setValid] = useState(true);\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-3.5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          {valid ? (\n            <ShieldCheck className=\"h-4 w-4 text-emerald-500\" />\n          ) : (\n            <ShieldAlert className=\"h-4 w-4 text-rose-500\" />\n          )}\n          <span>HMAC-SHA256 Signature</span>\n        </div>\n\n        <button\n          type=\"button\"\n          onClick={() => setValid((v) => !v)}\n          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${\n            valid\n              ? \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\"\n              : \"bg-rose-500/15 text-rose-600 dark:text-rose-400\"\n          }`}\n        >\n          {valid ? \"Verified\" : \"Skew Expired\"}\n        </button>\n      </div>\n\n      <div className=\"mt-2.5 rounded-xl bg-zinc-50 px-3 py-2 font-mono text-[11px] text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300\">\n        t=1734521004,v1={valid ? \"9a8f4c12e0b88f1d...\" : \"0000invalid7e1a...\"}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

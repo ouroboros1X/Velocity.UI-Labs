@@ -1,0 +1,147 @@
+{
+  "id": "cli-package-installer",
+  "name": "Cli Package Installer",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/cli-package-installer",
+  "variants": [
+    {
+      "id": "cli-package-installer",
+      "route": "#block/cli-package-installer",
+      "label": "Cli Package Installer",
+      "description": "Interactive Cli Package Installer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cli-package-installer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CliPackageInstaller"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/cli-package-installer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/cli-package-installer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cli-package-installer",
+        "usage": "<CliPackageInstaller />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cli Package Installer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cli-package-installer.tsx",
+          "url": "/examples/files/components/blocks/examples/cli-package-installer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/cli-package-installer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/cli-package-installer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cli-package-installer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/cli-package-installer.tsx",
+          "exports": [
+            {
+              "name": "CliPackageInstaller",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CliPackageInstallerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CliPackageInstallerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CliPackageInstallerProps",
+              "kind": "type",
+              "signature": "export interface CliPackageInstallerProps {\n  variant?: CliPackageInstallerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CliPackageInstallerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CliPackageInstaller"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CliPackageInstaller variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cli-package-installer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "graphql-explorer-block",
+  "name": "GraphQL Explorer Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/graphql-explorer-block",
+  "variants": [
+    {
+      "id": "graphql-explorer-block",
+      "route": "#block/graphql-explorer-block",
+      "label": "GraphQL Explorer Block",
+      "description": "Interactive GraphQL query explorer with preset selector, run execution and JSON response pane.",
+      "source": "components/blocks/examples/graphql-explorer-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "GraphQLExplorerBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/graphql-explorer-block",
+        "usage": "<GraphQLExplorerBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive GraphQL query explorer with preset selector, run execution and JSON response pane.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/graphql-explorer-block.tsx",
+          "url": "/examples/files/components/blocks/examples/graphql-explorer-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/graphql-explorer-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Split\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Split\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx",
+          "exports": [
+            {
+              "name": "GraphQLExplorerBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Split\", className }: GraphQLExplorerBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GraphQLExplorerBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GraphQLExplorerBlockProps",
+              "kind": "type",
+              "signature": "export interface GraphQLExplorerBlockProps {\n  variant?: GraphQLExplorerBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "GraphQLExplorerBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GraphQLExplorerBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "GraphQLExplorerBlock variant={variant as 'Split' | 'Stacked'}"
+      ],
+      "events": [
+        "button onClick={() => setPresetIdx(idx)}",
+        "button onClick={() => setRanCount((c) => c + 1)}"
+      ],
+      "responsive": [
+        "md:grid-cols-2",
+        "md:divide-x",
+        "md:divide-y-0"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/graphql-explorer-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Split\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Split",
+        "Stacked"
+      ],
+      "control": null
+    }
+  ]
+}

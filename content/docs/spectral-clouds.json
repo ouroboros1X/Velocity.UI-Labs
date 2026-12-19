@@ -1,0 +1,649 @@
+{
+  "id": "spectral-clouds",
+  "name": "Spectral Clouds",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/spectral-clouds",
+  "variants": [
+    {
+      "id": "spectral-clouds",
+      "route": "#ui/spectral-clouds",
+      "label": "Spectral Clouds",
+      "description": "A depth-sampled cloud volume with drifting spectral light, pointer steering and adjustable turbulence.",
+      "source": "app/registry/spectral-clouds/spectral-clouds-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "SpectralClouds"
+          ],
+          "file": "components/spectrumui/spectral-clouds.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spectral-clouds/spectral-clouds-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/spectral-clouds.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectral-clouds",
+        "usage": "<SpectralClouds steps={40} octaves={4} spectrum={0.85} cursorInteraction />",
+        "version": "0.1.0",
+        "purpose": "A depth-sampled cloud volume with drifting spectral light, pointer steering, adjustable turbulence and soft bloom.",
+        "guidance": [
+          "Use a transparent background to layer the cloud volume over a gradient or image.",
+          "Increase steps for smoother density at the cost of GPU time; lower resolution on mobile.",
+          "Use lower octaves for a softer, broader cloud bank.",
+          "Pointer steering is disabled for touch pointers so page gestures remain natural.",
+          "Reduced-motion preferences render a still image."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/spectral-clouds/spectral-clouds-demo.tsx",
+          "url": "/examples/files/app/registry/spectral-clouds/spectral-clouds-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/spectral-clouds.tsx",
+          "url": "/examples/files/components/spectrumui/spectral-clouds.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spectral-clouds/spectral-clouds-demo.tsx",
+          "exports": [
+            {
+              "name": "SpectralCloudsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/spectral-clouds.tsx",
+          "exports": [
+            {
+              "name": "SpectralClouds",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  color=\"#7c3aed\", highlightColor=\"#e879f9\", backgroundColor=\"transparent\", speed=1, steps=40, octaves=4, focal=1,\n  swirl=.6, swirlFalloff=5, waveAmp=.5, waveFreq=4, waveLapse=1.6, waveSpeed=.3, thickness=.25, softness=.008,\n  passthrough=.15, sky=7, reach=3.2, density=.8, spectrum=.85, colorWave=12, colorSpeed=.3, colorTwist=1,\n  bloom=.35, bloomPower=3, grain=.035, grainRate=24, vignette=.25, opacity=1, cursorSteer=.12,\n  cursorInteraction=true, paused=false, resolution=.55, targetFps=60, maxFps=40, dpr=1.25, adaptiveQuality=true,\n  width=\"100%\", height=\"100%\", className, style, children, onPointerMove, onPointerLeave, ...props\n}: SpectralCloudsProps)",
+              "fields": [
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#7c3aed\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#e879f9\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "steps",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "octaves",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "focal",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "swirlFalloff",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "waveAmp",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "waveFreq",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "waveLapse",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "waveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "softness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".008"
+                },
+                {
+                  "name": "passthrough",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "sky",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "3.2"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "spectrum",
+                  "type": "number",
+                  "required": false,
+                  "default": ".85"
+                },
+                {
+                  "name": "colorWave",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "colorSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "colorTwist",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bloom",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "bloomPower",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".035"
+                },
+                {
+                  "name": "grainRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorSteer",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "resolution",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "targetFps",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "maxFps",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.25"
+                },
+                {
+                  "name": "adaptiveQuality",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpectralCloudsProps",
+              "kind": "type",
+              "signature": "export interface SpectralCloudsProps extends React.HTMLAttributes<HTMLDivElement> {\n  width?: number | string; height?: number | string\n  color?: string; highlightColor?: string; backgroundColor?: string; speed?: number; steps?: number; octaves?: number\n  focal?: number; swirl?: number; swirlFalloff?: number; waveAmp?: number; waveFreq?: number; waveLapse?: number; waveSpeed?: number\n  thickness?: number; softness?: number; passthrough?: number; sky?: number; reach?: number; density?: number; spectrum?: number\n  colorWave?: number; colorSpeed?: number; colorTwist?: number; bloom?: number; bloomPower?: number; grain?: number; grainRate?: number\n  vignette?: number; opacity?: number; cursorSteer?: number; cursorInteraction?: boolean; paused?: boolean; resolution?: number\n  targetFps?: number; maxFps?: number; dpr?: number; adaptiveQuality?: boolean; children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#7c3aed\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#e879f9\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"transparent\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "steps",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "octaves",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "focal",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "swirl",
+                  "type": "number",
+                  "required": false,
+                  "default": ".6"
+                },
+                {
+                  "name": "swirlFalloff",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "waveAmp",
+                  "type": "number",
+                  "required": false,
+                  "default": ".5"
+                },
+                {
+                  "name": "waveFreq",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "waveLapse",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.6"
+                },
+                {
+                  "name": "waveSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "thickness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "softness",
+                  "type": "number",
+                  "required": false,
+                  "default": ".008"
+                },
+                {
+                  "name": "passthrough",
+                  "type": "number",
+                  "required": false,
+                  "default": ".15"
+                },
+                {
+                  "name": "sky",
+                  "type": "number",
+                  "required": false,
+                  "default": "7"
+                },
+                {
+                  "name": "reach",
+                  "type": "number",
+                  "required": false,
+                  "default": "3.2"
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": ".8"
+                },
+                {
+                  "name": "spectrum",
+                  "type": "number",
+                  "required": false,
+                  "default": ".85"
+                },
+                {
+                  "name": "colorWave",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "colorSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": ".3"
+                },
+                {
+                  "name": "colorTwist",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "bloom",
+                  "type": "number",
+                  "required": false,
+                  "default": ".35"
+                },
+                {
+                  "name": "bloomPower",
+                  "type": "number",
+                  "required": false,
+                  "default": "3"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": ".035"
+                },
+                {
+                  "name": "grainRate",
+                  "type": "number",
+                  "required": false,
+                  "default": "24"
+                },
+                {
+                  "name": "vignette",
+                  "type": "number",
+                  "required": false,
+                  "default": ".25"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "cursorSteer",
+                  "type": "number",
+                  "required": false,
+                  "default": ".12"
+                },
+                {
+                  "name": "cursorInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "resolution",
+                  "type": "number",
+                  "required": false,
+                  "default": ".55"
+                },
+                {
+                  "name": "targetFps",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "maxFps",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.25"
+                },
+                {
+                  "name": "adaptiveQuality",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpectralClouds"
+      ],
+      "sampleText": [
+        "Spectral Clouds",
+        "Color in the clouds",
+        "Move your pointer to gently steer the light.",
+        "Swirl",
+        "Spectrum",
+        "Speed"
+      ],
+      "attributes": [
+        "SpectralClouds aria-label=\"Volumetric spectral cloud field\"",
+        "button type=\"button\"",
+        "button onClick={()=>setPaused(value=>!value)}",
+        "input aria-label=\"Cloud swirl\"",
+        "input type=\"range\"",
+        "input value={swirl}",
+        "input onChange={event=>setSwirl(Number(event.target.value))}",
+        "input aria-label=\"Color spectrum\"",
+        "input type=\"range\"",
+        "input value={spectrum}",
+        "input onChange={event=>setSpectrum(Number(event.target.value))}",
+        "input aria-label=\"Cloud speed\"",
+        "input type=\"range\"",
+        "input value={speed}",
+        "input onChange={event=>setSpeed(Number(event.target.value))}"
+      ],
+      "events": [
+        "button onClick={()=>setPaused(value=>!value)}",
+        "input onChange={event=>setSwirl(Number(event.target.value))}",
+        "input onChange={event=>setSpectrum(Number(event.target.value))}",
+        "input onChange={event=>setSpeed(Number(event.target.value))}",
+        "div onPointerMove={move}",
+        "div onPointerLeave={leave}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spectral-clouds/spectral-clouds-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

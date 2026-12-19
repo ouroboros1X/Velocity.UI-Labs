@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ghost-type-demo",
+  "type": "registry:component",
+  "title": "Ghost Type Demo",
+  "description": "Interactive preview of Ghost Type.",
+  "files": [
+    {
+      "path": "app/registry/ghost-type/ghost-type-demo.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ghost-type-demo.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { GhostType } from '@/components/spectrumui/ghost-type'\n\nexport default function GhostTypeDemo() {\n  const [accepted, setAccepted] = React.useState('')\n  return <div className=\"flex min-h-64 flex-col items-center justify-center gap-5 px-6 py-10\">\n    <GhostType suggestions={[\" into a polished product\", \" with clear interactions\", \" that feels effortless\"]} onAccept={setAccepted} />\n    <p className=\"min-h-5 text-center text-xs text-neutral-500\" aria-live=\"polite\">{accepted ? `Accepted: ${accepted}` : 'Tab or click the faded text to complete'}</p>\n  </div>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/cipher-reveal"
+  ]
+}

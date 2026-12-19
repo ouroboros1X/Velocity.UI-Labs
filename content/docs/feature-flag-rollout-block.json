@@ -1,0 +1,157 @@
+{
+  "id": "feature-flag-rollout-block",
+  "name": "Feature Flag Rollout Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/feature-flag-rollout-block",
+  "variants": [
+    {
+      "id": "feature-flag-rollout-block",
+      "route": "#block/feature-flag-rollout-block",
+      "label": "Feature Flag Rollout Block",
+      "description": "Feature flag rollout control panel with environment switch, percentage sliders, and audience targeting.",
+      "source": "components/blocks/examples/feature-flag-rollout-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureFlagRolloutBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/feature-flag-rollout-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/feature-flag-rollout-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/feature-flag-rollout-block",
+        "usage": "import { FeatureFlagRolloutBlock } from \"velocity-ui-labs\"\n\n<FeatureFlagRolloutBlock />",
+        "version": "0.1.0",
+        "purpose": "Feature flag rollout control panel with environment switch, percentage sliders, and audience targeting.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-flag-rollout-block.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-flag-rollout-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/feature-flag-rollout-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/feature-flag-rollout-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-flag-rollout-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Production\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Production\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/feature-flag-rollout-block.tsx",
+          "exports": [
+            {
+              "name": "FeatureFlagRolloutBlockVariant",
+              "kind": "type",
+              "signature": "export type FeatureFlagRolloutBlockVariant = \"Production\" | \"Staging\";",
+              "fields": []
+            },
+            {
+              "name": "FeatureFlagRolloutBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Production\",\n  className = \"\",\n}: FeatureFlagRolloutBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureFlagRolloutBlockVariant",
+                  "required": false,
+                  "default": "\"Production\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FeatureFlagRolloutBlockProps",
+              "kind": "type",
+              "signature": "export interface FeatureFlagRolloutBlockProps {\n  variant?: FeatureFlagRolloutBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureFlagRolloutBlockVariant",
+                  "required": false,
+                  "default": "\"Production\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureFlagRolloutBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FeatureFlagRolloutBlock variant={variant as FeatureFlagRolloutBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setEnv(item)}",
+        "select onChange={(e) => setSegment(flag.id, e.target.value as FlagRule[\"segment\"])}",
+        "input onChange={(e) => setRollout(flag.id, Number(e.target.value))}",
+        "button onClick={() => toggleFlag(flag.id)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-12",
+        "sm:items-center",
+        "sm:col-span-5",
+        "sm:col-span-3",
+        "sm:col-span-1"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-flag-rollout-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Production\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Production",
+        "Staging"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "shimmer-button",
+  "name": "Shimmer Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/shimmer-button",
+  "variants": [
+    {
+      "id": "shimmer-button",
+      "route": "#ui/shimmer-button",
+      "label": "Shimmer Button",
+      "description": "Animated CTA button supporting sweeping conic shimmer, glossy sheen, ambient pulse ring and interactive click ripples.",
+      "source": "app/registry/shimmer-button/shimmer-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ShimmerButton"
+          ],
+          "file": "components/spectrumui/shimmer-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/shimmer-button/shimmer-button-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/shimmer-button.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/shimmer-button",
+        "usage": "<ShimmerButton variant=\"shimmer\">Deploy</ShimmerButton>",
+        "version": "0.1.0",
+        "purpose": "Animated CTA button supporting sweeping conic shimmer, glossy sheen, ambient pulse ring and interactive click ripples.",
+        "guidance": [
+          "Supports standard HTML button attributes; animations honor system reduced-motion settings.",
+          "Switch variant (shimmer, shiny, pulse, ripple), shimmerColor and pulseColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/shimmer-button/shimmer-button-demo.tsx",
+          "url": "/examples/files/app/registry/shimmer-button/shimmer-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/shimmer-button.tsx",
+          "url": "/examples/files/components/spectrumui/shimmer-button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shimmer-button/shimmer-button-demo.tsx",
+          "exports": [
+            {
+              "name": "ShimmerButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/shimmer-button.tsx",
+          "exports": [
+            {
+              "name": "ShimmerButtonVariant",
+              "kind": "type",
+              "signature": "export type ShimmerButtonVariant = \"shimmer\" | \"shiny\" | \"pulse\" | \"ripple\"",
+              "fields": []
+            },
+            {
+              "name": "ShimmerButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"shimmer\",\n  shimmerColor = \"#38bdf8\",\n  pulseColor = \"rgba(56, 189, 248, 0.45)\",\n  className,\n  children,\n  onClick,\n  ...props\n}: ShimmerButtonProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ShimmerButtonVariant",
+                  "required": false,
+                  "default": "\"shimmer\""
+                },
+                {
+                  "name": "shimmerColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "pulseColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(56, 189, 248, 0.45)\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShimmerButtonProps",
+              "kind": "type",
+              "signature": "export interface ShimmerButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ShimmerButtonVariant\n  shimmerColor?: string\n  pulseColor?: string\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ShimmerButtonVariant",
+                  "required": false,
+                  "default": "\"shimmer\""
+                },
+                {
+                  "name": "shimmerColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "pulseColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"rgba(56, 189, 248, 0.45)\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShimmerButton"
+      ],
+      "sampleText": [
+        "Deploy Component"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setVariant(v)}",
+        "ShimmerButton variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setVariant(v)}",
+        "button onClick={handleClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shimmer-button/shimmer-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

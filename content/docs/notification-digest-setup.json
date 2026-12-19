@@ -1,0 +1,147 @@
+{
+  "id": "notification-digest-setup",
+  "name": "Notification Digest Setup",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/notification-digest-setup",
+  "variants": [
+    {
+      "id": "notification-digest-setup",
+      "route": "#block/notification-digest-setup",
+      "label": "Notification Digest Setup",
+      "description": "Interactive Notification Digest Setup block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/notification-digest-setup.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "NotificationDigestSetup"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/notification-digest-setup.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/notification-digest-setup.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/notification-digest-setup",
+        "usage": "<NotificationDigestSetup />",
+        "version": "0.1.0",
+        "purpose": "Interactive Notification Digest Setup block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/notification-digest-setup.tsx",
+          "url": "/examples/files/components/blocks/examples/notification-digest-setup.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/notification-digest-setup.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/notification-digest-setup.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/notification-digest-setup.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/notification-digest-setup.tsx",
+          "exports": [
+            {
+              "name": "NotificationDigestSetup",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: NotificationDigestSetupProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NotificationDigestSetupVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NotificationDigestSetupProps",
+              "kind": "type",
+              "signature": "export interface NotificationDigestSetupProps {\n  variant?: NotificationDigestSetupVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "NotificationDigestSetupVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NotificationDigestSetup"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "NotificationDigestSetup variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/notification-digest-setup\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

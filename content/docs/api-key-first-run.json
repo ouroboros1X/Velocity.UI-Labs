@@ -1,0 +1,147 @@
+{
+  "id": "api-key-first-run",
+  "name": "Api Key First Run",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/api-key-first-run",
+  "variants": [
+    {
+      "id": "api-key-first-run",
+      "route": "#block/api-key-first-run",
+      "label": "Api Key First Run",
+      "description": "Interactive Api Key First Run block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/api-key-first-run.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ApiKeyFirstRun"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/api-key-first-run.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/api-key-first-run.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/api-key-first-run",
+        "usage": "<ApiKeyFirstRun />",
+        "version": "0.1.0",
+        "purpose": "Interactive Api Key First Run block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-key-first-run.tsx",
+          "url": "/examples/files/components/blocks/examples/api-key-first-run.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/api-key-first-run.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/api-key-first-run.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-key-first-run.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/api-key-first-run.tsx",
+          "exports": [
+            {
+              "name": "ApiKeyFirstRun",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ApiKeyFirstRunProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiKeyFirstRunVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApiKeyFirstRunProps",
+              "kind": "type",
+              "signature": "export interface ApiKeyFirstRunProps {\n  variant?: ApiKeyFirstRunVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ApiKeyFirstRunVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiKeyFirstRun"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiKeyFirstRun variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-key-first-run\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

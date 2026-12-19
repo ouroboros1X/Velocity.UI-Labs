@@ -1,0 +1,55 @@
+{
+  "id": "web-search",
+  "description": "Display web search results.",
+  "usage": "\"use client\"\n\nimport { WebSearch } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<WebSearch query=\"Project guide\" results={[{id: \"1\", title: \"Guide\", domain: \"example.com\"}]} />)\n}",
+  "guidance": [
+    "Supply results from your search service.",
+    "Use Compact to reduce the result presentation."
+  ],
+  "props": [
+    {
+      "name": "WebSearch",
+      "signature": "WebSearch({ query, results, moreCount, variant, className, }: WebSearchProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "results",
+          "type": "SearchResult[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "moreCount",
+          "type": "number | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "WebSearchVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Default', 'Compact'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

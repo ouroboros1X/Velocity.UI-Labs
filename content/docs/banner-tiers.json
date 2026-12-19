@@ -1,0 +1,226 @@
+{
+  "id": "banner-tiers",
+  "name": "Banner Tiers",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/banner-tiers",
+  "variants": [
+    {
+      "id": "banner-tiers",
+      "route": "#block/banner-tiers",
+      "label": "Banner Tiers",
+      "description": "A brutalist plan table whose featured column wears a blue banner on top.",
+      "source": "components/blocks/examples/banner-tiers.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BannerTiers"
+          ],
+          "file": "components/spectrumui/blocks/pricing/banner-tiers.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/banner-tiers.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/banner-tiers",
+        "usage": "\"use client\"\n\nimport { BannerTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BannerTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present pricing plans with banner labels.",
+        "guidance": [
+          "Connect plan selection to your own checkout or navigation.",
+          "Supply plan data and choose a supported variant."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/banner-tiers.tsx",
+          "url": "/examples/files/components/blocks/examples/banner-tiers.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/banner-tiers.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/banner-tiers.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/price-figure.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/price-figure.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/reveal.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/reveal.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/_fixtures/plans.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/banner-tiers.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Banner\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Banner\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/banner-tiers.tsx",
+          "exports": [
+            {
+              "name": "BannerTiers",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  plans,\n  eyebrow = 'Pricing',\n  heading,\n  variant = 'Banner',\n  className,\n}: BannerTiersProps)",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Pricing'"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "BannerTiersVariant",
+                  "required": false,
+                  "default": "'Banner'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BannerTiersProps",
+              "kind": "type",
+              "signature": "export interface BannerTiersProps {\n  plans: Plan[];\n  eyebrow?: string;\n  heading: string;\n  variant?: BannerTiersVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "plans",
+                  "type": "Plan[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "eyebrow",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Pricing'"
+                },
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "BannerTiersVariant",
+                  "required": false,
+                  "default": "'Banner'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/_fixtures/plans.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_PLANS",
+              "kind": "export",
+              "signature": "Plan[]"
+            },
+            {
+              "name": "PORTSIDE_LADDER",
+              "kind": "export",
+              "signature": "Plan[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BannerTiers"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BannerTiers variant={variant as 'Banner' | 'Badge'}"
+      ],
+      "events": [
+        "button onClick={() => setYearly((value) => !value)}"
+      ],
+      "responsive": [
+        "sm:px-10",
+        "@sm:text-[34px]",
+        "@lg:text-[44px]",
+        "@3xl:grid-cols-3",
+        "@3xl:mt-0",
+        "@3xl:border-r-0",
+        "@3xl:border-l-0",
+        "@sm:text-[42px]",
+        "@lg:text-[48px]"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/banner-tiers\"\n\nexport default function Example() {\n  return <Demo variant={\"Banner\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Banner",
+        "Badge"
+      ],
+      "control": null
+    }
+  ]
+}

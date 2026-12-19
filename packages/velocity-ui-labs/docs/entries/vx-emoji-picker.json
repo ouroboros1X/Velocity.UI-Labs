@@ -1,0 +1,30 @@
+{
+  "id": "vx-emoji-picker",
+  "description": "Search a small emoji collection and select a reaction.",
+  "usage": "\"use client\"\n\nimport { EmojiSearch } from \"velocity-ui-labs/catalog/vx-emoji-picker\"\n\nexport default function Example() {\n  return (<EmojiSearch entries={[{symbol:\"🌱\",name:\"Seedling\"},{symbol:\"🌊\",name:\"Wave\"}]} />)\n}",
+  "guidance": [
+    "Search by name. Each button announces the name and passes its symbol to onChange.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "EmojiSearch",
+      "signature": "EmojiSearch({ entries, onChange }: { entries: { symbol: string; name: string; }[]; onChange?: (symbol: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "entries",
+          "type": "{ symbol: string; name: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onChange",
+          "type": "((symbol: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

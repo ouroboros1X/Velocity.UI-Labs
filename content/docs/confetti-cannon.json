@@ -1,0 +1,208 @@
+{
+  "id": "confetti-cannon",
+  "name": "Confetti Cannon",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/confetti-cannon",
+  "variants": [
+    {
+      "id": "confetti-cannon",
+      "route": "#ui/confetti-cannon",
+      "label": "Confetti Cannon",
+      "description": "Physics-based Canvas2D confetti cannon with imperative fire() handle and reduced-motion safety.",
+      "source": "app/registry/confetti-cannon/confetti-cannon-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ConfettiCannon"
+          ],
+          "file": "components/spectrumui/confetti-cannon.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/confetti-cannon.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/confetti-cannon",
+        "usage": "<ConfettiCannon triggerLabel=\"Celebrate\" />",
+        "version": "0.1.0",
+        "purpose": "Physics-based Canvas2D confetti cannon with imperative fire() handle and reduced-motion safety.",
+        "guidance": [
+          "Use ref.current?.fire({ x, y }) to launch confetti from custom completion handlers.",
+          "Skips particle spawning gracefully when prefers-reduced-motion is active."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/confetti-cannon/confetti-cannon-demo.tsx",
+          "url": "/examples/files/app/registry/confetti-cannon/confetti-cannon-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/confetti-cannon.tsx",
+          "url": "/examples/files/components/spectrumui/confetti-cannon.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/confetti-cannon/confetti-cannon-demo.tsx",
+          "exports": [
+            {
+              "name": "ConfettiCannonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/confetti-cannon.tsx",
+          "exports": [
+            {
+              "name": "ConfettiCannonHandle",
+              "kind": "type",
+              "signature": "export interface ConfettiCannonHandle {\n  fire(origin?: { x?: number; y?: number }): void\n}",
+              "fields": []
+            },
+            {
+              "name": "ConfettiCannon",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  ref,\n  colors = [\"#38bdf8\", \"#a855f7\", \"#ec4899\", \"#f59e0b\", \"#10b981\"],\n  particleCount = 56,\n  spread = 68,\n  gravity = 0.28,\n  triggerLabel = \"Celebrate\",\n  className,\n  children,\n  ...props\n}: ConfettiCannonProps)",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<ConfettiCannonHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#38bdf8\", \"#a855f7\", \"#ec4899\", \"#f59e0b\", \"#10b981\"]"
+                },
+                {
+                  "name": "particleCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "56"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "68"
+                },
+                {
+                  "name": "gravity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.28"
+                },
+                {
+                  "name": "triggerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Celebrate\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ConfettiCannonProps",
+              "kind": "type",
+              "signature": "export interface ConfettiCannonProps extends React.HTMLAttributes<HTMLDivElement> {\n  ref?: React.Ref<ConfettiCannonHandle>\n  colors?: readonly string[]\n  particleCount?: number\n  spread?: number\n  gravity?: number\n  triggerLabel?: string\n  children?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "ref",
+                  "type": "React.Ref<ConfettiCannonHandle>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "colors",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "[\"#38bdf8\", \"#a855f7\", \"#ec4899\", \"#f59e0b\", \"#10b981\"]"
+                },
+                {
+                  "name": "particleCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "56"
+                },
+                {
+                  "name": "spread",
+                  "type": "number",
+                  "required": false,
+                  "default": "68"
+                },
+                {
+                  "name": "gravity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.28"
+                },
+                {
+                  "name": "triggerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Celebrate\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConfettiCannon"
+      ],
+      "sampleText": [
+        "Launch confetti"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => ref.current?.fire({ x: 0.5, y: 0.65 })}"
+      ],
+      "events": [
+        "button onClick={() => ref.current?.fire({ x: 0.5, y: 0.65 })}",
+        "button onClick={() => spawnBurst()}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/confetti-cannon/confetti-cannon-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

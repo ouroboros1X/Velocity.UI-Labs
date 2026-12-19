@@ -1,0 +1,119 @@
+{
+  "id": "file-size-converter",
+  "name": "File Size Converter",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/file-size-converter",
+  "variants": [
+    {
+      "id": "file-size-converter",
+      "route": "#ui/file-size-converter",
+      "label": "File Size Converter",
+      "description": "Instant Binary (KiB/MiB/GiB) vs Decimal (KB/MB/GB) byte converter.",
+      "source": "app/registry/file-size-converter/file-size-converter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FileSizeConverter"
+          ],
+          "file": "components/spectrumui/file-size-converter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/file-size-converter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/file-size-converter",
+        "usage": "import { FileSizeConverter } from \"velocity-ui-labs\"\n\n<FileSizeConverter />",
+        "version": "0.1.0",
+        "purpose": "Instant Binary (KiB/MiB/GiB) vs Decimal (KB/MB/GB) byte converter.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/file-size-converter/file-size-converter-demo.tsx",
+          "url": "/examples/files/app/registry/file-size-converter/file-size-converter-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/file-size-converter.tsx",
+          "url": "/examples/files/components/spectrumui/file-size-converter.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/file-size-converter/file-size-converter-demo.tsx",
+          "exports": [
+            {
+              "name": "FileSizeConverterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/file-size-converter.tsx",
+          "exports": [
+            {
+              "name": "FileSizeConverter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: FileSizeConverterProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FileSizeConverterProps",
+              "kind": "type",
+              "signature": "export interface FileSizeConverterProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FileSizeConverter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "input onChange={(e) => setMegabytes(Math.max(1, Number(e.target.value) || 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/file-size-converter/file-size-converter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "tag-input",
+  "name": "Tag Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/tag-input",
+  "variants": [
+    {
+      "id": "tag-input",
+      "route": "#ui/tag-input",
+      "label": "Tag Input",
+      "description": "Interactive tag and token chip input supporting Enter/comma commit, Backspace deletion, duplicate guard, max limit and suggestions.",
+      "source": "app/registry/tag-input/tag-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TagInput"
+          ],
+          "file": "components/spectrumui/tag-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/tag-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/tag-input",
+        "usage": "<TagInput defaultValue={[\"react\", \"ui\"]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive tag and token chip input supporting Enter/comma commit, Backspace deletion, duplicate guard, max limit and suggestions.",
+        "guidance": [
+          "Supports uncontrolled defaultValue or controlled value/onChange workflows.",
+          "Pass suggestions, maxTags, allowDuplicates and custom placeholder text."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/tag-input/tag-input-demo.tsx",
+          "url": "/examples/files/app/registry/tag-input/tag-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tag-input.tsx",
+          "url": "/examples/files/components/spectrumui/tag-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tag-input/tag-input-demo.tsx",
+          "exports": [
+            {
+              "name": "TagInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tag-input.tsx",
+          "exports": [
+            {
+              "name": "TagInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = [\"react\", \"typescript\", \"velocity-ui\"],\n  onChange,\n  placeholder = \"Add a tag and press Enter...\",\n  maxTags = 12,\n  suggestions = [\"motion\", \"registry\", \"mcp\", \"dark-mode\", \"accessible\"],\n  allowDuplicates = false,\n  className,\n  ...props\n}: TagInputProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"react\", \"typescript\", \"velocity-ui\"]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(tags: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Add a tag and press Enter...\""
+                },
+                {
+                  "name": "maxTags",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"motion\", \"registry\", \"mcp\", \"dark-mode\", \"accessible\"]"
+                },
+                {
+                  "name": "allowDuplicates",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TagInputProps",
+              "kind": "type",
+              "signature": "export interface TagInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string[]\n  defaultValue?: string[]\n  onChange?: (tags: string[]) => void\n  placeholder?: string\n  maxTags?: number\n  suggestions?: string[]\n  allowDuplicates?: boolean\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"react\", \"typescript\", \"velocity-ui\"]"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(tags: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Add a tag and press Enter...\""
+                },
+                {
+                  "name": "maxTags",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "suggestions",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"motion\", \"registry\", \"mcp\", \"dark-mode\", \"accessible\"]"
+                },
+                {
+                  "name": "allowDuplicates",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TagInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => removeAt(idx)}",
+        "input onChange={(e) => setDraft(e.target.value)}",
+        "input onKeyDown={(e) => {\n            if (e.key === \"Enter\" || e.key === \",\") {\n              e.preventDefault()\n              addTag(draft)\n            } else if (e.key === \"Backspace\" && draft === \"\" && tags.length > 0) {\n              removeAt(tags.length - 1)\n            }\n          }}",
+        "button onClick={() => addTag(s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tag-input/tag-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-slider",
+  "type": "registry:component",
+  "title": "Compare Slider",
+  "description": "Interactive before/after comparison slider supporting pointer drag, hover scrub and keyboard arrow stepping.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/compare-slider/compare-slider.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/compare-slider.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { GripVertical } from \"lucide-react\"\n\nexport interface CompareSliderProps extends React.HTMLAttributes<HTMLDivElement> {\n  before: React.ReactNode\n  after: React.ReactNode\n  initialPercent?: number\n  slideMode?: \"drag\" | \"hover\"\n}\n\n/** Interactive before/after comparison slider supporting pointer drag, hover scrub and keyboard Left/Right stepping. */\nexport function CompareSlider({\n  before,\n  after,\n  initialPercent = 50,\n  slideMode = \"drag\",\n  className,\n  ...props\n}: CompareSliderProps) {\n  const [pct, setPct] = React.useState(initialPercent)\n  const dragging = React.useRef(false)\n\n  const updateFromClientX = (el: HTMLDivElement, clientX: number) => {\n    const r = el.getBoundingClientRect()\n    const next = ((clientX - r.left) / Math.max(1, r.width)) * 100\n    setPct(Math.max(4, Math.min(96, Math.round(next))))\n  }\n\n  return (\n    <div\n      role=\"slider\"\n      tabIndex={0}\n      aria-label=\"Before and after comparison\"\n      aria-valuemin={4}\n      aria-valuemax={96}\n      aria-valuenow={pct}\n      onKeyDown={(e) => {\n        if (e.key === \"ArrowLeft\") setPct((p) => Math.max(4, p - 4))\n        if (e.key === \"ArrowRight\") setPct((p) => Math.min(96, p + 4))\n      }}\n      onPointerDown={(e) => {\n        if (slideMode !== \"drag\") return\n        dragging.current = true\n        updateFromClientX(e.currentTarget, e.clientX)\n      }}\n      onPointerMove={(e) => {\n        if (slideMode === \"hover\" || dragging.current) {\n          updateFromClientX(e.currentTarget, e.clientX)\n        }\n      }}\n      onPointerUp={() => {\n        dragging.current = false\n      }}\n      onPointerLeave={() => {\n        dragging.current = false\n      }}\n      className={[\n        \"relative h-60 w-full select-none overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 cursor-ew-resize\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"absolute inset-0\">{after}</div>\n      <div\n        className=\"absolute inset-0 overflow-hidden\"\n        style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}\n      >\n        {before}\n      </div>\n\n      {/* Divider handle */}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-white shadow\"\n        style={{ left: `${pct}%` }}\n      >\n        <div className=\"absolute top-1/2 left-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-md\">\n          <GripVertical className=\"size-3.5\" />\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "usage-meter",
+  "description": "Renders the Usage Meter block.",
+  "usage": "\"use client\"\n\nimport { UsageMeter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<UsageMeter usage={{promptTokens: 1200, completionTokens: 400, contextWindow: 16000}} />)\n}",
+  "guidance": [
+    "Provide data and callbacks for application behavior.",
+    "Configure the component with its exported props."
+  ],
+  "props": [
+    {
+      "name": "UsageMeter",
+      "signature": "UsageMeter({ usage, variant, className }: UsageMeterProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "usage",
+          "type": "UsageState",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "UsageMeterVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Bar', 'Inline'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

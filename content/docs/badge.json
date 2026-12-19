@@ -1,0 +1,87 @@
+{
+  "id": "badge",
+  "name": "3D Event Badge",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/3d-event-badge",
+  "variants": [
+    {
+      "id": "badge",
+      "route": "#ui/3d-event-badge",
+      "label": "3D Event Badge",
+      "description": "An interactive 3D event badge rendered with Three.js and React Three Fiber.",
+      "source": "app/registry/badge/badgedemo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@react-three/rapier",
+        "meshline",
+        "three"
+      ],
+      "install": "npm install @react-three/drei@^10.7.7 @react-three/fiber@^9.7.0 @react-three/rapier@^2.2.0 meshline@^3.3.1 three@^0.185.1",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "app/registry/badge/badgedemo.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/badge/badgedemo.tsx",
+          "url": "/examples/files/app/registry/badge/badgedemo.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/badge/badgedemo.tsx",
+          "exports": [
+            {
+              "name": "EventIdcard",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Canvas",
+        "Physics",
+        "Band",
+        "Environment",
+        "Lightformer",
+        "RigidBody",
+        "BallCollider",
+        "CuboidCollider"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RigidBody type=\"fixed\"",
+        "RigidBody type={dragged ? \"kinematicPosition\" : \"dynamic\"}",
+        "group onPointerOver={() => hover(true)}",
+        "group onPointerOut={() => hover(false)}"
+      ],
+      "events": [
+        "group onPointerOver={() => hover(true)}",
+        "group onPointerOut={() => hover(false)}",
+        "group onPointerUp={(e: THREE.Event) => {\n              const target = e.target as HTMLElement;\n              if (target instanceof HTMLElement) {\n                target.releasePointerCapture(\n                  (e as unknown as globalThis.PointerEvent).pointerId,\n                );\n              }\n              drag(false);\n            }}",
+        "group onPointerDown={(e: THREE.Event) => {\n              const target = e.target as HTMLElement;\n              if (target instanceof HTMLElement) {\n                target.setPointerCapture(\n                  (e as unknown as globalThis.PointerEvent).pointerId,\n                );\n              }\n              drag(\n                new THREE.Vector3()\n                  .copy((e as unknown as { point: THREE.Vector3 }).point)\n                  .sub(vec.copy(card.current.translation())),\n              );\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/badge/badgedemo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/badge",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

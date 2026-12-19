@@ -1,0 +1,147 @@
+{
+  "id": "bundle-discount-builder",
+  "name": "Bundle Discount Builder",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/bundle-discount-builder",
+  "variants": [
+    {
+      "id": "bundle-discount-builder",
+      "route": "#block/bundle-discount-builder",
+      "label": "Bundle Discount Builder",
+      "description": "Interactive Bundle Discount Builder block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/bundle-discount-builder.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BundleDiscountBuilder"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/bundle-discount-builder.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/bundle-discount-builder.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/bundle-discount-builder",
+        "usage": "<BundleDiscountBuilder />",
+        "version": "0.1.0",
+        "purpose": "Interactive Bundle Discount Builder block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/bundle-discount-builder.tsx",
+          "url": "/examples/files/components/blocks/examples/bundle-discount-builder.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/bundle-discount-builder.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/bundle-discount-builder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/bundle-discount-builder.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/bundle-discount-builder.tsx",
+          "exports": [
+            {
+              "name": "BundleDiscountBuilder",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BundleDiscountBuilderProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BundleDiscountBuilderVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BundleDiscountBuilderProps",
+              "kind": "type",
+              "signature": "export interface BundleDiscountBuilderProps {\n  variant?: BundleDiscountBuilderVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BundleDiscountBuilderVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BundleDiscountBuilder"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BundleDiscountBuilder variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/bundle-discount-builder\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

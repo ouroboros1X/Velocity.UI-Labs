@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:component",
+  "title": "Copy Button",
+  "description": "Multi-package-manager CLI copy bar and reusable clipboard feedback trigger.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/copy-button/copy-button.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/copy-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy, Terminal } from \"lucide-react\"\n\nexport interface CopyCommandOption {\n  id: string\n  label: string\n  command: string\n}\n\nexport interface CopyButtonProps extends React.HTMLAttributes<HTMLDivElement> {\n  commands?: CopyCommandOption[]\n  value?: string\n}\n\nconst DEFAULT_COMMANDS: CopyCommandOption[] = [\n  { id: \"npm\", label: \"npm\", command: \"npx shadcn@latest add @spectrumui/globe-3d\" },\n  { id: \"pnpm\", label: \"pnpm\", command: \"pnpm dlx shadcn@latest add @spectrumui/globe-3d\" },\n  { id: \"bun\", label: \"bun\", command: \"bunx --bun shadcn@latest add @spectrumui/globe-3d\" },\n]\n\n/** Multi-package-manager CLI copy bar and reusable clipboard feedback trigger. */\nexport function CopyButton({\n  commands = DEFAULT_COMMANDS,\n  value,\n  className,\n  ...props\n}: CopyButtonProps) {\n  const [manager, setManager] = React.useState(commands[0]?.id ?? \"npm\")\n  const [copied, setCopied] = React.useState(false)\n  const activeText = value ?? (commands.find((c) => c.id === manager)?.command ?? \"\")\n\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(activeText)\n      setCopied(true)\n      window.setTimeout(() => setCopied(false), 1500)\n    } catch {\n      // Clipboard blocked in restricted sandboxes\n    }\n  }\n\n  return (\n    <div\n      className={[\n        \"w-full max-w-lg overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 text-neutral-100 dark:border-neutral-800\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {!value ? (\n        <div className=\"flex items-center justify-between border-b border-neutral-800 px-3 py-1.5\">\n          <div className=\"flex items-center gap-1\">\n            <Terminal className=\"mr-1 size-3.5 text-neutral-400\" />\n            {commands.map((c) => (\n              <button\n                key={c.id}\n                type=\"button\"\n                onClick={() => setManager(c.id)}\n                className={`rounded px-2 py-0.5 text-[11px] font-medium transition ${\n                  manager === c.id ? \"bg-neutral-800 text-white\" : \"text-neutral-400 hover:text-neutral-200\"\n                }`}\n              >\n                {c.label}\n              </button>\n            ))}\n          </div>\n          <span className=\"text-[10px] text-neutral-500\">CLI</span>\n        </div>\n      ) : null}\n\n      <div className=\"flex items-center justify-between gap-3 px-3.5 py-2.5\">\n        <code className=\"truncate font-mono text-xs text-sky-300\">{activeText}</code>\n        <button\n          type=\"button\"\n          onClick={copy}\n          aria-label=\"Copy command\"\n          className=\"inline-flex shrink-0 items-center gap-1 rounded-md border border-neutral-700 px-2 py-1 text-[11px] text-neutral-200 hover:bg-neutral-800\"\n        >\n          {copied ? <Check className=\"size-3 text-emerald-400\" /> : <Copy className=\"size-3\" />}\n          {copied ? \"Copied\" : \"Copy\"}\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slug-sanitizer-input",
+  "type": "registry:component",
+  "title": "Slug Sanitizer Input",
+  "description": "Live URL slug generator converting arbitrary titles into kebab-case.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/slug-sanitizer-input/slug-sanitizer-input.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/slug-sanitizer-input.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { Link2 } from \"lucide-react\";\n\nexport interface SlugSanitizerInputProps {\n  className?: string;\n}\n\nexport function SlugSanitizerInput({ className = \"\" }: SlugSanitizerInputProps) {\n  const [title, setTitle] = useState(\"Velocity UI \u2014 Batch 20 Release!\");\n\n  const slug = useMemo(\n    () =>\n      title\n        .toLowerCase()\n        .trim()\n        .replace(/[^a-z0-9]+/g, \"-\")\n        .replace(/^-+|-+$/g, \"\"),\n    [title]\n  );\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-2.5 font-semibold\">\n        <Link2 className=\"h-4 w-4 text-indigo-500\" />\n        <span>URL Slug Sanitizer</span>\n      </div>\n      <input\n        type=\"text\"\n        value={title}\n        onChange={(e) => setTitle(e.target.value)}\n        className=\"h-9 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs outline-none focus:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-900\"\n      />\n      <div className=\"mt-2.5 rounded-lg bg-zinc-50 px-3 py-2 font-mono text-[11px] text-indigo-600 dark:bg-zinc-900 dark:text-indigo-400\">\n        /docs/{slug || \"untitled\"}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

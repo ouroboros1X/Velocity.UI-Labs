@@ -1,0 +1,149 @@
+{
+  "id": "app-audit-timeline",
+  "name": "Security Audit Stream",
+  "category": "Application-ui",
+  "block": true,
+  "route": "#block/security-audit-stream",
+  "variants": [
+    {
+      "id": "app-audit-timeline",
+      "route": "#block/security-audit-stream",
+      "label": "Security Audit Stream",
+      "description": "Compliance log filtering and SIEM export.",
+      "source": "components/blocks/examples/app-audit-timeline.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AppAuditTimeline"
+          ],
+          "file": "components/spectrumui/blocks/application-ui/app-audit-timeline.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-audit-timeline.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/app-audit-timeline",
+        "usage": "<AppAuditTimeline />",
+        "version": "0.1.0",
+        "purpose": "Compliance log filtering and SIEM export.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/app-audit-timeline.tsx",
+          "url": "/examples/files/components/blocks/examples/app-audit-timeline.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/application-ui/app-audit-timeline.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/application-ui/app-audit-timeline.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/app-audit-timeline.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rows\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-audit-timeline.tsx",
+          "exports": [
+            {
+              "name": "AppAuditTimeline",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\", className }: AppAuditTimelineProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppAuditTimelineVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AppAuditTimelineProps",
+              "kind": "type",
+              "signature": "export interface AppAuditTimelineProps {\n  variant?: AppAuditTimelineVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppAuditTimelineVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AppAuditTimeline"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AppAuditTimeline variant={variant as 'Rows' | 'Split' | 'Cards'}"
+      ],
+      "events": [
+        "button onClick={handleCopy}",
+        "button onClick={() => toggle(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/app-audit-timeline\"\n\nexport default function Example() {\n  return <Demo variant={\"Rows\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/application-ui",
+      "external": false,
+      "options": [
+        "Rows",
+        "Split",
+        "Cards"
+      ],
+      "control": null
+    }
+  ]
+}

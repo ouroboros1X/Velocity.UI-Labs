@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-card-grid",
+  "type": "registry:component",
+  "title": "Skeleton Card Grid",
+  "description": "Toggleable loading-vs-hydrated card grid preview.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/skeleton-card-grid/skeleton-card-grid.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/skeleton-card-grid.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface SkeletonCardGridProps {\n  className?: string;\n}\n\nexport function SkeletonCardGrid({ className = \"\" }: SkeletonCardGridProps) {\n  const [loaded, setLoaded] = useState(false);\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"font-semibold\">Async Content Hydration</span>\n        <button\n          type=\"button\"\n          onClick={() => setLoaded((l) => !l)}\n          className=\"rounded-lg bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-950\"\n        >\n          {loaded ? \"Show Skeleton\" : \"Simulate Loaded\"}\n        </button>\n      </div>\n\n      <div className=\"grid grid-cols-2 gap-3\">\n        {[\"Edge Metrics\", \"Registry Sync\"].map((title) =>\n          loaded ? (\n            <div key={title} className=\"rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900\">\n              <div className=\"font-semibold\">{title}</div>\n              <div className=\"mt-1 text-[11px] text-emerald-600 dark:text-emerald-400\">Healthy \u00b7 99.98%</div>\n            </div>\n          ) : (\n            <div key={title} className=\"space-y-2 rounded-xl border border-zinc-200 p-3 animate-pulse dark:border-zinc-800\">\n              <div className=\"h-3 w-2/3 rounded bg-zinc-200 dark:bg-zinc-800\" />\n              <div className=\"h-3 w-1/2 rounded bg-zinc-200 dark:bg-zinc-800\" />\n            </div>\n          )\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

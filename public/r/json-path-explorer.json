@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-path-explorer",
+  "type": "registry:component",
+  "title": "JSON Path Explorer",
+  "description": "Interactive JSON node inspector that copies dot-notation paths on click.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/json-path-explorer/json-path-explorer.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/json-path-explorer.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Braces, Check, Copy } from \"lucide-react\";\n\nexport interface JsonPathExplorerProps {\n  className?: string;\n}\n\nconst NODES = [\n  { path: \"user.id\", value: '\"usr_92a1\"', type: \"string\" },\n  { path: \"user.plan\", value: '\"enterprise\"', type: \"string\" },\n  { path: \"user.seats\", value: \"24\", type: \"number\" },\n  { path: \"user.sso.enabled\", value: \"true\", type: \"boolean\" },\n];\n\nexport function JsonPathExplorer({ className = \"\" }: JsonPathExplorerProps) {\n  const [selectedPath, setSelectedPath] = useState(NODES[0].path);\n  const [copied, setCopied] = useState(false);\n\n  const selectNode = (path: string) => {\n    setSelectedPath(path);\n    navigator.clipboard?.writeText(path).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1200);\n  };\n\n  return (\n    <div\n      className={`w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Braces className=\"h-4 w-4 text-amber-500\" />\n          <span>JSON Path Inspector</span>\n        </div>\n        <span className=\"inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[11px] dark:bg-zinc-900\">\n          {copied ? <Check className=\"h-3 w-3 text-emerald-500\" /> : <Copy className=\"h-3 w-3 text-zinc-400\" />}\n          {selectedPath}\n        </span>\n      </div>\n\n      <div className=\"space-y-1.5 rounded-xl bg-zinc-950 p-3 font-mono text-[11px]\">\n        {NODES.map((node) => (\n          <button\n            key={node.path}\n            type=\"button\"\n            onClick={() => selectNode(node.path)}\n            className={`flex w-full items-center justify-between rounded-md px-2 py-1 text-left transition ${\n              selectedPath === node.path ? \"bg-amber-500/20 text-amber-200\" : \"text-zinc-300 hover:bg-zinc-900\"\n            }`}\n          >\n            <span>\n              {node.path}: <span className=\"text-emerald-300\">{node.value}</span>\n            </span>\n            <span className=\"text-[10px] text-zinc-500\">{node.type}</span>\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

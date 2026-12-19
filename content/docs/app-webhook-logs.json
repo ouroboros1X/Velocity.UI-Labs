@@ -1,0 +1,149 @@
+{
+  "id": "app-webhook-logs",
+  "name": "Webhook Subscriptions",
+  "category": "Application-ui",
+  "block": true,
+  "route": "#block/webhook-subscriptions",
+  "variants": [
+    {
+      "id": "app-webhook-logs",
+      "route": "#block/webhook-subscriptions",
+      "label": "Webhook Subscriptions",
+      "description": "Event endpoints with HMAC retry toggles.",
+      "source": "components/blocks/examples/app-webhook-logs.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AppWebhookLogs"
+          ],
+          "file": "components/spectrumui/blocks/application-ui/app-webhook-logs.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-webhook-logs.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/app-webhook-logs",
+        "usage": "<AppWebhookLogs />",
+        "version": "0.1.0",
+        "purpose": "Event endpoints with HMAC retry toggles.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/app-webhook-logs.tsx",
+          "url": "/examples/files/components/blocks/examples/app-webhook-logs.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/application-ui/app-webhook-logs.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/application-ui/app-webhook-logs.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/app-webhook-logs.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rows\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/application-ui/app-webhook-logs.tsx",
+          "exports": [
+            {
+              "name": "AppWebhookLogs",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Rows\", className }: AppWebhookLogsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppWebhookLogsVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AppWebhookLogsProps",
+              "kind": "type",
+              "signature": "export interface AppWebhookLogsProps {\n  variant?: AppWebhookLogsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AppWebhookLogsVariant",
+                  "required": false,
+                  "default": "\"Rows\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AppWebhookLogs"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AppWebhookLogs variant={variant as 'Rows' | 'Split' | 'Cards'}"
+      ],
+      "events": [
+        "button onClick={handleCopy}",
+        "button onClick={() => toggle(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/app-webhook-logs\"\n\nexport default function Example() {\n  return <Demo variant={\"Rows\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/application-ui",
+      "external": false,
+      "options": [
+        "Rows",
+        "Split",
+        "Cards"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "vx-speech-input",
+  "name": "Speech Input",
+  "category": "Messaging",
+  "block": false,
+  "route": "#ui/speech-input",
+  "variants": [
+    {
+      "id": "vx-speech-input",
+      "route": "#ui/speech-input",
+      "label": "Speech Input",
+      "description": "Dictate a note in browsers supporting speech recognition or edit it manually.",
+      "source": "components/velocity/kit/speech-input.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/speech-input.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/speech-input.tsx",
+          "url": "/examples/files/components/velocity/kit/speech-input.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/speech-input.tsx",
+          "exports": [
+            {
+              "name": "SpeechInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Speech Input\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Speech Input\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Your browser may send audio to its speech service."
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "textarea aria-label=\"Note\"",
+        "textarea value={note}",
+        "textarea onChange={(e) => set(e.target.value)}",
+        "button onClick={dictate}"
+      ],
+      "events": [
+        "textarea onChange={(e) => set(e.target.value)}",
+        "button onClick={dictate}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/speech-input\"\n\nexport default function Example() {\n  return <Demo title={\"Speech Input\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

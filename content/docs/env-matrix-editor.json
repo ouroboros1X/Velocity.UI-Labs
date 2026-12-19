@@ -1,0 +1,147 @@
+{
+  "id": "env-matrix-editor",
+  "name": "Env Matrix Editor",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/env-matrix-editor",
+  "variants": [
+    {
+      "id": "env-matrix-editor",
+      "route": "#block/env-matrix-editor",
+      "label": "Env Matrix Editor",
+      "description": "Interactive Env Matrix Editor block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/env-matrix-editor.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EnvMatrixEditor"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/env-matrix-editor.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/env-matrix-editor.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/env-matrix-editor",
+        "usage": "<EnvMatrixEditor />",
+        "version": "0.1.0",
+        "purpose": "Interactive Env Matrix Editor block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/env-matrix-editor.tsx",
+          "url": "/examples/files/components/blocks/examples/env-matrix-editor.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/env-matrix-editor.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/env-matrix-editor.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/env-matrix-editor.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/env-matrix-editor.tsx",
+          "exports": [
+            {
+              "name": "EnvMatrixEditor",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: EnvMatrixEditorProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EnvMatrixEditorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EnvMatrixEditorProps",
+              "kind": "type",
+              "signature": "export interface EnvMatrixEditorProps {\n  variant?: EnvMatrixEditorVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EnvMatrixEditorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EnvMatrixEditor"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EnvMatrixEditor variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/env-matrix-editor\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

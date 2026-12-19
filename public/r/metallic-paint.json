@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metallic-paint",
+  "type": "registry:component",
+  "title": "Metallic Paint",
+  "description": "Liquid brushed-chrome emblem and surface with animated specular sheen bands.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/metallic-paint/metallic-paint.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/metallic-paint.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MetallicPaintProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  children?: React.ReactNode\n}\n\n/** Liquid brushed-chrome emblem and surface with animated specular sheen bands. */\nexport function MetallicPaint({ label = \"VELOCITY\", className, children, ...props }: MetallicPaintProps) {\n  return (\n    <div\n      className={[\n        \"relative inline-flex items-center justify-center overflow-hidden rounded-2xl border border-neutral-300/60 px-7 py-4 shadow-md dark:border-neutral-700/60\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      style={{\n        background: \"linear-gradient(125deg, #cbd5e1 0%, #f8fafc 22%, #64748b 45%, #f1f5f9 68%, #475569 100%)\",\n        backgroundSize: \"240% 240%\",\n        animation: \"vui-metal-flow 6s ease-in-out infinite\",\n      }}\n      {...props}\n    >\n      <span className=\"text-base font-black tracking-[0.22em] text-neutral-900 drop-shadow-xs\">\n        {children ?? label}\n      </span>\n      <style>{`\n        @keyframes vui-metal-flow {\n          0%, 100% { background-position: 0% 50%; }\n          50% { background-position: 100% 50%; }\n        }\n        @media (prefers-reduced-motion: reduce) {\n          div[style*=\"vui-metal-flow\"] { animation: none !important; }\n        }\n      `}</style>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

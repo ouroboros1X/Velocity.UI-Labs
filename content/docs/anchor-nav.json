@@ -1,0 +1,146 @@
+{
+  "id": "anchor-nav",
+  "name": "Anchor Nav",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/anchor-nav",
+  "variants": [
+    {
+      "id": "anchor-nav",
+      "route": "#ui/anchor-nav",
+      "label": "Anchor Nav",
+      "description": "Smooth table-of-contents anchor rail tracking active section depth with a sliding left indicator bar.",
+      "source": "app/registry/anchor-nav/anchor-nav-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AnchorNav"
+          ],
+          "file": "components/spectrumui/anchor-nav.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/anchor-nav.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/anchor-nav",
+        "usage": "<AnchorNav sections={[{ id: \"intro\", label: \"Intro\" }]} />",
+        "version": "0.1.0",
+        "purpose": "Smooth table-of-contents anchor rail tracking active section depth with a sliding left indicator bar.",
+        "guidance": [
+          "Supports primary and nested heading indentation levels.",
+          "Pass sections list, activeId and onSelectSection callback."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/anchor-nav/anchor-nav-demo.tsx",
+          "url": "/examples/files/app/registry/anchor-nav/anchor-nav-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/anchor-nav.tsx",
+          "url": "/examples/files/components/spectrumui/anchor-nav.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/anchor-nav/anchor-nav-demo.tsx",
+          "exports": [
+            {
+              "name": "AnchorNavDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/anchor-nav.tsx",
+          "exports": [
+            {
+              "name": "AnchorNav",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  sections,\n  activeId,\n  onSelectSection,\n  className,\n  ...props\n}: AnchorNavProps)",
+              "fields": [
+                {
+                  "name": "sections",
+                  "type": "AnchorSection[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectSection",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnchorNavProps",
+              "kind": "type",
+              "signature": "export interface AnchorNavProps extends React.HTMLAttributes<HTMLElement> {\n  sections: AnchorSection[]\n  activeId?: string\n  onSelectSection?: (id: string) => void\n}",
+              "fields": [
+                {
+                  "name": "sections",
+                  "type": "AnchorSection[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelectSection",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnchorNav"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n                  if (!activeId) setInternal(s.id)\n                  onSelectSection?.(s.id)\n                }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/anchor-nav/anchor-nav-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

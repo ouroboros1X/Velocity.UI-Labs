@@ -1,0 +1,147 @@
+{
+  "id": "export-report-options",
+  "name": "Export Report Options",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/export-report-options",
+  "variants": [
+    {
+      "id": "export-report-options",
+      "route": "#block/export-report-options",
+      "label": "Export Report Options",
+      "description": "Interactive Export Report Options block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/export-report-options.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ExportReportOptions"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/export-report-options.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/export-report-options.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/export-report-options",
+        "usage": "<ExportReportOptions />",
+        "version": "0.1.0",
+        "purpose": "Interactive Export Report Options block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/export-report-options.tsx",
+          "url": "/examples/files/components/blocks/examples/export-report-options.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/export-report-options.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/export-report-options.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/export-report-options.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/export-report-options.tsx",
+          "exports": [
+            {
+              "name": "ExportReportOptions",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ExportReportOptionsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ExportReportOptionsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ExportReportOptionsProps",
+              "kind": "type",
+              "signature": "export interface ExportReportOptionsProps {\n  variant?: ExportReportOptionsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ExportReportOptionsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ExportReportOptions"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ExportReportOptions variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/export-report-options\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

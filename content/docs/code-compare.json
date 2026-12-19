@@ -1,0 +1,179 @@
+{
+  "id": "code-compare",
+  "name": "Code Compare",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/code-compare",
+  "variants": [
+    {
+      "id": "code-compare",
+      "route": "#ui/code-compare",
+      "label": "Code Compare",
+      "description": "Side-by-side and unified code comparison viewer highlighting additions, removals and line numbers.",
+      "source": "app/registry/code-compare/code-compare-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CodeCompare"
+          ],
+          "file": "components/spectrumui/code-compare.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/code-compare.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/code-compare",
+        "usage": "<CodeCompare beforeCode=\"const a = 1\" afterCode=\"const a = 2\" />",
+        "version": "0.1.0",
+        "purpose": "Side-by-side and unified code comparison viewer highlighting additions, removals and line numbers.",
+        "guidance": [
+          "Toggle between split side-by-side view and compact unified diff inline.",
+          "Includes one-click clipboard copy for the updated snippet."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/code-compare/code-compare-demo.tsx",
+          "url": "/examples/files/app/registry/code-compare/code-compare-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/code-compare.tsx",
+          "url": "/examples/files/components/spectrumui/code-compare.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/code-compare/code-compare-demo.tsx",
+          "exports": [
+            {
+              "name": "CodeCompareDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/code-compare.tsx",
+          "exports": [
+            {
+              "name": "CodeCompare",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  beforeCode,\n  afterCode,\n  beforeLabel = \"before.ts\",\n  afterLabel = \"after.ts\",\n  defaultLayout = \"split\",\n  className,\n  ...props\n}: CodeCompareProps)",
+              "fields": [
+                {
+                  "name": "beforeCode",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "afterCode",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "beforeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"before.ts\""
+                },
+                {
+                  "name": "afterLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"after.ts\""
+                },
+                {
+                  "name": "defaultLayout",
+                  "type": "\"split\" | \"unified\"",
+                  "required": false,
+                  "default": "\"split\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CodeCompareProps",
+              "kind": "type",
+              "signature": "export interface CodeCompareProps extends React.HTMLAttributes<HTMLDivElement> {\n  beforeCode: string\n  afterCode: string\n  beforeLabel?: string\n  afterLabel?: string\n  defaultLayout?: \"split\" | \"unified\"\n}",
+              "fields": [
+                {
+                  "name": "beforeCode",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "afterCode",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "beforeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"before.ts\""
+                },
+                {
+                  "name": "afterLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"after.ts\""
+                },
+                {
+                  "name": "defaultLayout",
+                  "type": "\"split\" | \"unified\"",
+                  "required": false,
+                  "default": "\"split\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CodeCompare"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setLayout(m)}",
+        "button onClick={copyAfter}"
+      ],
+      "responsive": [
+        "md:grid-cols-2",
+        "md:divide-x",
+        "md:divide-y-0"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/code-compare/code-compare-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

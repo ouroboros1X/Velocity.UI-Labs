@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sql-query-pill",
+  "type": "registry:component",
+  "title": "SQL Query Pill",
+  "description": "Interactive SQL snippet pill with PostgreSQL/MySQL/SQLite dialect switcher and copy action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/sql-query-pill/sql-query-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/sql-query-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy, Database } from \"lucide-react\";\n\nexport interface SqlQueryPillProps {\n  className?: string;\n}\n\nconst DIALECTS = {\n  PostgreSQL: \"SELECT id, email, created_at FROM users WHERE active = TRUE ORDER BY created_at DESC LIMIT 25;\",\n  MySQL: \"SELECT id, email, created_at FROM users WHERE active = 1 ORDER BY created_at DESC LIMIT 25;\",\n  SQLite: \"SELECT id, email, created_at FROM users WHERE active = 1 ORDER BY datetime(created_at) DESC LIMIT 25;\",\n} as const;\n\ntype Dialect = keyof typeof DIALECTS;\n\nexport function SqlQueryPill({ className = \"\" }: SqlQueryPillProps) {\n  const [dialect, setDialect] = useState<Dialect>(\"PostgreSQL\");\n  const [copied, setCopied] = useState(false);\n\n  const sql = DIALECTS[dialect];\n\n  const handleCopy = () => {\n    navigator.clipboard?.writeText(sql).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1500);\n  };\n\n  return (\n    <div\n      className={`w-full max-w-xl rounded-2xl border border-zinc-200 bg-white p-3.5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2 pb-2.5\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Database className=\"h-3.5 w-3.5 text-sky-500\" />\n          <span>SQL Query Snippet</span>\n        </div>\n        <div className=\"flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-900\">\n          {(Object.keys(DIALECTS) as Dialect[]).map((d) => (\n            <button\n              key={d}\n              type=\"button\"\n              onClick={() => setDialect(d)}\n              className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition ${\n                dialect === d\n                  ? \"bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-100\"\n                  : \"text-zinc-500 hover:text-zinc-800 dark:text-zinc-400\"\n              }`}\n            >\n              {d}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-950 px-3 py-2.5 font-mono text-[11px] text-sky-200 dark:border-zinc-800\">\n        <code className=\"overflow-x-auto whitespace-nowrap\">{sql}</code>\n        <button\n          type=\"button\"\n          onClick={handleCopy}\n          aria-label=\"Copy SQL query\"\n          className=\"inline-flex shrink-0 items-center gap-1 rounded-md bg-zinc-800 px-2 py-1 text-[10px] font-medium text-zinc-200 transition hover:bg-zinc-700\"\n        >\n          {copied ? <Check className=\"h-3 w-3 text-emerald-400\" /> : <Copy className=\"h-3 w-3\" />}\n          {copied ? \"Copied\" : \"Copy\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

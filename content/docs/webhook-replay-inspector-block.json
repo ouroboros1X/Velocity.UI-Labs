@@ -1,0 +1,155 @@
+{
+  "id": "webhook-replay-inspector-block",
+  "name": "Webhook Replay Inspector Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/webhook-replay-inspector-block",
+  "variants": [
+    {
+      "id": "webhook-replay-inspector-block",
+      "route": "#block/webhook-replay-inspector-block",
+      "label": "Webhook Replay Inspector Block",
+      "description": "Webhook delivery log with payload inspection and one-click event replay.",
+      "source": "components/blocks/examples/webhook-replay-inspector-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "WebhookReplayInspectorBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-replay-inspector-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-replay-inspector-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/webhook-replay-inspector-block",
+        "usage": "import { WebhookReplayInspectorBlock } from \"velocity-ui-labs\"\n\n<WebhookReplayInspectorBlock />",
+        "version": "0.1.0",
+        "purpose": "Webhook delivery log with payload inspection and one-click event replay.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-replay-inspector-block.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-replay-inspector-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/webhook-replay-inspector-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/webhook-replay-inspector-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-replay-inspector-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Inspector\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Inspector\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/webhook-replay-inspector-block.tsx",
+          "exports": [
+            {
+              "name": "WebhookReplayInspectorBlockVariant",
+              "kind": "type",
+              "signature": "export type WebhookReplayInspectorBlockVariant = \"Inspector\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "WebhookReplayInspectorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Inspector\",\n  className = \"\",\n}: WebhookReplayInspectorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookReplayInspectorBlockVariant",
+                  "required": false,
+                  "default": "\"Inspector\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "WebhookReplayInspectorBlockProps",
+              "kind": "type",
+              "signature": "export interface WebhookReplayInspectorBlockProps {\n  variant?: WebhookReplayInspectorBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "WebhookReplayInspectorBlockVariant",
+                  "required": false,
+                  "default": "\"Inspector\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebhookReplayInspectorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebhookReplayInspectorBlock variant={variant as WebhookReplayInspectorBlockVariant}"
+      ],
+      "events": [
+        "button onClick={replaySelected}",
+        "button onClick={() => setSelectedId(d.id)}"
+      ],
+      "responsive": [
+        "md:grid-cols-5",
+        "md:col-span-2",
+        "md:border-b-0",
+        "md:border-r",
+        "md:col-span-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-replay-inspector-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Inspector\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Inspector",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

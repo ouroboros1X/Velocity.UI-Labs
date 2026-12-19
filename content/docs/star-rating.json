@@ -1,0 +1,242 @@
+{
+  "id": "star-rating",
+  "name": "Star Rating",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/star-rating",
+  "variants": [
+    {
+      "id": "star-rating",
+      "route": "#ui/star-rating",
+      "label": "Star Rating",
+      "description": "An animated star rating input with hover preview and sparkle burst effects.",
+      "source": "app/registry/star-rating/star-rating-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StarRating"
+          ],
+          "file": "components/spectrumui/star-rating.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/star-rating.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/star-rating",
+        "usage": "\"use client\"\n\nimport { StarRating } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<StarRating showValue />)\n}",
+        "version": "0.1.0",
+        "purpose": "Collect or display a star rating.",
+        "guidance": [
+          "Use readOnly for display-only ratings.",
+          "Use value and onValueChange to control the rating."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/star-rating/star-rating-demo.tsx",
+          "url": "/examples/files/app/registry/star-rating/star-rating-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/star-rating.tsx",
+          "url": "/examples/files/components/spectrumui/star-rating.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/star-rating/star-rating-demo.tsx",
+          "exports": [
+            {
+              "name": "StarRatingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/star-rating.tsx",
+          "exports": [
+            {
+              "name": "StarRating",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value: valueProp,\n  defaultValue = 0,\n  onValueChange,\n  max = 5,\n  size = \"md\",\n  allowClear = true,\n  readOnly = false,\n  showValue = false,\n  label = \"Rating\",\n  className,\n}: StarRatingProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "allowClear",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "readOnly",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showValue",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rating\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StarRatingProps",
+              "kind": "type",
+              "signature": "export interface StarRatingProps {\n  /** Controlled rating value. Leave undefined for uncontrolled usage */\n  value?: number\n  /** Initial rating when uncontrolled. Default 0 */\n  defaultValue?: number\n  /** Fires with the next rating on every commit */\n  onValueChange?: (value: number) => void\n  /** Number of stars rendered. Default 5 */\n  max?: number\n  /** Visual size of the stars. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Clicking the committed star clears the rating to 0. Default true */\n  allowClear?: boolean\n  /** Display-only mode; supports fractional values like 4.3. Default false */\n  readOnly?: boolean\n  /** Show a rolling \"4/5\" value label next to the stars. Default false */\n  showValue?: boolean\n  /** Accessible name of the rating group. Default \"Rating\" */\n  label?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "allowClear",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "readOnly",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showValue",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rating\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StarRating"
+      ],
+      "sampleText": [
+        "Rate your experience",
+        "Hover to preview, click to commit — arrow keys work too"
+      ],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={readOnly ? undefined : handleKeyDown}",
+        "div onPointerLeave={readOnly ? undefined : () => setHovered(null)}",
+        "button onClick={() => handleSelect(starValue)}",
+        "button onPointerEnter={(event) => {\n                // Touch taps emulate hover but never fire a matching leave,\n                // which would strand the preview — only track mouse pointers\n                if (event.pointerType === \"mouse\") setHovered(starValue)\n              }}",
+        "motion.span onAnimationComplete={\n                            sparkleIndex === 0\n                              ? () =>\n                                  setBurst((current) =>\n                                    current?.key === burstKey ? null : current,\n                                  )\n                              : undefined\n                          }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/star-rating/star-rating-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/star-rating",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

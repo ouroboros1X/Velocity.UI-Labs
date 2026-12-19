@@ -1,0 +1,36 @@
+{
+  "id": "vx-permissions",
+  "description": "Add members and change their workspace roles.",
+  "usage": "\"use client\"\n\nimport { MemberPermissions } from \"velocity-ui-labs/blocks/vx-permissions\"\n\nexport default function Example() {\n  return (<MemberPermissions roles={[\"Reader\",\"Editor\"]} initialMembers={[]} />)\n}",
+  "guidance": [
+    "New email addresses start with the first role. The host can persist the member list through onChange.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "MemberPermissions",
+      "signature": "MemberPermissions({ initialMembers, roles, onChange }: { initialMembers: { email: string; role: string; }[]; roles: string[]; onChange?: (members: { email: string; role: string; }[]) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialMembers",
+          "type": "{ email: string; role: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "roles",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onChange",
+          "type": "((members: { email: string; role: string; }[]) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

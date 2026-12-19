@@ -1,0 +1,180 @@
+{
+  "id": "document-folder",
+  "name": "Document Folder",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/document-folder",
+  "variants": [
+    {
+      "id": "document-folder",
+      "route": "#ui/document-folder",
+      "label": "Document Folder",
+      "description": "A folder with bottom and side hinges that opens to reveal selectable document pages.",
+      "source": "app/registry/document-folder/document-folder-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DocumentFolder"
+          ],
+          "file": "components/spectrumui/document-folder.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/document-folder/document-folder-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/document-folder.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/document-folder/document-folder-demo.tsx",
+          "url": "/examples/files/app/registry/document-folder/document-folder-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/document-folder.tsx",
+          "url": "/examples/files/components/spectrumui/document-folder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/document-folder/document-folder-demo.tsx",
+          "exports": [
+            {
+              "name": "DocumentFolderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/document-folder.tsx",
+          "exports": [
+            {
+              "name": "DocumentFolder",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label,\n  pages,\n  hinge = \"bottom\",\n  defaultOpen = false,\n  onPageChange,\n  className,\n  ...props\n}: DocumentFolderProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pages",
+                  "type": "DocumentFolderPage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "hinge",
+                  "type": "\"bottom\" | \"side\"",
+                  "required": false,
+                  "default": "\"bottom\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onPageChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DocumentFolderProps",
+              "kind": "type",
+              "signature": "export interface DocumentFolderProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string\n  pages: DocumentFolderPage[]\n  hinge?: \"bottom\" | \"side\"\n  defaultOpen?: boolean\n  onPageChange?: (id: string) => void\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "pages",
+                  "type": "DocumentFolderPage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "hinge",
+                  "type": "\"bottom\" | \"side\"",
+                  "required": false,
+                  "default": "\"bottom\""
+                },
+                {
+                  "name": "defaultOpen",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onPageChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DocumentFolder"
+      ],
+      "sampleText": [
+        "Design a quieter reading view with adjustable text and line length.",
+        "Check contrast in both themes and test navigation using the keyboard.",
+        "Bundle the reading settings with the example page and usage guide.",
+        "Use side hinge"
+      ],
+      "attributes": [
+        "input type=\"checkbox\"",
+        "input checked={side}",
+        "input onChange={event => setSide(event.target.checked)}"
+      ],
+      "events": [
+        "input onChange={event => setSide(event.target.checked)}",
+        "div onKeyDown={event => {\n        props.onKeyDown?.(event)\n        if (event.defaultPrevented || event.key !== \"Escape\" || !open) return\n        event.stopPropagation()\n        setOpen(false)\n        toggle.current?.focus()\n      }}",
+        "button onClick={() => setOpen(value => !value)}",
+        "input onChange={() => { setSelected(item.id); onPageChange?.(item.id) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/document-folder/document-folder-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

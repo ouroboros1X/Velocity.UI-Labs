@@ -1,0 +1,93 @@
+{
+  "id": "vx-playgrounds",
+  "name": "Prompt Playground",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/prompt-playground",
+  "variants": [
+    {
+      "id": "vx-playgrounds",
+      "route": "#block/prompt-playground",
+      "label": "Prompt Playground",
+      "description": "Compare prompt settings and inspect the generated request locally.",
+      "source": "components/velocity/kit/playgrounds.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/playgrounds.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/playgrounds.tsx",
+          "url": "/examples/files/components/velocity/kit/playgrounds.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/playgrounds.tsx",
+          "exports": [
+            {
+              "name": "PlaygroundsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Prompt Playground\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Prompt Playground\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Summarize",
+        "Translate",
+        "Outline",
+        "Creativity",
+        "%",
+        "REQUEST PREVIEW"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select value={task}",
+        "select aria-label=\"Mode\"",
+        "select onChange={(e) => set(e.target.value)}",
+        "textarea value={prompt}",
+        "textarea aria-label=\"Prompt\"",
+        "textarea onChange={(e) => edit(e.target.value)}",
+        "input type=\"range\"",
+        "input value={level}",
+        "input onChange={(e) => change(+e.target.value)}"
+      ],
+      "events": [
+        "select onChange={(e) => set(e.target.value)}",
+        "textarea onChange={(e) => edit(e.target.value)}",
+        "input onChange={(e) => change(+e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/playgrounds\"\n\nexport default function Example() {\n  return <Demo title={\"Prompt Playground\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

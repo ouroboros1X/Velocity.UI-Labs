@@ -1,0 +1,16 @@
+{
+  "id": "test-results",
+  "name": "Test Results",
+  "description": "Automated test suite summary bar with pass/fail filtering, collapsible suites and inline error logs.",
+  "usage": "<TestResults suites={[{id:\"core\",name:\"Core suite\",cases:[{id:\"t1\",name:\"renders\",status:\"passed\",durationMs:14}]}]} />",
+  "props": [
+    { "name": "suites", "type": "readonly TestSuite[]", "description": "Test suites containing individual test case outcomes." },
+    { "name": "defaultFilter", "type": "\"all\" | \"passed\" | \"failed\" | \"skipped\"", "description": "Initial status filter tab." },
+    { "name": "totalDurationMs", "type": "number", "description": "Optional override for total elapsed duration." }
+  ],
+  "guidance": [
+    "Suites containing failed test cases automatically expand by default.",
+    "Provide error text on failed cases to render formatted assertion diffs inline.",
+    "Use status filter tabs to isolate failures in large test runs."
+  ]
+}

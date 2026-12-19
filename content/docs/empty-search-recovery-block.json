@@ -1,0 +1,149 @@
+{
+  "id": "empty-search-recovery-block",
+  "name": "Empty Search Recovery Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-search-recovery-block",
+  "variants": [
+    {
+      "id": "empty-search-recovery-block",
+      "route": "#block/empty-search-recovery-block",
+      "label": "Empty Search Recovery Block",
+      "description": "Zero-results recovery state with clickable query suggestions and reset action.",
+      "source": "components/blocks/examples/empty-search-recovery-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EmptySearchRecoveryBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/empty-search-recovery-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-search-recovery-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/empty-search-recovery-block",
+        "usage": "import { EmptySearchRecoveryBlock } from \"velocity-ui-labs\"\n\n<EmptySearchRecoveryBlock />",
+        "version": "0.1.0",
+        "purpose": "Zero-results recovery state with clickable query suggestions and reset action.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/empty-search-recovery-block.tsx",
+          "url": "/examples/files/components/blocks/examples/empty-search-recovery-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-search-recovery-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-search-recovery-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/empty-search-recovery-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Suggested\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Suggested\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-search-recovery-block.tsx",
+          "exports": [
+            {
+              "name": "EmptySearchRecoveryBlockVariant",
+              "kind": "type",
+              "signature": "export type EmptySearchRecoveryBlockVariant = \"Suggested\" | \"Minimal\";",
+              "fields": []
+            },
+            {
+              "name": "EmptySearchRecoveryBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Suggested\",\n  className = \"\",\n}: EmptySearchRecoveryBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptySearchRecoveryBlockVariant",
+                  "required": false,
+                  "default": "\"Suggested\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "EmptySearchRecoveryBlockProps",
+              "kind": "type",
+              "signature": "export interface EmptySearchRecoveryBlockProps {\n  variant?: EmptySearchRecoveryBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptySearchRecoveryBlockVariant",
+                  "required": false,
+                  "default": "\"Suggested\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EmptySearchRecoveryBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EmptySearchRecoveryBlock variant={variant as EmptySearchRecoveryBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setQuery(s)}",
+        "button onClick={() => setQuery(\"\")}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/empty-search-recovery-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Suggested\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Suggested",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

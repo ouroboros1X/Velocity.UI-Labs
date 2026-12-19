@@ -1,0 +1,143 @@
+{
+  "id": "pricing-calculator-block",
+  "name": "Pricing Calculator Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/pricing-calculator-block",
+  "variants": [
+    {
+      "id": "pricing-calculator-block",
+      "route": "#block/pricing-calculator-block",
+      "label": "Pricing Calculator Block",
+      "description": "Dynamic seat-based SaaS pricing calculator with billing interval toggle and live total computation.",
+      "source": "components/blocks/examples/pricing-calculator-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PricingCalculatorBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/pricing-calculator-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/pricing-calculator-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/pricing-calculator-block",
+        "usage": "<PricingCalculatorBlock />",
+        "version": "0.1.0",
+        "purpose": "Dynamic seat-based SaaS pricing calculator with billing interval toggle and live total computation.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/pricing-calculator-block.tsx",
+          "url": "/examples/files/components/blocks/examples/pricing-calculator-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/pricing-calculator-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/pricing-calculator-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/pricing-calculator-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Interactive\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Interactive\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/pricing-calculator-block.tsx",
+          "exports": [
+            {
+              "name": "PricingCalculatorBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Interactive\", className }: PricingCalculatorBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PricingCalculatorBlockVariant",
+                  "required": false,
+                  "default": "\"Interactive\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PricingCalculatorBlockProps",
+              "kind": "type",
+              "signature": "export interface PricingCalculatorBlockProps {\n  variant?: PricingCalculatorBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PricingCalculatorBlockVariant",
+                  "required": false,
+                  "default": "\"Interactive\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PricingCalculatorBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "PricingCalculatorBlock variant={variant as 'Interactive' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setAnnual((a) => !a)}",
+        "input onChange={(e) => setSeats(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/pricing-calculator-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Interactive\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Interactive",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

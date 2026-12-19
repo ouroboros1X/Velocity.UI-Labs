@@ -1,0 +1,151 @@
+{
+  "id": "log-retention-policy-block",
+  "name": "Log Retention Policy Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/log-retention-policy-block",
+  "variants": [
+    {
+      "id": "log-retention-policy-block",
+      "route": "#block/log-retention-policy-block",
+      "label": "Log Retention Policy Block",
+      "description": "Compliance log retention configurator with hot/cold storage cost estimate.",
+      "source": "components/blocks/examples/log-retention-policy-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LogRetentionPolicyBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/log-retention-policy-block",
+        "usage": "import { LogRetentionPolicyBlock } from \"velocity-ui-labs\"\n\n<LogRetentionPolicyBlock />",
+        "version": "0.1.0",
+        "purpose": "Compliance log retention configurator with hot/cold storage cost estimate.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/log-retention-policy-block.tsx",
+          "url": "/examples/files/components/blocks/examples/log-retention-policy-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/log-retention-policy-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/log-retention-policy-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Tiers\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tiers\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx",
+          "exports": [
+            {
+              "name": "LogRetentionPolicyBlockVariant",
+              "kind": "type",
+              "signature": "export type LogRetentionPolicyBlockVariant = \"Tiers\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "LogRetentionPolicyBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Tiers\",\n  className = \"\",\n}: LogRetentionPolicyBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LogRetentionPolicyBlockVariant",
+                  "required": false,
+                  "default": "\"Tiers\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LogRetentionPolicyBlockProps",
+              "kind": "type",
+              "signature": "export interface LogRetentionPolicyBlockProps {\n  variant?: LogRetentionPolicyBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LogRetentionPolicyBlockVariant",
+                  "required": false,
+                  "default": "\"Tiers\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LogRetentionPolicyBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "LogRetentionPolicyBlock variant={variant as LogRetentionPolicyBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setHotDays(Number(e.target.value))}",
+        "input onChange={(e) => setColdDays(Number(e.target.value))}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/log-retention-policy-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Tiers\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Tiers",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

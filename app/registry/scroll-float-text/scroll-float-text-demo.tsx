@@ -1,0 +1,4 @@
+"use client"
+import * as React from "react"
+import {ScrollFloatText} from "@/components/spectrumui/scroll-float-text"
+export default function Demo(){const [effect,setEffect]=React.useState<"float"|"blur"|"flip"|"wave">("float");return <div className="w-full space-y-5"><label className="flex items-center gap-2 text-sm">Effect<select value={effect} onChange={e=>setEffect(e.target.value as typeof effect)} className="rounded border bg-transparent p-1"><option>float</option><option>blur</option><option>flip</option><option>wave</option></select></label><div className="h-40 overflow-y-auto rounded border p-5"><p className="mb-32 text-sm text-zinc-500">Scroll inside this area</p><p className="text-2xl font-semibold leading-relaxed"><ScrollFloatText text="Words rise into view as you scroll through this paragraph." effect={effect}/></p><div className="h-40"/></div></div>}

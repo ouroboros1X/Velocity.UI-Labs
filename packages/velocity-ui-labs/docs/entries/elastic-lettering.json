@@ -1,0 +1,139 @@
+{
+  "id": "elastic-lettering",
+  "description": "Grab, stretch or follow the pointer with headline letters, then let them spring home with optional colored echoes.",
+  "usage": "<ElasticLettering text=\"Built to bounce back\" reach={140} tension={0.65} />",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Phrase split into individually responsive letters."
+    },
+    {
+      "name": "reach",
+      "type": "number",
+      "required": false,
+      "default": "120",
+      "description": "Pointer interaction radius in pixels."
+    },
+    {
+      "name": "tension",
+      "type": "number",
+      "required": false,
+      "default": "0.65",
+      "description": "How strongly letters follow the pointer."
+    },
+    {
+      "name": "stiffness",
+      "type": "number",
+      "required": false,
+      "default": "0.14",
+      "description": "Spring acceleration toward rest."
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "required": false,
+      "default": "0.55",
+      "description": "Carry pointer velocity into the release."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Enable drag and keyboard interaction."
+    },
+    {
+      "name": "followStrength",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Attract each glyph toward nearby pointer movement when not dragging."
+    },
+    {
+      "name": "echoes",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Number of colored motion echoes behind each moving glyph, clamped to six."
+    },
+    {
+      "name": "echoColors",
+      "type": "readonly [string, string]",
+      "required": false,
+      "description": "Near and far colors used for the motion echoes."
+    },
+    {
+      "name": "echoOpacity",
+      "type": "number",
+      "required": false,
+      "default": "0.65",
+      "description": "Maximum opacity of the colored motion echoes."
+    },
+    {
+      "name": "echoLag",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Distance multiplier for each successive echo."
+    },
+    {
+      "name": "scatterOnHover",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Scatter glyphs when the pointer enters the text."
+    },
+    {
+      "name": "scatterVelocity",
+      "type": "number",
+      "required": false,
+      "default": "200",
+      "description": "Spread distance derived from the initial scatter velocity."
+    },
+    {
+      "name": "scatterRotation",
+      "type": "number",
+      "required": false,
+      "default": "90",
+      "description": "Maximum positive or negative glyph rotation."
+    },
+    {
+      "name": "scatterScale",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Scale applied to scattered letters."
+    },
+    {
+      "name": "scatterReturnAfter",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Seconds before the letters spring back."
+    },
+    {
+      "name": "scatterDuration",
+      "type": "number",
+      "required": false,
+      "default": "2",
+      "description": "Controls the scatter travel distance."
+    }
+  ],
+  "variants": [
+    "Pointer stretch",
+    "Velocity throw",
+    "Click pluck",
+    "Reduced-motion static text",
+    "Pointer-follow spring mode",
+    "Colored lag echoes",
+    "Hover scatter with delayed spring return"
+  ],
+  "guidance": [
+    "Drag across the phrase and release to see the letters spring back.",
+    "The full phrase is a single accessible label and can also be plucked from the keyboard.",
+    "Set followStrength and echoes to enable the Spring Lettering variant; drag remains available for direct elastic manipulation.",
+    "Enable scatterOnHover to use the Text Scatter behavior alongside direct drag and pointer-follow modes."
+  ]
+}

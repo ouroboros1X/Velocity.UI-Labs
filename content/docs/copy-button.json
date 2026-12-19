@@ -1,0 +1,139 @@
+{
+  "id": "copy-button",
+  "name": "Copy Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/copy-button",
+  "variants": [
+    {
+      "id": "copy-button",
+      "route": "#ui/copy-button",
+      "label": "Copy Button",
+      "description": "Multi-package-manager CLI copy bar and reusable clipboard feedback trigger.",
+      "source": "app/registry/copy-button/copy-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CopyButton"
+          ],
+          "file": "components/spectrumui/copy-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/copy-button.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/copy-button",
+        "usage": "<CopyButton value=\"npx shadcn@latest add @spectrumui/globe-3d\" />",
+        "version": "0.1.0",
+        "purpose": "Multi-package-manager CLI copy bar and reusable clipboard feedback trigger.",
+        "guidance": [
+          "Clipboard write catches browser permission rejections gracefully.",
+          "Provide package manager commands array or a single value string."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/copy-button/copy-button-demo.tsx",
+          "url": "/examples/files/app/registry/copy-button/copy-button-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/copy-button.tsx",
+          "url": "/examples/files/components/spectrumui/copy-button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/copy-button/copy-button-demo.tsx",
+          "exports": [
+            {
+              "name": "CopyButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/copy-button.tsx",
+          "exports": [
+            {
+              "name": "CopyButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  commands = DEFAULT_COMMANDS,\n  value,\n  className,\n  ...props\n}: CopyButtonProps)",
+              "fields": [
+                {
+                  "name": "commands",
+                  "type": "CopyCommandOption[]",
+                  "required": false,
+                  "default": "DEFAULT_COMMANDS"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CopyButtonProps",
+              "kind": "type",
+              "signature": "export interface CopyButtonProps extends React.HTMLAttributes<HTMLDivElement> {\n  commands?: CopyCommandOption[]\n  value?: string\n}",
+              "fields": [
+                {
+                  "name": "commands",
+                  "type": "CopyCommandOption[]",
+                  "required": false,
+                  "default": "DEFAULT_COMMANDS"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CopyButton"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setManager(c.id)}",
+        "button onClick={copy}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/copy-button/copy-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

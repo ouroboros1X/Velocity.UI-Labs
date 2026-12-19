@@ -1,0 +1,147 @@
+{
+  "id": "connect-integration-sheet",
+  "name": "Connect Integration Sheet",
+  "category": "Modals-drawers",
+  "block": true,
+  "route": "#block/connect-integration-sheet",
+  "variants": [
+    {
+      "id": "connect-integration-sheet",
+      "route": "#block/connect-integration-sheet",
+      "label": "Connect Integration Sheet",
+      "description": "Interactive Connect Integration Sheet block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/connect-integration-sheet.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ConnectIntegrationSheet"
+          ],
+          "file": "components/spectrumui/blocks/modals-drawers/connect-integration-sheet.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/connect-integration-sheet.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/connect-integration-sheet",
+        "usage": "<ConnectIntegrationSheet />",
+        "version": "0.1.0",
+        "purpose": "Interactive Connect Integration Sheet block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/connect-integration-sheet.tsx",
+          "url": "/examples/files/components/blocks/examples/connect-integration-sheet.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/modals-drawers/connect-integration-sheet.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/modals-drawers/connect-integration-sheet.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/connect-integration-sheet.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/connect-integration-sheet.tsx",
+          "exports": [
+            {
+              "name": "ConnectIntegrationSheet",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ConnectIntegrationSheetProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ConnectIntegrationSheetVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ConnectIntegrationSheetProps",
+              "kind": "type",
+              "signature": "export interface ConnectIntegrationSheetProps {\n  variant?: ConnectIntegrationSheetVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ConnectIntegrationSheetVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConnectIntegrationSheet"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ConnectIntegrationSheet variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/connect-integration-sheet\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/modals-drawers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

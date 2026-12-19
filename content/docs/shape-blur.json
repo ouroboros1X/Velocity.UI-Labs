@@ -1,0 +1,156 @@
+{
+  "id": "shape-blur",
+  "name": "Shape Blur",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/shape-blur",
+  "variants": [
+    {
+      "id": "shape-blur",
+      "route": "#ui/shape-blur",
+      "label": "Shape Blur",
+      "description": "Defocus a shape or wordmark in response to pointer position.",
+      "source": "app/registry/shape-blur/shape-blur-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ShapeBlur"
+          ],
+          "file": "components/spectrumui/shape-blur.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/shape-blur/shape-blur-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/shape-blur.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/shape-blur/shape-blur-demo.tsx",
+          "url": "/examples/files/app/registry/shape-blur/shape-blur-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/shape-blur.tsx",
+          "url": "/examples/files/components/spectrumui/shape-blur.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/shape-blur/shape-blur-demo.tsx",
+          "exports": [
+            {
+              "name": "ShapeBlurDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/shape-blur.tsx",
+          "exports": [
+            {
+              "name": "ShapeBlur",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ maxBlur = 10, children, className = \"\", onPointerMove, onPointerLeave, ...props }: ShapeBlurProps)",
+              "fields": [
+                {
+                  "name": "maxBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ShapeBlurProps",
+              "kind": "type",
+              "signature": "export interface ShapeBlurProps extends React.HTMLAttributes<HTMLDivElement> {\n  maxBlur?: number\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "maxBlur",
+                  "type": "number",
+                  "required": false,
+                  "default": "10"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShapeBlur"
+      ],
+      "sampleText": [
+        "Maximum blur",
+        "px"
+      ],
+      "attributes": [
+        "svg aria-label=\"Geometric Velocity mark\"",
+        "input type=\"range\"",
+        "input value={blur}",
+        "input onChange={e => setBlur(Number(e.target.value))}"
+      ],
+      "events": [
+        "input onChange={e => setBlur(Number(e.target.value))}",
+        "div onPointerMove={e => {\n      onPointerMove?.(e)\n      if (e.pointerType === \"touch\") return\n      const r = e.currentTarget.getBoundingClientRect()\n      const dx = (e.clientX - r.left - r.width / 2) / Math.max(1, r.width / 2)\n      const dy = (e.clientY - r.top - r.height / 2) / Math.max(1, r.height / 2)\n      target.current = Math.max(0, maxBlur) * Math.max(0.15, 1 - Math.hypot(dx, dy) * 0.55)\n      animate()\n    }}",
+        "div onPointerLeave={e => { onPointerLeave?.(e); target.current = 0; animate() }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/shape-blur/shape-blur-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

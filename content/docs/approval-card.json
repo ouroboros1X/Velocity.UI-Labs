@@ -1,0 +1,230 @@
+{
+  "id": "approval-card",
+  "name": "Approval Card",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/approval-card",
+  "variants": [
+    {
+      "id": "approval-card",
+      "route": "#block/approval-card",
+      "label": "Approval Card",
+      "description": "A human-in-the-loop approval for an action an agent wants to take.",
+      "source": "components/blocks/examples/approval-card.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ApprovalCard"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/approval-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/approval-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/approval-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/approval-card",
+        "usage": "\"use client\"\n\nimport { ApprovalCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ApprovalCard title=\"Review request\" onDecide={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Request approval for a proposed action.",
+        "guidance": [
+          "Connect onDecide to the application.",
+          "Pass decision to display an existing result."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/approval-card.tsx",
+          "url": "/examples/files/components/blocks/examples/approval-card.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/approval-card.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/approval-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/approval-card.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/approval-card.tsx",
+          "exports": [
+            {
+              "name": "ApprovalCard",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = 'Send carrier notice?',\n  description = 'A formal SLA-breach notice to Meridian Lines for the Rotterdam–Felixstowe lane, citing 2.3 days over contracted transit.',\n  meta = 'drafted by agent · draft_carrier_notice',\n  approveLabel = 'Approve & send',\n  rejectLabel = 'Dismiss',\n  decision: decisionProp,\n  onDecide,\n  className,\n}: ApprovalCardProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send carrier notice?'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A formal SLA-breach notice to Meridian Lines for the Rotterdam–Felixstowe lane, citing 2.3 days over contracted transit.'"
+                },
+                {
+                  "name": "meta",
+                  "type": "string",
+                  "required": false,
+                  "default": "'drafted by agent · draft_carrier_notice'"
+                },
+                {
+                  "name": "approveLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Approve & send'"
+                },
+                {
+                  "name": "rejectLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Dismiss'"
+                },
+                {
+                  "name": "decision",
+                  "type": "ApprovalDecision | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDecide",
+                  "type": "(decision: ApprovalDecision) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApprovalCardProps",
+              "kind": "type",
+              "signature": "export interface ApprovalCardProps {\n  title?: string;\n  description?: string;\n  meta?: string;\n  approveLabel?: string;\n  rejectLabel?: string;\n  decision?: ApprovalDecision | null;\n  onDecide?: (decision: ApprovalDecision) => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send carrier notice?'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A formal SLA-breach notice to Meridian Lines for the Rotterdam–Felixstowe lane, citing 2.3 days over contracted transit.'"
+                },
+                {
+                  "name": "meta",
+                  "type": "string",
+                  "required": false,
+                  "default": "'drafted by agent · draft_carrier_notice'"
+                },
+                {
+                  "name": "approveLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Approve & send'"
+                },
+                {
+                  "name": "rejectLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Dismiss'"
+                },
+                {
+                  "name": "decision",
+                  "type": "ApprovalDecision | null",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDecide",
+                  "type": "(decision: ApprovalDecision) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApprovalCard",
+        "ApprovalCardDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApprovalCard onDecide={setDecision}"
+      ],
+      "events": [
+        "ApprovalCard onDecide={setDecision}",
+        "button onClick={() => decide('rejected')}",
+        "button onClick={() => decide('approved')}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/approval-card\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default"
+      ],
+      "control": null
+    }
+  ]
+}

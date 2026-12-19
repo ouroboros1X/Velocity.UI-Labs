@@ -1,0 +1,122 @@
+{
+  "id": "particle-chart",
+  "name": "Particle Chart",
+  "category": "Data display",
+  "block": false,
+  "route": "#ui/particle-chart",
+  "variants": [
+    {
+      "id": "particle-chart",
+      "route": "#ui/particle-chart",
+      "label": "Particle Chart",
+      "description": "Glass-tube particle bar chart filling vertical columns with suspended glowing grains when switching datasets.",
+      "source": "app/registry/particle-chart/particle-chart-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "ParticleChart"
+          ],
+          "file": "components/spectrumui/particle-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/particle-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/particle-chart",
+        "usage": "<ParticleChart />",
+        "version": "0.1.0",
+        "purpose": "Glass-tube particle bar chart filling vertical columns with suspended glowing grains when switching datasets.",
+        "guidance": [
+          "Animates column heights smoothly on dataset switches.",
+          "Supply datasets array with labeled percentage bars and colors."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/particle-chart/particle-chart-demo.tsx",
+          "url": "/examples/files/app/registry/particle-chart/particle-chart-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/particle-chart.tsx",
+          "url": "/examples/files/components/spectrumui/particle-chart.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/particle-chart/particle-chart-demo.tsx",
+          "exports": [
+            {
+              "name": "ParticleChartDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/particle-chart.tsx",
+          "exports": [
+            {
+              "name": "ParticleChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ datasets = DEFAULT_SETS, className, ...props }: ParticleChartProps)",
+              "fields": [
+                {
+                  "name": "datasets",
+                  "type": "ParticleBarSeries[]",
+                  "required": false,
+                  "default": "DEFAULT_SETS"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ParticleChartProps",
+              "kind": "type",
+              "signature": "export interface ParticleChartProps extends React.HTMLAttributes<HTMLDivElement> {\n  datasets?: ParticleBarSeries[]\n}",
+              "fields": [
+                {
+                  "name": "datasets",
+                  "type": "ParticleBarSeries[]",
+                  "required": false,
+                  "default": "DEFAULT_SETS"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ParticleChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSetIdx(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/particle-chart/particle-chart-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/particle-chart",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

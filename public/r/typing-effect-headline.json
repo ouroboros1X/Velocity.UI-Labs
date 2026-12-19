@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-effect-headline",
+  "type": "registry:component",
+  "title": "Typing Effect Headline",
+  "description": "Typewriter headline with blinking cursor and replay control.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/typing-effect-headline/typing-effect-headline.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/typing-effect-headline.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { RotateCcw } from \"lucide-react\";\n\nexport interface TypingEffectHeadlineProps {\n  className?: string;\n}\n\nconst PHRASE = \"Ship original React components at velocity.\";\n\nexport function TypingEffectHeadline({ className = \"\" }: TypingEffectHeadlineProps) {\n  const [len, setLen] = useState(14);\n\n  useEffect(() => {\n    if (len >= PHRASE.length) return;\n    const id = setTimeout(() => setLen((l) => l + 1), 45);\n    return () => clearTimeout(id);\n  }, [len]);\n\n  return (\n    <div\n      className={`flex w-full max-w-md items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"font-mono text-xs font-semibold\">\n        {PHRASE.slice(0, len)}\n        <span className=\"ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-indigo-500 align-middle\" />\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setLen(0)}\n        aria-label=\"Replay typing\"\n        className=\"shrink-0 rounded-lg border border-zinc-200 p-1.5 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900\"\n      >\n        <RotateCcw className=\"h-3.5 w-3.5\" />\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

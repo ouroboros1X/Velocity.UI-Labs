@@ -1,0 +1,30 @@
+{
+  "id": "vx-cookie-consents",
+  "description": "Choose optional storage preferences and inspect your decision.",
+  "usage": "\"use client\"\n\nimport { CookiePreferences } from \"velocity-ui-labs/blocks/vx-cookie-consents\"\n\nexport default function Example() {\n  return (<CookiePreferences categories={[\"Analytics\",\"Preferences\"]} onSave={list=>console.log(list)} />)\n}",
+  "guidance": [
+    "Optional categories start unchecked. The form reports selected names and the host manages storage.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "CookiePreferences",
+      "signature": "CookiePreferences({ categories, onSave }: { categories: string[]; onSave: (allowed: string[]) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "categories",
+          "type": "string[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onSave",
+          "type": "(allowed: string[]) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

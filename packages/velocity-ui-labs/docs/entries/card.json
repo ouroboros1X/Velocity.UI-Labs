@@ -1,0 +1,88 @@
+{
+  "id": "card",
+  "description": "Lay out a responsive set of content cards with media, body and actions.",
+  "usage": "\"use client\"\n\nimport { CardCollection, CardActionLink } from \"velocity-ui-labs/catalog/card\"\n\nexport default function Example() {\n  return (<CardCollection cards={[{id:\"starter\",title:\"Starter plan\",description:\"For one person\",action:<CardActionLink href=\"#plans\">See plans</CardActionLink>},{id:\"usage\",title:\"Storage\",children:<progress aria-label=\"Storage\" value={30} max={100}/>}]} />)\n}",
+  "guidance": [
+    "Compose forms, dashboards and pricing cards through slots. Supply stable IDs, meaningful headings and accessible actions. Demo-specific accounts and copy controls are excluded.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "CardCollection",
+      "signature": "CardCollection({ cards }: { cards: (React.ComponentProps<typeof FeatureCard> & { id: string; })[]; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "cards",
+          "type": "({ title: string; description?: string; media?: ReactNode; children?: ReactNode; action?: ReactNode; variant?: \"default\" | \"muted\" | \"outline\"; } & { id: string; })[]",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    },
+    {
+      "name": "FeatureCard",
+      "signature": "FeatureCard({ title, description, media, children, action, variant }: { title: string; description?: string; media?: ReactNode; children?: ReactNode; action?: ReactNode; variant?: \"default\" | \"muted\" | \"outline\"; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "default": "Optional"
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"default\" | \"muted\" | undefined",
+          "required": false,
+          "default": "\"default\""
+        }
+      ]
+    },
+    {
+      "name": "CardActionLink",
+      "signature": "CardActionLink({ href, children }: { href: string; children: ReactNode; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "default",
+    "muted",
+    "outline"
+  ]
+}

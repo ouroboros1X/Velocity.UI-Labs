@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggler",
+  "type": "registry:component",
+  "title": "Theme Toggler",
+  "description": "Animated sun/moon theme toggle pill with smooth icon rotation and optional document dark-class synchronization.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/theme-toggler/theme-toggler.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/theme-toggler.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Moon, Sun } from \"lucide-react\"\n\nexport interface ThemeTogglerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  theme?: \"light\" | \"dark\"\n  onToggleTheme?: (next: \"light\" | \"dark\") => void\n  applyToDocument?: boolean\n}\n\n/** Animated sun/moon theme toggle pill with smooth icon rotation and optional document dark-class synchronization. */\nexport function ThemeToggler({\n  theme,\n  onToggleTheme,\n  applyToDocument = false,\n  className,\n  ...props\n}: ThemeTogglerProps) {\n  const [internal, setInternal] = React.useState<\"light\" | \"dark\">(\"dark\")\n  const current = theme ?? internal\n  const isDark = current === \"dark\"\n\n  const handleToggle = () => {\n    const next = isDark ? \"light\" : \"dark\"\n    if (!theme) setInternal(next)\n    if (applyToDocument && typeof document !== \"undefined\") {\n      document.documentElement.classList.toggle(\"dark\", next === \"dark\")\n    }\n    onToggleTheme?.(next)\n  }\n\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={isDark}\n      aria-label=\"Toggle color theme\"\n      onClick={handleToggle}\n      className={[\n        \"relative inline-flex h-9 w-16 items-center rounded-full border p-1 transition-colors duration-300\",\n        isDark\n          ? \"border-neutral-700 bg-neutral-900 text-sky-300\"\n          : \"border-neutral-300 bg-amber-50 text-amber-500\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <span\n        className={`flex size-7 items-center justify-center rounded-full shadow-sm transition-transform duration-300 ${\n          isDark ? \"translate-x-7 bg-neutral-800\" : \"translate-x-0 bg-white\"\n        }`}\n      >\n        {isDark ? <Moon className=\"size-3.5\" /> : <Sun className=\"size-3.5\" />}\n      </span>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

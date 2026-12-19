@@ -1,0 +1,188 @@
+{
+  "id": "faq-tabs-card",
+  "name": "FAQ Tabs Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/faq-tabs-card",
+  "variants": [
+    {
+      "id": "faq-tabs-card",
+      "route": "#ui/faq-tabs-card",
+      "label": "FAQ Tabs Card",
+      "description": "A tabbed FAQ card with animated accordion answers and a support footer.",
+      "source": "app/registry/faq-tabs-card/faq-tabs-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FAQTabsCard"
+          ],
+          "file": "components/spectrumui/faq-tabs-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/faq-tabs-card.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/faq-tabs-card",
+        "usage": "\"use client\"\n\nimport { FAQTabsCard } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<FAQTabsCard />)\n}",
+        "version": "0.1.0",
+        "purpose": "Organize frequently asked questions into tabs.",
+        "guidance": [
+          "Supply tabs and answers for your content.",
+          "Set defaultTab and defaultOpenIndex for the initial view."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/faq-tabs-card/faq-tabs-card-demo.tsx",
+          "url": "/examples/files/app/registry/faq-tabs-card/faq-tabs-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/faq-tabs-card.tsx",
+          "url": "/examples/files/components/spectrumui/faq-tabs-card.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/faq-tabs-card/faq-tabs-card-demo.tsx",
+          "exports": [
+            {
+              "name": "FAQTabsCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/faq-tabs-card.tsx",
+          "exports": [
+            {
+              "name": "FAQTabsCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  tabs: tabsProp = DEFAULT_TABS,\n  defaultTab = 0,\n  defaultOpenIndex = 0,\n  footerLabel = \"Contact Support\",\n  onFooterClick,\n  className,\n}: FAQTabsCardProps)",
+              "fields": [
+                {
+                  "name": "tabs",
+                  "type": "FaqTab[]",
+                  "required": false,
+                  "default": "DEFAULT_TABS"
+                },
+                {
+                  "name": "defaultTab",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "defaultOpenIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "footerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Contact Support\""
+                },
+                {
+                  "name": "onFooterClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FAQTabsCardProps",
+              "kind": "type",
+              "signature": "export interface FAQTabsCardProps {\n  tabs?: FaqTab[];\n  /** Index of the tab selected initially. */\n  defaultTab?: number;\n  /** Index of the FAQ expanded initially (-1 for none). */\n  defaultOpenIndex?: number;\n  footerLabel?: string;\n  onFooterClick?: () => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "tabs",
+                  "type": "FaqTab[]",
+                  "required": false,
+                  "default": "DEFAULT_TABS"
+                },
+                {
+                  "name": "defaultTab",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "defaultOpenIndex",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "footerLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Contact Support\""
+                },
+                {
+                  "name": "onFooterClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FAQTabsCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n                setActiveTab(index);\n                setOpenIndex(defaultOpenIndex);\n              }}",
+        "button onClick={() => setOpenIndex(open ? -1 : index)}",
+        "motion.button onClick={onFooterClick}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/faq-tabs-card/faq-tabs-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/faq-tabs-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

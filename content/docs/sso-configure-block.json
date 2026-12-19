@@ -1,0 +1,162 @@
+{
+  "id": "sso-configure-block",
+  "name": "SSO Configure Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/sso-configure-block",
+  "variants": [
+    {
+      "id": "sso-configure-block",
+      "route": "#block/sso-configure-block",
+      "label": "SSO Configure Block",
+      "description": "Enterprise SAML 2.0 and OIDC identity provider configuration block with ACS copy and handshake test.",
+      "source": "components/blocks/examples/sso-configure-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SsoConfigureBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/sso-configure-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/sso-configure-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/sso-configure-block",
+        "usage": "import { SsoConfigureBlock } from \"velocity-ui-labs\"\n\n<SsoConfigureBlock />",
+        "version": "0.1.0",
+        "purpose": "Enterprise SAML 2.0 and OIDC identity provider configuration block with ACS copy and handshake test.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sso-configure-block.tsx",
+          "url": "/examples/files/components/blocks/examples/sso-configure-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/sso-configure-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/sso-configure-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sso-configure-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"SAML\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"SAML\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/sso-configure-block.tsx",
+          "exports": [
+            {
+              "name": "SsoConfigureBlockVariant",
+              "kind": "type",
+              "signature": "export type SsoConfigureBlockVariant = \"SAML\" | \"OIDC\";",
+              "fields": []
+            },
+            {
+              "name": "SsoConfigureBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"SAML\",\n  className = \"\",\n}: SsoConfigureBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SsoConfigureBlockVariant",
+                  "required": false,
+                  "default": "\"SAML\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SsoConfigureBlockProps",
+              "kind": "type",
+              "signature": "export interface SsoConfigureBlockProps {\n  variant?: SsoConfigureBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SsoConfigureBlockVariant",
+                  "required": false,
+                  "default": "\"SAML\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SsoConfigureBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SsoConfigureBlock variant={variant as SsoConfigureBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n              setProviderId(p.id);\n              setTestState(\"idle\");\n            }}",
+        "input onChange={(e) => setDomain(e.target.value)}",
+        "input onChange={(e) => setIssuerUrl(e.target.value)}",
+        "button onClick={handleCopy}",
+        "button onClick={() => setEnforceSso((v) => !v)}",
+        "button onClick={() => setJitProvisioning((v) => !v)}",
+        "button onClick={runHandshake}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:justify-between",
+        "sm:grid-cols-3",
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sso-configure-block\"\n\nexport default function Example() {\n  return <Demo variant={\"SAML\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "SAML",
+        "OIDC"
+      ],
+      "control": null
+    }
+  ]
+}

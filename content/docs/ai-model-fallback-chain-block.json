@@ -1,0 +1,148 @@
+{
+  "id": "ai-model-fallback-chain-block",
+  "name": "AI Model Fallback Chain Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-model-fallback-chain-block",
+  "variants": [
+    {
+      "id": "ai-model-fallback-chain-block",
+      "route": "#block/ai-model-fallback-chain-block",
+      "label": "AI Model Fallback Chain Block",
+      "description": "Ordered LLM fallback chain with latency budgets and bypass toggles.",
+      "source": "components/blocks/examples/ai-model-fallback-chain-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AiModelFallbackChainBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ai-model-fallback-chain-block",
+        "usage": "import { AiModelFallbackChainBlock } from \"velocity-ui-labs\"\n\n<AiModelFallbackChainBlock />",
+        "version": "0.1.0",
+        "purpose": "Ordered LLM fallback chain with latency budgets and bypass toggles.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-model-fallback-chain-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-model-fallback-chain-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-model-fallback-chain-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Chain\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Chain\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+          "exports": [
+            {
+              "name": "AiModelFallbackChainBlockVariant",
+              "kind": "type",
+              "signature": "export type AiModelFallbackChainBlockVariant = \"Chain\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AiModelFallbackChainBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Chain\",\n  className = \"\",\n}: AiModelFallbackChainBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiModelFallbackChainBlockVariant",
+                  "required": false,
+                  "default": "\"Chain\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AiModelFallbackChainBlockProps",
+              "kind": "type",
+              "signature": "export interface AiModelFallbackChainBlockProps {\n  variant?: AiModelFallbackChainBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiModelFallbackChainBlockVariant",
+                  "required": false,
+                  "default": "\"Chain\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiModelFallbackChainBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AiModelFallbackChainBlock variant={variant as AiModelFallbackChainBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => toggle(node.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-model-fallback-chain-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Chain\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Chain",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

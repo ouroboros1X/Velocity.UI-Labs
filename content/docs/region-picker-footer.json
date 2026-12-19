@@ -1,0 +1,364 @@
+{
+  "id": "region-picker-footer",
+  "name": "Region Picker Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/region-picker-footer",
+  "variants": [
+    {
+      "id": "region-picker-footer",
+      "route": "#block/region-picker-footer",
+      "label": "Region Picker Footer",
+      "description": "A region popover with locale, currency, data residency and live local time.",
+      "source": "components/blocks/examples/region-picker-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-popover",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-popover@^1.1.2 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "RegionPickerFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/region-picker-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/region-picker-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/region-picker-footer",
+        "usage": "\"use client\"\n\nimport { RegionPickerFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<RegionPickerFooter brand=\"Northstar\" regions={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Region Picker Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/region-picker-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/region-picker-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/region-picker-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/region-picker-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/popover.tsx",
+          "url": "/examples/files/components/ui/popover.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/region-picker-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Popover\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Popover\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/region-picker-footer.tsx",
+          "exports": [
+            {
+              "name": "RegionPickerFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  regions,\n  value,\n  onChange,\n  groups = [],\n  links,\n  note = 'Data stays in the region you choose. Switching does not migrate existing workloads.',\n  copyright,\n  variant = 'Popover',\n  className,\n}: RegionPickerFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "regions",
+                  "type": "FooterRegionOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "note",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Data stays in the region you choose. Switching does not migrate existing workloads.'"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "RegionPickerFooterVariant",
+                  "required": false,
+                  "default": "'Popover'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RegionPickerFooterProps",
+              "kind": "type",
+              "signature": "export interface RegionPickerFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  regions: FooterRegionOption[];\n  value?: string;\n  onChange?: (id: string) => void;\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  links?: { label: string; href: string }[];\n  note?: string;\n  copyright?: string;\n  variant?: RegionPickerFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "regions",
+                  "type": "FooterRegionOption[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onChange",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "note",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Data stays in the region you choose. Switching does not migrate existing workloads.'"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "RegionPickerFooterVariant",
+                  "required": false,
+                  "default": "'Popover'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_REGIONS",
+              "kind": "export",
+              "signature": "FooterRegion[]"
+            },
+            {
+              "name": "FooterRegion",
+              "kind": "type",
+              "signature": "export interface FooterRegion {\n  id: string;\n  name: string;\n  flag: string;\n  locale: string;\n  currency: string;\n  residency: string;\n  utcOffset: number;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "flag",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "locale",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "residency",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "utcOffset",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "RegionPickerFooter",
+        "RegionPickerDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RegionPickerFooter variant={variant}",
+        "RegionPickerDemo variant={variant as 'Popover' | 'Inline'}"
+      ],
+      "events": [
+        "button onClick={onSelect}",
+        "RegionRow onSelect={() => select(region.id)}",
+        "Popover onOpenChange={setOpen}"
+      ],
+      "responsive": [
+        "lg:flex-row",
+        "lg:items-start",
+        "lg:justify-between",
+        "sm:grid-cols-2",
+        "lg:grid-cols-4",
+        "lg:items-center"
+      ],
+      "tokens": [
+        "var(--radix-popover-trigger-width)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/region-picker-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Popover\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Popover",
+        "Inline"
+      ],
+      "control": null
+    }
+  ]
+}

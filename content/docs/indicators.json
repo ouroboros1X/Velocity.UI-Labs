@@ -1,0 +1,193 @@
+{
+  "id": "indicators",
+  "name": "Indicator Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/indicator-chart",
+  "variants": [
+    {
+      "id": "indicators",
+      "route": "#block/indicator-chart",
+      "label": "Indicator Chart",
+      "description": "Price, RSI and MACD stacked on one time axis with a single crosshair across all three panes.",
+      "source": "components/blocks/examples/indicators.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultIndicatorChart",
+            "StockIndicatorChart"
+          ],
+          "file": "app/registry/charts/indicator-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/indicator-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/indicators",
+        "usage": "\"use client\"\n\nimport { DefaultIndicatorChart } from \"velocity-ui-labs/blocks/indicators\"\n\nexport default function Example() {\n  return (<DefaultIndicatorChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Price, RSI and MACD stacked on one time axis with a single crosshair across all three panes.",
+        "guidance": [
+          "The DefaultIndicatorChart example uses sample data. Use IndicatorChart to supply your own series and settings. Preset exports include DefaultIndicatorChart, StockIndicatorChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/indicators.tsx",
+          "url": "/examples/files/components/blocks/examples/indicators.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/indicator-chart.tsx",
+          "url": "/examples/files/app/registry/charts/indicator-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/indicators.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/indicator-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultIndicatorChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: IndicatorChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StockIndicatorChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: IndicatorChartProps)",
+              "fields": []
+            },
+            {
+              "name": "IndicatorChartProps",
+              "kind": "type",
+              "signature": "export interface IndicatorChartProps {\n  className?: string;\n  data?: Candle[];\n  symbol?: string;\n  name?: string;\n  ranges?: MarketRange[];\n  defaultRange?: string;\n  height?: number;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "Candle[]",
+                  "required": false,
+                  "default": "SOL_MARKET"
+                },
+                {
+                  "name": "symbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "'SOL'"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Solana'"
+                },
+                {
+                  "name": "ranges",
+                  "type": "MarketRange[]",
+                  "required": false,
+                  "default": "MARKET_RANGES"
+                },
+                {
+                  "name": "defaultRange",
+                  "type": "string",
+                  "required": false,
+                  "default": "'3M'"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "460"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StockIndicatorChart",
+        "DefaultIndicatorChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RangeSelector onChange={setRangeLabel}",
+        "ChartState onRetry={onRetry}",
+        "svg onKeyDown={onKeyDown}",
+        "svg onBlur={() => setHoverIndex(null)}",
+        "svg onPointerMove={(e) => onMove(e.clientX)}",
+        "svg onPointerDown={(e) => onMove(e.clientX)}",
+        "svg onPointerLeave={() => setHoverIndex(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/indicators\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Stock"
+      ],
+      "control": null
+    }
+  ]
+}

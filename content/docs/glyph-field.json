@@ -1,0 +1,288 @@
+{
+  "id": "glyph-field",
+  "name": "Glyph Field",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/glyph-field",
+  "variants": [
+    {
+      "id": "glyph-field",
+      "route": "#ui/glyph-field",
+      "label": "Glyph Field",
+      "description": "Real-time ASCII glyph shader canvas featuring shaded 3D rotating orb, rising ember fire, glassy tiles, wave fields, tides and liquid slosh.",
+      "source": "app/registry/glyph-field/glyph-field-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GlyphField"
+          ],
+          "file": "components/spectrumui/glyph-field.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/glyph-field/glyph-field-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/glyph-field.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/glyph-field",
+        "usage": "<GlyphField mode=\"orb\" cellSize={13} interactive />",
+        "version": "0.1.0",
+        "purpose": "Real-time ASCII glyph shader canvas featuring shaded 3D rotating orb, rising ember fire, glassy tiles, wave fields, tides and liquid slosh.",
+        "guidance": [
+          "Use orb mode for monospace ASCII planetary renders that relight as the cursor moves.",
+          "Customize charset to switch between minimal geometric punctuation and block characters."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/glyph-field/glyph-field-demo.tsx",
+          "url": "/examples/files/app/registry/glyph-field/glyph-field-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/glyph-field.tsx",
+          "url": "/examples/files/components/spectrumui/glyph-field.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/glyph-field/glyph-field-demo.tsx",
+          "exports": [
+            {
+              "name": "GlyphFieldDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/glyph-field.tsx",
+          "exports": [
+            {
+              "name": "GlyphFieldMode",
+              "kind": "type",
+              "signature": "export type GlyphFieldMode = \"tiles\" | \"waves\" | \"ember\" | \"orb\" | \"tide\" | \"liquid\"",
+              "fields": []
+            },
+            {
+              "name": "GlyphField",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"orb\",\n  charset = \" .,:;+*?%#@\",\n  primaryColor = \"#38bdf8\",\n  highlightColor = \"#f8fafc\",\n  backgroundColor = \"#06080e\",\n  cellSize = 13,\n  speed = 1,\n  interactive = true,\n  paused = false,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: GlyphFieldProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "GlyphFieldMode",
+                  "required": false,
+                  "default": "\"orb\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" .,:;+*?%#@\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f8fafc\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#06080e\""
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GlyphFieldProps",
+              "kind": "type",
+              "signature": "export interface GlyphFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"color\"> {\n  mode?: GlyphFieldMode\n  charset?: string\n  primaryColor?: string\n  highlightColor?: string\n  backgroundColor?: string\n  cellSize?: number\n  speed?: number\n  interactive?: boolean\n  paused?: boolean\n  width?: number | string\n  height?: number | string\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "GlyphFieldMode",
+                  "required": false,
+                  "default": "\"orb\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" .,:;+*?%#@\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f8fafc\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#06080e\""
+                },
+                {
+                  "name": "cellSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "13"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GlyphField"
+      ],
+      "sampleText": [
+        "Glyph Field ·",
+        "Pointer illuminates ASCII glyphs and shifts light angles"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        ptr.current = {\n          x: (e.clientX - r.left) / Math.max(1, r.width),\n          y: (e.clientY - r.top) / Math.max(1, r.height),\n          active: true,\n        }\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        ptr.current.active = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/glyph-field/glyph-field-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

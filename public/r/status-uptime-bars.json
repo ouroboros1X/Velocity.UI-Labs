@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-uptime-bars",
+  "type": "registry:component",
+  "title": "Status Uptime Bars",
+  "description": "14-day service uptime bar strip with daily uptime inspection.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/status-uptime-bars/status-uptime-bars.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/status-uptime-bars.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Activity } from \"lucide-react\";\n\nexport interface StatusUptimeBarsProps {\n  className?: string;\n}\n\nconst DAYS = [\n  { day: \"Dec 5\", uptime: \"100%\", ok: true },\n  { day: \"Dec 6\", uptime: \"100%\", ok: true },\n  { day: \"Dec 7\", uptime: \"100%\", ok: true },\n  { day: \"Dec 8\", uptime: \"99.4%\", ok: false },\n  { day: \"Dec 9\", uptime: \"100%\", ok: true },\n  { day: \"Dec 10\", uptime: \"100%\", ok: true },\n  { day: \"Dec 11\", uptime: \"100%\", ok: true },\n  { day: \"Dec 12\", uptime: \"100%\", ok: true },\n  { day: \"Dec 13\", uptime: \"100%\", ok: true },\n  { day: \"Dec 14\", uptime: \"100%\", ok: true },\n  { day: \"Dec 15\", uptime: \"100%\", ok: true },\n  { day: \"Dec 16\", uptime: \"100%\", ok: true },\n  { day: \"Dec 17\", uptime: \"100%\", ok: true },\n  { day: \"Dec 18\", uptime: \"100%\", ok: true },\n];\n\nexport function StatusUptimeBars({ className = \"\" }: StatusUptimeBarsProps) {\n  const [hovered, setHovered] = useState(DAYS[DAYS.length - 1]);\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"inline-flex items-center gap-1.5 font-semibold\">\n          <Activity className=\"h-4 w-4 text-emerald-500\" />\n          Edge API Uptime\n        </span>\n        <span className=\"font-mono text-[11px] text-emerald-600 dark:text-emerald-400\">\n          99.96% (14d)\n        </span>\n      </div>\n\n      <div className=\"flex h-7 items-stretch gap-1\">\n        {DAYS.map((d) => (\n          <button\n            key={d.day}\n            type=\"button\"\n            onMouseEnter={() => setHovered(d)}\n            onClick={() => setHovered(d)}\n            aria-label={`${d.day}: ${d.uptime}`}\n            className={`flex-1 rounded-sm transition hover:opacity-80 ${\n              d.ok ? \"bg-emerald-500\" : \"bg-amber-500\"\n            }`}\n          />\n        ))}\n      </div>\n\n      <div className=\"mt-2.5 flex justify-between text-[11px] text-zinc-500 dark:text-zinc-400\">\n        <span>{hovered.day}</span>\n        <span className=\"font-mono font-medium\">{hovered.uptime}</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "schedule-empty",
+  "name": "Nothing Scheduled",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/nothing-scheduled",
+  "variants": [
+    {
+      "id": "schedule-empty",
+      "route": "#block/nothing-scheduled",
+      "label": "Nothing Scheduled",
+      "description": "A day rail with a now marker where any hour opens an inline composer.",
+      "source": "components/blocks/examples/schedule-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ScheduleEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/schedule-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/schedule-empty.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/schedule-empty",
+        "usage": "\"use client\"\n\nimport { ScheduleEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ScheduleEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Nothing Scheduled block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/schedule-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/schedule-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/schedule-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/schedule-empty.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/schedule-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Day\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Day\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/schedule-empty.tsx",
+          "exports": [
+            {
+              "name": "ScheduleEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Schedule',\n  dateLabel = 'Thursday, 16 September',\n  title = 'Nothing scheduled today',\n  description = 'A clear day is a result, not a bug. Click any hour to put something in it, or let it stay clear.',\n  hours = HOURS,\n  nowLabel = '11:20',\n  nowAt = 11.33,\n  createLabel = 'New event',\n  onCreate,\n  variant = 'Day',\n  className,\n}: ScheduleEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Schedule'"
+                },
+                {
+                  "name": "dateLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Thursday, 16 September'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing scheduled today'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A clear day is a result, not a bug. Click any hour to put something in it, or let it stay clear.'"
+                },
+                {
+                  "name": "hours",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "HOURS"
+                },
+                {
+                  "name": "nowLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'11:20'"
+                },
+                {
+                  "name": "nowAt",
+                  "type": "number",
+                  "required": false,
+                  "default": "11.33"
+                },
+                {
+                  "name": "createLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'New event'"
+                },
+                {
+                  "name": "onCreate",
+                  "type": "(event: ScheduledEvent) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ScheduleEmptyVariant",
+                  "required": false,
+                  "default": "'Day'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ScheduleEmptyProps",
+              "kind": "type",
+              "signature": "export interface ScheduleEmptyProps {\n  panelTitle?: string;\n  dateLabel?: string;\n  title?: string;\n  description?: string;\n  /** Hours drawn on the rail, 24-hour clock. */\n  hours?: number[];\n  /** Fixed, not `new Date()` — a server-rendered clock hydrates wrong. */\n  nowLabel?: string;\n  nowAt?: number;\n  createLabel?: string;\n  onCreate?: (event: ScheduledEvent) => void;\n  variant?: ScheduleEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Schedule'"
+                },
+                {
+                  "name": "dateLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Thursday, 16 September'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing scheduled today'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'A clear day is a result, not a bug. Click any hour to put something in it, or let it stay clear.'"
+                },
+                {
+                  "name": "hours",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "HOURS"
+                },
+                {
+                  "name": "nowLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'11:20'"
+                },
+                {
+                  "name": "nowAt",
+                  "type": "number",
+                  "required": false,
+                  "default": "11.33"
+                },
+                {
+                  "name": "createLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'New event'"
+                },
+                {
+                  "name": "onCreate",
+                  "type": "(event: ScheduledEvent) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ScheduleEmptyVariant",
+                  "required": false,
+                  "default": "'Day'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScheduleEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ScheduleEmpty variant={variant as 'Day' | 'Week' | 'Minimal'}"
+      ],
+      "events": [
+        "EmptyAction onClick={() => open(hours[2] ?? hours[0])}",
+        "form onSubmit={commit}",
+        "Input onChange={(change) => setDraft(change.target.value)}",
+        "Input onKeyDown={(key) => {\n                              if (key.key === 'Escape') setComposing(null);\n                            }}",
+        "button onClick={() => open(hour)}"
+      ],
+      "responsive": [
+        "sm:px-6",
+        "sm:py-8",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:gap-8",
+        "lg:w-[280px]"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/schedule-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Day\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Day",
+        "Week",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

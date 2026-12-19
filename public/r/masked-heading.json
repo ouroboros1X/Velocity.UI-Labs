@@ -1,0 +1,14 @@
+{
+  "name": "masked-heading",
+  "type": "registry:component",
+  "title": "Masked Heading",
+  "description": "Reveals each word of a headline with a drifting color mesh or image fill.",
+  "files": [
+    {
+      "path": "components/spectrumui/masked-heading.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/masked-heading.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MaskedHeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {\n  text: string\n  imageSrc?: string\n  colors?: string[]\n  level?: 1 | 2 | 3 | 4\n  replayKey?: number\n}\n\n/** Reveals a moving color mesh or image masked inside each word of a heading. */\nexport function MaskedHeading({ text, imageSrc, colors = [\"#fb7185\", \"#f97316\", \"#a855f7\", \"#38bdf8\"], level = 2, replayKey = 0, className = \"\", ...props }: MaskedHeadingProps) {\n  const [visible, setVisible] = React.useState(false)\n  const Heading = `h${level}` as const\n  React.useEffect(() => {\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    if (reduced) { setVisible(true); return }\n    setVisible(false)\n    const frame = requestAnimationFrame(() => setVisible(true))\n    return () => cancelAnimationFrame(frame)\n  }, [replayKey])\n  const fill = imageSrc\n    ? `url(\"${imageSrc}\")`\n    : `radial-gradient(at 15% 25%, ${colors[0]}, transparent 48%), radial-gradient(at 78% 18%, ${colors[1] ?? colors[0]}, transparent 46%), radial-gradient(at 56% 85%, ${colors[2] ?? colors[0]}, ${colors[3] ?? colors[0]})`\n  return <Heading {...props} className={`flex flex-wrap gap-x-[.28em] gap-y-0.5 ${className}`} aria-label={text}>\n    {text.trim().split(/\\s+/).map((word, index) => <span key={`${replayKey}-${index}`} aria-hidden=\"true\" className=\"inline-block bg-clip-text text-transparent\" style={{\n      backgroundImage: fill,\n      backgroundSize: imageSrc ? \"cover\" : \"180% 180%\",\n      backgroundPosition: `${(index * 29) % 100}% ${50 + (index % 3) * 15}%`,\n      opacity: visible ? 1 : 0,\n      clipPath: visible ? \"inset(0 0 0 0)\" : \"inset(0 100% 0 0)\",\n      transform: visible ? \"translateY(0)\" : \"translateY(.28em)\",\n      transition: \"clip-path 620ms cubic-bezier(.2,.75,.25,1), transform 620ms ease, opacity 620ms ease\",\n      transitionDelay: visible ? `${index * 90}ms` : \"0ms\",\n    }}>{word}</span>)}\n  </Heading>\n}\n"
+    }
+  ]
+}

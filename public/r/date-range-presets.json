@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-presets",
+  "type": "registry:component",
+  "title": "Date Range Presets",
+  "description": "Quick analytics date range selector displaying computed date spans.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/date-range-presets/date-range-presets.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/date-range-presets.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Calendar } from \"lucide-react\";\n\nexport interface DateRangePresetsProps {\n  className?: string;\n}\n\nconst RANGES = [\n  { key: \"Today\", span: \"Dec 18, 2026\" },\n  { key: \"7D\", span: \"Dec 12 \u2013 Dec 18, 2026\" },\n  { key: \"30D\", span: \"Nov 19 \u2013 Dec 18, 2026\" },\n  { key: \"90D\", span: \"Sep 20 \u2013 Dec 18, 2026\" },\n  { key: \"YTD\", span: \"Jan 01 \u2013 Dec 18, 2026\" },\n] as const;\n\nexport function DateRangePresets({ className = \"\" }: DateRangePresetsProps) {\n  const [selected, setSelected] = useState<(typeof RANGES)[number]>(RANGES[2]);\n\n  return (\n    <div\n      className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <Calendar className=\"h-3.5 w-3.5 text-indigo-500\" />\n      <div className=\"flex gap-1\">\n        {RANGES.map((r) => (\n          <button\n            key={r.key}\n            type=\"button\"\n            onClick={() => setSelected(r)}\n            className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${\n              selected.key === r.key\n                ? \"bg-indigo-600 text-white\"\n                : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n            }`}\n          >\n            {r.key}\n          </button>\n        ))}\n      </div>\n      <span className=\"text-[11px] text-zinc-500 dark:text-zinc-400\">{selected.span}</span>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

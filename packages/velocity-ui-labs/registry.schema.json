@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Velocity UI registry v1",
+  "type": "object",
+  "required": ["schemaVersion", "package", "entries"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "package": {
+      "type": "object",
+      "required": ["name", "version", "status"],
+      "properties": {
+        "name": {"const": "velocity-ui-labs"},
+        "version": {"type": "string"},
+        "status": {"enum": ["local-candidate"]}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "kind", "description", "category", "tags", "package", "importPath", "exports", "documentation", "source", "props", "variants", "examples", "dependencies", "styles", "assets", "client", "related", "provenance"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "kind": {"enum": ["component", "block"]},
+          "description": {"type": "string"},
+          "category": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "package": {"const": "velocity-ui-labs"},
+          "importPath": {"type": "string"},
+          "exports": {"type": "array", "items": {"type": "string"}},
+          "documentation": {"type": "string"},
+          "source": {"type": "string"},
+          "props": {"type": "array", "items": {"type": "object", "required": ["name", "signature", "fields"]}},
+          "variants": {"type": "array", "items": {"type": "string"}},
+          "examples": {"type": "array", "items": {"type": "object", "required": ["usage"], "properties": {"usage": {"type": "string"}}}},
+          "dependencies": {"type": "array", "items": {"type": "string"}},
+          "styles": {"type": "array", "items": {"type": "string"}},
+          "assets": {"type": "array", "items": {"type": "string"}},
+          "client": {"type": "string"},
+          "related": {"type": "array", "items": {"type": "string"}},
+          "provenance": {"type": "object", "required": ["source", "notice", "license", "status"]}
+        }
+      }
+    }
+  }
+}

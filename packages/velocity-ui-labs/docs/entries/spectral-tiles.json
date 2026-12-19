@@ -1,0 +1,218 @@
+{
+  "id": "spectral-tiles",
+  "description": "A perspective floor of frosted glass tiles with drifting under-light, pointer lift and click ripples.",
+  "usage": "<SpectralTiles grid={14} lights={4} interactive ripple />",
+  "props": [
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"#375a9c\"",
+      "description": "Glass tint."
+    },
+    {
+      "name": "glowColor",
+      "type": "string",
+      "default": "\"#e1ebfd\"",
+      "description": "Color of the drifting light and tile rims."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"#080a10\"",
+      "description": "Surface behind the glass floor; also tints the distant fog."
+    },
+    {
+      "name": "grid",
+      "type": "number",
+      "default": "16",
+      "description": "Number of tile positions along each side, clamped to 6–24."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "0.06",
+      "description": "Gap between tiles as a fraction of one tile."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "0.12",
+      "description": "Depth of the glass slabs."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "0.07",
+      "description": "Tile corner radius."
+    },
+    {
+      "name": "bevel",
+      "type": "number",
+      "default": "0.025",
+      "description": "Top edge bevel highlight size."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "0.94",
+      "description": "Share of the grid occupied by visible tiles."
+    },
+    {
+      "name": "scatter",
+      "type": "number",
+      "default": "0.9",
+      "description": "Deterministic tile position variation."
+    },
+    {
+      "name": "heightVariance",
+      "type": "number",
+      "default": "0.08",
+      "description": "Variation in the resting tile heights."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "45",
+      "description": "Rotation of the glass floor."
+    },
+    {
+      "name": "tilt",
+      "type": "number",
+      "default": "44",
+      "description": "Floor camera tilt."
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "default": "24",
+      "description": "Perspective field-of-view strength."
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "default": "1",
+      "description": "Scale of the floor inside the stage."
+    },
+    {
+      "name": "lights",
+      "type": "number",
+      "default": "4",
+      "description": "Number of drifting light sources, clamped to 1–4."
+    },
+    {
+      "name": "lightIntensity",
+      "type": "number",
+      "default": "1",
+      "description": "Opacity of the under-light."
+    },
+    {
+      "name": "lightSize",
+      "type": "number",
+      "default": "1",
+      "description": "Relative size of the light sources."
+    },
+    {
+      "name": "edgeGlow",
+      "type": "number",
+      "default": "1",
+      "description": "Soft light halo strength."
+    },
+    {
+      "name": "rim",
+      "type": "number",
+      "default": "1",
+      "description": "Brightness of tile rims."
+    },
+    {
+      "name": "frost",
+      "type": "number",
+      "default": "0.5",
+      "description": "Softens the glass and under-light."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0.3",
+      "description": "Fine film grain on the tile surface."
+    },
+    {
+      "name": "fog",
+      "type": "number",
+      "default": "0.7",
+      "description": "Strength of the distant background fade."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Drifting light speed."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Raise and lean nearby tiles under a mouse or pen. Touch scrolling remains native."
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "1",
+      "description": "Maximum tile lift under the pointer."
+    },
+    {
+      "name": "lean",
+      "type": "number",
+      "default": "1",
+      "description": "Maximum tile lean toward the pointer."
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable click waves across the floor."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Animate tiles rising into place on mount and replay."
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": "7",
+      "description": "Seed for stable tile gaps, height variation and scatter."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "360",
+      "description": "Stage height."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Optional overlay content."
+    }
+  ],
+  "variants": [
+    "Sparse or dense deterministic tile floors",
+    "Frosted or clear glass",
+    "Drifting spectral under-lights",
+    "Pointer lift and lean",
+    "Click ripple and replayable intro"
+  ],
+  "guidance": [
+    "Use a dark background with a pale glowColor for bright edge refraction.",
+    "Set density to leave deterministic empty spaces; seed changes the gap and height pattern.",
+    "Pointer movement lifts and leans nearby slabs; touch input is ignored so the page can scroll.",
+    "The intro respects prefers-reduced-motion; use the replay ref to run it again."
+  ]
+}

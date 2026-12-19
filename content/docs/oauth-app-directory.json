@@ -1,0 +1,147 @@
+{
+  "id": "oauth-app-directory",
+  "name": "Oauth App Directory",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/oauth-app-directory",
+  "variants": [
+    {
+      "id": "oauth-app-directory",
+      "route": "#block/oauth-app-directory",
+      "label": "Oauth App Directory",
+      "description": "Interactive Oauth App Directory block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/oauth-app-directory.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "OauthAppDirectory"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/oauth-app-directory.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/oauth-app-directory.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/oauth-app-directory",
+        "usage": "<OauthAppDirectory />",
+        "version": "0.1.0",
+        "purpose": "Interactive Oauth App Directory block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/oauth-app-directory.tsx",
+          "url": "/examples/files/components/blocks/examples/oauth-app-directory.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/oauth-app-directory.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/oauth-app-directory.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/oauth-app-directory.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/oauth-app-directory.tsx",
+          "exports": [
+            {
+              "name": "OauthAppDirectory",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: OauthAppDirectoryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OauthAppDirectoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "OauthAppDirectoryProps",
+              "kind": "type",
+              "signature": "export interface OauthAppDirectoryProps {\n  variant?: OauthAppDirectoryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "OauthAppDirectoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OauthAppDirectory"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "OauthAppDirectory variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/oauth-app-directory\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

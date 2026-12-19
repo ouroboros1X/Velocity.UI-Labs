@@ -1,0 +1,161 @@
+{
+  "id": "cool-mode-burst",
+  "name": "Cool Mode Burst",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/cool-mode-burst",
+  "variants": [
+    {
+      "id": "cool-mode-burst",
+      "route": "#ui/cool-mode-burst",
+      "label": "Cool Mode Burst",
+      "description": "Interactive wrapper spawning physics-ejected celebratory particles wherever a user clicks inside.",
+      "source": "app/registry/cool-mode-burst/cool-mode-burst-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CoolModeBurst"
+          ],
+          "file": "components/spectrumui/cool-mode-burst.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/cool-mode-burst.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cool-mode-burst",
+        "usage": "<CoolModeBurst><button type=\"button\">Burst</button></CoolModeBurst>",
+        "version": "0.1.0",
+        "purpose": "Interactive wrapper spawning physics-ejected celebratory particles wherever a user clicks inside.",
+        "guidance": [
+          "Caps active particles at 48 concurrent nodes for smooth frame rates.",
+          "Configure symbols array, particleCount and child trigger."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cool-mode-burst/cool-mode-burst-demo.tsx",
+          "url": "/examples/files/app/registry/cool-mode-burst/cool-mode-burst-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cool-mode-burst.tsx",
+          "url": "/examples/files/components/spectrumui/cool-mode-burst.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cool-mode-burst/cool-mode-burst-demo.tsx",
+          "exports": [
+            {
+              "name": "CoolModeBurstDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cool-mode-burst.tsx",
+          "exports": [
+            {
+              "name": "CoolModeBurst",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  symbols = [\"✦\", \"●\", \"▲\", \"★\", \"◆\"],\n  particleCount = 12,\n  className,\n  children,\n  onClick,\n  ...props\n}: CoolModeBurstProps)",
+              "fields": [
+                {
+                  "name": "symbols",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"✦\", \"●\", \"▲\", \"★\", \"◆\"]"
+                },
+                {
+                  "name": "particleCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CoolModeBurstProps",
+              "kind": "type",
+              "signature": "export interface CoolModeBurstProps extends React.HTMLAttributes<HTMLDivElement> {\n  symbols?: string[]\n  particleCount?: number\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "symbols",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[\"✦\", \"●\", \"▲\", \"★\", \"◆\"]"
+                },
+                {
+                  "name": "particleCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CoolModeBurst"
+      ],
+      "sampleText": [
+        "Click to Burst Particles"
+      ],
+      "attributes": [
+        "button type=\"button\""
+      ],
+      "events": [
+        "div onClick={spawn}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--vx)",
+        "var(--vy)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cool-mode-burst/cool-mode-burst-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/cool-mode-burst",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "aura-blob",
+  "description": "A soft layered aura field with warped shells, hue drift, pulse, grain and pointer tilt.",
+  "usage": "<AuraBlob colors={[\"#ff5c8a\", \"#926bff\"]} layers={5} />",
+  "props": [
+    {
+      "name": "colors",
+      "type": "readonly string[]",
+      "description": "Colors cycled through the nested aura shells."
+    },
+    {
+      "name": "layers",
+      "type": "number",
+      "default": "5",
+      "description": "Number of warped shells, clamped from one to twelve."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "38",
+      "description": "Shell field radius as a percentage."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Procedural phase speed."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "default": "0.11",
+      "description": "Animation start delay between shells, in seconds."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "default": "1",
+      "description": "Spacing scale between shell insets."
+    },
+    {
+      "name": "hueDrift",
+      "type": "number",
+      "default": "4",
+      "description": "Hue rotation rate for the animated shell field."
+    },
+    {
+      "name": "pulse",
+      "type": "number",
+      "default": "0.035",
+      "description": "Scale amount for the breathing pulse."
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "default": "0.12",
+      "description": "Opacity of the fine surface grain."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Tilt the shell field toward a mouse or pen pointer."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keep the field in a still state."
+    },
+    {
+      "name": "quality",
+      "type": "number",
+      "default": "1",
+      "description": "Warp detail: values below 0.6 use one noise octave; other values use two."
+    }
+  ],
+  "variants": [
+    "Layered color shells",
+    "Pointer tilt",
+    "Hue drift and breathing pulse",
+    "Paused and reduced-motion still states"
+  ],
+  "guidance": [
+    "Prefer three to seven shells for large preview panels.",
+    "Use colors with enough contrast for the overlapping screen-blended shells."
+  ]
+}

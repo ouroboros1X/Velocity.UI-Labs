@@ -1,0 +1,30 @@
+{
+  "id": "vx-reviews",
+  "description": "Filter ratings and submit a local review.",
+  "usage": "\"use client\"\n\nimport { ReviewBoard } from \"velocity-ui-labs/blocks/vx-reviews\"\n\nexport default function Example() {\n  return (<ReviewBoard initialReviews={[{stars:4,body:\"Well made\"}]} />)\n}",
+  "guidance": [
+    "Filter from one to five stars. Submitting a nonblank review resets the filter and calls onReview.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ReviewBoard",
+      "signature": "ReviewBoard({ initialReviews, onReview }: { initialReviews: { stars: number; body: string; }[]; onReview?: (stars: number, body: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "initialReviews",
+          "type": "{ stars: number; body: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onReview",
+          "type": "((stars: number, body: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

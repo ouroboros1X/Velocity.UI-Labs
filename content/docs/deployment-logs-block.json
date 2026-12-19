@@ -1,0 +1,153 @@
+{
+  "id": "deployment-logs-block",
+  "name": "Deployment Logs Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/deployment-logs-block",
+  "variants": [
+    {
+      "id": "deployment-logs-block",
+      "route": "#block/deployment-logs-block",
+      "label": "Deployment Logs Block",
+      "description": "Streaming deployment log viewer with severity filtering, search, pause toggle, and clipboard copy.",
+      "source": "components/blocks/examples/deployment-logs-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DeploymentLogsBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/deployment-logs-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/deployment-logs-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/deployment-logs-block",
+        "usage": "import { DeploymentLogsBlock } from \"velocity-ui-labs\"\n\n<DeploymentLogsBlock />",
+        "version": "0.1.0",
+        "purpose": "Streaming deployment log viewer with severity filtering, search, pause toggle, and clipboard copy.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/deployment-logs-block.tsx",
+          "url": "/examples/files/components/blocks/examples/deployment-logs-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/deployment-logs-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/deployment-logs-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/deployment-logs-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Live\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Live\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/deployment-logs-block.tsx",
+          "exports": [
+            {
+              "name": "DeploymentLogsBlockVariant",
+              "kind": "type",
+              "signature": "export type DeploymentLogsBlockVariant = \"Live\" | \"Archived\";",
+              "fields": []
+            },
+            {
+              "name": "DeploymentLogsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Live\",\n  className = \"\",\n}: DeploymentLogsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DeploymentLogsBlockVariant",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DeploymentLogsBlockProps",
+              "kind": "type",
+              "signature": "export interface DeploymentLogsBlockProps {\n  variant?: DeploymentLogsBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DeploymentLogsBlockVariant",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DeploymentLogsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DeploymentLogsBlock variant={variant as DeploymentLogsBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setStreaming((s) => !s)}",
+        "button onClick={copyLogs}",
+        "button onClick={() => setLevel(item)}",
+        "input onChange={(e) => setSearch(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/deployment-logs-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Live\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Live",
+        "Archived"
+      ],
+      "control": null
+    }
+  ]
+}

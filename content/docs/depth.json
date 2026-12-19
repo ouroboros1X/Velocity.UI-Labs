@@ -1,0 +1,178 @@
+{
+  "id": "depth",
+  "name": "Depth Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/depth-chart",
+  "variants": [
+    {
+      "id": "depth",
+      "route": "#block/depth-chart",
+      "label": "Depth Chart",
+      "description": "Cumulative bid and ask liquidity either side of the mid, with a crosshair that reports resting size.",
+      "source": "components/blocks/examples/depth.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BitcoinDepthChart",
+            "DefaultDepthChart"
+          ],
+          "file": "app/registry/charts/depth-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/depth-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/depth",
+        "usage": "\"use client\"\n\nimport { DefaultDepthChart } from \"velocity-ui-labs/blocks/depth\"\n\nexport default function Example() {\n  return (<DefaultDepthChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Cumulative bid and ask liquidity either side of the mid, with a crosshair that reports resting size.",
+        "guidance": [
+          "The DefaultDepthChart example uses sample data. Use DepthChart to supply your own series and settings. Preset exports include DefaultDepthChart, BitcoinDepthChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/depth.tsx",
+          "url": "/examples/files/components/blocks/examples/depth.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/depth-chart.tsx",
+          "url": "/examples/files/app/registry/charts/depth-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/depth.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/depth-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultDepthChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: DepthChartProps)",
+              "fields": []
+            },
+            {
+              "name": "BitcoinDepthChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: DepthChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DepthChartProps",
+              "kind": "type",
+              "signature": "export interface DepthChartProps {\n  className?: string;\n  book?: OrderBook;\n  symbol?: string;\n  name?: string;\n  height?: number;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "book",
+                  "type": "OrderBook",
+                  "required": false,
+                  "default": "SOL_BOOK"
+                },
+                {
+                  "name": "symbol",
+                  "type": "string",
+                  "required": false,
+                  "default": "'SOL'"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Solana · USDC'"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "320"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BitcoinDepthChart",
+        "DefaultDepthChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "ChartState onRetry={onRetry}",
+        "svg onPointerMove={(e) => onMove(e.clientX)}",
+        "svg onPointerDown={(e) => onMove(e.clientX)}",
+        "svg onPointerLeave={() => setHoverX(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/depth\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Bitcoin"
+      ],
+      "control": null
+    }
+  ]
+}

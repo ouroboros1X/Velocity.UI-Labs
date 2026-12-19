@@ -1,0 +1,148 @@
+{
+  "id": "usage-tier-overage-block",
+  "name": "Usage Tier Overage Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/usage-tier-overage-block",
+  "variants": [
+    {
+      "id": "usage-tier-overage-block",
+      "route": "#block/usage-tier-overage-block",
+      "label": "Usage Tier Overage Block",
+      "description": "Metered billing quota breakdown with overage-only filter.",
+      "source": "components/blocks/examples/usage-tier-overage-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "UsageTierOverageBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/usage-tier-overage-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-tier-overage-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/usage-tier-overage-block",
+        "usage": "import { UsageTierOverageBlock } from \"velocity-ui-labs\"\n\n<UsageTierOverageBlock />",
+        "version": "0.1.0",
+        "purpose": "Metered billing quota breakdown with overage-only filter.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/usage-tier-overage-block.tsx",
+          "url": "/examples/files/components/blocks/examples/usage-tier-overage-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/usage-tier-overage-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/usage-tier-overage-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/usage-tier-overage-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Metered\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Metered\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-tier-overage-block.tsx",
+          "exports": [
+            {
+              "name": "UsageTierOverageBlockVariant",
+              "kind": "type",
+              "signature": "export type UsageTierOverageBlockVariant = \"Metered\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "UsageTierOverageBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Metered\",\n  className = \"\",\n}: UsageTierOverageBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageTierOverageBlockVariant",
+                  "required": false,
+                  "default": "\"Metered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "UsageTierOverageBlockProps",
+              "kind": "type",
+              "signature": "export interface UsageTierOverageBlockProps {\n  variant?: UsageTierOverageBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageTierOverageBlockVariant",
+                  "required": false,
+                  "default": "\"Metered\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UsageTierOverageBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "UsageTierOverageBlock variant={variant as UsageTierOverageBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setShowOverageOnly((s) => !s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/usage-tier-overage-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Metered\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Metered",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

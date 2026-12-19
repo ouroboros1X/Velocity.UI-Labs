@@ -1,0 +1,148 @@
+{
+  "id": "llm-eval-benchmark-block",
+  "name": "LLM Eval Benchmark Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/llm-eval-benchmark-block",
+  "variants": [
+    {
+      "id": "llm-eval-benchmark-block",
+      "route": "#block/llm-eval-benchmark-block",
+      "label": "LLM Eval Benchmark Block",
+      "description": "Side-by-side LLM benchmark comparing accuracy and latency across models.",
+      "source": "components/blocks/examples/llm-eval-benchmark-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "LlmEvalBenchmarkBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/llm-eval-benchmark-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/llm-eval-benchmark-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/llm-eval-benchmark-block",
+        "usage": "import { LlmEvalBenchmarkBlock } from \"velocity-ui-labs\"\n\n<LlmEvalBenchmarkBlock />",
+        "version": "0.1.0",
+        "purpose": "Side-by-side LLM benchmark comparing accuracy and latency across models.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/llm-eval-benchmark-block.tsx",
+          "url": "/examples/files/components/blocks/examples/llm-eval-benchmark-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/llm-eval-benchmark-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/llm-eval-benchmark-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/llm-eval-benchmark-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Accuracy\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Accuracy\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/llm-eval-benchmark-block.tsx",
+          "exports": [
+            {
+              "name": "LlmEvalBenchmarkBlockVariant",
+              "kind": "type",
+              "signature": "export type LlmEvalBenchmarkBlockVariant = \"Accuracy\" | \"Latency\";",
+              "fields": []
+            },
+            {
+              "name": "LlmEvalBenchmarkBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Accuracy\",\n  className = \"\",\n}: LlmEvalBenchmarkBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LlmEvalBenchmarkBlockVariant",
+                  "required": false,
+                  "default": "\"Accuracy\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LlmEvalBenchmarkBlockProps",
+              "kind": "type",
+              "signature": "export interface LlmEvalBenchmarkBlockProps {\n  variant?: LlmEvalBenchmarkBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "LlmEvalBenchmarkBlockVariant",
+                  "required": false,
+                  "default": "\"Accuracy\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LlmEvalBenchmarkBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "LlmEvalBenchmarkBlock variant={variant as LlmEvalBenchmarkBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setMetric(m)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/llm-eval-benchmark-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Accuracy\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Accuracy",
+        "Latency"
+      ],
+      "control": null
+    }
+  ]
+}

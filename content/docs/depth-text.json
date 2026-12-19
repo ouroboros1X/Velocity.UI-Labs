@@ -1,0 +1,150 @@
+{
+  "id": "depth-text",
+  "name": "Depth Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/depth-text",
+  "variants": [
+    {
+      "id": "depth-text",
+      "route": "#ui/depth-text",
+      "label": "Depth Text",
+      "description": "Pointer parallax shifts layered extruded typography.",
+      "source": "app/registry/depth-text/depth-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "DepthText"
+          ],
+          "file": "components/spectrumui/depth-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/depth-text.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/depth-text/depth-text-demo.tsx",
+          "url": "/examples/files/app/registry/depth-text/depth-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/depth-text.tsx",
+          "url": "/examples/files/components/spectrumui/depth-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/depth-text/depth-text-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/depth-text.tsx",
+          "exports": [
+            {
+              "name": "DepthText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({text,depth=12,color=\"#151827\",accentColor=\"#a78bfa\",className=\"\",...props}:DepthTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#151827\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a78bfa\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "DepthTextProps",
+              "kind": "type",
+              "signature": "export interface DepthTextProps extends React.HTMLAttributes<HTMLSpanElement>{text:string;depth?:number;color?:string;accentColor?:string}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "depth",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#151827\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a78bfa\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DepthText"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "span onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();setTilt({x:(e.clientX-r.left-r.width/2)/r.width,y:(e.clientY-r.top-r.height/2)/r.height})}}",
+        "span onPointerLeave={()=>setTilt({x:0,y:0})}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/depth-text/depth-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

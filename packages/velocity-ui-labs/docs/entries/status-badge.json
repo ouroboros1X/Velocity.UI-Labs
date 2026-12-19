@@ -1,0 +1,38 @@
+{
+  "id": "status-badge",
+  "description": "Pair a status icon with a visible label.",
+  "usage": "\"use client\"\n\nimport { StatusBadge } from \"velocity-ui-labs/catalog/status-badge\"\n\nexport default function Example() {\n  return (<StatusBadge status=\"in-progress\" />)\n}",
+  "guidance": [
+    "The icon is decorative. Only in-progress rotates and honors reduced motion. Override label for translations.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "StatusBadge",
+      "signature": "StatusBadge({ status, label }: { status: Status; label?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "status",
+          "type": "Status",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "pending",
+    "failed",
+    "success",
+    "in-progress",
+    "in-review",
+    "submitted",
+    "expired"
+  ]
+}

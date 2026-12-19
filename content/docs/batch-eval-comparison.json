@@ -1,0 +1,147 @@
+{
+  "id": "batch-eval-comparison",
+  "name": "Batch Eval Comparison",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/batch-eval-comparison",
+  "variants": [
+    {
+      "id": "batch-eval-comparison",
+      "route": "#block/batch-eval-comparison",
+      "label": "Batch Eval Comparison",
+      "description": "Interactive Batch Eval Comparison block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/batch-eval-comparison.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BatchEvalComparison"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/batch-eval-comparison.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/batch-eval-comparison.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/batch-eval-comparison",
+        "usage": "<BatchEvalComparison />",
+        "version": "0.1.0",
+        "purpose": "Interactive Batch Eval Comparison block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/batch-eval-comparison.tsx",
+          "url": "/examples/files/components/blocks/examples/batch-eval-comparison.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/batch-eval-comparison.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/batch-eval-comparison.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/batch-eval-comparison.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/batch-eval-comparison.tsx",
+          "exports": [
+            {
+              "name": "BatchEvalComparison",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BatchEvalComparisonProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BatchEvalComparisonVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BatchEvalComparisonProps",
+              "kind": "type",
+              "signature": "export interface BatchEvalComparisonProps {\n  variant?: BatchEvalComparisonVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BatchEvalComparisonVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BatchEvalComparison"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BatchEvalComparison variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/batch-eval-comparison\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

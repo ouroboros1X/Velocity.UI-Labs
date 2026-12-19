@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlighter-text",
+  "type": "registry:component",
+  "title": "Highlighter Text",
+  "description": "Expressive text emphasis inline component with hand-drawn underline, marker sweep, corner box and shimmer sheen.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/highlighter-text/highlighter-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/highlighter-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport type HighlighterVariant = \"underline\" | \"box\" | \"marker\" | \"shimmer\"\n\nexport interface HighlighterTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  variant?: HighlighterVariant\n  color?: string\n  children: React.ReactNode\n}\n\n/** Expressive text emphasis inline component with hand-drawn underline, marker sweep, corner bracket box and shimmer sheen. */\nexport function HighlighterText({\n  variant = \"underline\",\n  color = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: HighlighterTextProps) {\n  if (variant === \"box\") {\n    return (\n      <span\n        className={[\n          \"relative inline-block rounded-md border px-2 py-0.5 font-semibold\",\n          className,\n        ]\n          .filter(Boolean)\n          .join(\" \")}\n        style={{ borderColor: color, backgroundColor: `${color}15` }}\n        {...props}\n      >\n        {children}\n      </span>\n    )\n  }\n\n  if (variant === \"marker\") {\n    return (\n      <span\n        className={[\"relative inline-block px-1.5 font-semibold\", className].filter(Boolean).join(\" \")}\n        style={{\n          background: `linear-gradient(105deg, transparent 2%, ${color}40 6%, ${color}55 94%, transparent 98%)`,\n          borderRadius: \"4px\",\n        }}\n        {...props}\n      >\n        {children}\n      </span>\n    )\n  }\n\n  if (variant === \"shimmer\") {\n    return (\n      <span\n        className={[\n          \"inline-block bg-clip-text font-bold text-transparent\",\n          className,\n        ]\n          .filter(Boolean)\n          .join(\" \")}\n        style={{\n          backgroundImage: `linear-gradient(110deg, #64748b 25%, ${color} 48%, #f8fafc 50%, ${color} 52%, #64748b 75%)`,\n          backgroundSize: \"240% 100%\",\n          animation: \"vui-text-shimmer 2.8s linear infinite\",\n        }}\n        {...props}\n      >\n        {children}\n        <style>{`@keyframes vui-text-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -40% 0; } }`}</style>\n      </span>\n    )\n  }\n\n  return (\n    <span className={[\"relative inline-block font-semibold\", className].filter(Boolean).join(\" \")} {...props}>\n      <span>{children}</span>\n      <svg\n        aria-hidden=\"true\"\n        viewBox=\"0 0 120 12\"\n        preserveAspectRatio=\"none\"\n        className=\"pointer-events-none absolute -bottom-1 left-0 h-2 w-full overflow-visible\"\n      >\n        <path\n          d=\"M2 8 Q 45 2, 118 7\"\n          fill=\"none\"\n          stroke={color}\n          strokeWidth={3}\n          strokeLinecap=\"round\"\n        />\n      </svg>\n    </span>\n  )\n}\n"
+    }
+  ]
+}

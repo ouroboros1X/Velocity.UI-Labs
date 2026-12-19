@@ -1,0 +1,147 @@
+{
+  "id": "rest-endpoint-explorer",
+  "name": "Rest Endpoint Explorer",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/rest-endpoint-explorer",
+  "variants": [
+    {
+      "id": "rest-endpoint-explorer",
+      "route": "#block/rest-endpoint-explorer",
+      "label": "Rest Endpoint Explorer",
+      "description": "Interactive Rest Endpoint Explorer block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/rest-endpoint-explorer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RestEndpointExplorer"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/rest-endpoint-explorer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/rest-endpoint-explorer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/rest-endpoint-explorer",
+        "usage": "<RestEndpointExplorer />",
+        "version": "0.1.0",
+        "purpose": "Interactive Rest Endpoint Explorer block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/rest-endpoint-explorer.tsx",
+          "url": "/examples/files/components/blocks/examples/rest-endpoint-explorer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/rest-endpoint-explorer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/rest-endpoint-explorer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/rest-endpoint-explorer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/rest-endpoint-explorer.tsx",
+          "exports": [
+            {
+              "name": "RestEndpointExplorer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: RestEndpointExplorerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RestEndpointExplorerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RestEndpointExplorerProps",
+              "kind": "type",
+              "signature": "export interface RestEndpointExplorerProps {\n  variant?: RestEndpointExplorerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RestEndpointExplorerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RestEndpointExplorer"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RestEndpointExplorer variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/rest-endpoint-explorer\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

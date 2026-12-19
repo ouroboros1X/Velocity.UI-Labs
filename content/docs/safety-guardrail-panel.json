@@ -1,0 +1,147 @@
+{
+  "id": "safety-guardrail-panel",
+  "name": "Safety Guardrail Panel",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/safety-guardrail-panel",
+  "variants": [
+    {
+      "id": "safety-guardrail-panel",
+      "route": "#block/safety-guardrail-panel",
+      "label": "Safety Guardrail Panel",
+      "description": "Interactive Safety Guardrail Panel block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/safety-guardrail-panel.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SafetyGuardrailPanel"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/safety-guardrail-panel.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/safety-guardrail-panel.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/safety-guardrail-panel",
+        "usage": "<SafetyGuardrailPanel />",
+        "version": "0.1.0",
+        "purpose": "Interactive Safety Guardrail Panel block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/safety-guardrail-panel.tsx",
+          "url": "/examples/files/components/blocks/examples/safety-guardrail-panel.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/safety-guardrail-panel.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/safety-guardrail-panel.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/safety-guardrail-panel.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/safety-guardrail-panel.tsx",
+          "exports": [
+            {
+              "name": "SafetyGuardrailPanel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SafetyGuardrailPanelProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SafetyGuardrailPanelVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SafetyGuardrailPanelProps",
+              "kind": "type",
+              "signature": "export interface SafetyGuardrailPanelProps {\n  variant?: SafetyGuardrailPanelVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SafetyGuardrailPanelVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SafetyGuardrailPanel"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SafetyGuardrailPanel variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/safety-guardrail-panel\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

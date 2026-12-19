@@ -1,0 +1,148 @@
+{
+  "id": "announcement-strip",
+  "name": "Top Announcement Bar",
+  "category": "Social-proof",
+  "block": true,
+  "route": "#block/top-announcement-bar",
+  "variants": [
+    {
+      "id": "announcement-strip",
+      "route": "#block/top-announcement-bar",
+      "label": "Top Announcement Bar",
+      "description": "Dismissible release announcement banner for docs and marketing.",
+      "source": "components/blocks/examples/announcement-strip.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AnnouncementStrip"
+          ],
+          "file": "components/spectrumui/blocks/social-proof/announcement-strip.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/social-proof/announcement-strip.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/announcement-strip",
+        "usage": "<AnnouncementStrip />",
+        "version": "0.1.0",
+        "purpose": "Dismissible release announcement banner for docs and marketing.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/announcement-strip.tsx",
+          "url": "/examples/files/components/blocks/examples/announcement-strip.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/social-proof/announcement-strip.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/social-proof/announcement-strip.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/announcement-strip.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/social-proof/announcement-strip.tsx",
+          "exports": [
+            {
+              "name": "AnnouncementStrip",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: AnnouncementStripProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnnouncementStripVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnnouncementStripProps",
+              "kind": "type",
+              "signature": "export interface AnnouncementStripProps {\n  variant?: AnnouncementStripVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AnnouncementStripVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnnouncementStrip"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AnnouncementStrip variant={variant as 'Grid' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenIdx((i) => (i + 1) % ENTRIES.length)}",
+        "button onClick={() => setOpenIdx(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/announcement-strip\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/social-proof",
+      "external": false,
+      "options": [
+        "Grid",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

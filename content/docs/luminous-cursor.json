@@ -1,0 +1,155 @@
+{
+  "id": "luminous-cursor",
+  "name": "Luminous Cursor",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/luminous-cursor",
+  "variants": [
+    {
+      "id": "luminous-cursor",
+      "route": "#ui/luminous-cursor",
+      "label": "Luminous Cursor",
+      "description": "Pointer reactive neon, electric arcs, or crystal orb effects for content.",
+      "source": "app/registry/luminous-cursor/luminous-cursor-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "LuminousCursor"
+          ],
+          "file": "components/spectrumui/luminous-cursor.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/luminous-cursor/luminous-cursor-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/luminous-cursor.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/luminous-cursor/luminous-cursor-demo.tsx",
+          "url": "/examples/files/app/registry/luminous-cursor/luminous-cursor-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/luminous-cursor.tsx",
+          "url": "/examples/files/components/spectrumui/luminous-cursor.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/luminous-cursor/luminous-cursor-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/luminous-cursor.tsx",
+          "exports": [
+            {
+              "name": "LuminousCursorMode",
+              "kind": "type",
+              "signature": "export type LuminousCursorMode = \"neon\" | \"electric\" | \"crystal\" | \"glow\" | \"strands\"",
+              "fields": []
+            },
+            {
+              "name": "LuminousCursor",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({mode=\"neon\",color=\"#5eead4\",children,className=\"\",...props}:LuminousCursorProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "LuminousCursorMode",
+                  "required": false,
+                  "default": "\"neon\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#5eead4\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "LuminousCursorProps",
+              "kind": "type",
+              "signature": "export interface LuminousCursorProps extends React.HTMLAttributes<HTMLDivElement> { mode?: LuminousCursorMode; color?: string; children: React.ReactNode }",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "LuminousCursorMode",
+                  "required": false,
+                  "default": "\"neon\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#5eead4\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LuminousCursor"
+      ],
+      "sampleText": [
+        "VELOCITY"
+      ],
+      "attributes": [
+        "button onClick={()=>setMode(x)}"
+      ],
+      "events": [
+        "button onClick={()=>setMode(x)}",
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();setP({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100,active:true})}}",
+        "div onPointerLeave={()=>setP(v=>({...v,active:false}))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/luminous-cursor/luminous-cursor-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

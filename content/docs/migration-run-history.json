@@ -1,0 +1,147 @@
+{
+  "id": "migration-run-history",
+  "name": "Migration Run History",
+  "category": "Tables-directories",
+  "block": true,
+  "route": "#block/migration-run-history",
+  "variants": [
+    {
+      "id": "migration-run-history",
+      "route": "#block/migration-run-history",
+      "label": "Migration Run History",
+      "description": "Interactive Migration Run History block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/migration-run-history.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MigrationRunHistory"
+          ],
+          "file": "components/spectrumui/blocks/tables-directories/migration-run-history.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables-directories/migration-run-history.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/migration-run-history",
+        "usage": "<MigrationRunHistory />",
+        "version": "0.1.0",
+        "purpose": "Interactive Migration Run History block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/migration-run-history.tsx",
+          "url": "/examples/files/components/blocks/examples/migration-run-history.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables-directories/migration-run-history.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables-directories/migration-run-history.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/migration-run-history.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables-directories/migration-run-history.tsx",
+          "exports": [
+            {
+              "name": "MigrationRunHistory",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: MigrationRunHistoryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MigrationRunHistoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MigrationRunHistoryProps",
+              "kind": "type",
+              "signature": "export interface MigrationRunHistoryProps {\n  variant?: MigrationRunHistoryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MigrationRunHistoryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MigrationRunHistory"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MigrationRunHistory variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/migration-run-history\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

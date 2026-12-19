@@ -1,0 +1,220 @@
+{
+  "id": "album-rail",
+  "name": "Album Rail",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/album-rail",
+  "variants": [
+    {
+      "id": "album-rail",
+      "route": "#ui/album-rail",
+      "label": "Album Rail",
+      "description": "A draggable fan of album sleeves with selectable covers, a spinning vinyl reveal, captions and autoplay.",
+      "source": "app/registry/album-rail/album-rail-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AlbumRail"
+          ],
+          "file": "components/spectrumui/album-rail.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/album-rail/album-rail-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/album-rail.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/album-rail",
+        "usage": "<AlbumRail items={[{src:\"/cover.jpg\",alt:\"Album cover\",title:\"A title\"}]} vinyl draggable controls />",
+        "version": "0.1.0",
+        "purpose": "A responsive fan of album sleeves with selectable artwork, vinyl reveal, captions and navigation controls.",
+        "guidance": [
+          "Use square or portrait cover art for predictable sleeve cropping.",
+          "Provide meaningful alt text; the active sleeve also exposes its album title and subtitle.",
+          "Keyboard users can focus the rail and use left/right arrows and Enter or Space.",
+          "Drag and swipe advance by distance, with a short momentum boost for fast gestures.",
+          "Autoplay pauses when the pointer is over the rail and while a record is playing."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/album-rail/album-rail-demo.tsx",
+          "url": "/examples/files/app/registry/album-rail/album-rail-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/album-rail.tsx",
+          "url": "/examples/files/components/spectrumui/album-rail.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/album-rail/album-rail-demo.tsx",
+          "exports": [
+            {
+              "name": "AlbumRailDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/album-rail.tsx",
+          "exports": [
+            {
+              "name": "AlbumRailItem",
+              "kind": "type",
+              "signature": "export type AlbumRailItem = { src: string; alt: string; title?: string; subtitle?: string; href?: string }",
+              "fields": [
+                {
+                  "name": "src",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "alt",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AlbumRailHandle",
+              "kind": "type",
+              "signature": "export type AlbumRailHandle = { next: () => void; previous: () => void; goTo: (index: number) => void; play: () => void; stop: () => void }",
+              "fields": [
+                {
+                  "name": "next",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "previous",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "goTo",
+                  "type": "(index: number) => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "play",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "stop",
+                  "type": "() => void",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AlbumRail",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AlbumRail"
+      ],
+      "sampleText": [
+        "Previous",
+        "Next",
+        "Vinyl",
+        "Autoplay",
+        "Drag sleeves, use arrows, or scrub the ruler"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => rail.current?.previous()}",
+        "button type=\"button\"",
+        "button onClick={() => rail.current?.next()}",
+        "button type=\"button\"",
+        "button onClick={() => setVinyl(value => !value)}",
+        "button type=\"button\"",
+        "button onClick={() => setAutoplay(value => !value)}"
+      ],
+      "events": [
+        "button onClick={() => rail.current?.previous()}",
+        "button onClick={() => rail.current?.next()}",
+        "button onClick={() => setVinyl(value => !value)}",
+        "button onClick={() => setAutoplay(value => !value)}",
+        "section onPointerEnter={() => setHovered(true)}",
+        "section onPointerLeave={() => setHovered(false)}",
+        "section onPointerDown={onDown}",
+        "section onPointerMove={onMove}",
+        "section onPointerUp={onUp}",
+        "section onPointerCancel={cancelDrag}",
+        "section onWheel={onWheel}",
+        "div onKeyDown={event => { if (event.key === \"ArrowRight\") goTo(index + 1); if (event.key === \"ArrowLeft\") goTo(index - 1); if (event.key === \"Enter\" || event.key === \" \") { event.preventDefault(); play() } }}",
+        "button onClick={() => { if (ignoreClick.current) return; if (itemIndex !== index) goTo(itemIndex); else play() }}",
+        "button onClick={event => { event.stopPropagation(); playing ? stop() : play() }}",
+        "button onClick={() => goTo(index - 1)}",
+        "button onClick={() => goTo(i)}",
+        "button onClick={() => goTo(index + 1)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--album-accent)",
+        "var(--album-opacity)",
+        "var(--album-x)",
+        "var(--album-angle)",
+        "var(--album-z)",
+        "var(--album-distance)",
+        "var(--album-vinyl)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/album-rail/album-rail-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/album-rail",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

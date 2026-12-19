@@ -1,0 +1,159 @@
+{
+  "id": "phone-input",
+  "name": "Phone Input",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/phone-input",
+  "variants": [
+    {
+      "id": "phone-input",
+      "route": "#ui/phone-input",
+      "label": "Phone Input",
+      "description": "International phone input pairing a country dial-code selector with automatic digit grouping.",
+      "source": "app/registry/phone-input/phone-input-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "PhoneInput"
+          ],
+          "file": "components/spectrumui/phone-input.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/phone-input.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/phone-input",
+        "usage": "<PhoneInput defaultValue=\"(415) 555-0192\" />",
+        "version": "0.1.0",
+        "purpose": "International phone input pairing a country dial-code selector with automatic digit grouping.",
+        "guidance": [
+          "Formats up to 10 national digits cleanly; supports controlled or uncontrolled state.",
+          "Provide custom country dial options, controlled value and onChange callback."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/phone-input/phone-input-demo.tsx",
+          "url": "/examples/files/app/registry/phone-input/phone-input-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/phone-input.tsx",
+          "url": "/examples/files/components/spectrumui/phone-input.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/phone-input/phone-input-demo.tsx",
+          "exports": [
+            {
+              "name": "PhoneInputDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/phone-input.tsx",
+          "exports": [
+            {
+              "name": "PhoneInput",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  value,\n  defaultValue = \"(415) 555-0192\",\n  onChange,\n  countries = DEFAULT_COUNTRIES,\n  className,\n  ...props\n}: PhoneInputProps)",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"(415) 555-0192\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(formatted: string, countryCode: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "countries",
+                  "type": "CountryOption[]",
+                  "required": false,
+                  "default": "DEFAULT_COUNTRIES"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PhoneInputProps",
+              "kind": "type",
+              "signature": "export interface PhoneInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\"> {\n  value?: string\n  defaultValue?: string\n  onChange?: (formatted: string, countryCode: string) => void\n  countries?: CountryOption[]\n}",
+              "fields": [
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"(415) 555-0192\""
+                },
+                {
+                  "name": "onChange",
+                  "type": "(formatted: string, countryCode: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "countries",
+                  "type": "CountryOption[]",
+                  "required": false,
+                  "default": "DEFAULT_COUNTRIES"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PhoneInput"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => {\n          setCountry(e.target.value)\n          onChange?.(val, e.target.value)\n        }}",
+        "input onChange={(e) => {\n          const next = formatDigits(e.target.value)\n          if (!value) setInternal(next)\n          onChange?.(next, country)\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/phone-input/phone-input-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

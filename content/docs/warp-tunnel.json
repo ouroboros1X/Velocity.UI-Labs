@@ -1,0 +1,276 @@
+{
+  "id": "warp-tunnel",
+  "name": "Warp Tunnel",
+  "category": "Backgrounds",
+  "block": false,
+  "route": "#ui/warp-tunnel",
+  "variants": [
+    {
+      "id": "warp-tunnel",
+      "route": "#ui/warp-tunnel",
+      "label": "Warp Tunnel",
+      "description": "Pointer-steerable 3D perspective lightspeed streaks, receding retro grid, vortex tunnel, canyon ridges, neural corridor and glitter warp.",
+      "source": "app/registry/warp-tunnel/warp-tunnel-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "WarpTunnel"
+          ],
+          "file": "components/spectrumui/warp-tunnel.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/warp-tunnel/warp-tunnel-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/warp-tunnel.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/warp-tunnel",
+        "usage": "<WarpTunnel mode=\"lightspeed\" density={90} interactive />",
+        "version": "0.1.0",
+        "purpose": "Pointer-steerable 3D perspective lightspeed streaks, receding retro grid, vortex tunnel, canyon ridges, neural corridor and glitter warp.",
+        "guidance": [
+          "Adjust speed and density to tune between serene starfields and hyperspace motion.",
+          "Interactive pointer steering works smoothly without stealing pointer events from foreground CTAs."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/warp-tunnel/warp-tunnel-demo.tsx",
+          "url": "/examples/files/app/registry/warp-tunnel/warp-tunnel-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/warp-tunnel.tsx",
+          "url": "/examples/files/components/spectrumui/warp-tunnel.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/warp-tunnel/warp-tunnel-demo.tsx",
+          "exports": [
+            {
+              "name": "WarpTunnelDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/warp-tunnel.tsx",
+          "exports": [
+            {
+              "name": "WarpTunnelMode",
+              "kind": "type",
+              "signature": "export type WarpTunnelMode =\n  | \"lightspeed\"\n  | \"perspective-grid\"\n  | \"vortex\"\n  | \"canyon\"\n  | \"neural-tunnel\"\n  | \"glitter\"",
+              "fields": []
+            },
+            {
+              "name": "WarpTunnel",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"lightspeed\",\n  primaryColor = \"#38bdf8\",\n  secondaryColor = \"#a855f7\",\n  backgroundColor = \"#04060c\",\n  density = 90,\n  speed = 1,\n  interactive = true,\n  paused = false,\n  width = \"100%\",\n  height = \"100%\",\n  className,\n  style,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: WarpTunnelProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "WarpTunnelMode",
+                  "required": false,
+                  "default": "\"lightspeed\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#04060c\""
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WarpTunnelProps",
+              "kind": "type",
+              "signature": "export interface WarpTunnelProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"color\"> {\n  mode?: WarpTunnelMode\n  primaryColor?: string\n  secondaryColor?: string\n  backgroundColor?: string\n  density?: number\n  speed?: number\n  interactive?: boolean\n  paused?: boolean\n  width?: number | string\n  height?: number | string\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "WarpTunnelMode",
+                  "required": false,
+                  "default": "\"lightspeed\""
+                },
+                {
+                  "name": "primaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "secondaryColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#04060c\""
+                },
+                {
+                  "name": "density",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "width",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                },
+                {
+                  "name": "height",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"100%\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WarpTunnel"
+      ],
+      "sampleText": [
+        "Warp Tunnel ·",
+        "Steer the vanishing point with your cursor"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive || e.pointerType === \"touch\") return\n        const r = e.currentTarget.getBoundingClientRect()\n        ptr.current = {\n          x: (e.clientX - r.left) / Math.max(1, r.width),\n          y: (e.clientY - r.top) / Math.max(1, r.height),\n          active: true,\n        }\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        ptr.current.active = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/warp-tunnel/warp-tunnel-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

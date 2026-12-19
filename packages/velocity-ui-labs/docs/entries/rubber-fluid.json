@@ -1,0 +1,213 @@
+{
+  "id": "rubber-fluid",
+  "description": "A unified rubber and satin fold surface with animated light, hover swell, click ripples and configurable fabric detail.",
+  "usage": "<RubberFluid material=\"satin\" angle={-20} swell={1} clickRipples />",
+  "props": [
+    {
+      "name": "material",
+      "type": "\"rubber\" | \"satin\"",
+      "default": "\"rubber\"",
+      "description": "Select rubber or fine satin fold rendering."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "0",
+      "description": "Rotate fold direction in degrees; for satin zero gives vertical folds."
+    },
+    {
+      "name": "detail",
+      "type": "number",
+      "default": "0.5",
+      "description": "Add smaller secondary folds."
+    },
+    {
+      "name": "highlight",
+      "type": "number",
+      "default": "1",
+      "description": "Highlight brightness."
+    },
+    {
+      "name": "flow",
+      "type": "number",
+      "default": "1",
+      "description": "Fold movement multiplier."
+    },
+    {
+      "name": "swell",
+      "type": "number",
+      "default": "0.45",
+      "description": "Pointer swell height."
+    },
+    {
+      "name": "swellRadius",
+      "type": "number",
+      "default": "0.22",
+      "description": "Pointer swell radius relative to component height."
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": "0",
+      "description": "Change the fold arrangement."
+    },
+    {
+      "name": "clickRipples",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable stacking waves from pointer clicks or taps."
+    },
+    {
+      "name": "colors",
+      "type": "readonly [string, string]",
+      "default": "[\"#9d0fd9\", \"#ff12ff\"]",
+      "description": "The first color shades fold edges; the second colors reflective crests."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"transparent\"",
+      "description": "Background behind the folded surface."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Speed of the slow drift."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": "1",
+      "description": "Fold size."
+    },
+    {
+      "name": "foldDepth",
+      "type": "number",
+      "default": "1",
+      "description": "Relief depth under the studio light."
+    },
+    {
+      "name": "gloss",
+      "type": "number",
+      "default": "0.2",
+      "description": "Reflection strength."
+    },
+    {
+      "name": "sheen",
+      "type": "number",
+      "default": "0.12",
+      "description": "Soft rim light."
+    },
+    {
+      "name": "roughness",
+      "type": "number",
+      "default": "0.4",
+      "description": "Highlight softness."
+    },
+    {
+      "name": "lightAngle",
+      "type": "number",
+      "default": "135",
+      "description": "Studio light angle in degrees."
+    },
+    {
+      "name": "contrast",
+      "type": "number",
+      "default": "5",
+      "description": "Fold contrast against the background."
+    },
+    {
+      "name": "waveStrength",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of click/tap waves, from zero to three."
+    },
+    {
+      "name": "iterations",
+      "type": "number",
+      "default": "10",
+      "description": "Number of fold layers, clamped to 2–24."
+    },
+    {
+      "name": "rotationRate",
+      "type": "number",
+      "default": "2",
+      "description": "Relative turn between fold layers."
+    },
+    {
+      "name": "warpPower",
+      "type": "number",
+      "default": "1.5",
+      "description": "Stretch of the rubber flow."
+    },
+    {
+      "name": "seedFactor",
+      "type": "number",
+      "default": "1",
+      "description": "Pattern variation factor."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "description": "Overall opacity."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable hover response and click/tap waves."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Animate folds settling into view."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause motion."
+    },
+    {
+      "name": "dpr",
+      "type": "number",
+      "default": "2",
+      "description": "Maximum device-pixel ratio."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Root width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Root height."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Overlay content that receives pointer input except links and controls."
+    }
+  ],
+  "variants": [
+    "Glossy animated rubber folds",
+    "Pointer-tightened sheen",
+    "Stacking click and tap waves",
+    "Imperative poke and intro replay",
+    "Satin folds with direction and fine-detail controls",
+    "Pointer-following swell and stacked fabric ripples"
+  ],
+  "guidance": [
+    "Set material=\"satin\" to use the fabric-fold variant; angle, detail, flow, swell and seed shape its surface.",
+    "Place short foreground copy above the surface; controls and links do not emit waves.",
+    "Use the forwarded ref to call poke(x, y, strength) or replay().",
+    "Animation pauses offscreen and respects reduced-motion preferences."
+  ]
+}

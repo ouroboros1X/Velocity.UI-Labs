@@ -1,0 +1,302 @@
+{
+  "id": "policy-footer",
+  "name": "Policy Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/policy-footer",
+  "variants": [
+    {
+      "id": "policy-footer",
+      "route": "#block/policy-footer",
+      "label": "Policy Footer",
+      "description": "Cookie-category switches with a save state, over a layered legal row.",
+      "source": "components/blocks/examples/policy-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 @radix-ui/react-switch@^1.1.1 class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PolicyFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/policy-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/policy-footer.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/policy-footer",
+        "usage": "\"use client\"\n\nimport { PolicyFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<PolicyFooter brand=\"Northstar\" categories={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Policy Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/policy-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/policy-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/policy-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/policy-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/switch.tsx",
+          "url": "/examples/files/components/ui/switch.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/policy-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Bar\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Bar\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/policy-footer.tsx",
+          "exports": [
+            {
+              "name": "PolicyFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  legalName,\n  categories,\n  legal,\n  entities = [],\n  onSave,\n  copyright,\n  variant = 'Bar',\n  className,\n}: PolicyFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legalName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "categories",
+                  "type": "CookieCategory[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legal",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "entities",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onSave",
+                  "type": "(enabled: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "PolicyFooterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PolicyFooterProps",
+              "kind": "type",
+              "signature": "export interface PolicyFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  legalName?: string;\n  categories: CookieCategory[];\n  legal?: { label: string; href: string }[];\n  entities?: string[];\n  onSave?: (enabled: string[]) => void;\n  copyright?: string;\n  variant?: PolicyFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legalName",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "categories",
+                  "type": "CookieCategory[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "legal",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "entities",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onSave",
+                  "type": "(enabled: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "PolicyFooterVariant",
+                  "required": false,
+                  "default": "'Bar'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_COOKIES",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "PolicyFooter",
+        "PolicyDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "PolicyFooter variant={variant}",
+        "PolicyDemo variant={variant as 'Bar' | 'Panel'}"
+      ],
+      "events": [
+        "Switch onCheckedChange={onToggle}",
+        "button onClick={() => setOpen((current) => !current)}",
+        "Toggle onToggle={() => !category.locked && toggle(category.id)}",
+        "Button onClick={save}",
+        "button onClick={() => {\n                  setEnabled(categories.map((category) => category.id));\n                  setSaved(false);\n                }}"
+      ],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:justify-between",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/policy-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Bar\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Bar",
+        "Panel"
+      ],
+      "control": null
+    }
+  ]
+}

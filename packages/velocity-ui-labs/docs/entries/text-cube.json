@@ -1,0 +1,18 @@
+{
+  "id": "text-cube",
+  "description": "Tile the six faces of a 3D cube with words, letters, or a deterministic glyph field.",
+  "usage": "<TextCube word=\"VELOCITY\" fill=\"letters\" density={36} />",
+  "props": [
+    { "name": "word", "type": "string", "required": false, "default": "\"x\"", "description": "Text used across the cube faces." },
+    { "name": "fill", "type": "\"word\" | \"letters\" | \"random\"", "required": false, "default": "\"word\"", "description": "Repeat the word, spell it across tiles, or sample a stable glyph field." },
+    { "name": "charset", "type": "string", "required": false, "description": "Glyph source when fill is random." },
+    { "name": "density", "type": "number", "required": false, "default": "36", "description": "Tile density per face, clamped from 9 to 64." },
+    { "name": "cubeSize", "type": "number", "required": false, "default": "280", "description": "Maximum cube size in pixels." },
+    { "name": "color", "type": "string", "required": false, "default": "currentColor", "description": "Glyph color." },
+    { "name": "accentColor", "type": "string", "required": false, "default": "#f97316", "description": "Face border and glow color." },
+    { "name": "interactive", "type": "boolean", "required": false, "default": "true", "description": "Follow pointer position with the cube orientation." },
+    { "name": "paused", "type": "boolean", "required": false, "default": "false", "description": "Freeze pointer-driven orientation." }
+  ],
+  "variants": ["Word fill", "Sequential letter fill", "Deterministic random glyph field"],
+  "guidance": ["Use a short label for word or letter fill.", "Touch scrolling remains available; reduced-motion disables cube rotation."]
+}

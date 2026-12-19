@@ -1,0 +1,361 @@
+{
+  "id": "animated-switch",
+  "name": "Switch",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/switch",
+  "variants": [
+    {
+      "id": "animated-switch",
+      "route": "#ui/switch",
+      "label": "Animated",
+      "description": "An iOS-style toggle switch with a stretchy knob you can drag or flick.",
+      "source": "app/registry/animated-switch/animated-switch-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AnimatedSwitch"
+          ],
+          "file": "components/spectrumui/animated-switch.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/animated-switch.tsx",
+          "facts": [
+            "Local React state",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/animated-switch",
+        "usage": "\"use client\"\n\nimport { AnimatedSwitch } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<AnimatedSwitch label=\"Notifications\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Toggle a setting with an animated switch.",
+        "guidance": [
+          "Provide a meaningful label for the setting.",
+          "Use checked and onCheckedChange for controlled state."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/animated-switch/animated-switch-demo.tsx",
+          "url": "/examples/files/app/registry/animated-switch/animated-switch-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/animated-switch.tsx",
+          "url": "/examples/files/components/spectrumui/animated-switch.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/animated-switch/animated-switch-demo.tsx",
+          "exports": [
+            {
+              "name": "AnimatedSwitchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/animated-switch.tsx",
+          "exports": [
+            {
+              "name": "AnimatedSwitch",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  checked: checkedProp,\n  defaultChecked = false,\n  onCheckedChange,\n  onIcon,\n  offIcon,\n  size = \"md\",\n  disabled = false,\n  label = \"Toggle\",\n  className,\n}: AnimatedSwitchProps)",
+              "fields": [
+                {
+                  "name": "checked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultChecked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onCheckedChange",
+                  "type": "(checked: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "offIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Toggle\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnimatedSwitchProps",
+              "kind": "type",
+              "signature": "export interface AnimatedSwitchProps {\n  /** Controlled checked state. Leave undefined for uncontrolled usage */\n  checked?: boolean\n  /** Initial checked state when uncontrolled. Default false */\n  defaultChecked?: boolean\n  /** Fires with the next checked state whenever a toggle commits */\n  onCheckedChange?: (checked: boolean) => void\n  /** Icon shown inside the knob while on; crossfades with offIcon on toggle */\n  onIcon?: React.ReactNode\n  /** Icon shown inside the knob while off; crossfades with onIcon on toggle */\n  offIcon?: React.ReactNode\n  /** Visual size of the switch. Default \"md\" */\n  size?: \"sm\" | \"md\" | \"lg\"\n  /** Disables pointer and keyboard interaction */\n  disabled?: boolean\n  /** Accessible name of the switch. Default \"Toggle\" */\n  label?: string\n  /** Additional classes merged with the default track styles */\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "checked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultChecked",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "onCheckedChange",
+                  "type": "(checked: boolean) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "offIcon",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Toggle\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnimatedSwitch"
+      ],
+      "sampleText": [
+        "Press and hold to see the knob stretch — or drag it"
+      ],
+      "attributes": [
+        "AnimatedSwitch defaultChecked={setting.defaultChecked}"
+      ],
+      "events": [
+        "button onClick={handleClick}",
+        "button onPointerDown={handlePointerDown}",
+        "button onPointerMove={handlePointerMove}",
+        "button onPointerUp={handlePointerUp}",
+        "button onPointerCancel={endGesture}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/animated-switch/animated-switch-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/animated-switch",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "shadcn-switch",
+      "route": "#ui/switch/basic",
+      "label": "Basic",
+      "description": null,
+      "source": "components/shadcn/switch-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "radix-ui",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 radix-ui@^1.8.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Label"
+          ],
+          "file": "components/shadcn/label.tsx"
+        },
+        {
+          "names": [
+            "Switch"
+          ],
+          "file": "components/shadcn/switch.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/switch",
+        "usage": "\"use client\"\n\nimport { Switch } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Switch aria-label=\"Notifications\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Toggles a binary setting.",
+        "guidance": [
+          "Label the switch with the setting it controls.",
+          "Use checked and onCheckedChange for controlled state."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/switch-demo.tsx",
+          "url": "/examples/files/components/shadcn/switch-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/label.tsx",
+          "url": "/examples/files/components/shadcn/label.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/shadcn/switch.tsx",
+          "url": "/examples/files/components/shadcn/switch.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/switch-demo.tsx",
+          "exports": [
+            {
+              "name": "SwitchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/label.tsx",
+          "exports": [
+            {
+              "name": "Label",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  ...props\n}: React.ComponentProps<typeof LabelPrimitive.Root>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/switch.tsx",
+          "exports": [
+            {
+              "name": "Switch",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof SwitchPrimitive.Root> & {\n  size?: \"sm\" | \"default\"\n})",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "size",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Switch",
+        "Label"
+      ],
+      "sampleText": [
+        "Airplane Mode"
+      ],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/switch-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/switch",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

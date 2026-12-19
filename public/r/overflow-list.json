@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-list",
+  "type": "registry:component",
+  "title": "Overflow List",
+  "description": "Compact chip list that collapses extra items into an expandable +N overflow summary pill.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/overflow-list/overflow-list.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/overflow-list.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface OverflowListProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: string[]\n  maxVisible?: number\n}\n\n/** Compact chip list that collapses extra items into an expandable +N overflow summary pill. */\nexport function OverflowList({ items, maxVisible = 4, className, ...props }: OverflowListProps) {\n  const [showAll, setShowAll] = React.useState(false)\n  const visible = showAll ? items : items.slice(0, maxVisible)\n  const hiddenCount = Math.max(0, items.length - maxVisible)\n\n  return (\n    <div className={[\"flex flex-wrap items-center gap-1.5\", className].filter(Boolean).join(\" \")} {...props}>\n      {visible.map((item) => (\n        <span\n          key={item}\n          className=\"rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200\"\n        >\n          {item}\n        </span>\n      ))}\n      {hiddenCount > 0 ? (\n        <button\n          type=\"button\"\n          onClick={() => setShowAll((s) => !s)}\n          className=\"rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-600 hover:bg-sky-500/20 dark:text-sky-300\"\n        >\n          {showAll ? \"Collapse\" : `+${hiddenCount} more`}\n        </button>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

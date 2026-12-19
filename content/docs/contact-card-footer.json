@@ -1,0 +1,315 @@
+{
+  "id": "contact-card-footer",
+  "name": "Contact Card Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/contact-card-footer",
+  "variants": [
+    {
+      "id": "contact-card-footer",
+      "route": "#block/contact-card-footer",
+      "label": "Contact Card Footer",
+      "description": "Copyable email, phone and address rows with opening hours and local time.",
+      "source": "components/blocks/examples/contact-card-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ContactCardFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/contact-card-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/contact-card-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/contact-card-footer",
+        "usage": "\"use client\"\n\nimport { ContactCardFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ContactCardFooter brand=\"Northstar\" email=\"hello@example.com\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Contact Card Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/contact-card-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/contact-card-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/contact-card-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/contact-card-footer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/contact-card-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Card\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Card\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/contact-card-footer.tsx",
+          "exports": [
+            {
+              "name": "ContactCardFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  blurb = 'Real people answer. Usually within a working day.',\n  email,\n  phone,\n  address,\n  hours,\n  utcOffset,\n  links,\n  copyright,\n  variant = 'Card',\n  className,\n}: ContactCardFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Real people answer. Usually within a working day.'"
+                },
+                {
+                  "name": "email",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "phone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "address",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "hours",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "utcOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ContactCardFooterVariant",
+                  "required": false,
+                  "default": "'Card'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ContactCardFooterProps",
+              "kind": "type",
+              "signature": "export interface ContactCardFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  blurb?: string;\n  email: string;\n  phone?: string;\n  address?: string;\n  hours?: string;\n  utcOffset?: number;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  variant?: ContactCardFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Real people answer. Usually within a working day.'"
+                },
+                {
+                  "name": "email",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "phone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "address",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "hours",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "utcOffset",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ContactCardFooterVariant",
+                  "required": false,
+                  "default": "'Card'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_CONTACT",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "ContactCardFooter",
+        "ContactCardDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ContactCardFooter variant={variant}",
+        "ContactCardDemo variant={variant as 'Card' | 'Row'}"
+      ],
+      "events": [
+        "button onClick={copy}"
+      ],
+      "responsive": [
+        "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]",
+        "sm:grid-cols-3",
+        "sm:grid-cols-2",
+        "lg:grid-cols-1",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/contact-card-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Card\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Card",
+        "Row"
+      ],
+      "control": null
+    }
+  ]
+}

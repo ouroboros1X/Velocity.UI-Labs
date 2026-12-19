@@ -1,0 +1,84 @@
+{
+  "id": "vx-crm",
+  "name": "Sales Pipeline",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/sales-pipeline",
+  "variants": [
+    {
+      "id": "vx-crm",
+      "route": "#block/sales-pipeline",
+      "label": "Sales Pipeline",
+      "description": "Filter accounts, inspect opportunities and move deals between stages.",
+      "source": "components/velocity/kit/crm.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/crm.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/crm.tsx",
+          "url": "/examples/files/components/velocity/kit/crm.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/crm.tsx",
+          "exports": [
+            {
+              "name": "CrmDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Sales Pipeline\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Sales Pipeline\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Pipeline",
+        "· $",
+        "Stage"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select aria-label=\"Stage filter\"",
+        "select onChange={(e) => show(e.target.value)}",
+        "select value={a.stage}",
+        "option value={n}"
+      ],
+      "events": [
+        "select onChange={(e) => show(e.target.value)}",
+        "select onChange={(e) =>\n                  set(accounts.map((x, j) => (j === i ? { ...x, stage: +e.target.value } : x)))\n                }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/crm\"\n\nexport default function Example() {\n  return <Demo title={\"Sales Pipeline\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

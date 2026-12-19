@@ -1,0 +1,193 @@
+{
+  "id": "pin-screen",
+  "name": "Pin Screen",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/pin-screen",
+  "variants": [
+    {
+      "id": "pin-screen",
+      "route": "#ui/pin-screen",
+      "label": "Pin Screen",
+      "description": "Tactile 3D extruded pin-art display board pushing bitmap text and cursor impressions into raised relief.",
+      "source": "app/registry/pin-screen/pin-screen-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "PinScreen"
+          ],
+          "file": "components/spectrumui/pin-screen.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/pin-screen/pin-screen-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/pin-screen.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/pin-screen",
+        "usage": "<PinScreen text=\"VUI\" />",
+        "version": "0.1.0",
+        "purpose": "Tactile 3D extruded pin-art display board pushing bitmap text and cursor impressions into raised relief.",
+        "guidance": [
+          "Displays up to 4 uppercase bitmap glyphs across configurable row/col pin density.",
+          "Adjust text, rows, cols, pinColor and interactive pointer depression."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/pin-screen/pin-screen-demo.tsx",
+          "url": "/examples/files/app/registry/pin-screen/pin-screen-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/pin-screen.tsx",
+          "url": "/examples/files/components/spectrumui/pin-screen.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pin-screen/pin-screen-demo.tsx",
+          "exports": [
+            {
+              "name": "PinScreenDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/pin-screen.tsx",
+          "exports": [
+            {
+              "name": "PinScreen",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"VUI\",\n  rows = 11,\n  cols = 23,\n  pinColor = \"#38bdf8\",\n  interactive = true,\n  className,\n  onPointerMove,\n  onPointerLeave,\n  ...props\n}: PinScreenProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VUI\""
+                },
+                {
+                  "name": "rows",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                },
+                {
+                  "name": "cols",
+                  "type": "number",
+                  "required": false,
+                  "default": "23"
+                },
+                {
+                  "name": "pinColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PinScreenProps",
+              "kind": "type",
+              "signature": "export interface PinScreenProps extends React.HTMLAttributes<HTMLDivElement> {\n  text?: string\n  rows?: number\n  cols?: number\n  pinColor?: string\n  interactive?: boolean\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VUI\""
+                },
+                {
+                  "name": "rows",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                },
+                {
+                  "name": "cols",
+                  "type": "number",
+                  "required": false,
+                  "default": "23"
+                },
+                {
+                  "name": "pinColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PinScreen"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setWord(w)}"
+      ],
+      "events": [
+        "button onClick={() => setWord(w)}",
+        "div onPointerMove={(e) => {\n        onPointerMove?.(e)\n        if (!interactive) return\n        const rect = e.currentTarget.getBoundingClientRect()\n        const c = Math.floor(((e.clientX - rect.left) / Math.max(1, rect.width)) * cols)\n        const r = Math.floor(((e.clientY - rect.top) / Math.max(1, rect.height)) * rows)\n        setPointer({ r, c })\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPointer(null)\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pin-screen/pin-screen-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

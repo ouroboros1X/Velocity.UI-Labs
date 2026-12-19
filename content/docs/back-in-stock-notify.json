@@ -1,0 +1,147 @@
+{
+  "id": "back-in-stock-notify",
+  "name": "Back In Stock Notify",
+  "category": "Commerce-storefront",
+  "block": true,
+  "route": "#block/back-in-stock-notify",
+  "variants": [
+    {
+      "id": "back-in-stock-notify",
+      "route": "#block/back-in-stock-notify",
+      "label": "Back In Stock Notify",
+      "description": "Interactive Back In Stock Notify block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/back-in-stock-notify.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BackInStockNotify"
+          ],
+          "file": "components/spectrumui/blocks/commerce-storefront/back-in-stock-notify.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/back-in-stock-notify.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/back-in-stock-notify",
+        "usage": "<BackInStockNotify />",
+        "version": "0.1.0",
+        "purpose": "Interactive Back In Stock Notify block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/back-in-stock-notify.tsx",
+          "url": "/examples/files/components/blocks/examples/back-in-stock-notify.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/commerce-storefront/back-in-stock-notify.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/commerce-storefront/back-in-stock-notify.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/back-in-stock-notify.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/commerce-storefront/back-in-stock-notify.tsx",
+          "exports": [
+            {
+              "name": "BackInStockNotify",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BackInStockNotifyProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BackInStockNotifyVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BackInStockNotifyProps",
+              "kind": "type",
+              "signature": "export interface BackInStockNotifyProps {\n  variant?: BackInStockNotifyVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BackInStockNotifyVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BackInStockNotify"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BackInStockNotify variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/back-in-stock-notify\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/commerce-storefront",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

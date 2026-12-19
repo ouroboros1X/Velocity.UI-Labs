@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrambled-text",
+  "type": "registry:component",
+  "title": "Scrambled Text",
+  "description": "Interactive text line that scrambles hovered characters before resolving back cleanly.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/scrambled-text/scrambled-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/scrambled-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ScrambledTextProps extends React.HTMLAttributes<HTMLParagraphElement> {\n  text: string\n  charset?: string\n}\n\n/** Interactive text line that scrambles hovered characters before resolving back cleanly. */\nexport function ScrambledText({\n  text,\n  charset = \"!@#$%^&*0123456789ABCDEF\",\n  className,\n  ...props\n}: ScrambledTextProps) {\n  const [rendered, setRendered] = React.useState(text)\n  const timerRef = React.useRef<number | null>(null)\n\n  React.useEffect(() => {\n    setRendered(text)\n  }, [text])\n\n  const trigger = () => {\n    if (timerRef.current) window.clearInterval(timerRef.current)\n    let tick = 0\n    timerRef.current = window.setInterval(() => {\n      tick += 0.6\n      setRendered(\n        text\n          .split(\"\")\n          .map((ch, i) => (ch === \" \" || i < tick ? ch : charset[(i * 7 + Math.floor(tick * 5)) % charset.length]))\n          .join(\"\")\n      )\n      if (tick >= text.length && timerRef.current) {\n        window.clearInterval(timerRef.current)\n        setRendered(text)\n      }\n    }, 28)\n  }\n\n  return (\n    <p\n      onMouseEnter={trigger}\n      onFocus={trigger}\n      tabIndex={0}\n      className={[\n        \"cursor-pointer font-mono text-sm font-semibold text-neutral-900 dark:text-neutral-100\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {rendered}\n    </p>\n  )\n}\n"
+    }
+  ]
+}

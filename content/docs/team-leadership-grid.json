@@ -1,0 +1,148 @@
+{
+  "id": "team-leadership-grid",
+  "name": "Core Maintainers Grid",
+  "category": "Social-proof",
+  "block": true,
+  "route": "#block/core-maintainers-grid",
+  "variants": [
+    {
+      "id": "team-leadership-grid",
+      "route": "#block/core-maintainers-grid",
+      "label": "Core Maintainers Grid",
+      "description": "Engineering and design systems leads maintaining Velocity UI.",
+      "source": "components/blocks/examples/team-leadership-grid.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TeamLeadershipGrid"
+          ],
+          "file": "components/spectrumui/blocks/social-proof/team-leadership-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/social-proof/team-leadership-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/team-leadership-grid",
+        "usage": "<TeamLeadershipGrid />",
+        "version": "0.1.0",
+        "purpose": "Engineering and design systems leads maintaining Velocity UI.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/team-leadership-grid.tsx",
+          "url": "/examples/files/components/blocks/examples/team-leadership-grid.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/social-proof/team-leadership-grid.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/social-proof/team-leadership-grid.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-leadership-grid.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/social-proof/team-leadership-grid.tsx",
+          "exports": [
+            {
+              "name": "TeamLeadershipGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\", className }: TeamLeadershipGridProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamLeadershipGridVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TeamLeadershipGridProps",
+              "kind": "type",
+              "signature": "export interface TeamLeadershipGridProps {\n  variant?: TeamLeadershipGridVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "TeamLeadershipGridVariant",
+                  "required": false,
+                  "default": "\"Grid\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TeamLeadershipGrid"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TeamLeadershipGrid variant={variant as 'Grid' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenIdx((i) => (i + 1) % ENTRIES.length)}",
+        "button onClick={() => setOpenIdx(idx)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-leadership-grid\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/social-proof",
+      "external": false,
+      "options": [
+        "Grid",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

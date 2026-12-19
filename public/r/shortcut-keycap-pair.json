@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shortcut-keycap-pair",
+  "type": "registry:component",
+  "title": "Shortcut Keycap Pair",
+  "description": "Compact interactive keycap shortcut button with press feedback.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/shortcut-keycap-pair/shortcut-keycap-pair.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/shortcut-keycap-pair.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport interface ShortcutKeycapPairProps {\n  className?: string;\n}\n\nexport function ShortcutKeycapPair({ className = \"\" }: ShortcutKeycapPairProps) {\n  const [pressed, setPressed] = useState(false);\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => {\n        setPressed(true);\n        setTimeout(() => setPressed(false), 300);\n      }}\n      className={`inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-900 shadow-sm transition active:scale-95 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <span className=\"text-zinc-500 dark:text-zinc-400\">\n        {pressed ? \"Command Triggered!\" : \"Open Palette\"}\n      </span>\n      <span className=\"flex items-center gap-0.5\">\n        <kbd className=\"rounded border border-zinc-300 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold dark:border-zinc-700 dark:bg-zinc-900\">\n          \u2318\n        </kbd>\n        <kbd className=\"rounded border border-zinc-300 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold dark:border-zinc-700 dark:bg-zinc-900\">\n          K\n        </kbd>\n      </span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

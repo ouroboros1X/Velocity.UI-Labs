@@ -1,0 +1,214 @@
+{
+  "id": "cursor-suite",
+  "name": "Cursor Suite",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/cursor-suite",
+  "variants": [
+    {
+      "id": "cursor-suite",
+      "route": "#ui/cursor-suite",
+      "label": "Cursor Suite",
+      "description": "Scoped interactive cursor showcase supporting drafting crosshairs with drag-to-measure, refractive glass lens, gyroscope arrow, collaborator badge, spring ring, confetti and ASCII trails.",
+      "source": "app/registry/cursor-suite/cursor-suite-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "CursorSuite"
+          ],
+          "file": "components/spectrumui/cursor-suite.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/cursor-suite/cursor-suite-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/cursor-suite.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cursor-suite",
+        "usage": "<CursorSuite mode=\"drafting\"><div className=\"p-8\">Workspace</div></CursorSuite>",
+        "version": "0.1.0",
+        "purpose": "Scoped interactive cursor showcase supporting drafting crosshairs with drag-to-measure, refractive glass lens, gyroscope arrow, collaborator badge, spring ring, confetti and ASCII trails.",
+        "guidance": [
+          "Scoped to container bounds; disables custom cursor override on touch devices.",
+          "Choose mode, collaborator label, accentColor and pointer tracking callbacks."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cursor-suite/cursor-suite-demo.tsx",
+          "url": "/examples/files/app/registry/cursor-suite/cursor-suite-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cursor-suite.tsx",
+          "url": "/examples/files/components/spectrumui/cursor-suite.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cursor-suite/cursor-suite-demo.tsx",
+          "exports": [
+            {
+              "name": "CursorSuiteDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cursor-suite.tsx",
+          "exports": [
+            {
+              "name": "CursorSuiteMode",
+              "kind": "type",
+              "signature": "export type CursorSuiteMode =\n  | \"drafting\"\n  | \"glass\"\n  | \"gyroscope\"\n  | \"collaborator\"\n  | \"smooth\"\n  | \"confetti\"\n  | \"ascii\"\n  | \"blob\"\n  | \"target\"\n  | \"crosshair\"\n  | \"pixel\"\n  | \"ghost\"",
+              "fields": []
+            },
+            {
+              "name": "CursorSuite",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  mode = \"drafting\",\n  label = \"Alex · Design\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  onPointerMove,\n  onPointerDown,\n  onPointerUp,\n  onPointerLeave,\n  ...props\n}: CursorSuiteProps)",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "CursorSuiteMode",
+                  "required": false,
+                  "default": "\"drafting\""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Alex · Design\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerDown",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerLeave",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CursorSuiteProps",
+              "kind": "type",
+              "signature": "export interface CursorSuiteProps extends React.HTMLAttributes<HTMLDivElement> {\n  mode?: CursorSuiteMode\n  label?: string\n  accentColor?: string\n  children: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "mode",
+                  "type": "CursorSuiteMode",
+                  "required": false,
+                  "default": "\"drafting\""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Alex · Design\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CursorSuite"
+      ],
+      "sampleText": [
+        "Cursor Mode:",
+        "Inspect this button"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setMode(m)}",
+        "button type=\"button\"",
+        "button onClick={() => setMode(\"smooth\")}"
+      ],
+      "events": [
+        "button onClick={() => setMode(m)}",
+        "button onClick={() => setMode(\"smooth\")}",
+        "div onPointerMove={handleMove}",
+        "div onPointerDown={(e) => {\n        onPointerDown?.(e)\n        if (mode === \"blob\" && e.pointerType !== \"touch\" && host.current) {\n          const rect = host.current.getBoundingClientRect()\n          setBurst({ x: e.clientX - rect.left, y: e.clientY - rect.top, id: ++lastRef.current.id })\n        }\n        if (mode === \"drafting\" && host.current) {\n          const rect = host.current.getBoundingClientRect()\n          setMeasureStart({ x: e.clientX - rect.left, y: e.clientY - rect.top })\n        }\n      }}",
+        "div onPointerUp={(e) => {\n        onPointerUp?.(e)\n        setMeasureStart(null)\n      }}",
+        "div onPointerLeave={(e) => {\n        onPointerLeave?.(e)\n        setPos((p) => ({ ...p, active: false }))\n        setMeasureStart(null)\n        setLocked(null)\n        setBurst(null)\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--dx)",
+        "var(--dy)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cursor-suite/cursor-suite-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

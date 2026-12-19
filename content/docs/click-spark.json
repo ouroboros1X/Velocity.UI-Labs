@@ -1,0 +1,161 @@
+{
+  "id": "click-spark",
+  "name": "Click Spark",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/click-spark",
+  "variants": [
+    {
+      "id": "click-spark",
+      "route": "#ui/click-spark",
+      "label": "Click Spark",
+      "description": "A button that emits a brief radial burst of sparks from the point of activation.",
+      "source": "app/registry/click-spark/click-spark-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ClickSpark"
+          ],
+          "file": "components/spectrumui/click-spark.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/click-spark.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/click-spark",
+        "usage": "<ClickSpark sparkCount={10}>Save changes</ClickSpark>",
+        "version": "0.1.0",
+        "purpose": "An accessible button that emits a short radial spark burst from the pointer activation point.",
+        "guidance": [
+          "Provide a clear child label so the button remains understandable without the effect.",
+          "Use sparkColor to match the visual feedback to your button or brand token."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/click-spark/click-spark-demo.tsx",
+          "url": "/examples/files/app/registry/click-spark/click-spark-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/click-spark.tsx",
+          "url": "/examples/files/components/spectrumui/click-spark.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/click-spark/click-spark-demo.tsx",
+          "exports": [
+            {
+              "name": "ClickSparkDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/click-spark.tsx",
+          "exports": [
+            {
+              "name": "ClickSpark",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ children, sparkCount = 8, sparkColor = \"currentColor\", className, onClick, ...props }: ClickSparkProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "sparkCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "sparkColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onClick",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ClickSparkProps",
+              "kind": "type",
+              "signature": "export interface ClickSparkProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Number of short rays emitted on activation. */\n  sparkCount?: number\n  /** Color used for the spark rays. */\n  sparkColor?: string\n}",
+              "fields": [
+                {
+                  "name": "sparkCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "sparkColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"currentColor\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ClickSpark"
+      ],
+      "sampleText": [
+        "Click to spark"
+      ],
+      "attributes": [],
+      "events": [
+        "button onClick={handleClick}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--spark-angle)",
+        "var(--spark-distance)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/click-spark/click-spark-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/click-spark",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

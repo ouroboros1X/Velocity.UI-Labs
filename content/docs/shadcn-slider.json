@@ -1,0 +1,288 @@
+{
+  "id": "shadcn-slider",
+  "name": "Slider",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/slider",
+  "variants": [
+    {
+      "id": "shadcn-slider",
+      "route": "#ui/slider",
+      "label": "Standard",
+      "description": null,
+      "source": "components/shadcn/slider-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "radix-ui",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 radix-ui@^1.8.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Slider"
+          ],
+          "file": "components/shadcn/slider.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/shadcn/slider.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/slider",
+        "usage": "\"use client\"\n\nimport { Slider } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Slider aria-label=\"Volume\" defaultValue={[50]} max={100} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Adjusts one or more numeric values.",
+        "guidance": [
+          "Label the slider and choose bounds appropriate to the data.",
+          "Pass an array to value or defaultValue and use onValueChange for updates."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/slider-demo.tsx",
+          "url": "/examples/files/components/shadcn/slider-demo.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/shadcn/slider.tsx",
+          "url": "/examples/files/components/shadcn/slider.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/slider-demo.tsx",
+          "exports": [
+            {
+              "name": "SliderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ className, ...props }: SliderProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "lib/utils.ts",
+          "exports": [
+            {
+              "name": "cn",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(...inputs: ClassValue[])",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/slider.tsx",
+          "exports": [
+            {
+              "name": "Slider",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  defaultValue,\n  value,\n  min = 0,\n  max = 100,\n  elastic = false,\n  onPointerMove,\n  onPointerUp,\n  onPointerCancel,\n  onLostPointerCapture,\n  ...props\n}: React.ComponentProps<typeof SliderPrimitive.Root> & { elastic?: boolean })",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "min",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "100"
+                },
+                {
+                  "name": "elastic",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "false"
+                },
+                {
+                  "name": "onPointerMove",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerUp",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onPointerCancel",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "onLostPointerCapture",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Slider"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "Slider defaultValue={[50]}"
+      ],
+      "events": [
+        "SliderPrimitive.Root onPointerMove={event => {\n        onPointerMove?.(event)\n        if (event.defaultPrevented || !elasticHorizontal || !(event.target as Element).hasPointerCapture(event.pointerId)) return\n        const { left, right } = event.currentTarget.getBoundingClientRect()\n        const outside = event.clientX < left ? event.clientX - left : Math.max(0, event.clientX - right)\n        setStretch(Math.sign(outside) * Math.min(24, Math.sqrt(Math.abs(outside)) * 2))\n      }}",
+        "SliderPrimitive.Root onPointerUp={event => { onPointerUp?.(event); setStretch(0) }}",
+        "SliderPrimitive.Root onPointerCancel={event => { onPointerCancel?.(event); setStretch(0) }}",
+        "SliderPrimitive.Root onLostPointerCapture={event => { onLostPointerCapture?.(event); setStretch(0) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/slider-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/slider",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "dual-range-slider",
+      "route": "#ui/slider/dual-range",
+      "label": "Dual range",
+      "description": "A slider with two draggable thumbs for selecting a range of values.",
+      "source": "app/registry/dual-range-slider/dual-range-slider-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slider",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slider@^1.2.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DualRangeSlider"
+          ],
+          "file": "app/registry/spectrumui/dual-range-slider-dependecies.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/dual-range-slider/dual-range-slider-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/dual-range-slider",
+        "usage": "\"use client\"\n\nimport { DualRangeSlider } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<DualRangeSlider min={0} max={100} defaultValue={[20, 80]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Slider component.",
+        "guidance": [
+          "Review the exported API before integrating. Some entries use the catalog’s built-in example data.",
+          "Configure available props or compose the exported component in your application."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/dual-range-slider/dual-range-slider-demo.tsx",
+          "url": "/examples/files/app/registry/dual-range-slider/dual-range-slider-demo.tsx.txt"
+        },
+        {
+          "path": "components/ui/dual-range-slider.tsx",
+          "url": "/examples/files/components/ui/dual-range-slider.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/spectrumui/dual-range-slider-dependecies.tsx",
+          "url": "/examples/files/app/registry/spectrumui/dual-range-slider-dependecies.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dual-range-slider/dual-range-slider-demo.tsx",
+          "exports": [
+            {
+              "name": "DualRangeSliderDemo",
+              "kind": "export",
+              "signature": "() "
+            }
+          ]
+        },
+        {
+          "file": "app/registry/spectrumui/dual-range-slider-dependecies.tsx",
+          "exports": [
+            {
+              "name": "DualRangeSlider",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DualRangeSlider"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DualRangeSlider value={values}",
+        "DualRangeSlider onValueChange={setValues}"
+      ],
+      "events": [
+        "DualRangeSlider onValueChange={setValues}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dual-range-slider/dual-range-slider-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/dual-range-slider",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

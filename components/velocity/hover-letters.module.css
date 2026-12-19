@@ -1,0 +1,20 @@
+.text {
+  --letter-lightness: 47%;
+  user-select: text;
+}
+
+:global(.dark) .text {
+  --letter-lightness: 81%;
+}
+
+/* Re-entry cancels both the CSS delay and any in-progress fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transition: color 700ms ease 350ms;
+  }
+}
+
+.letter[data-colored] {
+  color: oklch(var(--letter-lightness) 0.17 var(--letter-hue));
+  transition: none;
+}

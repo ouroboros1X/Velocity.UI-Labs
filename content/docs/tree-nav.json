@@ -1,0 +1,203 @@
+{
+  "id": "tree-nav",
+  "name": "Tree Nav",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/tree-nav",
+  "variants": [
+    {
+      "id": "tree-nav",
+      "route": "#ui/tree-nav",
+      "label": "Tree Nav",
+      "description": "A nav list with a tree rail and a spring marker that follows hover and settles on the active link.",
+      "source": "app/registry/tree-nav/tree-nav-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TreeNav"
+          ],
+          "file": "components/spectrumui/tree-nav.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/tree-nav/tree-nav-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/tree-nav.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Motion animation"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/spectrum/tree-nav",
+        "usage": "\"use client\"\n\nimport { TreeNav } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TreeNav items={[{ label:\"Home\", href:\"/\" }]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Tree Nav component.",
+        "guidance": [
+          "Connect callbacks and supply data where required.",
+          "Use the exported component props to customize the interface."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/tree-nav/tree-nav-demo.tsx",
+          "url": "/examples/files/app/registry/tree-nav/tree-nav-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/tree-nav.tsx",
+          "url": "/examples/files/components/spectrumui/tree-nav.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/use-typewriter.ts",
+          "url": "/examples/files/components/spectrumui/use-typewriter.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/tree-nav/tree-nav-demo.tsx",
+          "exports": [
+            {
+              "name": "TreeNavDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/tree-nav.tsx",
+          "exports": [
+            {
+              "name": "TreeNav",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  activeHref,\n  followHover = true,\n  linkComponent: Link = 'a',\n  onSelect,\n  className,\n}: TreeNavProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "TreeNavItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "followHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "linkComponent",
+                  "type": "LinkComponent",
+                  "required": false,
+                  "default": "'a'"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: TreeNavItem, event: React.MouseEvent<HTMLAnchorElement>) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TreeNavProps",
+              "kind": "type",
+              "signature": "export interface TreeNavProps {\n  items: TreeNavItem[];\n  /** href of the current page; the marker and background rest on this row. */\n  activeHref?: string;\n  /** Slide the marker and background to the hovered row and spring back on leave. */\n  followHover?: boolean;\n  /** Element used for links, e.g. Next's Link. Defaults to a plain anchor. */\n  linkComponent?: LinkComponent;\n  onSelect?: (item: TreeNavItem, event: React.MouseEvent<HTMLAnchorElement>) => void;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "TreeNavItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "followHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "linkComponent",
+                  "type": "LinkComponent",
+                  "required": false,
+                  "default": "'a'"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(item: TreeNavItem, event: React.MouseEvent<HTMLAnchorElement>) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TreeNav"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TreeNav onSelect={(item, event) => {\n          event.preventDefault()\n          setActive(item.href)\n        }}"
+      ],
+      "events": [
+        "TreeNav onSelect={(item, event) => {\n          event.preventDefault()\n          setActive(item.href)\n        }}",
+        "ul onPointerLeave={leave}",
+        "li onPointerEnter={() => enter(index)}",
+        "Link onClick={onSelect ? (event) => onSelect(item, event) : undefined}",
+        "Link onFocus={() => enter(index)}",
+        "Link onBlur={leave}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/tree-nav/tree-nav-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/tree-nav",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "command-palette-preview",
+  "name": "Command Palette Preview",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/command-palette-preview",
+  "variants": [
+    {
+      "id": "command-palette-preview",
+      "route": "#ui/command-palette-preview",
+      "label": "Command Palette Preview",
+      "description": "Keyboard-navigable command palette preview with fuzzy filtering, action groups, and shortcut hints.",
+      "source": "app/registry/command-palette-preview/command-palette-preview-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CommandPalettePreview"
+          ],
+          "file": "components/spectrumui/command-palette-preview.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/command-palette-preview.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/command-palette-preview",
+        "usage": "import { CommandPalettePreview } from \"velocity-ui-labs\"\n\n<CommandPalettePreview />",
+        "version": "0.1.0",
+        "purpose": "Keyboard-navigable command palette preview with fuzzy filtering, action groups, and shortcut hints.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/command-palette-preview/command-palette-preview-demo.tsx",
+          "url": "/examples/files/app/registry/command-palette-preview/command-palette-preview-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/command-palette-preview.tsx",
+          "url": "/examples/files/components/spectrumui/command-palette-preview.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/command-palette-preview/command-palette-preview-demo.tsx",
+          "exports": [
+            {
+              "name": "CommandPalettePreviewDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/command-palette-preview.tsx",
+          "exports": [
+            {
+              "name": "CommandPalettePreview",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className, ...props }: CommandPalettePreviewProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CommandPalettePreviewProps",
+              "kind": "type",
+              "signature": "export interface CommandPalettePreviewProps extends React.HTMLAttributes<HTMLDivElement> {}",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CommandPalettePreview"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => {\n            setQuery(e.target.value)\n            setActiveIdx(0)\n          }}",
+        "input onKeyDown={(e) => {\n            if (e.key === \"ArrowDown\") setActiveIdx((i) => Math.min(list.length - 1, i + 1))\n            if (e.key === \"ArrowUp\") setActiveIdx((i) => Math.max(0, i - 1))\n            if (e.key === \"Enter\" && list[activeIdx]) setPicked(list[activeIdx].label)\n          }}",
+        "button onMouseEnter={() => setActiveIdx(idx)}",
+        "button onClick={() => setPicked(c.label)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/command-palette-preview/command-palette-preview-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

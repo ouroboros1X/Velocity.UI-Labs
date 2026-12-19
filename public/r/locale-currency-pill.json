@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-currency-pill",
+  "type": "registry:component",
+  "title": "Locale Currency Pill",
+  "description": "Region and currency switcher formatting a live price via Intl.NumberFormat.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/locale-currency-pill/locale-currency-pill.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/locale-currency-pill.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Globe } from \"lucide-react\";\n\nexport interface LocaleCurrencyPillProps {\n  className?: string;\n}\n\nconst LOCALES = [\n  { locale: \"en-US\", currency: \"USD\", amount: 29 },\n  { locale: \"de-DE\", currency: \"EUR\", amount: 27 },\n  { locale: \"ja-JP\", currency: \"JPY\", amount: 4400 },\n  { locale: \"en-IN\", currency: \"INR\", amount: 2400 },\n] as const;\n\nexport function LocaleCurrencyPill({ className = \"\" }: LocaleCurrencyPillProps) {\n  const [idx, setIdx] = useState(0);\n  const current = LOCALES[idx];\n  const formatted = new Intl.NumberFormat(current.locale, {\n    style: \"currency\",\n    currency: current.currency,\n  }).format(current.amount);\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setIdx((i) => (i + 1) % LOCALES.length)}\n      className={`inline-flex items-center gap-2.5 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs text-zinc-900 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900 ${className}`}\n    >\n      <Globe className=\"h-3.5 w-3.5 text-emerald-500\" />\n      <span className=\"font-mono text-[11px] text-zinc-500\">{current.locale}</span>\n      <span className=\"font-semibold tabular-nums\">{formatted}/mo</span>\n    </button>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "type": "registry:component",
+  "title": "Border Beam",
+  "description": "Animated luminous light beam tracing smoothly around the rounded border of its parent container.",
+  "files": [
+    {
+      "path": "app/registry/border-beam/border-beam.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/border-beam.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface BorderBeamProps extends React.HTMLAttributes<HTMLDivElement> {\n  duration?: number\n  delay?: number\n  colorFrom?: string\n  colorTo?: string\n  borderWidth?: number\n  reverse?: boolean\n  paused?: boolean\n}\n\n/** Animated luminous light beam tracing smoothly around the rounded border of its parent container. */\nexport function BorderBeam({\n  duration = 6,\n  delay = 0,\n  colorFrom = \"#38bdf8\",\n  colorTo = \"#a855f7\",\n  borderWidth = 1.5,\n  reverse = false,\n  paused = false,\n  className,\n  style,\n  ...props\n}: BorderBeamProps) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={[\"pointer-events-none absolute inset-0 rounded-[inherit]\", className].filter(Boolean).join(\" \")}\n      style={{\n        padding: borderWidth,\n        WebkitMask: \"linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)\",\n        WebkitMaskComposite: \"xor\",\n        maskComposite: \"exclude\",\n        ...style,\n      }}\n      {...props}\n    >\n      <div\n        className=\"vui-border-beam-rotor absolute -inset-[100%]\"\n        style={{\n          background: `conic-gradient(from 0deg, transparent 0deg, transparent 260deg, ${colorFrom} 310deg, ${colorTo} 345deg, transparent 360deg)`,\n          animationDuration: `${Math.max(1, duration)}s`,\n          animationDelay: `${delay}s`,\n          animationDirection: reverse ? \"reverse\" : \"normal\",\n          animationPlayState: paused ? \"paused\" : \"running\",\n        }}\n      />\n      <style>{`\n        @keyframes vui-border-beam-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }\n        .vui-border-beam-rotor { animation-name: vui-border-beam-spin; animation-timing-function: linear; animation-iteration-count: infinite; }\n        @media (prefers-reduced-motion: reduce) { .vui-border-beam-rotor { animation: none !important; } }\n      `}</style>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

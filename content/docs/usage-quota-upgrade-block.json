@@ -1,0 +1,149 @@
+{
+  "id": "usage-quota-upgrade-block",
+  "name": "Usage Quota Upgrade Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/usage-quota-upgrade-block",
+  "variants": [
+    {
+      "id": "usage-quota-upgrade-block",
+      "route": "#block/usage-quota-upgrade-block",
+      "label": "Usage Quota Upgrade Block",
+      "description": "Bandwidth quota alert banner with instant add-on slider and upgrade action.",
+      "source": "components/blocks/examples/usage-quota-upgrade-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "UsageQuotaUpgradeBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/usage-quota-upgrade-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-quota-upgrade-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/usage-quota-upgrade-block",
+        "usage": "import { UsageQuotaUpgradeBlock } from \"velocity-ui-labs\"\n\n<UsageQuotaUpgradeBlock />",
+        "version": "0.1.0",
+        "purpose": "Bandwidth quota alert banner with instant add-on slider and upgrade action.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/usage-quota-upgrade-block.tsx",
+          "url": "/examples/files/components/blocks/examples/usage-quota-upgrade-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/usage-quota-upgrade-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/usage-quota-upgrade-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/usage-quota-upgrade-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Warning\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Warning\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/usage-quota-upgrade-block.tsx",
+          "exports": [
+            {
+              "name": "UsageQuotaUpgradeBlockVariant",
+              "kind": "type",
+              "signature": "export type UsageQuotaUpgradeBlockVariant = \"Warning\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "UsageQuotaUpgradeBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Warning\",\n  className = \"\",\n}: UsageQuotaUpgradeBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageQuotaUpgradeBlockVariant",
+                  "required": false,
+                  "default": "\"Warning\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "UsageQuotaUpgradeBlockProps",
+              "kind": "type",
+              "signature": "export interface UsageQuotaUpgradeBlockProps {\n  variant?: UsageQuotaUpgradeBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "UsageQuotaUpgradeBlockVariant",
+                  "required": false,
+                  "default": "\"Warning\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UsageQuotaUpgradeBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "UsageQuotaUpgradeBlock variant={variant as UsageQuotaUpgradeBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setUpgraded(true)}",
+        "input onChange={(e) => {\n          setExtraGb(Number(e.target.value));\n          setUpgraded(false);\n        }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/usage-quota-upgrade-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Warning\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Warning",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

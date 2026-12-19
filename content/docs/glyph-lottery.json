@@ -1,0 +1,371 @@
+{
+  "id": "glyph-lottery",
+  "name": "Glyph Lottery",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/glyph-lottery",
+  "variants": [
+    {
+      "id": "glyph-lottery",
+      "route": "#ui/glyph-lottery",
+      "label": "Glyph Lottery",
+      "description": "Independent animated letter reels that decelerate and lock into a headline.",
+      "source": "app/registry/glyph-lottery/glyph-lottery-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "GlyphLottery"
+          ],
+          "file": "components/spectrumui/glyph-lottery.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/glyph-lottery.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/glyph-lottery",
+        "usage": "<GlyphLottery text=\"Your lucky number\" trigger=\"mount\" direction=\"center\" />",
+        "version": "0.1.0",
+        "purpose": "Animated individual glyph reels that spin and settle into a headline.",
+        "guidance": [
+          "Set clickToSpin to false when the heading is not an action.",
+          "Flick individual letters vertically when flickable is enabled."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/glyph-lottery/glyph-lottery-demo.tsx",
+          "url": "/examples/files/app/registry/glyph-lottery/glyph-lottery-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/glyph-lottery.tsx",
+          "url": "/examples/files/components/spectrumui/glyph-lottery.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/glyph-lottery/glyph-lottery-demo.tsx",
+          "exports": [
+            {
+              "name": "GlyphLotteryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/glyph-lottery.tsx",
+          "exports": [
+            {
+              "name": "GlyphLottery",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text = \"Your lucky number\", trigger = \"view\", direction = \"left\", charset = \"auto\",\n  spinSpeed = 18, duration = 500, stagger = 60, loop = false, interval = 4000,\n  spinOnHover = false, clickToSpin = true, flickable = true,\n  fontSize = \"clamp(2.5rem, 8vw, 6rem)\", fontWeight = 700, letterSpacing = \"-0.03em\",\n  lineHeight = 1.1, align = \"center\", as = \"span\", spinRef, onComplete,\n  className, style, ...props\n}: GlyphLotteryProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Your lucky number\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"view\" | \"mount\" | \"manual\"",
+                  "required": false,
+                  "default": "\"view\""
+                },
+                {
+                  "name": "direction",
+                  "type": "\"left\" | \"right\" | \"center\" | \"edges\" | \"random\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "spinSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "4000"
+                },
+                {
+                  "name": "spinOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "clickToSpin",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "flickable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2.5rem, 8vw, 6rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"-0.03em\""
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "align",
+                  "type": "\"left\" | \"center\" | \"right\"",
+                  "required": false,
+                  "default": "\"center\""
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "spinRef",
+                  "type": "React.Ref<{ spin: () => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GlyphLotteryProps",
+              "kind": "type",
+              "signature": "export interface GlyphLotteryProps extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  text?: string\n  trigger?: \"view\" | \"mount\" | \"manual\"\n  direction?: \"left\" | \"right\" | \"center\" | \"edges\" | \"random\"\n  charset?: string\n  spinSpeed?: number\n  duration?: number\n  stagger?: number\n  loop?: boolean\n  interval?: number\n  spinOnHover?: boolean\n  clickToSpin?: boolean\n  flickable?: boolean\n  fontSize?: number | string\n  fontWeight?: number | string\n  letterSpacing?: string\n  lineHeight?: number\n  align?: \"left\" | \"center\" | \"right\"\n  as?: \"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"\n  spinRef?: React.Ref<{ spin: () => void }>\n  onComplete?: () => void\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Your lucky number\""
+                },
+                {
+                  "name": "trigger",
+                  "type": "\"view\" | \"mount\" | \"manual\"",
+                  "required": false,
+                  "default": "\"view\""
+                },
+                {
+                  "name": "direction",
+                  "type": "\"left\" | \"right\" | \"center\" | \"edges\" | \"random\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "charset",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"auto\""
+                },
+                {
+                  "name": "spinSpeed",
+                  "type": "number",
+                  "required": false,
+                  "default": "18"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "500"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "60"
+                },
+                {
+                  "name": "loop",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "interval",
+                  "type": "number",
+                  "required": false,
+                  "default": "4000"
+                },
+                {
+                  "name": "spinOnHover",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "clickToSpin",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "flickable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"clamp(2.5rem, 8vw, 6rem)\""
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "700"
+                },
+                {
+                  "name": "letterSpacing",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"-0.03em\""
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.1"
+                },
+                {
+                  "name": "align",
+                  "type": "\"left\" | \"center\" | \"right\"",
+                  "required": false,
+                  "default": "\"center\""
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "spinRef",
+                  "type": "React.Ref<{ spin: () => void }>",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onComplete",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GlyphLottery"
+      ],
+      "sampleText": [
+        "Spin again"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => spin.current?.spin()}"
+      ],
+      "events": [
+        "button onClick={() => spin.current?.spin()}",
+        "Tag onClick={event => { props.onClick?.(event); if (!event.defaultPrevented && clickToSpin) spin() }}",
+        "Tag onKeyDown={handleKeyDown}",
+        "Tag onPointerEnter={event => { props.onPointerEnter?.(event); if (spinOnHover) spin() }}",
+        "span onPointerDown={event => { if (flickable) pointerStart.current = { id: event.pointerId, y: event.clientY, index } }}",
+        "span onPointerUp={event => {\n      const start = pointerStart.current\n      if (!start || start.id !== event.pointerId || Math.abs(event.clientY - start.y) < 22) return\n      event.stopPropagation(); pointerStart.current = null; spin(start.index)\n    }}",
+        "span onClick={event => { event.stopPropagation(); if (!clickToSpin && flickable) spin(index) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/glyph-lottery/glyph-lottery-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/glyph-lottery",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "credit-pack-topup-block",
+  "name": "Credit Pack Top-up Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/credit-pack-top-up-block",
+  "variants": [
+    {
+      "id": "credit-pack-topup-block",
+      "route": "#block/credit-pack-top-up-block",
+      "label": "Credit Pack Top-up Block",
+      "description": "Pay-as-you-go compute credit pack selector with auto-recharge toggle.",
+      "source": "components/blocks/examples/credit-pack-topup-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CreditPackTopupBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/credit-pack-topup-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/credit-pack-topup-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/credit-pack-topup-block",
+        "usage": "import { CreditPackTopupBlock } from \"velocity-ui-labs\"\n\n<CreditPackTopupBlock />",
+        "version": "0.1.0",
+        "purpose": "Pay-as-you-go compute credit pack selector with auto-recharge toggle.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/credit-pack-topup-block.tsx",
+          "url": "/examples/files/components/blocks/examples/credit-pack-topup-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/credit-pack-topup-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/credit-pack-topup-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/credit-pack-topup-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Packs\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Packs\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/credit-pack-topup-block.tsx",
+          "exports": [
+            {
+              "name": "CreditPackTopupBlockVariant",
+              "kind": "type",
+              "signature": "export type CreditPackTopupBlockVariant = \"Packs\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "CreditPackTopupBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Packs\",\n  className = \"\",\n}: CreditPackTopupBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CreditPackTopupBlockVariant",
+                  "required": false,
+                  "default": "\"Packs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CreditPackTopupBlockProps",
+              "kind": "type",
+              "signature": "export interface CreditPackTopupBlockProps {\n  variant?: CreditPackTopupBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CreditPackTopupBlockVariant",
+                  "required": false,
+                  "default": "\"Packs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CreditPackTopupBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CreditPackTopupBlock variant={variant as CreditPackTopupBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => {\n              setSelectedId(p.id);\n              setPurchased(false);\n            }}",
+        "button onClick={() => setAutoRecharge((a) => !a)}",
+        "button onClick={() => setPurchased(true)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/credit-pack-topup-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Packs\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Packs",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

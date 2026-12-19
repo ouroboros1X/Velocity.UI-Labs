@@ -1,0 +1,150 @@
+{
+  "id": "experiment-ab-results-block",
+  "name": "Experiment A/B Results Block",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/experiment-a-b-results-block",
+  "variants": [
+    {
+      "id": "experiment-ab-results-block",
+      "route": "#block/experiment-a-b-results-block",
+      "label": "Experiment A/B Results Block",
+      "description": "A/B experiment scorecard comparing Control vs Variant B conversion and lift.",
+      "source": "components/blocks/examples/experiment-ab-results-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ExperimentAbResultsBlock"
+          ],
+          "file": "components/spectrumui/blocks/charts/experiment-ab-results-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/charts/experiment-ab-results-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/experiment-ab-results-block",
+        "usage": "import { ExperimentAbResultsBlock } from \"velocity-ui-labs\"\n\n<ExperimentAbResultsBlock />",
+        "version": "0.1.0",
+        "purpose": "A/B experiment scorecard comparing Control vs Variant B conversion and lift.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/experiment-ab-results-block.tsx",
+          "url": "/examples/files/components/blocks/examples/experiment-ab-results-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/charts/experiment-ab-results-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/charts/experiment-ab-results-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/experiment-ab-results-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Comparison\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Comparison\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/charts/experiment-ab-results-block.tsx",
+          "exports": [
+            {
+              "name": "ExperimentAbResultsBlockVariant",
+              "kind": "type",
+              "signature": "export type ExperimentAbResultsBlockVariant = \"Comparison\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ExperimentAbResultsBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Comparison\",\n  className = \"\",\n}: ExperimentAbResultsBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ExperimentAbResultsBlockVariant",
+                  "required": false,
+                  "default": "\"Comparison\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ExperimentAbResultsBlockProps",
+              "kind": "type",
+              "signature": "export interface ExperimentAbResultsBlockProps {\n  variant?: ExperimentAbResultsBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ExperimentAbResultsBlockVariant",
+                  "required": false,
+                  "default": "\"Comparison\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ExperimentAbResultsBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ExperimentAbResultsBlock variant={variant as ExperimentAbResultsBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setWinnerPromoted((w) => !w)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/experiment-ab-results-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Comparison\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Comparison",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

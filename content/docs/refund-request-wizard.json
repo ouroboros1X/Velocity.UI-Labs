@@ -1,0 +1,147 @@
+{
+  "id": "refund-request-wizard",
+  "name": "Refund Request Wizard",
+  "category": "Forms-wizards",
+  "block": true,
+  "route": "#block/refund-request-wizard",
+  "variants": [
+    {
+      "id": "refund-request-wizard",
+      "route": "#block/refund-request-wizard",
+      "label": "Refund Request Wizard",
+      "description": "Interactive Refund Request Wizard block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/refund-request-wizard.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RefundRequestWizard"
+          ],
+          "file": "components/spectrumui/blocks/forms-wizards/refund-request-wizard.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/refund-request-wizard.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/refund-request-wizard",
+        "usage": "<RefundRequestWizard />",
+        "version": "0.1.0",
+        "purpose": "Interactive Refund Request Wizard block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/refund-request-wizard.tsx",
+          "url": "/examples/files/components/blocks/examples/refund-request-wizard.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/forms-wizards/refund-request-wizard.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/forms-wizards/refund-request-wizard.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/refund-request-wizard.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/forms-wizards/refund-request-wizard.tsx",
+          "exports": [
+            {
+              "name": "RefundRequestWizard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: RefundRequestWizardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RefundRequestWizardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "RefundRequestWizardProps",
+              "kind": "type",
+              "signature": "export interface RefundRequestWizardProps {\n  variant?: RefundRequestWizardVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "RefundRequestWizardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RefundRequestWizard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "RefundRequestWizard variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/refund-request-wizard\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/forms-wizards",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

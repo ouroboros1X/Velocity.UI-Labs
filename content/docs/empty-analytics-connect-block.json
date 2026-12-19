@@ -1,0 +1,150 @@
+{
+  "id": "empty-analytics-connect-block",
+  "name": "Empty Analytics Connect Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/empty-analytics-connect-block",
+  "variants": [
+    {
+      "id": "empty-analytics-connect-block",
+      "route": "#block/empty-analytics-connect-block",
+      "label": "Empty Analytics Connect Block",
+      "description": "First-time telemetry onboarding block with framework snippet switcher.",
+      "source": "components/blocks/examples/empty-analytics-connect-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@velocity-ui/analytics",
+        "lucide-react"
+      ],
+      "install": "npm install @velocity-ui/analytics lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EmptyAnalyticsConnectBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/empty-analytics-connect-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-analytics-connect-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/empty-analytics-connect-block",
+        "usage": "import { EmptyAnalyticsConnectBlock } from \"velocity-ui-labs\"\n\n<EmptyAnalyticsConnectBlock />",
+        "version": "0.1.0",
+        "purpose": "First-time telemetry onboarding block with framework snippet switcher.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/empty-analytics-connect-block.tsx",
+          "url": "/examples/files/components/blocks/examples/empty-analytics-connect-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-analytics-connect-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-analytics-connect-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/empty-analytics-connect-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"SDK\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"SDK\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/empty-analytics-connect-block.tsx",
+          "exports": [
+            {
+              "name": "EmptyAnalyticsConnectBlockVariant",
+              "kind": "type",
+              "signature": "export type EmptyAnalyticsConnectBlockVariant = \"SDK\" | \"Minimal\";",
+              "fields": []
+            },
+            {
+              "name": "EmptyAnalyticsConnectBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"SDK\",\n  className = \"\",\n}: EmptyAnalyticsConnectBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptyAnalyticsConnectBlockVariant",
+                  "required": false,
+                  "default": "\"SDK\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "EmptyAnalyticsConnectBlockProps",
+              "kind": "type",
+              "signature": "export interface EmptyAnalyticsConnectBlockProps {\n  variant?: EmptyAnalyticsConnectBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EmptyAnalyticsConnectBlockVariant",
+                  "required": false,
+                  "default": "\"SDK\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EmptyAnalyticsConnectBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EmptyAnalyticsConnectBlock variant={variant as EmptyAnalyticsConnectBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setFw(k)}",
+        "button onClick={() => setVerified(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/empty-analytics-connect-block\"\n\nexport default function Example() {\n  return <Demo variant={\"SDK\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "SDK",
+        "Minimal"
+      ],
+      "control": null
+    }
+  ]
+}

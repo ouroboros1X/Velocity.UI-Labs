@@ -1,0 +1,242 @@
+{
+  "id": "area",
+  "name": "Area Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/area-chart",
+  "variants": [
+    {
+      "id": "area",
+      "route": "#block/area-chart",
+      "label": "Area Chart",
+      "description": "Filled areas with gradient, hatch, dotted, stacked and dashed-stroke variants.",
+      "source": "components/blocks/examples/area.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BumpAreaChart",
+            "DashedAreaChart",
+            "DefaultAreaChart",
+            "DottedAreaChart",
+            "HatchedAreaChart",
+            "SolidAreaChart",
+            "StackedAreaChart"
+          ],
+          "file": "app/registry/charts/area-chart.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/area",
+        "usage": "\"use client\"\n\nimport { DefaultAreaChart } from \"velocity-ui-labs/blocks/area\"\n\nexport default function Example() {\n  return (<DefaultAreaChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Filled areas with gradient, hatch, dotted, stacked and dashed-stroke variants.",
+        "guidance": [
+          "The DefaultAreaChart example uses sample data. Use AreaChart to supply your own series and settings. Preset exports include DefaultAreaChart, HatchedAreaChart, DottedAreaChart, SolidAreaChart, StackedAreaChart, BumpAreaChart, DashedAreaChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/area.tsx",
+          "url": "/examples/files/components/blocks/examples/area.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/area-chart.tsx",
+          "url": "/examples/files/app/registry/charts/area-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-kit.tsx",
+          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/area.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/area-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "HatchedAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DottedAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SolidAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "StackedAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "BumpAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "DashedAreaChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: SpectrumAreaChartProps)",
+              "fields": []
+            },
+            {
+              "name": "SpectrumAreaChartProps",
+              "kind": "type",
+              "signature": "export interface SpectrumAreaChartProps {\n  className?: string;\n  data?: typeof MONTHLY_TRAFFIC;\n  variant?: AreaFillVariant;\n  desktopVariant?: AreaFillVariant;\n  mobileVariant?: AreaFillVariant;\n  curveType?: AreaCurve;\n  stackType?: AreaStackType;\n  strokeVariant?: StrokeVariant;\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof MONTHLY_TRAFFIC",
+                  "required": false,
+                  "default": "MONTHLY_TRAFFIC"
+                },
+                {
+                  "name": "variant",
+                  "type": "AreaFillVariant",
+                  "required": false,
+                  "default": "'gradient'"
+                },
+                {
+                  "name": "desktopVariant",
+                  "type": "AreaFillVariant",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "mobileVariant",
+                  "type": "AreaFillVariant",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "curveType",
+                  "type": "AreaCurve",
+                  "required": false,
+                  "default": "'monotone'"
+                },
+                {
+                  "name": "stackType",
+                  "type": "AreaStackType",
+                  "required": false,
+                  "default": "'none'"
+                },
+                {
+                  "name": "strokeVariant",
+                  "type": "StrokeVariant",
+                  "required": false,
+                  "default": "'solid'"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HatchedAreaChart",
+        "DottedAreaChart",
+        "SolidAreaChart",
+        "StackedAreaChart",
+        "BumpAreaChart",
+        "DashedAreaChart",
+        "DefaultAreaChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/area\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Hatched",
+        "Dotted",
+        "Solid",
+        "Stacked",
+        "Bump",
+        "Dashed"
+      ],
+      "control": null
+    }
+  ]
+}

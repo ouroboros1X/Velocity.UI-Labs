@@ -1,0 +1,216 @@
+{
+  "id": "task-rows",
+  "name": "Task Rows",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/task-rows",
+  "variants": [
+    {
+      "id": "task-rows",
+      "route": "#block/task-rows",
+      "label": "Task Rows",
+      "description": "Live agent task rows with status badges and expandable notes.",
+      "source": "components/blocks/examples/task-rows.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TaskRows"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/task-rows.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/task-rows.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/task-rows.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/task-rows",
+        "usage": "\"use client\"\n\nimport { TaskRows } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TaskRows tasks={[{id: \"1\", title: \"Review\", status: \"queued\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Show task status in a list.",
+        "guidance": [
+          "Supply stable IDs and supported status values.",
+          "Use Compact for denser rows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/task-rows.tsx",
+          "url": "/examples/files/components/blocks/examples/task-rows.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/task-rows.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/task-rows.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/task-rows.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/task-rows.tsx",
+          "exports": [
+            {
+              "name": "TaskRow",
+              "kind": "type",
+              "signature": "export interface TaskRow {\n  id: string;\n  title: string;\n  detail?: string;\n  status: TaskStatus;\n  note?: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "TaskStatus",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "note",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TaskRows",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ tasks, variant = 'Default', className }: TaskRowsProps)",
+              "fields": [
+                {
+                  "name": "tasks",
+                  "type": "TaskRow[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TaskRowsVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TaskStatus",
+              "kind": "type",
+              "signature": "export type TaskStatus = 'queued' | 'running' | 'completed' | 'failed';",
+              "fields": []
+            },
+            {
+              "name": "TaskRowsProps",
+              "kind": "type",
+              "signature": "export interface TaskRowsProps {\n  tasks: TaskRow[];\n  variant?: TaskRowsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "tasks",
+                  "type": "TaskRow[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "TaskRowsVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TaskRows",
+        "TaskRowsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "TaskRows variant={variant}",
+        "TaskRowsDemo variant={variant as 'Default' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenId(open ? null : task.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/task-rows\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

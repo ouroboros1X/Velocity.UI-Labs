@@ -1,0 +1,83 @@
+{
+  "id": "vx-data-grid",
+  "description": "Displays sortable, selectable rows using typed column definitions.",
+  "usage": "\"use client\"\n\nimport { DataGrid } from \"velocity-ui-labs/controls/data-grid\"\n\nexport default function Example() { return (<DataGrid label=\"Projects\" rows={[{id:\"1\",name:\"Alpha\"}]} getRowId={r => r.id} columns={[{id:\"name\",header:\"Name\",cell:r => r.name,sortValue:r => r.name}]} selectable />) }",
+  "guidance": [
+    "Provide stable row IDs and accessible column names.",
+    "Use column cell and sortValue functions to control rendering and sorting."
+  ],
+  "props": [
+    {
+      "name": "DataGrid",
+      "signature": "DataGrid<T>({ rows, columns, getRowId, label, selectedIds, defaultSelectedIds, onSelectionChange, selectable, emptyMessage, className }: DataGridProps<T>): React.JSX.Element",
+      "fields": [
+        {
+          "name": "rows",
+          "type": "T[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "columns",
+          "type": "DataGridColumn<T>[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "selectedIds",
+          "type": "string[] | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "defaultSelectedIds",
+          "type": "string[] | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "((ids: string[]) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "selectable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4"
+  ]
+}

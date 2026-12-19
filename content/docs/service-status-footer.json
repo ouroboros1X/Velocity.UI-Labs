@@ -1,0 +1,314 @@
+{
+  "id": "service-status-footer",
+  "name": "Service Status Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/service-status-footer",
+  "variants": [
+    {
+      "id": "service-status-footer",
+      "route": "#block/service-status-footer",
+      "label": "Service Status Footer",
+      "description": "Thirty days of per-service uptime bars with a rolling incident ticker.",
+      "source": "components/blocks/examples/service-status-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ServiceStatusFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/service-status-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/service-status-footer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/service-status-footer",
+        "usage": "\"use client\"\n\nimport { ServiceStatusFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ServiceStatusFooter brand=\"Northstar\" services={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Service Status Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/service-status-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/service-status-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/service-status-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/service-status-footer.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/service-status-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/service-status-footer.tsx",
+          "exports": [
+            {
+              "name": "ServiceStatusFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  socials,\n  brand,\n  services,\n  incidents = [],\n  statusHref = '#',\n  links,\n  copyright,\n  variant = 'Grid',\n  className,\n}: ServiceStatusFooterProps)",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "services",
+                  "type": "FooterService[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "incidents",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "statusHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ServiceStatusFooterVariant",
+                  "required": false,
+                  "default": "'Grid'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ServiceStatusFooterProps",
+              "kind": "type",
+              "signature": "export interface ServiceStatusFooterProps {\n  socials?: FooterSocial[];\n  brand: string;\n  services: FooterService[];\n  incidents?: string[];\n  statusHref?: string;\n  links?: { label: string; href: string }[];\n  copyright?: string;\n  variant?: ServiceStatusFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "services",
+                  "type": "FooterService[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "incidents",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "statusHref",
+                  "type": "string",
+                  "required": false,
+                  "default": "'#'"
+                },
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ServiceStatusFooterVariant",
+                  "required": false,
+                  "default": "'Grid'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "SPECTRUM_SERVICES",
+              "kind": "export",
+              "signature": "ServiceStatus[]"
+            },
+            {
+              "name": "SPECTRUM_INCIDENTS",
+              "kind": "export",
+              "signature": "See source declaration"
+            },
+            {
+              "name": "ServiceStatus",
+              "kind": "type",
+              "signature": "export interface ServiceStatus {\n  name: string;\n  health: ServiceHealth;\n  history: number[];\n  uptime: string;\n}",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "health",
+                  "type": "ServiceHealth",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "history",
+                  "type": "number[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "uptime",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "ServiceStatusFooter",
+        "ServiceStatusDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ServiceStatusFooter variant={variant}",
+        "ServiceStatusDemo variant={variant as 'Grid' | 'Bar'}"
+      ],
+      "events": [],
+      "responsive": [
+        "sm:flex-row",
+        "sm:items-center",
+        "sm:justify-between",
+        "sm:inline",
+        "sm:grid-cols-2",
+        "lg:grid-cols-3",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/service-status-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Grid",
+        "Bar"
+      ],
+      "control": null
+    }
+  ]
+}

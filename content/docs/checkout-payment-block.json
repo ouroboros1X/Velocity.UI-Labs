@@ -1,0 +1,145 @@
+{
+  "id": "checkout-payment-block",
+  "name": "Checkout Payment Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/checkout-payment-block",
+  "variants": [
+    {
+      "id": "checkout-payment-block",
+      "route": "#block/checkout-payment-block",
+      "label": "Checkout Payment Block",
+      "description": "Interactive checkout payment card with payment method selector, promo discount validation and live total calculation.",
+      "source": "components/blocks/examples/checkout-payment-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CheckoutPaymentBlock"
+          ],
+          "file": "components/spectrumui/blocks/pricing/checkout-payment-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-payment-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/checkout-payment-block",
+        "usage": "<CheckoutPaymentBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive checkout payment card with payment method selector, promo discount validation and live total calculation.",
+        "guidance": [
+          "Supports light and dark mode themes.",
+          "Customize variant prop."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/checkout-payment-block.tsx",
+          "url": "/examples/files/components/blocks/examples/checkout-payment-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/pricing/checkout-payment-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/pricing/checkout-payment-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/checkout-payment-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Full\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Full\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/pricing/checkout-payment-block.tsx",
+          "exports": [
+            {
+              "name": "CheckoutPaymentBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Full\", className }: CheckoutPaymentBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutPaymentBlockVariant",
+                  "required": false,
+                  "default": "\"Full\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CheckoutPaymentBlockProps",
+              "kind": "type",
+              "signature": "export interface CheckoutPaymentBlockProps {\n  variant?: CheckoutPaymentBlockVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CheckoutPaymentBlockVariant",
+                  "required": false,
+                  "default": "\"Full\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CheckoutPaymentBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CheckoutPaymentBlock variant={variant as 'Full' | 'Express'}"
+      ],
+      "events": [
+        "button onClick={() => setMethod(m)}",
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "button onClick={() => setApplied(promo.trim().toUpperCase() === \"VELOCITY20\" || promo.trim().length > 2)}",
+        "button onClick={() => setPaid(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/checkout-payment-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Full\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/pricing",
+      "external": false,
+      "options": [
+        "Full",
+        "Express"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "globe-3d",
+  "name": "Globe 3D",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/globe-3d",
+  "variants": [
+    {
+      "id": "globe-3d",
+      "route": "#ui/globe-3d",
+      "label": "Globe 3D",
+      "description": "Interactive Canvas2D 3D dotted globe with city pins, geodesic flight arcs and drag-to-spin inertia.",
+      "source": "app/registry/globe-3d/globe-3d-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "Globe3D"
+          ],
+          "file": "components/spectrumui/globe-3d.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/globe-3d.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/globe-3d",
+        "usage": "<Globe3D size={280} />",
+        "version": "0.1.0",
+        "purpose": "Interactive Canvas2D 3D dotted globe with city pins, geodesic flight arcs and drag-to-spin inertia.",
+        "guidance": [
+          "Render size scales square canvas; auto-pauses when scrolled out of viewport.",
+          "Provide custom lat/lng markers, flight arcs, dotColor, glowColor and rotation speed."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/globe-3d/globe-3d-demo.tsx",
+          "url": "/examples/files/app/registry/globe-3d/globe-3d-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/globe-3d.tsx",
+          "url": "/examples/files/components/spectrumui/globe-3d.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/globe-3d/globe-3d-demo.tsx",
+          "exports": [
+            {
+              "name": "Globe3DDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/globe-3d.tsx",
+          "exports": [
+            {
+              "name": "Globe3D",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  markers = DEFAULT_MARKERS,\n  arcs = DEFAULT_ARCS,\n  dotColor = \"#38bdf8\",\n  glowColor = \"#a855f7\",\n  speed = 0.35,\n  interactive = true,\n  size = 300,\n  className,\n  style,\n  ...props\n}: Globe3DProps)",
+              "fields": [
+                {
+                  "name": "markers",
+                  "type": "GlobeMarker[]",
+                  "required": false,
+                  "default": "DEFAULT_MARKERS"
+                },
+                {
+                  "name": "arcs",
+                  "type": "GlobeArc[]",
+                  "required": false,
+                  "default": "DEFAULT_ARCS"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "glowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Globe3DProps",
+              "kind": "type",
+              "signature": "export interface Globe3DProps extends React.HTMLAttributes<HTMLDivElement> {\n  markers?: GlobeMarker[]\n  arcs?: GlobeArc[]\n  dotColor?: string\n  glowColor?: string\n  speed?: number\n  interactive?: boolean\n  size?: number\n}",
+              "fields": [
+                {
+                  "name": "markers",
+                  "type": "GlobeMarker[]",
+                  "required": false,
+                  "default": "DEFAULT_MARKERS"
+                },
+                {
+                  "name": "arcs",
+                  "type": "GlobeArc[]",
+                  "required": false,
+                  "default": "DEFAULT_ARCS"
+                },
+                {
+                  "name": "dotColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "glowColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a855f7\""
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "interactive",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "size",
+                  "type": "number",
+                  "required": false,
+                  "default": "300"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Globe3D"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "Globe3D size={280}"
+      ],
+      "events": [
+        "div onPointerDown={(e) => {\n        if (!interactive) return\n        rot.current.dragging = true\n        rot.current.lx = e.clientX\n        rot.current.ly = e.clientY\n      }}",
+        "div onPointerMove={(e) => {\n        if (!interactive || !rot.current.dragging) return\n        const dx = e.clientX - rot.current.lx\n        const dy = e.clientY - rot.current.ly\n        rot.current.lx = e.clientX\n        rot.current.ly = e.clientY\n        rot.current.yaw += dx * 0.01\n        rot.current.pitch = Math.max(-1.1, Math.min(1.1, rot.current.pitch + dy * 0.01))\n        rot.current.vx = dx * 0.25\n      }}",
+        "div onPointerUp={() => {\n        rot.current.dragging = false\n      }}",
+        "div onPointerLeave={() => {\n        rot.current.dragging = false\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/globe-3d/globe-3d-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

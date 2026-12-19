@@ -1,0 +1,147 @@
+{
+  "id": "mobile-qr-handoff",
+  "name": "Mobile Qr Handoff",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/mobile-qr-handoff",
+  "variants": [
+    {
+      "id": "mobile-qr-handoff",
+      "route": "#block/mobile-qr-handoff",
+      "label": "Mobile Qr Handoff",
+      "description": "Interactive Mobile Qr Handoff block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/mobile-qr-handoff.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MobileQrHandoff"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/mobile-qr-handoff.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/mobile-qr-handoff.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/mobile-qr-handoff",
+        "usage": "<MobileQrHandoff />",
+        "version": "0.1.0",
+        "purpose": "Interactive Mobile Qr Handoff block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/mobile-qr-handoff.tsx",
+          "url": "/examples/files/components/blocks/examples/mobile-qr-handoff.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/mobile-qr-handoff.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/mobile-qr-handoff.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/mobile-qr-handoff.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/mobile-qr-handoff.tsx",
+          "exports": [
+            {
+              "name": "MobileQrHandoff",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: MobileQrHandoffProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MobileQrHandoffVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MobileQrHandoffProps",
+              "kind": "type",
+              "signature": "export interface MobileQrHandoffProps {\n  variant?: MobileQrHandoffVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MobileQrHandoffVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MobileQrHandoff"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MobileQrHandoff variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/mobile-qr-handoff\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "portfolio",
+  "name": "Portfolio Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/portfolio-chart",
+  "variants": [
+    {
+      "id": "portfolio",
+      "route": "#block/portfolio-chart",
+      "label": "Portfolio Chart",
+      "description": "Account value against cost basis, with drawdown from the running peak shaded underneath.",
+      "source": "components/blocks/examples/portfolio.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DefaultPortfolioChart",
+            "FlatPortfolioChart"
+          ],
+          "file": "app/registry/charts/portfolio-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/charts/portfolio-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/portfolio",
+        "usage": "\"use client\"\n\nimport { DefaultPortfolioChart } from \"velocity-ui-labs/blocks/portfolio\"\n\nexport default function Example() {\n  return (<DefaultPortfolioChart />)\n}",
+        "version": "0.1.0",
+        "purpose": "Account value against cost basis, with drawdown from the running peak shaded underneath.",
+        "guidance": [
+          "The DefaultPortfolioChart example uses sample data. Use PortfolioChart to supply your own series and settings. Preset exports include DefaultPortfolioChart, FlatPortfolioChart.",
+          "Use a client component and a container with a measurable width. Provide a text summary for screen readers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/portfolio.tsx",
+          "url": "/examples/files/components/blocks/examples/portfolio.tsx.txt"
+        },
+        {
+          "path": "app/registry/charts/portfolio-chart.tsx",
+          "url": "/examples/files/app/registry/charts/portfolio-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "app/registry/charts/chart-engine.tsx",
+          "url": "/examples/files/app/registry/charts/chart-engine.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/portfolio.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "app/registry/charts/portfolio-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultPortfolioChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: PortfolioChartProps)",
+              "fields": []
+            },
+            {
+              "name": "FlatPortfolioChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: PortfolioChartProps)",
+              "fields": []
+            },
+            {
+              "name": "PortfolioChartProps",
+              "kind": "type",
+              "signature": "export interface PortfolioChartProps {\n  className?: string;\n  data?: PortfolioPoint[];\n  label?: string;\n  ranges?: MarketRange[];\n  defaultRange?: string;\n  showDrawdown?: boolean;\n  height?: number;\n  status?: ChartStatus;\n  onRetry?: () => void;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "PortfolioPoint[]",
+                  "required": false,
+                  "default": "PORTFOLIO"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Portfolio'"
+                },
+                {
+                  "name": "ranges",
+                  "type": "MarketRange[]",
+                  "required": false,
+                  "default": "MARKET_RANGES"
+                },
+                {
+                  "name": "defaultRange",
+                  "type": "string",
+                  "required": false,
+                  "default": "'1Y'"
+                },
+                {
+                  "name": "showDrawdown",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "height",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                },
+                {
+                  "name": "status",
+                  "type": "ChartStatus",
+                  "required": false,
+                  "default": "'ready'"
+                },
+                {
+                  "name": "onRetry",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FlatPortfolioChart",
+        "DefaultPortfolioChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RangeSelector onChange={setRangeLabel}",
+        "ChartState onRetry={onRetry}",
+        "svg onKeyDown={onKeyDown}",
+        "svg onBlur={() => setHoverIndex(null)}",
+        "svg onPointerMove={(e) => onMove(e.clientX)}",
+        "svg onPointerDown={(e) => onMove(e.clientX)}",
+        "svg onPointerLeave={() => setHoverIndex(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/portfolio\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/charts",
+      "external": false,
+      "options": [
+        "Default",
+        "Flat"
+      ],
+      "control": null
+    }
+  ]
+}

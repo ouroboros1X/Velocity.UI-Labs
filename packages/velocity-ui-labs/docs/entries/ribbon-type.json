@@ -1,0 +1,20 @@
+{
+  "id": "ribbon-type",
+  "description": "Animate text along wave, loop, or helix-shaped SVG ribbons.",
+  "usage": "<RibbonType text=\"Make space for ideas\" ribbons={2} path=\"wave\" />",
+  "props": [
+    { "name": "text", "type": "string", "required": false, "description": "Words repeated along each ribbon." },
+    { "name": "separator", "type": "string", "required": false, "default": " · ", "description": "Text between phrase repeats." },
+    { "name": "colors", "type": "[string, string]", "required": false, "description": "Ribbon fill and text ink." },
+    { "name": "band", "type": "boolean", "required": false, "default": "true", "description": "Draw a solid ribbon beneath the lettering." },
+    { "name": "path", "type": "\"wave\" | \"loop\" | \"helix\"", "required": false, "default": "\"wave\"", "description": "Shape the path follows." },
+    { "name": "pathData", "type": "string", "required": false, "description": "Optional custom SVG path data; when supplied it replaces the built-in path shape." },
+    { "name": "viewBox", "type": "string", "required": false, "default": "\"0 0 1100 260\"", "description": "SVG viewBox matching the supplied path data." },
+    { "name": "pathScale", "type": "number", "required": false, "default": "1", "description": "Scale custom path data around the viewBox center." },
+    { "name": "ribbons", "type": "number", "required": false, "default": "1", "description": "Number of animated ribbons, clamped to three." },
+    { "name": "speed", "type": "number", "required": false, "default": "80", "description": "Path animation speed in approximate pixels per second." },
+    { "name": "paused", "type": "boolean", "required": false, "default": "false", "description": "Pause the moving text." }
+  ],
+  "variants": ["Wave", "Loop", "Helix", "Solid band or floating lettering"],
+  "guidance": ["Use a high contrast pair of colors when the band is enabled.", "Reduced-motion users receive a static path presentation."]
+}

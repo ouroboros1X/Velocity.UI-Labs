@@ -1,0 +1,151 @@
+{
+  "id": "feature-flag-targeting-block",
+  "name": "Feature Flag Targeting Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/feature-flag-targeting-block",
+  "variants": [
+    {
+      "id": "feature-flag-targeting-block",
+      "route": "#block/feature-flag-targeting-block",
+      "label": "Feature Flag Targeting Block",
+      "description": "Rule-based audience targeting builder with attribute rules and add/remove controls.",
+      "source": "components/blocks/examples/feature-flag-targeting-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureFlagTargetingBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/feature-flag-targeting-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/feature-flag-targeting-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/feature-flag-targeting-block",
+        "usage": "import { FeatureFlagTargetingBlock } from \"velocity-ui-labs\"\n\n<FeatureFlagTargetingBlock />",
+        "version": "0.1.0",
+        "purpose": "Rule-based audience targeting builder with attribute rules and add/remove controls.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-flag-targeting-block.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-flag-targeting-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/feature-flag-targeting-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/feature-flag-targeting-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-flag-targeting-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Rules\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Rules\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/feature-flag-targeting-block.tsx",
+          "exports": [
+            {
+              "name": "FeatureFlagTargetingBlockVariant",
+              "kind": "type",
+              "signature": "export type FeatureFlagTargetingBlockVariant = \"Rules\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "FeatureFlagTargetingBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Rules\",\n  className = \"\",\n}: FeatureFlagTargetingBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureFlagTargetingBlockVariant",
+                  "required": false,
+                  "default": "\"Rules\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "FeatureFlagTargetingBlockProps",
+              "kind": "type",
+              "signature": "export interface FeatureFlagTargetingBlockProps {\n  variant?: FeatureFlagTargetingBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "FeatureFlagTargetingBlockVariant",
+                  "required": false,
+                  "default": "\"Rules\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureFlagTargetingBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "FeatureFlagTargetingBlock variant={variant as FeatureFlagTargetingBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setRules((prev) => prev.filter((x) => x.id !== r.id))}",
+        "form onSubmit={addRule}",
+        "input onChange={(e) => setNewVal(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-flag-targeting-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Rules\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Rules",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "chat-empty-state",
+  "name": "Chat Empty State",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/chat-empty-state",
+  "variants": [
+    {
+      "id": "chat-empty-state",
+      "route": "#block/chat-empty-state",
+      "label": "Chat Empty State",
+      "description": "A first-run greeting with staggered suggestion chips.",
+      "source": "components/blocks/examples/chat-empty-state.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ChatEmptyState"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/chat-empty-state.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/chat-empty-state",
+        "usage": "\"use client\"\n\nimport { ChatEmptyState } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ChatEmptyState />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Chat Empty State block.",
+        "guidance": [
+          "Provide data and callbacks for application behavior.",
+          "Configure the component with its exported props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/chat-empty-state.tsx",
+          "url": "/examples/files/components/blocks/examples/chat-empty-state.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/chat-empty-state.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/chat-empty-state.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/chat-empty-state.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/chat-empty-state.tsx",
+          "exports": [
+            {
+              "name": "ChatEmptyState",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = 'What do you want to know?',\n  subtitle = 'Ask a question, or start from one of these.',\n  prompts = [],\n  onSelectPrompt,\n  variant = 'Default',\n  className,\n}: ChatEmptyStateProps)",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'What do you want to know?'"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask a question, or start from one of these.'"
+                },
+                {
+                  "name": "prompts",
+                  "type": "SuggestedPrompt[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onSelectPrompt",
+                  "type": "(prompt: SuggestedPrompt) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ChatEmptyStateVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChatEmptyStateProps",
+              "kind": "type",
+              "signature": "export interface ChatEmptyStateProps {\n  title?: string;\n  subtitle?: string;\n  prompts?: SuggestedPrompt[];\n  onSelectPrompt?: (prompt: SuggestedPrompt) => void;\n  variant?: ChatEmptyStateVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'What do you want to know?'"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Ask a question, or start from one of these.'"
+                },
+                {
+                  "name": "prompts",
+                  "type": "SuggestedPrompt[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "onSelectPrompt",
+                  "type": "(prompt: SuggestedPrompt) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ChatEmptyStateVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_SUGGESTED_PROMPTS",
+              "kind": "export",
+              "signature": "SuggestedPrompt[]"
+            },
+            {
+              "name": "PORTSIDE_GREETING",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChatEmptyState"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ChatEmptyState variant={variant as 'Default' | 'Centered'}"
+      ],
+      "events": [
+        "button onClick={() => onSelectPrompt?.(prompt)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/chat-empty-state\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Centered"
+      ],
+      "control": null
+    }
+  ]
+}

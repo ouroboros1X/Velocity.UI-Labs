@@ -1,0 +1,174 @@
+{
+  "id": "text-cursor-trail",
+  "name": "Text Cursor Trail",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/text-cursor-trail",
+  "variants": [
+    {
+      "id": "text-cursor-trail",
+      "route": "#ui/text-cursor-trail",
+      "label": "Text Cursor Trail",
+      "description": "Stamp text or symbols behind the pointer as a fading trail.",
+      "source": "app/registry/text-cursor-trail/text-cursor-trail-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "TextCursorTrail"
+          ],
+          "file": "components/spectrumui/text-cursor-trail.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/text-cursor-trail/text-cursor-trail-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-cursor-trail.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/text-cursor-trail/text-cursor-trail-demo.tsx",
+          "url": "/examples/files/app/registry/text-cursor-trail/text-cursor-trail-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/text-cursor-trail.tsx",
+          "url": "/examples/files/components/spectrumui/text-cursor-trail.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/text-cursor-trail/text-cursor-trail-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-cursor-trail.tsx",
+          "exports": [
+            {
+              "name": "TextCursorTrail",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({stamp=\"✦\",trail=8,mode=\"stamp\",color=\"#f97316\",children,className=\"\",...props}:TextCursorTrailProps)",
+              "fields": [
+                {
+                  "name": "stamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"✦\""
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "mode",
+                  "type": "\"stamp\"|\"ribbon\"",
+                  "required": false,
+                  "default": "\"stamp\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TextCursorTrailProps",
+              "kind": "type",
+              "signature": "export interface TextCursorTrailProps extends React.HTMLAttributes<HTMLDivElement>{stamp?:string;trail?:number;mode?:\"stamp\"|\"ribbon\";color?:string;children:React.ReactNode}",
+              "fields": [
+                {
+                  "name": "stamp",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"✦\""
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "mode",
+                  "type": "\"stamp\"|\"ribbon\"",
+                  "required": false,
+                  "default": "\"stamp\""
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TextCursorTrail"
+      ],
+      "sampleText": [
+        "Change trail style",
+        "Move your pointer here to leave a text trail."
+      ],
+      "attributes": [
+        "button onClick={()=>setMode(x=>x===\"stamp\"?\"ribbon\":\"stamp\")}"
+      ],
+      "events": [
+        "button onClick={()=>setMode(x=>x===\"stamp\"?\"ribbon\":\"stamp\")}",
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;const t=performance.now();if(t-last.current<42)return;last.current=t;const r=e.currentTarget.getBoundingClientRect();setMarks(a=>[...a.slice(-Math.max(1,trail-1)),{id:++seq.current,x:e.clientX-r.left,y:e.clientY-r.top,angle:Math.atan2(e.movementY,e.movementX)*180/Math.PI}])}}",
+        "div onPointerLeave={()=>setMarks([])}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/text-cursor-trail/text-cursor-trail-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

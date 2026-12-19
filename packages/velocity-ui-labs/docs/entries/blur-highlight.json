@@ -1,0 +1,42 @@
+{
+  "id": "blur-highlight",
+  "description": "An original viewport-triggered text reveal with animated phrase highlighting.",
+  "usage": "<BlurHighlight highlightedBits={[\"clear decisions\"]}>We help teams make clear decisions.</BlurHighlight>",
+  "props": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "default": "\u2014",
+      "description": "Plain text content to reveal."
+    },
+    {
+      "name": "highlightedBits",
+      "type": "string[]",
+      "required": false,
+      "default": "[]",
+      "description": "Phrases to sweep highlight backgrounds across."
+    },
+    {
+      "name": "variant",
+      "type": "\"block\" | \"marker\" | \"underline\"",
+      "required": false,
+      "default": "\"block\"",
+      "description": "Highlight surface style."
+    },
+    {
+      "name": "viewportOptions",
+      "type": "{ once?: boolean; amount?: number; margin?: string }",
+      "required": false,
+      "default": "{ once: false, amount: 0.5, margin: \"-20%\" }",
+      "description": "IntersectionObserver reveal options."
+    }
+  ],
+  "variants": [
+    "block, marker, underline"
+  ],
+  "guidance": [
+    "Keep the text concise and high-contrast.",
+    "Use highlightedBits for exact text phrases; matches ignore case."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "multi-tenant-org-switcher-block",
+  "name": "Multi-Tenant Org Switcher Block",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/multi-tenant-org-switcher-block",
+  "variants": [
+    {
+      "id": "multi-tenant-org-switcher-block",
+      "route": "#block/multi-tenant-org-switcher-block",
+      "label": "Multi-Tenant Org Switcher Block",
+      "description": "Organization and workspace switcher with search, role badges, and creation form.",
+      "source": "components/blocks/examples/multi-tenant-org-switcher-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "MultiTenantOrgSwitcherBlock"
+          ],
+          "file": "components/spectrumui/blocks/tables/multi-tenant-org-switcher-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/multi-tenant-org-switcher-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/multi-tenant-org-switcher-block",
+        "usage": "import { MultiTenantOrgSwitcherBlock } from \"velocity-ui-labs\"\n\n<MultiTenantOrgSwitcherBlock />",
+        "version": "0.1.0",
+        "purpose": "Organization and workspace switcher with search, role badges, and creation form.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/multi-tenant-org-switcher-block.tsx",
+          "url": "/examples/files/components/blocks/examples/multi-tenant-org-switcher-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/multi-tenant-org-switcher-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/multi-tenant-org-switcher-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/multi-tenant-org-switcher-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"List\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"List\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/multi-tenant-org-switcher-block.tsx",
+          "exports": [
+            {
+              "name": "MultiTenantOrgSwitcherBlockVariant",
+              "kind": "type",
+              "signature": "export type MultiTenantOrgSwitcherBlockVariant = \"List\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "MultiTenantOrgSwitcherBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"List\",\n  className = \"\",\n}: MultiTenantOrgSwitcherBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiTenantOrgSwitcherBlockVariant",
+                  "required": false,
+                  "default": "\"List\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "MultiTenantOrgSwitcherBlockProps",
+              "kind": "type",
+              "signature": "export interface MultiTenantOrgSwitcherBlockProps {\n  variant?: MultiTenantOrgSwitcherBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "MultiTenantOrgSwitcherBlockVariant",
+                  "required": false,
+                  "default": "\"List\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MultiTenantOrgSwitcherBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "MultiTenantOrgSwitcherBlock variant={variant as MultiTenantOrgSwitcherBlockVariant}"
+      ],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={() => setActiveId(org.id)}",
+        "form onSubmit={createOrg}",
+        "input onChange={(e) => setNewName(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/multi-tenant-org-switcher-block\"\n\nexport default function Example() {\n  return <Demo variant={\"List\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "List",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

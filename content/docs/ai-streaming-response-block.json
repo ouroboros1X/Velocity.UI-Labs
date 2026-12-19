@@ -1,0 +1,150 @@
+{
+  "id": "ai-streaming-response-block",
+  "name": "AI Streaming Response Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-streaming-response-block",
+  "variants": [
+    {
+      "id": "ai-streaming-response-block",
+      "route": "#block/ai-streaming-response-block",
+      "label": "AI Streaming Response Block",
+      "description": "AI response card with regenerate trigger and thumbs up/down feedback.",
+      "source": "components/blocks/examples/ai-streaming-response-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AiStreamingResponseBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/ai-streaming-response-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-streaming-response-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ai-streaming-response-block",
+        "usage": "import { AiStreamingResponseBlock } from \"velocity-ui-labs\"\n\n<AiStreamingResponseBlock />",
+        "version": "0.1.0",
+        "purpose": "AI response card with regenerate trigger and thumbs up/down feedback.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-streaming-response-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-streaming-response-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/ai-streaming-response-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/ai-streaming-response-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-streaming-response-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Card\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Card\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-streaming-response-block.tsx",
+          "exports": [
+            {
+              "name": "AiStreamingResponseBlockVariant",
+              "kind": "type",
+              "signature": "export type AiStreamingResponseBlockVariant = \"Card\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AiStreamingResponseBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Card\",\n  className = \"\",\n}: AiStreamingResponseBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiStreamingResponseBlockVariant",
+                  "required": false,
+                  "default": "\"Card\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AiStreamingResponseBlockProps",
+              "kind": "type",
+              "signature": "export interface AiStreamingResponseBlockProps {\n  variant?: AiStreamingResponseBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiStreamingResponseBlockVariant",
+                  "required": false,
+                  "default": "\"Card\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiStreamingResponseBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AiStreamingResponseBlock variant={variant as AiStreamingResponseBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setVote(\"up\")}",
+        "button onClick={() => setVote(\"down\")}",
+        "button onClick={() => setReplays((r) => r + 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-streaming-response-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Card\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Card",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

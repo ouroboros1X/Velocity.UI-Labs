@@ -1,0 +1,14 @@
+{
+  "name": "state-machine-explorer",
+  "type": "registry:component",
+  "title": "State Machine Explorer",
+  "description": "Explore state transitions and their history with interactive events.",
+  "files": [
+    {
+      "path": "components/spectrumui/state-machine-explorer.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/state-machine-explorer.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport interface StateMachineExplorerProps {\n  initialState?: string\n  transitions?: Record<string, Record<string, string>>\n  className?: string\n}\nconst example = { idle: { start: \"running\" }, running: { pause: \"paused\", finish: \"done\" }, paused: { resume: \"running\", reset: \"idle\" }, done: { reset: \"idle\" } }\nexport function StateMachineExplorer({initialState=\"idle\",transitions=example,className=\"\"}:StateMachineExplorerProps){\n const [state,setState]=React.useState(initialState)\n const [history,setHistory]=React.useState<string[]>([initialState])\n const actions=transitions[state]??{}\n const reset=()=>{setState(initialState);setHistory([initialState])}\n const advance=(event:string)=>{const next=actions[event];if(next===undefined)return;setState(next);setHistory(h=>[...h.slice(-19),next])}\n return <section className={`w-full max-w-lg rounded-xl border border-zinc-300 p-4 dark:border-zinc-800 ${className}`}>\n <h3 className=\"font-semibold\">State machine explorer</h3>\n <div className=\"my-4 flex flex-wrap gap-2\">{Object.keys(transitions).map(s=><span key={s} className={`rounded-lg border px-3 py-2 font-mono text-sm ${s===state?\"border-orange-500 bg-orange-500/15\":\"border-zinc-400\"}`}>{s}</span>)}</div>\n <p className=\"text-sm\" aria-live=\"polite\">Current state: {state}</p>\n <div className=\"my-3 flex flex-wrap gap-2\">{Object.keys(actions).map(event=><button key={event} type=\"button\" className=\"rounded-lg border border-zinc-400 px-3 py-1 text-sm\" onClick={()=>advance(event)}>{event} \u2192</button>)}<button type=\"button\" className=\"rounded-lg border border-zinc-400 px-3 py-1 text-sm\" onClick={reset}>Reset</button></div>\n <p className=\"break-words font-mono text-xs text-zinc-500\">{history.join(\" \u2192 \")}</p>\n </section>\n}\n"
+    }
+  ]
+}

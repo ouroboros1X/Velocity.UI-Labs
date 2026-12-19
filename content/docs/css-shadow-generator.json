@@ -1,0 +1,122 @@
+{
+  "id": "css-shadow-generator",
+  "name": "CSS Shadow Generator",
+  "category": "Colors",
+  "block": false,
+  "route": "#ui/css-shadow-generator",
+  "variants": [
+    {
+      "id": "css-shadow-generator",
+      "route": "#ui/css-shadow-generator",
+      "label": "CSS Shadow Generator",
+      "description": "Interactive box-shadow builder with Y-offset and blur sliders plus CSS copy.",
+      "source": "app/registry/css-shadow-generator/css-shadow-generator-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CssShadowGenerator"
+          ],
+          "file": "components/spectrumui/css-shadow-generator.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/css-shadow-generator.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/css-shadow-generator",
+        "usage": "import { CssShadowGenerator } from \"velocity-ui-labs\"\n\n<CssShadowGenerator />",
+        "version": "0.1.0",
+        "purpose": "Interactive box-shadow builder with Y-offset and blur sliders plus CSS copy.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/css-shadow-generator/css-shadow-generator-demo.tsx",
+          "url": "/examples/files/app/registry/css-shadow-generator/css-shadow-generator-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/css-shadow-generator.tsx",
+          "url": "/examples/files/components/spectrumui/css-shadow-generator.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/css-shadow-generator/css-shadow-generator-demo.tsx",
+          "exports": [
+            {
+              "name": "CssShadowGeneratorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/css-shadow-generator.tsx",
+          "exports": [
+            {
+              "name": "CssShadowGenerator",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: CssShadowGeneratorProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "CssShadowGeneratorProps",
+              "kind": "type",
+              "signature": "export interface CssShadowGeneratorProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CssShadowGenerator"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={copyRule}",
+        "input onChange={(e) => setY(Number(e.target.value))}",
+        "input onChange={(e) => setBlur(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/css-shadow-generator/css-shadow-generator-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

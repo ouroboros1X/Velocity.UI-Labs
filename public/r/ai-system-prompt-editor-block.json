@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-system-prompt-editor-block",
+  "type": "registry:block",
+  "title": "AI System Prompt Editor Block",
+  "description": "System instruction editor with temperature slider and preset save.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/ai-assistants/ai-system-prompt-editor-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Sliders, Sparkles } from \"lucide-react\";\n\nexport type AiSystemPromptEditorBlockVariant = \"Editor\" | \"Compact\";\n\nexport interface AiSystemPromptEditorBlockProps {\n  variant?: AiSystemPromptEditorBlockVariant;\n  className?: string;\n}\n\nexport function AiSystemPromptEditorBlock({\n  variant = \"Editor\",\n  className = \"\",\n}: AiSystemPromptEditorBlockProps) {\n  const [prompt, setPrompt] = useState(\n    \"You are a senior React and Tailwind UI engineer. Return accessible, standalone TypeScript components.\"\n  );\n  const [temp, setTemp] = useState(0.3);\n  const [saved, setSaved] = useState(false);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-3\">\n        <span className=\"inline-flex items-center gap-2 text-sm font-semibold\">\n          <Sparkles className=\"h-4 w-4 text-violet-500\" />\n          System Instruction ({variant})\n        </span>\n        <span className=\"inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500\">\n          <Sliders className=\"h-3 w-3\" />\n          temp {temp.toFixed(1)}\n        </span>\n      </div>\n\n      <textarea\n        rows={3}\n        value={prompt}\n        onChange={(e) => {\n          setPrompt(e.target.value);\n          setSaved(false);\n        }}\n        className=\"w-full rounded-xl border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs outline-none focus:border-violet-500 dark:border-zinc-800 dark:bg-zinc-900\"\n      />\n\n      <div className=\"mt-3 flex flex-wrap items-center justify-between gap-3\">\n        <input\n          type=\"range\"\n          min={0}\n          max={1}\n          step={0.1}\n          value={temp}\n          onChange={(e) => setTemp(Number(e.target.value))}\n          className=\"w-40 accent-violet-500\"\n        />\n        <button\n          type=\"button\"\n          onClick={() => setSaved(true)}\n          className=\"rounded-lg bg-violet-600 px-3.5 py-1.5 font-semibold text-white hover:bg-violet-500\"\n        >\n          {saved ? \"Saved Preset\" : \"Save System Prompt\"}\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

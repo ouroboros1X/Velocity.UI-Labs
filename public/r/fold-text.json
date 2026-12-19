@@ -1,0 +1,14 @@
+{
+  "name": "fold-text",
+  "type": "registry:component",
+  "title": "Fold Text",
+  "description": "Unfolds lines of text with a staggered, paper-like perspective reveal.",
+  "files": [
+    {
+      "path": "components/spectrumui/fold-text.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/fold-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface FoldTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  duration?: number\n  stagger?: number\n  replayKey?: number\n}\n\n/** Reveals each line with a restrained, paper-like 3D unfolding motion. */\nexport function FoldText({\n  text,\n  duration = 720,\n  stagger = 110,\n  replayKey = 0,\n  className = \"\",\n  ...props\n}: FoldTextProps) {\n  const root = React.useRef<HTMLSpanElement>(null)\n  const [revealed, setRevealed] = React.useState(false)\n  const lines = text.split(\"\\n\")\n\n  React.useEffect(() => {\n    const node = root.current\n    if (!node) return\n    const reduceMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    if (reduceMotion || !(\"IntersectionObserver\" in window)) {\n      setRevealed(true)\n      return\n    }\n    setRevealed(false)\n    const observer = new IntersectionObserver(([entry]) => {\n      if (entry.isIntersecting) {\n        requestAnimationFrame(() => setRevealed(true))\n        observer.disconnect()\n      }\n    }, { threshold: 0.15 })\n    observer.observe(node)\n    return () => observer.disconnect()\n  }, [replayKey])\n\n  return (\n    <span {...props} ref={root} className={`block ${className}`} aria-label={text.replaceAll(\"\\n\", \" \")}>\n      {lines.map((line, index) => (\n        <span\n          key={`${replayKey}-${index}`}\n          aria-hidden=\"true\"\n          className=\"block origin-top\"\n          style={{\n            opacity: revealed ? 1 : 0,\n            transform: revealed ? \"perspective(900px) rotateX(0deg) translateY(0)\" : \"perspective(900px) rotateX(-78deg) translateY(.28em)\",\n            transformOrigin: \"top center\",\n            transition: `opacity ${duration}ms ease, transform ${duration}ms cubic-bezier(.2,.75,.25,1)`,\n            transitionDelay: revealed ? `${index * stagger}ms` : \"0ms\",\n            backfaceVisibility: \"hidden\",\n            whiteSpace: \"pre-wrap\",\n          }}\n        >{line || \"\\u00a0\"}</span>\n      ))}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

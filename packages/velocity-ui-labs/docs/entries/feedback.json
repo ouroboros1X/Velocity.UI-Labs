@@ -1,0 +1,30 @@
+{
+  "id": "feedback",
+  "description": "Collect a one-to-four rating and optional written feedback.",
+  "usage": "\"use client\"\n\nimport { FeedbackCardForm } from \"velocity-ui-labs/catalog/feedback\"\n\nexport default function Example() {\n  return (<FeedbackCardForm onSubmit={async feedback=>console.log(feedback.rating)} />)\n}",
+  "guidance": [
+    "Choose a labeled radio option to reveal the comment field. Success is announced and a rejected onSubmit allows a retry.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "FeedbackCardForm",
+      "signature": "FeedbackCardForm({ question, onSubmit }: { question?: string; onSubmit: (feedback: { rating: number; comment: string; }) => void | Promise<void>; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "question",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"How was your experience?\""
+        },
+        {
+          "name": "onSubmit",
+          "type": "(feedback: { rating: number; comment: string; }) => void | Promise<void>",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

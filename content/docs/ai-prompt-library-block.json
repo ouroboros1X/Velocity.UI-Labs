@@ -1,0 +1,155 @@
+{
+  "id": "ai-prompt-library-block",
+  "name": "AI Prompt Library Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/ai-prompt-library-block",
+  "variants": [
+    {
+      "id": "ai-prompt-library-block",
+      "route": "#block/ai-prompt-library-block",
+      "label": "AI Prompt Library Block",
+      "description": "Prompt template gallery with variable interpolation and copy-ready output.",
+      "source": "components/blocks/examples/ai-prompt-library-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AiPromptLibraryBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/ai-prompt-library-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-prompt-library-block.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/ai-prompt-library-block",
+        "usage": "import { AiPromptLibraryBlock } from \"velocity-ui-labs\"\n\n<AiPromptLibraryBlock />",
+        "version": "0.1.0",
+        "purpose": "Prompt template gallery with variable interpolation and copy-ready output.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ai-prompt-library-block.tsx",
+          "url": "/examples/files/components/blocks/examples/ai-prompt-library-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/ai-prompt-library-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/ai-prompt-library-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ai-prompt-library-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Studio\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Studio\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/ai-prompt-library-block.tsx",
+          "exports": [
+            {
+              "name": "AiPromptLibraryBlockVariant",
+              "kind": "type",
+              "signature": "export type AiPromptLibraryBlockVariant = \"Studio\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "AiPromptLibraryBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Studio\",\n  className = \"\",\n}: AiPromptLibraryBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiPromptLibraryBlockVariant",
+                  "required": false,
+                  "default": "\"Studio\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "AiPromptLibraryBlockProps",
+              "kind": "type",
+              "signature": "export interface AiPromptLibraryBlockProps {\n  variant?: AiPromptLibraryBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "AiPromptLibraryBlockVariant",
+                  "required": false,
+                  "default": "\"Studio\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiPromptLibraryBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "AiPromptLibraryBlock variant={variant as AiPromptLibraryBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSelectedId(t.id)}",
+        "input onChange={(e) => setTopic(e.target.value)}",
+        "input onChange={(e) => setTone(e.target.value)}",
+        "button onClick={copyPrompt}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ai-prompt-library-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Studio\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Studio",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

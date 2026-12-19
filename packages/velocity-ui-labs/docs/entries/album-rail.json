@@ -1,0 +1,146 @@
+{
+  "id": "album-rail",
+  "description": "A responsive fan of album sleeves with selectable artwork, vinyl reveal, captions and navigation controls.",
+  "usage": "<AlbumRail items={[{src:\"/cover.jpg\",alt:\"Album cover\",title:\"A title\"}]} vinyl draggable controls />",
+  "props": [
+    {
+      "name": "items",
+      "type": "AlbumRailItem[]",
+      "default": "required",
+      "description": "Album cover image, alt text, optional title/subtitle and optional destination URL."
+    },
+    {
+      "name": "startIndex",
+      "type": "number",
+      "default": "0",
+      "description": "Album selected when the rail mounts."
+    },
+    {
+      "name": "visible",
+      "type": "number",
+      "default": "3",
+      "description": "Number of neighboring covers shown on each side."
+    },
+    {
+      "name": "fan",
+      "type": "number",
+      "default": "7",
+      "description": "Rotation angle in degrees per neighboring cover."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "108",
+      "description": "Horizontal distance between the focused cover and its neighbors in pixels."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "transparent",
+      "description": "Rail background color."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "default": "#ff7547",
+      "description": "Play control and record label color."
+    },
+    {
+      "name": "vinylColor",
+      "type": "string",
+      "default": "#17171c",
+      "description": "Color of the record."
+    },
+    {
+      "name": "vinyl",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the record and play/stop interaction."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "default": "false",
+      "description": "Advance to the next cover on an interval."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": "4000",
+      "description": "Autoplay delay in milliseconds."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause autoplay while the pointer is over the rail."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "description": "Wrap from either end of the album list."
+    },
+    {
+      "name": "draggable",
+      "type": "boolean",
+      "default": "true",
+      "description": "Enable drag and swipe selection with momentum-based steps."
+    },
+    {
+      "name": "wheel",
+      "type": "boolean",
+      "default": "true",
+      "description": "Use horizontal wheel input to change albums."
+    },
+    {
+      "name": "captions",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show the focused album title and subtitle."
+    },
+    {
+      "name": "controls",
+      "type": "boolean",
+      "default": "true",
+      "description": "Show previous/next arrows and selectable ruler ticks."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Stop autoplay and record motion."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "default": "—",
+      "description": "Called when the focused album changes."
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: AlbumRailItem, index: number) => void",
+      "default": "—",
+      "description": "Called when the active sleeve is selected."
+    },
+    {
+      "name": "onPlayChange",
+      "type": "(index: number, playing: boolean) => void",
+      "default": "—",
+      "description": "Called when the active record changes playback state."
+    }
+  ],
+  "variants": [
+    "Vinyl sleeve fan",
+    "Captions and timeline controls",
+    "Autoplay or manual browsing",
+    "Reduced motion and still records"
+  ],
+  "guidance": [
+    "Use square or portrait cover art for predictable sleeve cropping.",
+    "Provide meaningful alt text; the active sleeve also exposes its album title and subtitle.",
+    "Keyboard users can focus the rail and use left/right arrows and Enter or Space.",
+    "Drag and swipe advance by distance, with a short momentum boost for fast gestures.",
+    "Autoplay pauses when the pointer is over the rail and while a record is playing."
+  ]
+}

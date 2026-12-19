@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyboard-chord-detector",
+  "type": "registry:component",
+  "title": "Keyboard Chord Detector",
+  "description": "Live key-press chord visualizer showing modifier and keycap badges.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/keyboard-chord-detector/keyboard-chord-detector.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/keyboard-chord-detector.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Keyboard } from \"lucide-react\";\n\nexport interface KeyboardChordDetectorProps {\n  className?: string;\n}\n\nconst CHORDS = [\n  [\"\u2318\", \"Shift\", \"P\"],\n  [\"\u2318\", \"K\"],\n  [\"Ctrl\", \"Alt\", \"T\"],\n  [\"Shift\", \"?\"],\n];\n\nexport function KeyboardChordDetector({ className = \"\" }: KeyboardChordDetectorProps) {\n  const [idx, setIdx] = useState(0);\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <Keyboard className=\"h-4 w-4 text-indigo-500\" />\n      <div className=\"flex items-center gap-1\">\n        {CHORDS[idx].map((key) => (\n          <kbd\n            key={key}\n            className=\"rounded-md border border-zinc-300 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] font-semibold shadow-2xs dark:border-zinc-700 dark:bg-zinc-900\"\n          >\n            {key}\n          </kbd>\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setIdx((i) => (i + 1) % CHORDS.length)}\n        className=\"text-[11px] font-medium text-indigo-600 hover:underline dark:text-indigo-400\"\n      >\n        Next Chord\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

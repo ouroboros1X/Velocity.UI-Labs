@@ -1,0 +1,182 @@
+{
+  "id": "page-flip",
+  "name": "Page Flip",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/page-flip",
+  "variants": [
+    {
+      "id": "page-flip",
+      "route": "#ui/page-flip",
+      "label": "Page Flip",
+      "description": "Interactive 3D book-style page-flip viewer with fold shading, keyboard navigation and page indicator.",
+      "source": "app/registry/page-flip/page-flip-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PageFlip"
+          ],
+          "file": "components/spectrumui/page-flip.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/page-flip.tsx",
+          "facts": [
+            "Local React state",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/page-flip",
+        "usage": "<PageFlip pages={[{id:\"1\",title:\"Intro\",body:\"Start reading.\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Interactive 3D book-style page-flip viewer with fold shading, keyboard navigation and page indicator.",
+        "guidance": [
+          "Use ArrowLeft and ArrowRight when focused to flip pages via keyboard.",
+          "Suitable for interactive lookbooks, product guides and release booklets."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/page-flip/page-flip-demo.tsx",
+          "url": "/examples/files/app/registry/page-flip/page-flip-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/page-flip.tsx",
+          "url": "/examples/files/components/spectrumui/page-flip.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/page-flip/page-flip-demo.tsx",
+          "exports": [
+            {
+              "name": "PageFlipDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/page-flip.tsx",
+          "exports": [
+            {
+              "name": "BookPage",
+              "kind": "type",
+              "signature": "export interface BookPage {\n  id: string\n  title: string\n  body: string\n  tag?: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "body",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "tag",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PageFlip",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  pages,\n  defaultPage = 0,\n  onPageChange,\n  className,\n  ...props\n}: PageFlipProps)",
+              "fields": [
+                {
+                  "name": "pages",
+                  "type": "readonly BookPage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultPage",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onPageChange",
+                  "type": "(pageIndex: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PageFlipProps",
+              "kind": "type",
+              "signature": "export interface PageFlipProps extends React.HTMLAttributes<HTMLDivElement> {\n  pages: readonly BookPage[]\n  defaultPage?: number\n  onPageChange?: (pageIndex: number) => void\n}",
+              "fields": [
+                {
+                  "name": "pages",
+                  "type": "readonly BookPage[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultPage",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "onPageChange",
+                  "type": "(pageIndex: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PageFlip"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={(e) => {\n        if (e.key === \"ArrowRight\") go(1)\n        else if (e.key === \"ArrowLeft\") go(-1)\n      }}",
+        "button onClick={() => go(-1)}",
+        "button onClick={() => go(1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/page-flip/page-flip-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

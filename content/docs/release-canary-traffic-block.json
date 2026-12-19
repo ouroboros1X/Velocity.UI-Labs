@@ -1,0 +1,149 @@
+{
+  "id": "release-canary-traffic-block",
+  "name": "Release Canary Traffic Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/release-canary-traffic-block",
+  "variants": [
+    {
+      "id": "release-canary-traffic-block",
+      "route": "#block/release-canary-traffic-block",
+      "label": "Release Canary Traffic Block",
+      "description": "Canary deployment traffic splitter with slider and instant rollback.",
+      "source": "components/blocks/examples/release-canary-traffic-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ReleaseCanaryTrafficBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/release-canary-traffic-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/release-canary-traffic-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/release-canary-traffic-block",
+        "usage": "import { ReleaseCanaryTrafficBlock } from \"velocity-ui-labs\"\n\n<ReleaseCanaryTrafficBlock />",
+        "version": "0.1.0",
+        "purpose": "Canary deployment traffic splitter with slider and instant rollback.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/release-canary-traffic-block.tsx",
+          "url": "/examples/files/components/blocks/examples/release-canary-traffic-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/release-canary-traffic-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/release-canary-traffic-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/release-canary-traffic-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Splitter\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Splitter\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/release-canary-traffic-block.tsx",
+          "exports": [
+            {
+              "name": "ReleaseCanaryTrafficBlockVariant",
+              "kind": "type",
+              "signature": "export type ReleaseCanaryTrafficBlockVariant = \"Splitter\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ReleaseCanaryTrafficBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Splitter\",\n  className = \"\",\n}: ReleaseCanaryTrafficBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ReleaseCanaryTrafficBlockVariant",
+                  "required": false,
+                  "default": "\"Splitter\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ReleaseCanaryTrafficBlockProps",
+              "kind": "type",
+              "signature": "export interface ReleaseCanaryTrafficBlockProps {\n  variant?: ReleaseCanaryTrafficBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ReleaseCanaryTrafficBlockVariant",
+                  "required": false,
+                  "default": "\"Splitter\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReleaseCanaryTrafficBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ReleaseCanaryTrafficBlock variant={variant as ReleaseCanaryTrafficBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setCanaryPct(0)}",
+        "input onChange={(e) => setCanaryPct(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/release-canary-traffic-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Splitter\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Splitter",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "bulk-tag-editor-modal",
+  "name": "Bulk Tag Editor Modal",
+  "category": "Modals-drawers",
+  "block": true,
+  "route": "#block/bulk-tag-editor-modal",
+  "variants": [
+    {
+      "id": "bulk-tag-editor-modal",
+      "route": "#block/bulk-tag-editor-modal",
+      "label": "Bulk Tag Editor Modal",
+      "description": "Interactive Bulk Tag Editor Modal block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/bulk-tag-editor-modal.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "BulkTagEditorModal"
+          ],
+          "file": "components/spectrumui/blocks/modals-drawers/bulk-tag-editor-modal.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/bulk-tag-editor-modal.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/bulk-tag-editor-modal",
+        "usage": "<BulkTagEditorModal />",
+        "version": "0.1.0",
+        "purpose": "Interactive Bulk Tag Editor Modal block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/bulk-tag-editor-modal.tsx",
+          "url": "/examples/files/components/blocks/examples/bulk-tag-editor-modal.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/modals-drawers/bulk-tag-editor-modal.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/modals-drawers/bulk-tag-editor-modal.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/bulk-tag-editor-modal.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/bulk-tag-editor-modal.tsx",
+          "exports": [
+            {
+              "name": "BulkTagEditorModal",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: BulkTagEditorModalProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BulkTagEditorModalVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BulkTagEditorModalProps",
+              "kind": "type",
+              "signature": "export interface BulkTagEditorModalProps {\n  variant?: BulkTagEditorModalVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "BulkTagEditorModalVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BulkTagEditorModal"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BulkTagEditorModal variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/bulk-tag-editor-modal\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/modals-drawers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

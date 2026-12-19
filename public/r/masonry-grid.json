@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masonry-grid",
+  "type": "registry:component",
+  "title": "Masonry Grid",
+  "description": "Responsive multi-column CSS masonry container distributing variable-height cards cleanly without ragged bottom gaps.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/masonry-grid/masonry-grid.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/masonry-grid.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface MasonryGridProps extends React.HTMLAttributes<HTMLDivElement> {\n  columns?: 2 | 3 | 4\n  gap?: number | string\n  children: React.ReactNode\n}\n\n/** Responsive multi-column CSS masonry layout distributing variable-height cards cleanly across vertical tracks. */\nexport function MasonryGrid({\n  columns = 3,\n  gap = \"1rem\",\n  className,\n  style,\n  children,\n  ...props\n}: MasonryGridProps) {\n  const childArray = React.Children.toArray(children)\n  const colsClass =\n    columns === 2\n      ? \"columns-1 sm:columns-2\"\n      : columns === 4\n        ? \"columns-1 sm:columns-2 lg:columns-4\"\n        : \"columns-1 sm:columns-2 md:columns-3\"\n\n  return (\n    <div\n      className={[\"w-full\", colsClass, className].filter(Boolean).join(\" \")}\n      style={{ columnGap: gap, ...style }}\n      {...props}\n    >\n      {childArray.map((child, idx) => (\n        <div key={idx} className=\"break-inside-avoid\" style={{ marginBottom: gap }}>\n          {child}\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

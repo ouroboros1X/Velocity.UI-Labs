@@ -1,0 +1,147 @@
+{
+  "id": "jwt-token-inspector",
+  "name": "Jwt Token Inspector",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/jwt-token-inspector",
+  "variants": [
+    {
+      "id": "jwt-token-inspector",
+      "route": "#block/jwt-token-inspector",
+      "label": "Jwt Token Inspector",
+      "description": "Interactive Jwt Token Inspector block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/jwt-token-inspector.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "JwtTokenInspector"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/jwt-token-inspector.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/jwt-token-inspector.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/jwt-token-inspector",
+        "usage": "<JwtTokenInspector />",
+        "version": "0.1.0",
+        "purpose": "Interactive Jwt Token Inspector block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/jwt-token-inspector.tsx",
+          "url": "/examples/files/components/blocks/examples/jwt-token-inspector.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/jwt-token-inspector.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/jwt-token-inspector.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/jwt-token-inspector.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/jwt-token-inspector.tsx",
+          "exports": [
+            {
+              "name": "JwtTokenInspector",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: JwtTokenInspectorProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "JwtTokenInspectorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "JwtTokenInspectorProps",
+              "kind": "type",
+              "signature": "export interface JwtTokenInspectorProps {\n  variant?: JwtTokenInspectorVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "JwtTokenInspectorVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "JwtTokenInspector"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "JwtTokenInspector variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/jwt-token-inspector\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

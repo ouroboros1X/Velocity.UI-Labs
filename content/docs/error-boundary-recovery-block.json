@@ -1,0 +1,149 @@
+{
+  "id": "error-boundary-recovery-block",
+  "name": "Error Boundary Recovery Block",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/error-boundary-recovery-block",
+  "variants": [
+    {
+      "id": "error-boundary-recovery-block",
+      "route": "#block/error-boundary-recovery-block",
+      "label": "Error Boundary Recovery Block",
+      "description": "Runtime error recovery card with expandable stack trace and retry button.",
+      "source": "components/blocks/examples/error-boundary-recovery-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ErrorBoundaryRecoveryBlock"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/error-boundary-recovery-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/error-boundary-recovery-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/error-boundary-recovery-block",
+        "usage": "import { ErrorBoundaryRecoveryBlock } from \"velocity-ui-labs\"\n\n<ErrorBoundaryRecoveryBlock />",
+        "version": "0.1.0",
+        "purpose": "Runtime error recovery card with expandable stack trace and retry button.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/error-boundary-recovery-block.tsx",
+          "url": "/examples/files/components/blocks/examples/error-boundary-recovery-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/error-boundary-recovery-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/error-boundary-recovery-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/error-boundary-recovery-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Detailed\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Detailed\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/error-boundary-recovery-block.tsx",
+          "exports": [
+            {
+              "name": "ErrorBoundaryRecoveryBlockVariant",
+              "kind": "type",
+              "signature": "export type ErrorBoundaryRecoveryBlockVariant = \"Detailed\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "ErrorBoundaryRecoveryBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Detailed\",\n  className = \"\",\n}: ErrorBoundaryRecoveryBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ErrorBoundaryRecoveryBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ErrorBoundaryRecoveryBlockProps",
+              "kind": "type",
+              "signature": "export interface ErrorBoundaryRecoveryBlockProps {\n  variant?: ErrorBoundaryRecoveryBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ErrorBoundaryRecoveryBlockVariant",
+                  "required": false,
+                  "default": "\"Detailed\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ErrorBoundaryRecoveryBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ErrorBoundaryRecoveryBlock variant={variant as ErrorBoundaryRecoveryBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setRetried(true)}",
+        "button onClick={() => setShowTrace((s) => !s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/error-boundary-recovery-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Detailed\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Detailed",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "tool-chips",
+  "name": "Tool Chips",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/tool-chips",
+  "variants": [
+    {
+      "id": "tool-chips",
+      "route": "#block/tool-chips",
+      "label": "Tool Chips",
+      "description": "Compact tool-call chips that expand into their arguments and result.",
+      "source": "components/blocks/examples/tool-chips.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ToolChips"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/tool-chips.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/tool-chips.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/tool-chips.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/tool-chips",
+        "usage": "\"use client\"\n\nimport { ToolChips } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ToolChips calls={[]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Tool Chips block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/tool-chips.tsx",
+          "url": "/examples/files/components/blocks/examples/tool-chips.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/tool-chips.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/tool-chips.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/types.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/types.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/tool-chips.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Row\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Row\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/tool-chips.tsx",
+          "exports": [
+            {
+              "name": "ToolChips",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ calls, variant = 'Row', className }: ToolChipsProps)",
+              "fields": [
+                {
+                  "name": "calls",
+                  "type": "ToolCall[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ToolChipsVariant",
+                  "required": false,
+                  "default": "'Row'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ToolChipsProps",
+              "kind": "type",
+              "signature": "export interface ToolChipsProps {\n  calls: ToolCall[];\n  variant?: ToolChipsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "calls",
+                  "type": "ToolCall[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ToolChipsVariant",
+                  "required": false,
+                  "default": "'Row'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/_fixtures/conversation.ts",
+          "exports": [
+            {
+              "name": "PORTSIDE_TOOL_CALLS",
+              "kind": "export",
+              "signature": "ToolCall[]"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ToolChips",
+        "ToolChipsDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ToolChips variant={variant}",
+        "ToolChipsDemo variant={variant as 'Row' | 'Stack'}"
+      ],
+      "events": [
+        "button onClick={() => setOpenId(active ? null : call.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/tool-chips\"\n\nexport default function Example() {\n  return <Demo variant={\"Row\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Row",
+        "Stack"
+      ],
+      "control": null
+    }
+  ]
+}

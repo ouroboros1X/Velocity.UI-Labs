@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-status-bar-block",
+  "type": "registry:block",
+  "title": "Footer Status Bar Block",
+  "description": "Compact app footer with operational status dot and region switcher.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/footers/footer-status-bar-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/footers/footer-status-bar-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport type FooterStatusBarBlockVariant = \"Bar\" | \"Compact\";\n\nexport interface FooterStatusBarBlockProps {\n  variant?: FooterStatusBarBlockVariant;\n  className?: string;\n}\n\nconst REGIONS = [\"iad1 (US East)\", \"fra1 (EU Central)\", \"bom1 (IN West)\"] as const;\n\nexport function FooterStatusBarBlock({\n  variant = \"Bar\",\n  className = \"\",\n}: FooterStatusBarBlockProps) {\n  const [regionIdx, setRegionIdx] = useState(0);\n\n  return (\n    <footer\n      className={`flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs text-zinc-600 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 ${className}`}\n    >\n      <div className=\"flex items-center gap-3\">\n        <span className=\"inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400\">\n          <span className=\"h-2 w-2 rounded-full bg-emerald-500\" />\n          All Systems Operational\n        </span>\n        <span className=\"text-zinc-300 dark:text-zinc-700\">|</span>\n        <button\n          type=\"button\"\n          onClick={() => setRegionIdx((i) => (i + 1) % REGIONS.length)}\n          className=\"font-mono text-[11px] hover:text-zinc-900 dark:hover:text-zinc-100\"\n        >\n          Region: {REGIONS[regionIdx]}\n        </button>\n      </div>\n\n      <div className=\"flex items-center gap-3 text-[11px]\">\n        <span className=\"rounded bg-zinc-100 px-2 py-0.5 font-mono dark:bg-zinc-900\">\n          v2.20.0 \u00b7 {variant}\n        </span>\n        <span>Docs</span>\n        <span>Privacy</span>\n      </div>\n    </footer>\n  );\n}\n"
+    }
+  ]
+}

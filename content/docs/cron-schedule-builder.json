@@ -1,0 +1,125 @@
+{
+  "id": "cron-schedule-builder",
+  "name": "Cron Schedule Builder",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/cron-schedule-builder",
+  "variants": [
+    {
+      "id": "cron-schedule-builder",
+      "route": "#ui/cron-schedule-builder",
+      "label": "Cron Schedule Builder",
+      "description": "Interactive 5-field cron expression builder with presets, field controls, and human-readable schedule summary.",
+      "source": "app/registry/cron-schedule-builder/cron-schedule-builder-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CronScheduleBuilder"
+          ],
+          "file": "components/spectrumui/cron-schedule-builder.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/cron-schedule-builder.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/cron-schedule-builder",
+        "usage": "import { CronScheduleBuilder } from \"velocity-ui-labs\"\n\n<CronScheduleBuilder />",
+        "version": "0.1.0",
+        "purpose": "Interactive 5-field cron expression builder with presets, field controls, and human-readable schedule summary.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/cron-schedule-builder/cron-schedule-builder-demo.tsx",
+          "url": "/examples/files/app/registry/cron-schedule-builder/cron-schedule-builder-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/cron-schedule-builder.tsx",
+          "url": "/examples/files/components/spectrumui/cron-schedule-builder.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/cron-schedule-builder/cron-schedule-builder-demo.tsx",
+          "exports": [
+            {
+              "name": "CronScheduleBuilderDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/cron-schedule-builder.tsx",
+          "exports": [
+            {
+              "name": "CronScheduleBuilder",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  defaultCron = \"0 9 * * 1\",\n  className,\n  ...props\n}: CronScheduleBuilderProps)",
+              "fields": [
+                {
+                  "name": "defaultCron",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0 9 * * 1\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CronScheduleBuilderProps",
+              "kind": "type",
+              "signature": "export interface CronScheduleBuilderProps extends React.HTMLAttributes<HTMLDivElement> {\n  defaultCron?: string\n}",
+              "fields": [
+                {
+                  "name": "defaultCron",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"0 9 * * 1\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CronScheduleBuilder"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setExpr(p.expr)}",
+        "input onChange={(e) => {\n                const next = [...fields]\n                while (next.length < 5) next.push(\"*\")\n                next[idx] = e.target.value || \"*\"\n                setExpr(next.join(\" \"))\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/cron-schedule-builder/cron-schedule-builder-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

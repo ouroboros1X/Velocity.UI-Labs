@@ -1,0 +1,147 @@
+{
+  "id": "cron-next-runs-calc",
+  "name": "Cron Next Runs Calc",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/cron-next-runs-calc",
+  "variants": [
+    {
+      "id": "cron-next-runs-calc",
+      "route": "#block/cron-next-runs-calc",
+      "label": "Cron Next Runs Calc",
+      "description": "Interactive Cron Next Runs Calc block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cron-next-runs-calc.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CronNextRunsCalc"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/cron-next-runs-calc.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/cron-next-runs-calc.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cron-next-runs-calc",
+        "usage": "<CronNextRunsCalc />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cron Next Runs Calc block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cron-next-runs-calc.tsx",
+          "url": "/examples/files/components/blocks/examples/cron-next-runs-calc.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/cron-next-runs-calc.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/cron-next-runs-calc.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cron-next-runs-calc.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/cron-next-runs-calc.tsx",
+          "exports": [
+            {
+              "name": "CronNextRunsCalc",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CronNextRunsCalcProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CronNextRunsCalcVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CronNextRunsCalcProps",
+              "kind": "type",
+              "signature": "export interface CronNextRunsCalcProps {\n  variant?: CronNextRunsCalcVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CronNextRunsCalcVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CronNextRunsCalc"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CronNextRunsCalc variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cron-next-runs-calc\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

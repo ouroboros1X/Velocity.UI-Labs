@@ -1,0 +1,211 @@
+{
+  "id": "shadcn-progress",
+  "name": "Progress",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/progress",
+  "variants": [
+    {
+      "id": "shadcn-progress",
+      "route": "#ui/progress",
+      "label": "Standard",
+      "description": null,
+      "source": "components/shadcn/progress-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "radix-ui",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 radix-ui@^1.8.4 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "Progress"
+          ],
+          "file": "components/shadcn/progress.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/shadcn/progress-demo.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/progress",
+        "usage": "\"use client\"\n\nimport { Progress } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<Progress value={65} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Progress component.",
+        "guidance": [
+          "Provide accessible names and connect application actions where needed.",
+          "Compose the exported parts and pass their native attributes or component props."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/shadcn/progress-demo.tsx",
+          "url": "/examples/files/components/shadcn/progress-demo.tsx.txt"
+        },
+        {
+          "path": "components/shadcn/progress.tsx",
+          "url": "/examples/files/components/shadcn/progress.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/shadcn/progress-demo.tsx",
+          "exports": [
+            {
+              "name": "ProgressDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/shadcn/progress.tsx",
+          "exports": [
+            {
+              "name": "Progress",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  className,\n  value,\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root>)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Progress"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "Progress value={progress}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/shadcn/progress-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.shadcn.com/docs/components/base/progress",
+      "external": false,
+      "options": [],
+      "control": null
+    },
+    {
+      "id": "vx-progress-circle",
+      "route": "#ui/progress/circular",
+      "label": "Circular",
+      "description": "Show task completion on a circular track.",
+      "source": "components/velocity/kit/progress-circle.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@heroui/react"
+      ],
+      "install": "npm install @heroui/react@3.2.9",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/progress-circle.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/progress-circle.tsx",
+          "url": "/examples/files/components/velocity/kit/progress-circle.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/progress-circle.tsx",
+          "exports": [
+            {
+              "name": "ProgressCircleDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  title = \"Circular\",\n  initialValue = 65,\n}: {\n  title?: string\n  initialValue?: number\n})",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Circular\""
+                },
+                {
+                  "name": "initialValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "65"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ProgressCircle",
+        "ProgressCircle.Track",
+        "ProgressCircle.TrackCircle",
+        "ProgressCircle.FillCircle"
+      ],
+      "sampleText": [
+        "%"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "ProgressCircle value={n}",
+        "ProgressCircle aria-label=\"Progress\"",
+        "input type=\"range\"",
+        "input aria-label=\"Completion\"",
+        "input value={n}",
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "events": [
+        "input onChange={(e) => set(+e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/progress-circle\"\n\nexport default function Example() {\n  return <Demo title={\"Circular\"} initialValue={65} />\n}",
+      "url": "https://heroui.com/en/docs/react/components/progress-circle",
+      "external": false,
+      "options": [],
+      "control": {
+        "label": "Completion (%)",
+        "value": 65,
+        "min": 0,
+        "max": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "animated-beam",
+  "name": "Animated Beam",
+  "description": "Animated curved SVG connector beam pulsing energy between two arbitrary DOM node refs.",
+  "usage": "<AnimatedBeam containerRef={{ current: null }} fromRef={{ current: null }} toRef={{ current: null }} />",
+  "props": [
+    { "name": "containerRef", "type": "React.RefObject<HTMLElement | null>", "description": "Positioned parent wrapper containing both endpoint nodes." },
+    { "name": "fromRef", "type": "React.RefObject<HTMLElement | null>", "description": "Source element ref." },
+    { "name": "toRef", "type": "React.RefObject<HTMLElement | null>", "description": "Destination element ref." },
+    { "name": "curvature", "type": "number", "description": "Bezier vertical offset curvature in pixels." },
+    { "name": "reverse", "type": "boolean", "description": "Reverse pulse direction along the beam." },
+    { "name": "duration", "type": "number", "description": "Pulse traversal duration in seconds." }
+  ],
+  "guidance": [
+    "Give the parent container position: relative and place nodes at a higher z-index than the SVG beams.",
+    "Use ResizeObserver-backed refs so beam paths stay attached across responsive breakpoints."
+  ]
+}

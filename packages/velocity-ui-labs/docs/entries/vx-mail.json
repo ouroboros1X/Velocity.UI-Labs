@@ -1,0 +1,30 @@
+{
+  "id": "vx-mail",
+  "description": "Read, archive and compose messages in a local mailbox.",
+  "usage": "\"use client\"\n\nimport { LocalMailbox } from \"velocity-ui-labs/blocks/vx-mail\"\n\nexport default function Example() {\n  return (<LocalMailbox messages={[{id:\"a\",subject:\"Updates\",body:\"Meeting moved\"}]} onSend={()=>console.log(\"Sent\")} />)\n}",
+  "guidance": [
+    "Disclose, archive or restore messages. The compose form validates an address and passes content to onSend.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "LocalMailbox",
+      "signature": "LocalMailbox({ messages, onSend }: { messages: { id: string; subject: string; body: string; }[]; onSend?: (to: string, body: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "messages",
+          "type": "{ id: string; subject: string; body: string; }[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onSend",
+          "type": "((to: string, body: string) => void) | undefined",
+          "required": false,
+          "default": "Optional"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

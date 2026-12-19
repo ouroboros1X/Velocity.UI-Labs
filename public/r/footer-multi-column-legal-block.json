@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-multi-column-legal-block",
+  "type": "registry:block",
+  "title": "Footer Multi-Column Legal Block",
+  "description": "Multi-column SaaS footer with currency selector and legal links.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/spectrumui/blocks/footers/footer-multi-column-legal-block.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/blocks/footers/footer-multi-column-legal-block.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport type FooterMultiColumnLegalBlockVariant = \"Columns\" | \"Compact\";\n\nexport interface FooterMultiColumnLegalBlockProps {\n  variant?: FooterMultiColumnLegalBlockVariant;\n  className?: string;\n}\n\nconst COLS = [\n  { title: \"Product\", items: [\"Components\", \"Blocks\", \"Registry\", \"Roadmap\"] },\n  { title: \"Resources\", items: [\"Docs\", \"MCP Guide\", \"CLI\", \"Status\"] },\n  { title: \"Legal\", items: [\"Privacy\", \"Terms\", \"Security\", \"DPA\"] },\n];\n\nexport function FooterMultiColumnLegalBlock({\n  variant = \"Columns\",\n  className = \"\",\n}: FooterMultiColumnLegalBlockProps) {\n  const [currency, setCurrency] = useState(\"USD\");\n\n  return (\n    <footer\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-6 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"grid gap-6 sm:grid-cols-4\">\n        <div>\n          <div className=\"text-sm font-bold\">Velocity UI</div>\n          <p className=\"mt-1 text-zinc-500 dark:text-zinc-400\">Original React & Tailwind UI ecosystem ({variant}).</p>\n          <select\n            value={currency}\n            onChange={(e) => setCurrency(e.target.value)}\n            className=\"mt-3 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] dark:border-zinc-800 dark:bg-zinc-900\"\n          >\n            <option value=\"USD\">USD ($)</option>\n            <option value=\"EUR\">EUR (\u20ac)</option>\n            <option value=\"INR\">INR (\u20b9)</option>\n          </select>\n        </div>\n\n        {COLS.map((c) => (\n          <div key={c.title}>\n            <div className=\"font-semibold\">{c.title}</div>\n            <ul className=\"mt-2 space-y-1.5 text-zinc-500 dark:text-zinc-400\">\n              {c.items.map((item) => (\n                <li key={item}>{item}</li>\n              ))}\n            </ul>\n          </div>\n        ))}\n      </div>\n    </footer>\n  );\n}\n"
+    }
+  ]
+}

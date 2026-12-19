@@ -1,0 +1,203 @@
+{
+  "id": "insight-cards",
+  "name": "Insight Cards",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/insight-cards",
+  "variants": [
+    {
+      "id": "insight-cards",
+      "route": "#block/insight-cards",
+      "label": "Insight Cards",
+      "description": "Metric cards with spark bars, trend deltas, and an AI note.",
+      "source": "components/blocks/examples/insight-cards.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "InsightCards"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/insight-cards.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/insight-cards.tsx",
+          "facts": [
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/insight-cards",
+        "usage": "\"use client\"\n\nimport { InsightCards } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<InsightCards insights={[{id: \"1\", label: \"Requests\", value: \"120\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display a set of metric insights.",
+        "guidance": [
+          "Provide display values and optional spark data.",
+          "Choose Grid or Row layout."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/insight-cards.tsx",
+          "url": "/examples/files/components/blocks/examples/insight-cards.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/insight-cards.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/insight-cards.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/insight-cards.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Grid\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Grid\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/insight-cards.tsx",
+          "exports": [
+            {
+              "name": "InsightCards",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ insights, variant = 'Grid', className }: InsightCardsProps)",
+              "fields": [
+                {
+                  "name": "insights",
+                  "type": "Insight[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "InsightCardsVariant",
+                  "required": false,
+                  "default": "'Grid'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "Insight",
+              "kind": "type",
+              "signature": "export interface Insight {\n  id: string;\n  label: string;\n  value: string;\n  change?: number;\n  spark?: number[];\n  note?: string;\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "change",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "spark",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "note",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InsightCardsProps",
+              "kind": "type",
+              "signature": "export interface InsightCardsProps {\n  insights: Insight[];\n  variant?: InsightCardsVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "insights",
+                  "type": "Insight[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "InsightCardsVariant",
+                  "required": false,
+                  "default": "'Grid'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InsightCards"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InsightCards variant={variant as 'Grid' | 'Row'}"
+      ],
+      "events": [],
+      "responsive": [
+        "sm:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/insight-cards\"\n\nexport default function Example() {\n  return <Demo variant={\"Grid\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Grid",
+        "Row"
+      ],
+      "control": null
+    }
+  ]
+}

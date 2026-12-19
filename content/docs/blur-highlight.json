@@ -1,0 +1,410 @@
+{
+  "id": "blur-highlight",
+  "name": "Blur Highlight",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/blur-highlight",
+  "variants": [
+    {
+      "id": "blur-highlight",
+      "route": "#ui/blur-highlight",
+      "label": "Blur Highlight",
+      "description": "Reveal a passage from blur and sweep a marker across selected phrases.",
+      "source": "app/registry/blur-highlight/blur-highlight-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "BlurHighlight"
+          ],
+          "file": "components/spectrumui/blur-highlight.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blur-highlight.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blur-highlight",
+        "usage": "<BlurHighlight highlightedBits={[\"clear decisions\"]}>We help teams make clear decisions.</BlurHighlight>",
+        "version": "0.1.0",
+        "purpose": "An original viewport-triggered text reveal with animated phrase highlighting.",
+        "guidance": [
+          "Keep the text concise and high-contrast.",
+          "Use highlightedBits for exact text phrases; matches ignore case."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/blur-highlight/blur-highlight-demo.tsx",
+          "url": "/examples/files/app/registry/blur-highlight/blur-highlight-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blur-highlight.tsx",
+          "url": "/examples/files/components/spectrumui/blur-highlight.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/blur-highlight/blur-highlight-demo.tsx",
+          "exports": [
+            {
+              "name": "BlurHighlightDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blur-highlight.tsx",
+          "exports": [
+            {
+              "name": "BlurHighlight",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children, highlightedBits = [], highlightColor = \"#ffb36b\", highlightTextColor = \"inherit\", variant = \"block\",\n  highlightRadius = \"0.2em\", highlightPadding = \"0.15em\", blurAmount = 8, inactiveOpacity = 0.3,\n  blurDelay = 0, blurDuration = 0.8, stagger = 0, highlightDelay = 0.4, highlightDuration = 1,\n  highlightStagger = 0.15, highlightDirection = \"left\", viewportOptions = {}, hoverFocus = 0.35,\n  fontSize, fontWeight, lineHeight, align, as = \"span\", className, style, ...props\n}: BlurHighlightProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "highlightedBits",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#ffb36b\""
+                },
+                {
+                  "name": "highlightTextColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"inherit\""
+                },
+                {
+                  "name": "variant",
+                  "type": "\"block\" | \"marker\" | \"underline\"",
+                  "required": false,
+                  "default": "\"block\""
+                },
+                {
+                  "name": "highlightRadius",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"0.2em\""
+                },
+                {
+                  "name": "highlightPadding",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"0.15em\""
+                },
+                {
+                  "name": "blurAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "inactiveOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "blurDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "blurDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.8"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "highlightDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "highlightDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "highlightStagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "highlightDirection",
+                  "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "viewportOptions",
+                  "type": "{ once?: boolean; amount?: number; margin?: string }",
+                  "required": false,
+                  "default": "{}"
+                },
+                {
+                  "name": "hoverFocus",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "align",
+                  "type": "\"left\" | \"center\" | \"right\" | \"justify\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\"",
+                  "required": false,
+                  "default": "\"span\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "style",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BlurHighlightProps",
+              "kind": "type",
+              "signature": "export interface BlurHighlightProps extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  children: string\n  highlightedBits?: string[]\n  highlightColor?: string\n  highlightTextColor?: string\n  variant?: \"block\" | \"marker\" | \"underline\"\n  highlightRadius?: number | string\n  highlightPadding?: number | string\n  blurAmount?: number\n  inactiveOpacity?: number\n  blurDelay?: number\n  blurDuration?: number\n  stagger?: number\n  highlightDelay?: number\n  highlightDuration?: number\n  highlightStagger?: number\n  highlightDirection?: \"left\" | \"right\" | \"top\" | \"bottom\"\n  viewportOptions?: { once?: boolean; amount?: number; margin?: string }\n  hoverFocus?: number\n  fontSize?: number | string\n  fontWeight?: number | string\n  lineHeight?: number | string\n  align?: \"left\" | \"center\" | \"right\" | \"justify\"\n  as?: \"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\"\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "highlightedBits",
+                  "type": "string[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "highlightColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#ffb36b\""
+                },
+                {
+                  "name": "highlightTextColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"inherit\""
+                },
+                {
+                  "name": "variant",
+                  "type": "\"block\" | \"marker\" | \"underline\"",
+                  "required": false,
+                  "default": "\"block\""
+                },
+                {
+                  "name": "highlightRadius",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"0.2em\""
+                },
+                {
+                  "name": "highlightPadding",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "\"0.15em\""
+                },
+                {
+                  "name": "blurAmount",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "inactiveOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.3"
+                },
+                {
+                  "name": "blurDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "blurDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.8"
+                },
+                {
+                  "name": "stagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "highlightDelay",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.4"
+                },
+                {
+                  "name": "highlightDuration",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "highlightStagger",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.15"
+                },
+                {
+                  "name": "highlightDirection",
+                  "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+                  "required": false,
+                  "default": "\"left\""
+                },
+                {
+                  "name": "viewportOptions",
+                  "type": "{ once?: boolean; amount?: number; margin?: string }",
+                  "required": false,
+                  "default": "{}"
+                },
+                {
+                  "name": "hoverFocus",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "fontSize",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "fontWeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "lineHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "align",
+                  "type": "\"left\" | \"center\" | \"right\" | \"justify\"",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "as",
+                  "type": "\"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"blockquote\"",
+                  "required": false,
+                  "default": "\"span\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BlurHighlight"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "BlurHighlight variant=\"marker\""
+      ],
+      "events": [
+        "mark onMouseEnter={() => setFocused(index)}",
+        "mark onMouseLeave={() => setFocused(null)}",
+        "mark onFocus={() => setFocused(index)}",
+        "mark onBlur={() => setFocused(null)}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--bh-blur)",
+        "var(--bh-blur-duration)",
+        "var(--bh-blur-delay)",
+        "var(--bh-radius)",
+        "var(--bh-pad)",
+        "var(--bh-color)",
+        "var(--bh-direction)",
+        "var(--bh-duration)",
+        "var(--bh-delay)",
+        "var(--bh-text)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/blur-highlight/blur-highlight-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/blur-highlight",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

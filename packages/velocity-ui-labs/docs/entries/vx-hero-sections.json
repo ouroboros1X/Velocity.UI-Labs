@@ -1,0 +1,36 @@
+{
+  "id": "vx-hero-sections",
+  "description": "Preview a product introduction and a local early-access form.",
+  "usage": "\"use client\"\n\nimport { EarlyAccessHero } from \"velocity-ui-labs/blocks/vx-hero-sections\"\n\nexport default function Example() {\n  return (<EarlyAccessHero title=\"Studio\" description=\"Join the preview\" onJoin={()=>console.log(\"Joined\")} />)\n}",
+  "guidance": [
+    "An email is required. The form emits the request through onJoin and shows a local status.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "EarlyAccessHero",
+      "signature": "EarlyAccessHero({ title, description, onJoin }: { title: string; description: string; onJoin: (email: string) => void; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "onJoin",
+          "type": "(email: string) => void",
+          "required": true,
+          "default": "Required"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

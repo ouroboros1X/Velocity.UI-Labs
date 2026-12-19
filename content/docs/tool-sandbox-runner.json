@@ -1,0 +1,147 @@
+{
+  "id": "tool-sandbox-runner",
+  "name": "Tool Sandbox Runner",
+  "category": "Ai-workflows",
+  "block": true,
+  "route": "#block/tool-sandbox-runner",
+  "variants": [
+    {
+      "id": "tool-sandbox-runner",
+      "route": "#block/tool-sandbox-runner",
+      "label": "Tool Sandbox Runner",
+      "description": "Interactive Tool Sandbox Runner block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/tool-sandbox-runner.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ToolSandboxRunner"
+          ],
+          "file": "components/spectrumui/blocks/ai-workflows/tool-sandbox-runner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/tool-sandbox-runner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/tool-sandbox-runner",
+        "usage": "<ToolSandboxRunner />",
+        "version": "0.1.0",
+        "purpose": "Interactive Tool Sandbox Runner block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/tool-sandbox-runner.tsx",
+          "url": "/examples/files/components/blocks/examples/tool-sandbox-runner.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-workflows/tool-sandbox-runner.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-workflows/tool-sandbox-runner.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/tool-sandbox-runner.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-workflows/tool-sandbox-runner.tsx",
+          "exports": [
+            {
+              "name": "ToolSandboxRunner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ToolSandboxRunnerProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ToolSandboxRunnerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ToolSandboxRunnerProps",
+              "kind": "type",
+              "signature": "export interface ToolSandboxRunnerProps {\n  variant?: ToolSandboxRunnerVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ToolSandboxRunnerVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ToolSandboxRunner"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ToolSandboxRunner variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/tool-sandbox-runner\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-workflows",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

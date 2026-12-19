@@ -1,0 +1,147 @@
+{
+  "id": "sql-query-results",
+  "name": "Sql Query Results",
+  "category": "Developer-tools",
+  "block": true,
+  "route": "#block/sql-query-results",
+  "variants": [
+    {
+      "id": "sql-query-results",
+      "route": "#block/sql-query-results",
+      "label": "Sql Query Results",
+      "description": "Interactive Sql Query Results block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/sql-query-results.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SqlQueryResults"
+          ],
+          "file": "components/spectrumui/blocks/developer-tools/sql-query-results.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/developer-tools/sql-query-results.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/sql-query-results",
+        "usage": "<SqlQueryResults />",
+        "version": "0.1.0",
+        "purpose": "Interactive Sql Query Results block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sql-query-results.tsx",
+          "url": "/examples/files/components/blocks/examples/sql-query-results.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/developer-tools/sql-query-results.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/developer-tools/sql-query-results.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sql-query-results.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/developer-tools/sql-query-results.tsx",
+          "exports": [
+            {
+              "name": "SqlQueryResults",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SqlQueryResultsProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SqlQueryResultsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SqlQueryResultsProps",
+              "kind": "type",
+              "signature": "export interface SqlQueryResultsProps {\n  variant?: SqlQueryResultsVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SqlQueryResultsVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SqlQueryResults"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SqlQueryResults variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sql-query-results\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/developer-tools",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

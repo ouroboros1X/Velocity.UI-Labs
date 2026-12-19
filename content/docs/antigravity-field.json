@@ -1,0 +1,135 @@
+{
+  "id": "antigravity-field",
+  "name": "Antigravity Field",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/antigravity-field",
+  "variants": [
+    {
+      "id": "antigravity-field",
+      "route": "#ui/antigravity-field",
+      "label": "Antigravity Field",
+      "description": "Attract a field of particles to the pointer and send out click ripples.",
+      "source": "app/registry/antigravity-field/antigravity-field-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "AntigravityField"
+          ],
+          "file": "components/spectrumui/antigravity-field.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/antigravity-field.tsx",
+          "facts": [
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/antigravity-field/antigravity-field-demo.tsx",
+          "url": "/examples/files/app/registry/antigravity-field/antigravity-field-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/antigravity-field.tsx",
+          "url": "/examples/files/components/spectrumui/antigravity-field.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/antigravity-field/antigravity-field-demo.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/antigravity-field.tsx",
+          "exports": [
+            {
+              "name": "AntigravityField",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({count=90,color=\"#a78bfa\",className=\"\",children,...props}:AntigravityFieldProps)",
+              "fields": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a78bfa\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AntigravityFieldProps",
+              "kind": "type",
+              "signature": "export interface AntigravityFieldProps extends React.HTMLAttributes<HTMLDivElement>{count?:number;color?:string}",
+              "fields": [
+                {
+                  "name": "count",
+                  "type": "number",
+                  "required": false,
+                  "default": "90"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#a78bfa\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AntigravityField"
+      ],
+      "sampleText": [
+        "Move to attract particles. Click for a wave."
+      ],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={e=>{if(e.pointerType===\"touch\")return;const r=e.currentTarget.getBoundingClientRect();pointer.current={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,active:true}}}",
+        "div onPointerLeave={()=>{pointer.current.active=false}}",
+        "div onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();ripples.current.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,r:2});pointer.current.active=true}}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/antigravity-field/antigravity-field-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

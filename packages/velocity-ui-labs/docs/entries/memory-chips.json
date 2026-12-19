@@ -1,0 +1,61 @@
+{
+  "id": "memory-chips",
+  "description": "Display stored memory facts.",
+  "usage": "\"use client\"\n\nimport { MemoryChips } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<MemoryChips memories={[{id: \"1\", fact: \"Prefers concise replies\"}]} />)\n}",
+  "guidance": [
+    "Connect onRemove and onAdd to your memory store.",
+    "Use Row for a compact arrangement."
+  ],
+  "props": [
+    {
+      "name": "MemoryChips",
+      "signature": "MemoryChips({ memories: memoriesProp, title, onRemove, onAdd, variant, className, }: MemoryChipsProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "memories",
+          "type": "MemoryItem[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onRemove",
+          "type": "((id: string) => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onAdd",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "MemoryChipsVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Panel', 'Row'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

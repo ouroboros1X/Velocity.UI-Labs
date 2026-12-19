@@ -1,0 +1,313 @@
+{
+  "id": "file-tree",
+  "name": "File Tree",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/file-tree",
+  "variants": [
+    {
+      "id": "file-tree",
+      "route": "#ui/file-tree",
+      "label": "File Tree",
+      "description": "Collapsible, keyboard-navigable project file tree with search filtering and agent diff indicators.",
+      "source": "app/registry/file-tree/file-tree-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "FileTree"
+          ],
+          "file": "components/spectrumui/file-tree.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/file-tree/file-tree-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/file-tree.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/file-tree",
+        "usage": "<FileTree nodes={[{id:\"src\",name:\"src\",type:\"folder\",children:[{id:\"app\",name:\"app.tsx\",type:\"file\",status:\"modified\",additions:12}]}]} />",
+        "version": "0.1.0",
+        "purpose": "Collapsible, keyboard-navigable project file tree with search filtering and agent diff indicators.",
+        "guidance": [
+          "Arrow keys move focus up/down and expand or collapse folders using Right/Left.",
+          "Use status (created, modified, deleted, read) to highlight agent file mutations.",
+          "Searching automatically reveals ancestor folders of matching files."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/file-tree/file-tree-demo.tsx",
+          "url": "/examples/files/app/registry/file-tree/file-tree-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/file-tree.tsx",
+          "url": "/examples/files/components/spectrumui/file-tree.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/file-tree/file-tree-demo.tsx",
+          "exports": [
+            {
+              "name": "FileTreeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/file-tree.tsx",
+          "exports": [
+            {
+              "name": "FileTreeNode",
+              "kind": "type",
+              "signature": "export interface FileTreeNode {\n  id: string\n  name: string\n  type: \"file\" | \"folder\"\n  path?: string\n  status?: FileTreeStatus\n  additions?: number\n  deletions?: number\n  badge?: string\n  children?: readonly FileTreeNode[]\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "type",
+                  "type": "\"file\" | \"folder\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "path",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "status",
+                  "type": "FileTreeStatus",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "additions",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "deletions",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "readonly FileTreeNode[]",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FileTree",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  nodes,\n  selectedId,\n  defaultSelectedId,\n  expandedIds,\n  defaultExpandedIds,\n  searchable = true,\n  searchPlaceholder = \"Filter files...\",\n  showDiffStats = true,\n  onSelect,\n  onExpandedChange,\n  className,\n  ...props\n}: FileTreeProps)",
+              "fields": [
+                {
+                  "name": "nodes",
+                  "type": "readonly FileTreeNode[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "selectedId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultSelectedId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "expandedIds",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultExpandedIds",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "searchPlaceholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Filter files...\""
+                },
+                {
+                  "name": "showDiffStats",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(node: FileTreeNode) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onExpandedChange",
+                  "type": "(expanded: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FileTreeStatus",
+              "kind": "type",
+              "signature": "export type FileTreeStatus = \"created\" | \"modified\" | \"deleted\" | \"read\"",
+              "fields": []
+            },
+            {
+              "name": "FileTreeProps",
+              "kind": "type",
+              "signature": "export interface FileTreeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\"> {\n  nodes: readonly FileTreeNode[]\n  selectedId?: string\n  defaultSelectedId?: string\n  expandedIds?: readonly string[]\n  defaultExpandedIds?: readonly string[]\n  searchable?: boolean\n  searchPlaceholder?: string\n  showDiffStats?: boolean\n  onSelect?: (node: FileTreeNode) => void\n  onExpandedChange?: (expanded: string[]) => void\n}",
+              "fields": [
+                {
+                  "name": "nodes",
+                  "type": "readonly FileTreeNode[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "selectedId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultSelectedId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "expandedIds",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultExpandedIds",
+                  "type": "readonly string[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "searchable",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "searchPlaceholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Filter files...\""
+                },
+                {
+                  "name": "showDiffStats",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(node: FileTreeNode) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onExpandedChange",
+                  "type": "(expanded: string[]) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FileTree"
+      ],
+      "sampleText": [
+        "Selected:"
+      ],
+      "attributes": [
+        "FileTree onSelect={(node) => setSelected(node.id)}"
+      ],
+      "events": [
+        "FileTree onSelect={(node) => setSelected(node.id)}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "button onClick={() => {\n                  selectNode(node)\n                  if (isFolder) toggleFolder(node.id)\n                }}",
+        "button onKeyDown={(e) => handleKeyDown(e, item, idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/file-tree/file-tree-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

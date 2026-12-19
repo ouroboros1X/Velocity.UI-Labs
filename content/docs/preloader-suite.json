@@ -1,0 +1,156 @@
+{
+  "id": "preloader-suite",
+  "name": "Preloader Suite",
+  "category": "Effects",
+  "block": false,
+  "route": "#ui/preloader-suite",
+  "variants": [
+    {
+      "id": "preloader-suite",
+      "route": "#ui/preloader-suite",
+      "label": "Preloader Suite",
+      "description": "Multi-style preloader showcase supporting percentage counter, split curtain progress, orbital pulse and boot terminal log.",
+      "source": "app/registry/preloader-suite/preloader-suite-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PreloaderSuite"
+          ],
+          "file": "components/spectrumui/preloader-suite.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/preloader-suite/preloader-suite-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/preloader-suite.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/preloader-suite",
+        "usage": "<PreloaderSuite variant=\"counter\" brand=\"VELOCITY UI\" />",
+        "version": "0.1.0",
+        "purpose": "Multi-style preloader showcase supporting percentage counter, split curtain progress, orbital pulse and boot terminal log.",
+        "guidance": [
+          "Includes Replay trigger for previewing entrance sequences repeatedly.",
+          "Choose variant (counter, curtain, pulse, terminal) and brand text."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/preloader-suite/preloader-suite-demo.tsx",
+          "url": "/examples/files/app/registry/preloader-suite/preloader-suite-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/preloader-suite.tsx",
+          "url": "/examples/files/components/spectrumui/preloader-suite.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/preloader-suite/preloader-suite-demo.tsx",
+          "exports": [
+            {
+              "name": "PreloaderSuiteDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/preloader-suite.tsx",
+          "exports": [
+            {
+              "name": "PreloaderStyle",
+              "kind": "type",
+              "signature": "export type PreloaderStyle = \"counter\" | \"curtain\" | \"pulse\" | \"terminal\"",
+              "fields": []
+            },
+            {
+              "name": "PreloaderSuite",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"counter\",\n  brand = \"VELOCITY UI\",\n  className,\n  ...props\n}: PreloaderSuiteProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PreloaderStyle",
+                  "required": false,
+                  "default": "\"counter\""
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY UI\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PreloaderSuiteProps",
+              "kind": "type",
+              "signature": "export interface PreloaderSuiteProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: PreloaderStyle\n  brand?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "PreloaderStyle",
+                  "required": false,
+                  "default": "\"counter\""
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY UI\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PreloaderSuite"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setVariant(s)}",
+        "PreloaderSuite variant={variant}"
+      ],
+      "events": [
+        "button onClick={() => setVariant(s)}",
+        "button onClick={() => setRunId((r) => r + 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/preloader-suite/preloader-suite-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

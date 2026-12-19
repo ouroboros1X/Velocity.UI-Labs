@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "arc-list",
+  "type": "registry:component",
+  "title": "Arc List",
+  "description": "Curved arc selector list rotating active titles smoothly alongside a synchronized live visual stage.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/arc-list/arc-list.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/arc-list.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ArcListItem {\n  id: string\n  title: string\n  subtitle: string\n  gradient: string\n}\n\nexport interface ArcListProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: ArcListItem[]\n}\n\n/** Curved arc selector list rotating active titles smoothly alongside a synchronized live visual stage. */\nexport function ArcList({ items, className, ...props }: ArcListProps) {\n  const [active, setActive] = React.useState(0)\n  const current = items[active] ?? items[0]\n\n  return (\n    <div\n      className={[\n        \"grid w-full grid-cols-1 items-center gap-6 rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-950 sm:grid-cols-2\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"space-y-1.5\">\n        {items.map((item, idx) => {\n          const dist = Math.abs(idx - active)\n          const indent = Math.round(Math.pow(dist, 1.5) * 8)\n          return (\n            <button\n              key={item.id}\n              type=\"button\"\n              onClick={() => setActive(idx)}\n              onMouseEnter={() => setActive(idx)}\n              style={{ transform: `translateX(${indent}px)` }}\n              className={`block w-full text-left transition-all duration-200 ${\n                idx === active\n                  ? \"text-base font-bold text-neutral-900 dark:text-neutral-100\"\n                  : \"text-xs font-medium text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200\"\n              }`}\n            >\n              {item.title}\n            </button>\n          )\n        })}\n      </div>\n\n      <div\n        className=\"flex h-48 flex-col justify-end rounded-xl p-5 text-white shadow-md transition-all duration-300\"\n        style={{ background: current?.gradient }}\n      >\n        <p className=\"text-sm font-bold\">{current?.title}</p>\n        <p className=\"mt-1 text-xs text-white/85\">{current?.subtitle}</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

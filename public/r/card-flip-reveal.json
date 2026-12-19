@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-flip-reveal",
+  "type": "registry:component",
+  "title": "Card Flip Reveal",
+  "description": "Interactive 2-sided promo card that flips on click to reveal a code.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/card-flip-reveal/card-flip-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/card-flip-reveal.tsx",
+      "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Copy, Gift } from \"lucide-react\";\n\nexport interface CardFlipRevealProps {\n  className?: string;\n}\n\nexport function CardFlipReveal({ className = \"\" }: CardFlipRevealProps) {\n  const [flipped, setFlipped] = useState(false);\n  const [copied, setCopied] = useState(false);\n  const code = \"VELOCITY-PRO-25\";\n\n  const copyCode = (e: React.MouseEvent) => {\n    e.stopPropagation();\n    navigator.clipboard?.writeText(code).catch(() => {});\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setFlipped((f) => !f)}\n      className={`w-full max-w-xs rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-900 to-indigo-950 p-4 text-left text-white shadow-md transition hover:scale-[1.01] dark:border-zinc-800 ${className}`}\n    >\n      {!flipped ? (\n        <div className=\"flex items-center justify-between\">\n          <div>\n            <div className=\"text-[11px] uppercase tracking-wider text-indigo-300\">Member Perk</div>\n            <div className=\"mt-1 text-sm font-semibold\">25% Off Annual Team</div>\n            <div className=\"mt-1 text-[11px] text-zinc-300\">Click card to reveal code</div>\n          </div>\n          <Gift className=\"h-6 w-6 text-indigo-300\" />\n        </div>\n      ) : (\n        <div className=\"flex items-center justify-between\">\n          <div>\n            <div className=\"text-[11px] text-emerald-300\">Redemption Code</div>\n            <div className=\"mt-1 font-mono text-sm font-bold tracking-wide\">{code}</div>\n          </div>\n          <span\n            onClick={copyCode}\n            className=\"inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-medium hover:bg-white/25\"\n          >\n            {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-300\" /> : <Copy className=\"h-3.5 w-3.5\" />}\n            {copied ? \"Copied\" : \"Copy\"}\n          </span>\n        </div>\n      )}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

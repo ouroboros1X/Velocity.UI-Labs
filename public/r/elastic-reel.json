@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elastic-reel",
+  "type": "registry:component",
+  "title": "Elastic Reel",
+  "description": "Accordion-style horizontal reel where compact slices smoothly expand into full feature cards on hover or focus.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/elastic-reel/elastic-reel.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/elastic-reel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface ElasticReelItem {\n  id: string\n  title: string\n  caption: string\n  gradient: string\n}\n\nexport interface ElasticReelProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: ElasticReelItem[]\n}\n\n/** Accordion-style horizontal reel where compact slices smoothly expand into full feature cards on hover or focus. */\nexport function ElasticReel({ items, className, ...props }: ElasticReelProps) {\n  const [active, setActive] = React.useState(0)\n\n  return (\n    <div\n      className={[\"flex h-60 w-full gap-2 overflow-hidden\", className].filter(Boolean).join(\" \")}\n      {...props}\n    >\n      {items.map((item, idx) => {\n        const isOpen = idx === active\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            onMouseEnter={() => setActive(idx)}\n            onFocus={() => setActive(idx)}\n            onClick={() => setActive(idx)}\n            className=\"relative flex flex-col justify-end overflow-hidden rounded-2xl border border-white/15 p-4 text-left text-white transition-all duration-300 ease-out\"\n            style={{\n              flex: isOpen ? 3.5 : 1,\n              background: item.gradient,\n            }}\n          >\n            <div className=\"transition-opacity duration-200\" style={{ opacity: isOpen ? 1 : 0.7 }}>\n              <p className=\"truncate text-sm font-bold\">{item.title}</p>\n              {isOpen ? (\n                <p className=\"mt-1 line-clamp-2 text-xs text-white/85\">{item.caption}</p>\n              ) : null}\n            </div>\n          </button>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

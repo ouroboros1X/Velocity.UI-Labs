@@ -1,0 +1,73 @@
+{
+  "id": "blueprint-tiers",
+  "description": "Present pricing plans with a blueprint layout.",
+  "usage": "\"use client\"\n\nimport { BlueprintTiers } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<BlueprintTiers plans={[{id: \"starter\", name: \"Starter\", tagline: \"For small teams\", price: {monthly: 12, annual: 120}, cta: \"Choose plan\", features: [\"Projects\"]}]} heading=\"Plans\" />)\n}",
+  "guidance": [
+    "Connect plan selection to your own checkout or navigation.",
+    "Supply plan data and choose a supported variant."
+  ],
+  "props": [
+    {
+      "name": "BlueprintTiers",
+      "signature": "BlueprintTiers({ plans, eyebrow, heading, subheading, freeNote, yearlyNote, variant, className, }: BlueprintTiersProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "plans",
+          "type": "Plan[]",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "required": true,
+          "default": "See source signature"
+        },
+        {
+          "name": "subheading",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "freeNote",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "yearlyNote",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "BlueprintTiersVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Marks', 'Clean'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

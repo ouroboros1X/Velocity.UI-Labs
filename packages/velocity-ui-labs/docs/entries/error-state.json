@@ -1,0 +1,67 @@
+{
+  "id": "error-state",
+  "description": "Present an error and optional retry action.",
+  "usage": "\"use client\"\n\nimport { ErrorState } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ErrorState title=\"Could not load results\" onRetry={() => {}} />)\n}",
+  "guidance": [
+    "Connect retry to your own request.",
+    "Use Inline for a compact message."
+  ],
+  "props": [
+    {
+      "name": "ErrorState",
+      "signature": "ErrorState({ title, message, retryLabel, retrying: retryingProp, onRetry, variant, className, }: ErrorStateProps): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "message",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "retryLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "retrying",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "onRetry",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "variant",
+          "type": "ErrorStateVariant | undefined",
+          "required": false,
+          "default": "See source signature"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "See source signature"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    "'Card', 'Inline'"
+  ],
+  "client": "client directive",
+  "setup": [
+    "React 19.2",
+    "Tailwind CSS 4 with velocity-ui-labs/styles.css"
+  ]
+}

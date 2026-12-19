@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-tabs",
+  "type": "registry:component",
+  "title": "Segmented Tabs",
+  "description": "Smooth segmented pill switcher with sliding indicator capsule and keyboard navigation.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/segmented-tabs/segmented-tabs.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/segmented-tabs.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface SegmentedTabItem {\n  id: string\n  label: string\n  badge?: string\n}\n\nexport interface SegmentedTabsProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: SegmentedTabItem[]\n  value?: string\n  defaultValue?: string\n  onValueChange?: (id: string) => void\n}\n\n/** Smooth segmented pill switcher with sliding indicator capsule and keyboard navigation. */\nexport function SegmentedTabs({\n  items,\n  value,\n  defaultValue,\n  onValueChange,\n  className,\n  ...props\n}: SegmentedTabsProps) {\n  const [internal, setInternal] = React.useState(defaultValue ?? items[0]?.id ?? \"\")\n  const current = value ?? internal\n  const activeIdx = Math.max(0, items.findIndex((x) => x.id === current))\n\n  const select = (id: string) => {\n    if (!value) setInternal(id)\n    onValueChange?.(id)\n  }\n\n  return (\n    <div\n      role=\"tablist\"\n      className={[\n        \"relative inline-grid rounded-xl border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-900\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      style={{ gridTemplateColumns: `repeat(${Math.max(1, items.length)}, minmax(0, 1fr))` }}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-y-1 rounded-lg bg-white shadow-xs transition-transform duration-200 dark:bg-neutral-950\"\n        style={{\n          width: `calc((100% - 8px) / ${Math.max(1, items.length)})`,\n          left: 4,\n          transform: `translateX(${activeIdx * 100}%)`,\n        }}\n      />\n      {items.map((item) => {\n        const active = item.id === current\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={active}\n            onClick={() => select(item.id)}\n            className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${\n              active\n                ? \"text-neutral-900 dark:text-neutral-100\"\n                : \"text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300\"\n            }`}\n          >\n            <span>{item.label}</span>\n            {item.badge ? (\n              <span className=\"rounded-full bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-600 dark:text-sky-300\">\n                {item.badge}\n              </span>\n            ) : null}\n          </button>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

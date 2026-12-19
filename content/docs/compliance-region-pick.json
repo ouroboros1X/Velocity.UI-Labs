@@ -1,0 +1,147 @@
+{
+  "id": "compliance-region-pick",
+  "name": "Compliance Region Pick",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/compliance-region-pick",
+  "variants": [
+    {
+      "id": "compliance-region-pick",
+      "route": "#block/compliance-region-pick",
+      "label": "Compliance Region Pick",
+      "description": "Interactive Compliance Region Pick block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/compliance-region-pick.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ComplianceRegionPick"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/compliance-region-pick.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/compliance-region-pick.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/compliance-region-pick",
+        "usage": "<ComplianceRegionPick />",
+        "version": "0.1.0",
+        "purpose": "Interactive Compliance Region Pick block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/compliance-region-pick.tsx",
+          "url": "/examples/files/components/blocks/examples/compliance-region-pick.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/compliance-region-pick.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/compliance-region-pick.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/compliance-region-pick.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/compliance-region-pick.tsx",
+          "exports": [
+            {
+              "name": "ComplianceRegionPick",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: ComplianceRegionPickProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComplianceRegionPickVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ComplianceRegionPickProps",
+              "kind": "type",
+              "signature": "export interface ComplianceRegionPickProps {\n  variant?: ComplianceRegionPickVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "ComplianceRegionPickVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ComplianceRegionPick"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ComplianceRegionPick variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/compliance-region-pick\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

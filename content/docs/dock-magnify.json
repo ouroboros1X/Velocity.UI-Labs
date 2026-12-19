@@ -1,0 +1,156 @@
+{
+  "id": "dock-magnify",
+  "name": "Dock Magnify",
+  "category": "Navigation",
+  "block": false,
+  "route": "#ui/dock-magnify",
+  "variants": [
+    {
+      "id": "dock-magnify",
+      "route": "#ui/dock-magnify",
+      "label": "Dock Magnify",
+      "description": "Mac-style spring-magnified icon dock scaling items smoothly by pointer proximity with active indicator dots.",
+      "source": "app/registry/dock-magnify/dock-magnify-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DockMagnify"
+          ],
+          "file": "components/spectrumui/dock-magnify.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/dock-magnify.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/dock-magnify",
+        "usage": "<DockMagnify items={[{ id: \"home\", label: \"Home\", icon: <span>H</span> }]} />",
+        "version": "0.1.0",
+        "purpose": "Mac-style spring-magnified icon dock scaling items smoothly by pointer proximity with active indicator dots.",
+        "guidance": [
+          "Magnification falls back gracefully to static size on touch pointers.",
+          "Customize items array, baseSize and maxScale multiplier."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/dock-magnify/dock-magnify-demo.tsx",
+          "url": "/examples/files/app/registry/dock-magnify/dock-magnify-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/dock-magnify.tsx",
+          "url": "/examples/files/components/spectrumui/dock-magnify.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/dock-magnify/dock-magnify-demo.tsx",
+          "exports": [
+            {
+              "name": "DockMagnifyDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/dock-magnify.tsx",
+          "exports": [
+            {
+              "name": "DockMagnify",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  items,\n  baseSize = 42,\n  maxScale = 1.55,\n  className,\n  ...props\n}: DockMagnifyProps)",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "DockMagnifyItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "baseSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "42"
+                },
+                {
+                  "name": "maxScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.55"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DockMagnifyProps",
+              "kind": "type",
+              "signature": "export interface DockMagnifyProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: DockMagnifyItem[]\n  baseSize?: number\n  maxScale?: number\n}",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "DockMagnifyItem[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "baseSize",
+                  "type": "number",
+                  "required": false,
+                  "default": "42"
+                },
+                {
+                  "name": "maxScale",
+                  "type": "number",
+                  "required": false,
+                  "default": "1.55"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Home",
+        "Compass",
+        "Layers",
+        "Code2",
+        "Terminal",
+        "Settings",
+        "DockMagnify"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseMove={(e) => setMouseX(e.clientX)}",
+        "div onMouseLeave={() => setMouseX(null)}",
+        "button onClick={() => {\n                setActiveId(item.id)\n                item.onSelect?.()\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/dock-magnify/dock-magnify-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/dock-magnify",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ace-chromatic-image",
+  "description": "Separate colored image layers in response to pointer position.",
+  "usage": "\"use client\"\n\nimport { ChromaticImage } from \"velocity-ui-labs/catalog/ace-chromatic-image\"\n\nexport default function Example() {\n  return (<ChromaticImage image={{\"src\":\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22400%22%20viewBox%3D%220%200%20600%20400%22%3E%3Crect%20width%3D%22600%22%20height%3D%22400%22%20fill%3D%22%23c4dee9%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%2295%22%20r%3D%2252%22%20fill%3D%22%23ffe6b0%22%2F%3E%3Cpath%20d%3D%22M0%20400V290L180%20130%20340%20310%20470%20190%20600%20320V400Z%22%20fill%3D%22%23143f42%22%2F%3E%3Cpath%20d%3D%22M0%20400L220%20280%20400%20400%22%20fill%3D%22%2324756d%22%2F%3E%3C%2Fsvg%3E\",\"alt\":\"Day landscape\"}} />)\n}",
+  "guidance": [
+    "Uses CSS layer compositing instead of a shader; pointer animation respects reduced motion.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "ChromaticImage",
+      "signature": "ChromaticImage({ image, strength, className }: { image: GalleryImage; strength?: number; className?: string; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "image",
+          "type": "GalleryImage",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "strength",
+          "type": "number | undefined",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "className",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"\""
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

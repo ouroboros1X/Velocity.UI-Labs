@@ -1,0 +1,147 @@
+{
+  "id": "support-csat-board",
+  "name": "Support Csat Board",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/support-csat-board",
+  "variants": [
+    {
+      "id": "support-csat-board",
+      "route": "#block/support-csat-board",
+      "label": "Support Csat Board",
+      "description": "Interactive Support Csat Board block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/support-csat-board.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SupportCsatBoard"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/support-csat-board.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/support-csat-board.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/support-csat-board",
+        "usage": "<SupportCsatBoard />",
+        "version": "0.1.0",
+        "purpose": "Interactive Support Csat Board block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/support-csat-board.tsx",
+          "url": "/examples/files/components/blocks/examples/support-csat-board.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/support-csat-board.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/support-csat-board.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/support-csat-board.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/support-csat-board.tsx",
+          "exports": [
+            {
+              "name": "SupportCsatBoard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: SupportCsatBoardProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SupportCsatBoardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SupportCsatBoardProps",
+              "kind": "type",
+              "signature": "export interface SupportCsatBoardProps {\n  variant?: SupportCsatBoardVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SupportCsatBoardVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SupportCsatBoard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SupportCsatBoard variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/support-csat-board\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

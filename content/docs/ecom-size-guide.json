@@ -1,0 +1,151 @@
+{
+  "id": "ecom-size-guide",
+  "name": "Fit & Sizing Selector",
+  "category": "Ecommerce",
+  "block": true,
+  "route": "#block/fit-sizing-selector",
+  "variants": [
+    {
+      "id": "ecom-size-guide",
+      "route": "#block/fit-sizing-selector",
+      "label": "Fit & Sizing Selector",
+      "description": "Interactive measurement chart helping buyers pick accurate sizing.",
+      "source": "components/blocks/examples/ecom-size-guide.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EcomSizeGuide"
+          ],
+          "file": "components/spectrumui/blocks/ecommerce/ecom-size-guide.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-size-guide.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/ecom-size-guide",
+        "usage": "<EcomSizeGuide />",
+        "version": "0.1.0",
+        "purpose": "Interactive measurement chart helping buyers pick accurate sizing.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented variant prop and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/ecom-size-guide.tsx",
+          "url": "/examples/files/components/blocks/examples/ecom-size-guide.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ecommerce/ecom-size-guide.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ecommerce/ecom-size-guide.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/ecom-size-guide.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Matrix\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Matrix\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ecommerce/ecom-size-guide.tsx",
+          "exports": [
+            {
+              "name": "EcomSizeGuide",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Matrix\", className }: EcomSizeGuideProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomSizeGuideVariant",
+                  "required": false,
+                  "default": "\"Matrix\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EcomSizeGuideProps",
+              "kind": "type",
+              "signature": "export interface EcomSizeGuideProps {\n  variant?: EcomSizeGuideVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EcomSizeGuideVariant",
+                  "required": false,
+                  "default": "\"Matrix\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EcomSizeGuide"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EcomSizeGuide variant={variant as 'Matrix' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "div onClick={() => setSelected(idx)}",
+        "button onClick={triggerAdd}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/ecom-size-guide\"\n\nexport default function Example() {\n  return <Demo variant={\"Matrix\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ecommerce",
+      "external": false,
+      "options": [
+        "Matrix",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

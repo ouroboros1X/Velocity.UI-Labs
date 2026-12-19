@@ -1,0 +1,188 @@
+{
+  "id": "credit-card-3d",
+  "name": "Credit Card 3D",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/credit-card-3d",
+  "variants": [
+    {
+      "id": "credit-card-3d",
+      "route": "#ui/credit-card-3d",
+      "label": "Credit Card 3D",
+      "description": "Interactive 3D-tilting holographic payment card with flip-to-back CVV reveal and dynamic specular glare.",
+      "source": "app/registry/credit-card-3d/credit-card-3d-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CreditCard3D"
+          ],
+          "file": "components/spectrumui/credit-card-3d.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/credit-card-3d.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/credit-card-3d",
+        "usage": "<CreditCard3D />",
+        "version": "0.1.0",
+        "purpose": "Interactive 3D-tilting holographic payment card with flip-to-back CVV reveal and dynamic specular glare.",
+        "guidance": [
+          "Uses CSS 3D perspective transforms without WebGL overhead.",
+          "Pass holder, cardNumber, expiry, cvc, network and accentGradient."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/credit-card-3d/credit-card-3d-demo.tsx",
+          "url": "/examples/files/app/registry/credit-card-3d/credit-card-3d-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/credit-card-3d.tsx",
+          "url": "/examples/files/components/spectrumui/credit-card-3d.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/credit-card-3d/credit-card-3d-demo.tsx",
+          "exports": [
+            {
+              "name": "CreditCard3DDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/credit-card-3d.tsx",
+          "exports": [
+            {
+              "name": "CreditCard3D",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  holder = \"ARIA KAPOOR\",\n  cardNumber = \"4242  ••••  ••••  8842\",\n  expiry = \"09/29\",\n  cvc = \"842\",\n  network = \"VISA\",\n  accentGradient = \"linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%)\",\n  className,\n  ...props\n}: CreditCard3DProps)",
+              "fields": [
+                {
+                  "name": "holder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"ARIA KAPOOR\""
+                },
+                {
+                  "name": "cardNumber",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"4242  ••••  ••••  8842\""
+                },
+                {
+                  "name": "expiry",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"09/29\""
+                },
+                {
+                  "name": "cvc",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"842\""
+                },
+                {
+                  "name": "network",
+                  "type": "\"VISA\" | \"MC\"",
+                  "required": false,
+                  "default": "\"VISA\""
+                },
+                {
+                  "name": "accentGradient",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%)\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CreditCard3DProps",
+              "kind": "type",
+              "signature": "export interface CreditCard3DProps extends React.HTMLAttributes<HTMLDivElement> {\n  holder?: string\n  cardNumber?: string\n  expiry?: string\n  cvc?: string\n  network?: \"VISA\" | \"MC\"\n  accentGradient?: string\n}",
+              "fields": [
+                {
+                  "name": "holder",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"ARIA KAPOOR\""
+                },
+                {
+                  "name": "cardNumber",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"4242  ••••  ••••  8842\""
+                },
+                {
+                  "name": "expiry",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"09/29\""
+                },
+                {
+                  "name": "cvc",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"842\""
+                },
+                {
+                  "name": "network",
+                  "type": "\"VISA\" | \"MC\"",
+                  "required": false,
+                  "default": "\"VISA\""
+                },
+                {
+                  "name": "accentGradient",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%)\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CreditCard3D"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onPointerMove={(e) => {\n          const r = e.currentTarget.getBoundingClientRect()\n          const nx = (e.clientX - r.left) / Math.max(1, r.width)\n          const ny = (e.clientY - r.top) / Math.max(1, r.height)\n          setTilt({ rx: (0.5 - ny) * 16, ry: (nx - 0.5) * 16, gx: nx * 100, gy: ny * 100 })\n        }}",
+        "div onPointerLeave={() => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 })}",
+        "div onClick={() => setFlipped((f) => !f)}",
+        "div onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") {\n            e.preventDefault()\n            setFlipped((f) => !f)\n          }\n        }}",
+        "button onClick={() => setFlipped((f) => !f)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/credit-card-3d/credit-card-3d-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/credit-card-3d",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

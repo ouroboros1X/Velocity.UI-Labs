@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-words",
+  "type": "registry:component",
+  "title": "Flip Words",
+  "description": "Multi-mode phrase switcher supporting vertical flip transitions, typewriter cadence and staggered word generation.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/flip-words/flip-words.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/flip-words.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport type WordFlipperMode = \"flip\" | \"typewriter\" | \"generate\"\n\nexport interface WordFlipperProps extends React.HTMLAttributes<HTMLSpanElement> {\n  words: string[]\n  mode?: WordFlipperMode\n  intervalMs?: number\n}\n\n/** Multi-mode phrase switcher supporting vertical flip transitions, typewriter cadence and staggered word generation. */\nexport function WordFlipper({\n  words,\n  mode = \"flip\",\n  intervalMs = 2200,\n  className,\n  ...props\n}: WordFlipperProps) {\n  const [idx, setIdx] = React.useState(0)\n  const [typedLen, setTypedLen] = React.useState(0)\n  const current = words[idx % Math.max(1, words.length)] ?? \"\"\n\n  React.useEffect(() => {\n    if (mode !== \"flip\" || words.length < 2) return\n    const timer = window.setInterval(() => setIdx((i) => (i + 1) % words.length), intervalMs)\n    return () => window.clearInterval(timer)\n  }, [mode, words.length, intervalMs])\n\n  React.useEffect(() => {\n    if (mode !== \"typewriter\") return\n    setTypedLen(0)\n    let pos = 0\n    const step = window.setInterval(() => {\n      pos += 1\n      setTypedLen(pos)\n      if (pos >= current.length) {\n        window.clearInterval(step)\n        window.setTimeout(() => setIdx((i) => (i + 1) % words.length), 1100)\n      }\n    }, 65)\n    return () => window.clearInterval(step)\n  }, [mode, current, words.length])\n\n  if (mode === \"generate\") {\n    return (\n      <span className={[\"inline-flex flex-wrap gap-1.5 font-semibold\", className].filter(Boolean).join(\" \")} {...props}>\n        {current.split(\" \").map((w, i) => (\n          <span\n            key={`${current}-${i}`}\n            className=\"inline-block animate-pulse text-sky-600 dark:text-sky-400\"\n            style={{ animationDelay: `${i * 120}ms`, animationIterationCount: 1 }}\n          >\n            {w}\n          </span>\n        ))}\n      </span>\n    )\n  }\n\n  return (\n    <span\n      key={mode === \"flip\" ? current : \"tw\"}\n      className={[\"inline-flex items-center font-semibold text-sky-600 dark:text-sky-400\", className]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      {mode === \"typewriter\" ? (\n        <>\n          <span>{current.slice(0, typedLen)}</span>\n          <span className=\"ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-current\" />\n        </>\n      ) : (\n        <span className=\"inline-block transition-all duration-300\">{current}</span>\n      )}\n    </span>\n  )\n}\n"
+    }
+  ]
+}

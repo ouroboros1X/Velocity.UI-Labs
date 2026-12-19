@@ -1,0 +1,195 @@
+{
+  "id": "echo-text",
+  "name": "Echo Text",
+  "category": "Text & code",
+  "block": false,
+  "route": "#ui/echo-text",
+  "variants": [
+    {
+      "id": "echo-text",
+      "route": "#ui/echo-text",
+      "label": "Echo Text",
+      "description": "Resolves layered, translucent text echoes into a single crisp title.",
+      "source": "app/registry/echo-text/echo-text-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "EchoText"
+          ],
+          "file": "components/spectrumui/echo-text.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/echo-text/echo-text-demo.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        },
+        {
+          "file": "components/spectrumui/echo-text.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/echo-text/echo-text-demo.tsx",
+          "url": "/examples/files/app/registry/echo-text/echo-text-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/echo-text.tsx",
+          "url": "/examples/files/components/spectrumui/echo-text.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/echo-text/echo-text-demo.tsx",
+          "exports": [
+            {
+              "name": "EchoTextDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/echo-text.tsx",
+          "exports": [
+            {
+              "name": "EchoText",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ text, echoes = 5, distance = 0.42, duration = 850, color = \"#f97316\", replayKey = 0, className = \"\", ...props }: EchoTextProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "echoes",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "distance",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.42"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "850"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "replayKey",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "EchoTextProps",
+              "kind": "type",
+              "signature": "export interface EchoTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  text: string\n  echoes?: number\n  distance?: number\n  duration?: number\n  color?: string\n  replayKey?: number\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "echoes",
+                  "type": "number",
+                  "required": false,
+                  "default": "5"
+                },
+                {
+                  "name": "distance",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.42"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "850"
+                },
+                {
+                  "name": "color",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#f97316\""
+                },
+                {
+                  "name": "replayKey",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EchoText"
+      ],
+      "sampleText": [
+        "Replay",
+        "Echo layers"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setReplay(x => x + 1)}",
+        "input aria-label=\"Echo layers\"",
+        "input type=\"range\"",
+        "input value={echoes}",
+        "input onChange={e => setEchoes(Number(e.target.value))}"
+      ],
+      "events": [
+        "button onClick={() => setReplay(x => x + 1)}",
+        "input onChange={e => setEchoes(Number(e.target.value))}"
+      ],
+      "responsive": [
+        "sm:text-5xl"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/echo-text/echo-text-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "vx-billing",
+  "name": "Subscription Settings",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/subscription-settings",
+  "variants": [
+    {
+      "id": "vx-billing",
+      "route": "#block/subscription-settings",
+      "label": "Subscription Settings",
+      "description": "Preview plan changes, choose a payment method and review history.",
+      "source": "components/velocity/kit/billing.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/kit/billing.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/velocity/kit/billing.tsx",
+          "url": "/examples/files/components/velocity/kit/billing.tsx.txt"
+        },
+        {
+          "path": "components/velocity/kit/kit.css",
+          "url": "/examples/files/components/velocity/kit/kit.css.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/kit/billing.tsx",
+          "exports": [
+            {
+              "name": "BillingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ title = \"Subscription Settings\" }: { title?: string })",
+              "fields": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Subscription Settings\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "SUBSCRIPTION",
+        "/ month",
+        "Plan",
+        "Solo",
+        "Team",
+        "Payment method",
+        "Visa •• 1234",
+        "Bank •• 4567",
+        "Confirm demo plan",
+        "Payment history",
+        "April · $12 · Paid",
+        "May · $12 · Paid"
+      ],
+      "attributes": [
+        "section aria-label={title}",
+        "select value={plan}",
+        "select onChange={(e) => {\n                set(e.target.value)\n                save(\"\")\n              }}",
+        "select value={method}",
+        "select onChange={(e) => {\n                change(e.target.value)\n                save(\"\")\n              }}",
+        "button onClick={() => save(\"Preview saved · \" + method)}"
+      ],
+      "events": [
+        "select onChange={(e) => {\n                set(e.target.value)\n                save(\"\")\n              }}",
+        "select onChange={(e) => {\n                change(e.target.value)\n                save(\"\")\n              }}",
+        "button onClick={() => save(\"Preview saved · \" + method)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/kit/billing\"\n\nexport default function Example() {\n  return <Demo title={\"Subscription Settings\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

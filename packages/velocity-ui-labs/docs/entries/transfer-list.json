@@ -1,0 +1,18 @@
+{
+  "id": "transfer-list",
+  "name": "Transfer List",
+  "description": "Dual-pane shuttle transfer list for moving multiple items between available and assigned lists.",
+  "usage": "<TransferList dataSource={[{key:\"a\",label:\"Analytics\"},{key:\"b\",label:\"Billing\"}]} />",
+  "props": [
+    { "name": "dataSource", "type": "readonly TransferItem[]", "description": "Complete list of transferable items." },
+    { "name": "targetKeys", "type": "readonly string[]", "description": "Controlled array of keys in the right target pane." },
+    { "name": "titles", "type": "readonly [string, string]", "description": "Header labels for source and target panes." },
+    { "name": "searchable", "type": "boolean", "description": "Show independent search inputs per pane." },
+    { "name": "onChange", "type": "(targetKeys: string[], direction: \"left\" | \"right\", movedKeys: string[]) => void", "description": "Called when items transfer between panes." }
+  ],
+  "guidance": [
+    "Use header checkboxes to select or clear all enabled items in either pane.",
+    "Disabled items remain locked in their current pane during bulk transfers.",
+    "Per-pane search filters work independently without clearing selections."
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "status-pulse",
+  "name": "Status Pulse",
+  "category": "Layout",
+  "block": false,
+  "route": "#ui/status-pulse",
+  "variants": [
+    {
+      "id": "status-pulse",
+      "route": "#ui/status-pulse",
+      "label": "Status Pulse",
+      "description": "Animated operational status indicator with live pulsing ring and label.",
+      "source": "app/registry/status-pulse/status-pulse-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "StatusPulse"
+          ],
+          "file": "components/spectrumui/status-pulse.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/status-pulse.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/status-pulse",
+        "usage": "<StatusPulse />",
+        "version": "0.1.0",
+        "purpose": "Animated operational status indicator with live pulsing ring and label.",
+        "guidance": [
+          "Supports keyboard Enter/Space toggle and light/dark themes.",
+          "Customize label, value, badge and accentColor props."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/status-pulse/status-pulse-demo.tsx",
+          "url": "/examples/files/app/registry/status-pulse/status-pulse-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/status-pulse.tsx",
+          "url": "/examples/files/components/spectrumui/status-pulse.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/status-pulse/status-pulse-demo.tsx",
+          "exports": [
+            {
+              "name": "StatusPulseDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/status-pulse.tsx",
+          "exports": [
+            {
+              "name": "StatusPulse",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Status Pulse\",\n  value = \"Live\",\n  badge = \"OK\",\n  accentColor = \"#38bdf8\",\n  className,\n  children,\n  ...props\n}: StatusPulseProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Status Pulse\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"OK\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                },
+                {
+                  "name": "children",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StatusPulseProps",
+              "kind": "type",
+              "signature": "export interface StatusPulseProps extends React.HTMLAttributes<HTMLDivElement> {\n  label?: string\n  value?: string\n  badge?: string\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Status Pulse\""
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Live\""
+                },
+                {
+                  "name": "badge",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"OK\""
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StatusPulse"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={() => setActive((a) => !a)}",
+        "div onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault()\n          setActive((a) => !a)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/status-pulse/status-pulse-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

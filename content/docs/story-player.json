@@ -1,0 +1,197 @@
+{
+  "id": "story-player",
+  "name": "Story Player",
+  "category": "Media",
+  "block": false,
+  "route": "#ui/story-player",
+  "variants": [
+    {
+      "id": "story-player",
+      "route": "#ui/story-player",
+      "label": "Story Player",
+      "description": "Tap-through interactive story player with segmented progress bars, hold/pause toggle and keyboard navigation.",
+      "source": "app/registry/story-player/story-player-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StoryPlayer"
+          ],
+          "file": "components/spectrumui/story-player.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/story-player/story-player-demo.tsx",
+          "facts": [
+            "Motion animation"
+          ]
+        },
+        {
+          "file": "components/spectrumui/story-player.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/story-player",
+        "usage": "<StoryPlayer stories={[{id:\"1\",title:\"Release notes\",subtitle:\"What changed.\"}]} />",
+        "version": "0.1.0",
+        "purpose": "Tap-through interactive story player with segmented progress bars, hold/pause toggle and keyboard navigation.",
+        "guidance": [
+          "Click left/right tap zones or press ArrowLeft, ArrowRight and Space to control playback.",
+          "Respects prefers-reduced-motion by pausing automatic advancement."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/story-player/story-player-demo.tsx",
+          "url": "/examples/files/app/registry/story-player/story-player-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/story-player.tsx",
+          "url": "/examples/files/components/spectrumui/story-player.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/story-player/story-player-demo.tsx",
+          "exports": [
+            {
+              "name": "StoryPlayerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/story-player.tsx",
+          "exports": [
+            {
+              "name": "StorySlide",
+              "kind": "type",
+              "signature": "export interface StorySlide {\n  id: string\n  title: string\n  subtitle?: string\n  accent?: string\n  durationMs?: number\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "subtitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "accent",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "durationMs",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StoryPlayer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  stories,\n  autoPlay = true,\n  onStoryChange,\n  className,\n  ...props\n}: StoryPlayerProps)",
+              "fields": [
+                {
+                  "name": "stories",
+                  "type": "readonly StorySlide[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "autoPlay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onStoryChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StoryPlayerProps",
+              "kind": "type",
+              "signature": "export interface StoryPlayerProps extends React.HTMLAttributes<HTMLDivElement> {\n  stories: readonly StorySlide[]\n  autoPlay?: boolean\n  onStoryChange?: (index: number) => void\n}",
+              "fields": [
+                {
+                  "name": "stories",
+                  "type": "readonly StorySlide[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "autoPlay",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "onStoryChange",
+                  "type": "(index: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StoryPlayer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onKeyDown={(e) => {\n        if (e.key === \"ArrowRight\") goTo(index + 1)\n        else if (e.key === \"ArrowLeft\") goTo(index - 1)\n        else if (e.key === \" \") {\n          e.preventDefault()\n          setPaused((p) => !p)\n        }\n      }}",
+        "button onClick={() => setPaused((p) => !p)}",
+        "button onClick={() => goTo(index - 1)}",
+        "button onClick={() => goTo(index + 1)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/story-player/story-player-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "sql-query-workbench-block",
+  "name": "SQL Query Workbench Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/sql-query-workbench-block",
+  "variants": [
+    {
+      "id": "sql-query-workbench-block",
+      "route": "#block/sql-query-workbench-block",
+      "label": "SQL Query Workbench Block",
+      "description": "Interactive SQL workbench with saved queries, execution timing, and result table.",
+      "source": "components/blocks/examples/sql-query-workbench-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SqlQueryWorkbenchBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/sql-query-workbench-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/sql-query-workbench-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/sql-query-workbench-block",
+        "usage": "import { SqlQueryWorkbenchBlock } from \"velocity-ui-labs\"\n\n<SqlQueryWorkbenchBlock />",
+        "version": "0.1.0",
+        "purpose": "Interactive SQL workbench with saved queries, execution timing, and result table.",
+        "guidance": [
+          "Interactive domain block with light and dark theme support.",
+          "Designed for responsive dashboard, billing, or developer workflows."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sql-query-workbench-block.tsx",
+          "url": "/examples/files/components/blocks/examples/sql-query-workbench-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/sql-query-workbench-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/sql-query-workbench-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sql-query-workbench-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Split\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Split\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/sql-query-workbench-block.tsx",
+          "exports": [
+            {
+              "name": "SqlQueryWorkbenchBlockVariant",
+              "kind": "type",
+              "signature": "export type SqlQueryWorkbenchBlockVariant = \"Split\" | \"Compact\";",
+              "fields": []
+            },
+            {
+              "name": "SqlQueryWorkbenchBlock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  variant = \"Split\",\n  className = \"\",\n}: SqlQueryWorkbenchBlockProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SqlQueryWorkbenchBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "SqlQueryWorkbenchBlockProps",
+              "kind": "type",
+              "signature": "export interface SqlQueryWorkbenchBlockProps {\n  variant?: SqlQueryWorkbenchBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "SqlQueryWorkbenchBlockVariant",
+                  "required": false,
+                  "default": "\"Split\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SqlQueryWorkbenchBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SqlQueryWorkbenchBlock variant={variant as SqlQueryWorkbenchBlockVariant}"
+      ],
+      "events": [
+        "button onClick={() => setSelectedId(q.id)}",
+        "button onClick={() => setRuns((r) => r + 1)}"
+      ],
+      "responsive": [
+        "lg:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sql-query-workbench-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Split\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

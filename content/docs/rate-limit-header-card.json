@@ -1,0 +1,118 @@
+{
+  "id": "rate-limit-header-card",
+  "name": "Rate Limit Header Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/rate-limit-header-card",
+  "variants": [
+    {
+      "id": "rate-limit-header-card",
+      "route": "#ui/rate-limit-header-card",
+      "label": "Rate Limit Header Card",
+      "description": "HTTP X-RateLimit header inspector with burst quota simulation.",
+      "source": "app/registry/rate-limit-header-card/rate-limit-header-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "RateLimitHeaderCard"
+          ],
+          "file": "components/spectrumui/rate-limit-header-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/rate-limit-header-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/rate-limit-header-card",
+        "usage": "import { RateLimitHeaderCard } from \"velocity-ui-labs\"\n\n<RateLimitHeaderCard />",
+        "version": "0.1.0",
+        "purpose": "HTTP X-RateLimit header inspector with burst quota simulation.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/rate-limit-header-card/rate-limit-header-card-demo.tsx",
+          "url": "/examples/files/app/registry/rate-limit-header-card/rate-limit-header-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/rate-limit-header-card.tsx",
+          "url": "/examples/files/components/spectrumui/rate-limit-header-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/rate-limit-header-card/rate-limit-header-card-demo.tsx",
+          "exports": [
+            {
+              "name": "RateLimitHeaderCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/rate-limit-header-card.tsx",
+          "exports": [
+            {
+              "name": "RateLimitHeaderCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: RateLimitHeaderCardProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "RateLimitHeaderCardProps",
+              "kind": "type",
+              "signature": "export interface RateLimitHeaderCardProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RateLimitHeaderCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setRemaining((r) => (r > 5 ? r - 5 : 60))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/rate-limit-header-card/rate-limit-header-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

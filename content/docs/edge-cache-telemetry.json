@@ -1,0 +1,147 @@
+{
+  "id": "edge-cache-telemetry",
+  "name": "Edge Cache Telemetry",
+  "category": "Dashboards-analytics",
+  "block": true,
+  "route": "#block/edge-cache-telemetry",
+  "variants": [
+    {
+      "id": "edge-cache-telemetry",
+      "route": "#block/edge-cache-telemetry",
+      "label": "Edge Cache Telemetry",
+      "description": "Interactive Edge Cache Telemetry block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/edge-cache-telemetry.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "EdgeCacheTelemetry"
+          ],
+          "file": "components/spectrumui/blocks/dashboards-analytics/edge-cache-telemetry.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/edge-cache-telemetry.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/edge-cache-telemetry",
+        "usage": "<EdgeCacheTelemetry />",
+        "version": "0.1.0",
+        "purpose": "Interactive Edge Cache Telemetry block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/edge-cache-telemetry.tsx",
+          "url": "/examples/files/components/blocks/examples/edge-cache-telemetry.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/dashboards-analytics/edge-cache-telemetry.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/edge-cache-telemetry.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/edge-cache-telemetry.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/dashboards-analytics/edge-cache-telemetry.tsx",
+          "exports": [
+            {
+              "name": "EdgeCacheTelemetry",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: EdgeCacheTelemetryProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EdgeCacheTelemetryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EdgeCacheTelemetryProps",
+              "kind": "type",
+              "signature": "export interface EdgeCacheTelemetryProps {\n  variant?: EdgeCacheTelemetryVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "EdgeCacheTelemetryVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EdgeCacheTelemetry"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "EdgeCacheTelemetry variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/edge-cache-telemetry\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "code-block",
+  "name": "Code Response",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/code-response",
+  "variants": [
+    {
+      "id": "code-block",
+      "route": "#block/code-response",
+      "label": "Code Block",
+      "description": "An AI code block with a file header, copy, and line collapse.",
+      "source": "components/blocks/examples/code-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CodeBlock"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/code-block.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/code-block.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/code-block",
+        "usage": "\"use client\"\n\nimport { CodeBlock } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<CodeBlock code=\"const total = 3\" language=\"ts\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Display a code snippet.",
+        "guidance": [
+          "Provide code as text.",
+          "Use Numbered to show line numbers."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/code-block.tsx",
+          "url": "/examples/files/components/blocks/examples/code-block.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/code-block.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/code-block.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/code-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/code-block.tsx",
+          "exports": [
+            {
+              "name": "CodeBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  code,\n  filename,\n  language = 'tsx',\n  collapsedLines = 8,\n  variant = 'Default',\n  className,\n}: CodeBlockProps)",
+              "fields": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "filename",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "language",
+                  "type": "string",
+                  "required": false,
+                  "default": "'tsx'"
+                },
+                {
+                  "name": "collapsedLines",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "variant",
+                  "type": "CodeBlockVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CodeBlockProps",
+              "kind": "type",
+              "signature": "export interface CodeBlockProps {\n  code: string;\n  filename?: string;\n  language?: string;\n  collapsedLines?: number;\n  variant?: CodeBlockVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "code",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "filename",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "language",
+                  "type": "string",
+                  "required": false,
+                  "default": "'tsx'"
+                },
+                {
+                  "name": "collapsedLines",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "variant",
+                  "type": "CodeBlockVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CodeBlock"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CodeBlock variant={variant as 'Default' | 'Numbered'}"
+      ],
+      "events": [
+        "button onClick={copy}",
+        "button onClick={() => setExpanded((value) => !value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/code-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Numbered"
+      ],
+      "control": null
+    }
+  ]
+}

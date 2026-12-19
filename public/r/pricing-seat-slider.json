@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-seat-slider",
+  "type": "registry:component",
+  "title": "Pricing Seat Slider",
+  "description": "Interactive seat volume slider with automatic tier discount brackets.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/pricing-seat-slider/pricing-seat-slider.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/pricing-seat-slider.tsx",
+      "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { Users } from \"lucide-react\";\n\nexport interface PricingSeatSliderProps {\n  className?: string;\n}\n\nexport function PricingSeatSlider({ className = \"\" }: PricingSeatSliderProps) {\n  const [seats, setSeats] = useState(15);\n\n  const pricing = useMemo(() => {\n    const rate = seats >= 50 ? 14 : seats >= 20 ? 18 : 22;\n    const discount = seats >= 50 ? \"36% volume discount\" : seats >= 20 ? \"18% team discount\" : \"Standard rate\";\n    return { rate, discount, total: seats * rate };\n  }, [seats]);\n\n  return (\n    <div\n      className={`w-full max-w-sm rounded-2xl border border-zinc-200 bg-white p-4 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Users className=\"h-4 w-4 text-emerald-500\" />\n          <span>Team Seat Estimator</span>\n        </div>\n        <span className=\"rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400\">\n          {pricing.discount}\n        </span>\n      </div>\n\n      <div className=\"mt-3 flex items-baseline justify-between\">\n        <div>\n          <span className=\"text-2xl font-bold tabular-nums\">${pricing.total}</span>\n          <span className=\"text-xs text-zinc-500\"> / month</span>\n        </div>\n        <span className=\"font-mono text-xs text-zinc-500\">\n          {seats} seats \u00d7 ${pricing.rate}\n        </span>\n      </div>\n\n      <input\n        type=\"range\"\n        min={1}\n        max={100}\n        value={seats}\n        onChange={(e) => setSeats(Number(e.target.value))}\n        className=\"mt-3 w-full accent-emerald-500\"\n      />\n\n      <div className=\"mt-1 flex justify-between text-[10px] text-zinc-400\">\n        <span>1 seat</span>\n        <span>20 seats (-18%)</span>\n        <span>50+ (-36%)</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

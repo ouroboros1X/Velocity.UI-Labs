@@ -1,0 +1,131 @@
+{
+  "id": "api-keys-table",
+  "name": "API Keys Table",
+  "category": "Tables",
+  "block": true,
+  "route": "#block/api-keys-table",
+  "variants": [
+    {
+      "id": "api-keys-table",
+      "route": "#block/api-keys-table",
+      "label": "API Keys Table",
+      "description": "Key management with masked secrets in mono, scope chips, usage counts and a revoke action.",
+      "source": "components/blocks/examples/api-keys-table.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ApiKeysTable"
+          ],
+          "file": "components/spectrumui/blocks/tables/api-keys-table.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/tables/api-keys-table.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/api-keys-table",
+        "usage": "\"use client\"\n\nimport { ApiKeysTable } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ApiKeysTable />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the API Keys Table block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/api-keys-table.tsx",
+          "url": "/examples/files/components/blocks/examples/api-keys-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/tables/api-keys-table.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/tables/api-keys-table.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/data-table.tsx",
+          "url": "/examples/files/components/spectrumui/data-table.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-keys-table.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Masked\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Masked\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/tables/api-keys-table.tsx",
+          "exports": [
+            {
+              "name": "ApiKeysTable",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = 'Masked' }: { variant?: 'Masked' | 'Revealed' })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "'Masked' | 'Revealed'",
+                  "required": false,
+                  "default": "'Masked'"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiKeysTable"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ApiKeysTable variant={variant as 'Masked' | 'Revealed'}"
+      ],
+      "events": [
+        "DataTable onDelete={(ids) => setKeys((current) => current.filter((row) => !ids.includes(row.id)))}",
+        "button onClick={() => setKeys(KEYS)}",
+        "button onClick={remove}"
+      ],
+      "responsive": [
+        "sm:px-6"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-keys-table\"\n\nexport default function Example() {\n  return <Demo variant={\"Masked\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/tables",
+      "external": false,
+      "options": [
+        "Masked",
+        "Revealed"
+      ],
+      "control": null
+    }
+  ]
+}

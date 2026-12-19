@@ -1,0 +1,283 @@
+{
+  "id": "invite-empty",
+  "name": "Invite Teammates",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/invite-teammates",
+  "variants": [
+    {
+      "id": "invite-empty",
+      "route": "#block/invite-teammates",
+      "label": "Invite Teammates",
+      "description": "A one-seat team with an avatar rail, live invite field and copyable join link.",
+      "source": "components/blocks/examples/invite-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "InviteEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/invite-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/invite-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/invite-empty",
+        "usage": "\"use client\"\n\nimport { InviteEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<InviteEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Invite Teammates block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/invite-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/invite-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/invite-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/invite-empty.tsx.txt"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "url": "/examples/files/components/ui/input.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/invite-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Invite\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Invite\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/invite-empty.tsx",
+          "exports": [
+            {
+              "name": "InviteEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Team',\n  title = 'It is just you in here',\n  description = 'Everything you build stays private until someone else can see it. Invite one of the people you already work with, or type any address.',\n  owner = OWNER,\n  candidates = CANDIDATES,\n  inviteLink = 'spectrumhq.in/join/9K2-QT4',\n  placeholder = 'teammate@company.com',\n  sendLabel = 'Send invite',\n  onInvite,\n  variant = 'Invite',\n  className,\n}: InviteEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Team'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'It is just you in here'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Everything you build stays private until someone else can see it. Invite one of the people you already work with, or type any address.'"
+                },
+                {
+                  "name": "owner",
+                  "type": "InviteSeat",
+                  "required": false,
+                  "default": "OWNER"
+                },
+                {
+                  "name": "candidates",
+                  "type": "InviteCandidate[]",
+                  "required": false,
+                  "default": "CANDIDATES"
+                },
+                {
+                  "name": "inviteLink",
+                  "type": "string",
+                  "required": false,
+                  "default": "'spectrumhq.in/join/9K2-QT4'"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'teammate@company.com'"
+                },
+                {
+                  "name": "sendLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send invite'"
+                },
+                {
+                  "name": "onInvite",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "InviteEmptyVariant",
+                  "required": false,
+                  "default": "'Invite'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InviteEmptyProps",
+              "kind": "type",
+              "signature": "export interface InviteEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  owner?: InviteSeat;\n  /**\n   * People the reader already works with, shown as faces rather than as dashed\n   * holes. An empty team screen that offers only placeholders asks them to\n   * remember an address; this asks them to recognise someone, which is the\n   * easier of the two by a long way.\n   */\n  candidates?: InviteCandidate[];\n  inviteLink?: string;\n  placeholder?: string;\n  sendLabel?: string;\n  onInvite?: (value: string) => void;\n  variant?: InviteEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Team'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'It is just you in here'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Everything you build stays private until someone else can see it. Invite one of the people you already work with, or type any address.'"
+                },
+                {
+                  "name": "owner",
+                  "type": "InviteSeat",
+                  "required": false,
+                  "default": "OWNER"
+                },
+                {
+                  "name": "candidates",
+                  "type": "InviteCandidate[]",
+                  "required": false,
+                  "default": "CANDIDATES"
+                },
+                {
+                  "name": "inviteLink",
+                  "type": "string",
+                  "required": false,
+                  "default": "'spectrumhq.in/join/9K2-QT4'"
+                },
+                {
+                  "name": "placeholder",
+                  "type": "string",
+                  "required": false,
+                  "default": "'teammate@company.com'"
+                },
+                {
+                  "name": "sendLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send invite'"
+                },
+                {
+                  "name": "onInvite",
+                  "type": "(value: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "InviteEmptyVariant",
+                  "required": false,
+                  "default": "'Invite'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InviteEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "InviteEmpty variant={variant as 'Invite' | 'Link' | 'Sent'}"
+      ],
+      "events": [
+        "EmptyAction onClick={copyLink}",
+        "Seat onClick={() => toggle(person)}",
+        "form onSubmit={submit}",
+        "Input onChange={(event) => {\n                    setEmail(event.target.value);\n                    if (error) setError(false);\n                  }}",
+        "button onClick={onClick}"
+      ],
+      "responsive": [
+        "sm:flex-row"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/invite-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Invite\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Invite",
+        "Link",
+        "Sent"
+      ],
+      "control": null
+    }
+  ]
+}

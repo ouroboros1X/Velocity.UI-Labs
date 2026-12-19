@@ -1,0 +1,126 @@
+{
+  "id": "pixel-keycap-row",
+  "name": "Pixel Keycap Row",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/pixel-keycap-row",
+  "variants": [
+    {
+      "id": "pixel-keycap-row",
+      "route": "#ui/pixel-keycap-row",
+      "label": "Pixel Keycap Row",
+      "description": "Tactile mechanical 3D keycap deck that physically depresses on pointer press or real physical keyboard input.",
+      "source": "app/registry/pixel-keycap-row/pixel-keycap-row-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "PixelKeycapRow"
+          ],
+          "file": "components/spectrumui/pixel-keycap-row.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/pixel-keycap-row.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/pixel-keycap-row",
+        "usage": "<PixelKeycapRow />",
+        "version": "0.1.0",
+        "purpose": "Tactile mechanical 3D keycap deck that physically depresses on pointer press or real physical keyboard input.",
+        "guidance": [
+          "Listens to window keydown/keyup events for matching key codes.",
+          "Customize keys array with code, label and wide flags."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/pixel-keycap-row/pixel-keycap-row-demo.tsx",
+          "url": "/examples/files/app/registry/pixel-keycap-row/pixel-keycap-row-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/pixel-keycap-row.tsx",
+          "url": "/examples/files/components/spectrumui/pixel-keycap-row.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pixel-keycap-row/pixel-keycap-row-demo.tsx",
+          "exports": [
+            {
+              "name": "PixelKeycapRowDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/pixel-keycap-row.tsx",
+          "exports": [
+            {
+              "name": "PixelKeycapRow",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ keys = DEFAULT_KEYS, className, ...props }: PixelKeycapRowProps)",
+              "fields": [
+                {
+                  "name": "keys",
+                  "type": "KeycapSpec[]",
+                  "required": false,
+                  "default": "DEFAULT_KEYS"
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PixelKeycapRowProps",
+              "kind": "type",
+              "signature": "export interface PixelKeycapRowProps extends React.HTMLAttributes<HTMLDivElement> {\n  keys?: KeycapSpec[]\n}",
+              "fields": [
+                {
+                  "name": "keys",
+                  "type": "KeycapSpec[]",
+                  "required": false,
+                  "default": "DEFAULT_KEYS"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PixelKeycapRow"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onPointerDown={() => {\n                setLastHit(`Clicked: ${k.label}`)\n                setPressed((p) => new Set(p).add(k.code))\n              }}",
+        "button onPointerUp={() =>\n                setPressed((p) => {\n                  const next = new Set(p)\n                  next.delete(k.code)\n                  return next\n                })\n              }",
+        "button onPointerLeave={() =>\n                setPressed((p) => {\n                  const next = new Set(p)\n                  next.delete(k.code)\n                  return next\n                })\n              }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pixel-keycap-row/pixel-keycap-row-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/pixel-keycap-row",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

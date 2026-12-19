@@ -1,0 +1,147 @@
+{
+  "id": "destructive-delete-dialog",
+  "name": "Destructive Delete Dialog",
+  "category": "Modals-drawers",
+  "block": true,
+  "route": "#block/destructive-delete-dialog",
+  "variants": [
+    {
+      "id": "destructive-delete-dialog",
+      "route": "#block/destructive-delete-dialog",
+      "label": "Destructive Delete Dialog",
+      "description": "Interactive Destructive Delete Dialog block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/destructive-delete-dialog.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "DestructiveDeleteDialog"
+          ],
+          "file": "components/spectrumui/blocks/modals-drawers/destructive-delete-dialog.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/destructive-delete-dialog.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/destructive-delete-dialog",
+        "usage": "<DestructiveDeleteDialog />",
+        "version": "0.1.0",
+        "purpose": "Interactive Destructive Delete Dialog block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/destructive-delete-dialog.tsx",
+          "url": "/examples/files/components/blocks/examples/destructive-delete-dialog.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/modals-drawers/destructive-delete-dialog.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/modals-drawers/destructive-delete-dialog.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/destructive-delete-dialog.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/modals-drawers/destructive-delete-dialog.tsx",
+          "exports": [
+            {
+              "name": "DestructiveDeleteDialog",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: DestructiveDeleteDialogProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DestructiveDeleteDialogVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DestructiveDeleteDialogProps",
+              "kind": "type",
+              "signature": "export interface DestructiveDeleteDialogProps {\n  variant?: DestructiveDeleteDialogVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "DestructiveDeleteDialogVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DestructiveDeleteDialog"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "DestructiveDeleteDialog variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/destructive-delete-dialog\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/modals-drawers",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

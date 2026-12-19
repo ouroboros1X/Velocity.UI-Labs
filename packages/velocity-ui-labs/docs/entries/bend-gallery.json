@@ -1,0 +1,175 @@
+{
+  "id": "bend-gallery",
+  "description": "A vertical scrolling gallery that bends each image away from the viewer with adjustable perspective depth, fade and grayscale.",
+  "usage": "<BendGallery images={[\"/photo-a.jpg\", \"/photo-b.jpg\"]} bendAngle={64} depth={260} />",
+  "props": [
+    {
+      "name": "images",
+      "type": "BendGalleryImage[]",
+      "default": "required",
+      "description": "Image URLs or objects with a source and optional alt text."
+    },
+    {
+      "name": "infinite",
+      "type": "boolean",
+      "default": "true",
+      "description": "Repeat the image list and recenter scroll near either end."
+    },
+    {
+      "name": "itemWidth",
+      "type": "number",
+      "default": "300",
+      "description": "Maximum width of each image tile in pixels."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "default": ".8",
+      "description": "Tile width divided by height."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "24",
+      "description": "Vertical spacing between tiles."
+    },
+    {
+      "name": "borderRadius",
+      "type": "number",
+      "default": "12",
+      "description": "Tile corner radius in pixels."
+    },
+    {
+      "name": "grayscale",
+      "type": "number",
+      "default": ".2",
+      "description": "Maximum grayscale applied near the bend edges."
+    },
+    {
+      "name": "perspective",
+      "type": "number",
+      "default": "900",
+      "description": "Perspective distance in pixels."
+    },
+    {
+      "name": "bendAngle",
+      "type": "number",
+      "default": "64",
+      "description": "Maximum tile rotation toward the top and bottom edges."
+    },
+    {
+      "name": "bendCurve",
+      "type": "number",
+      "default": ".72",
+      "description": "Controls how quickly the bend strengthens away from the center."
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "default": "260",
+      "description": "Maximum depth recession of tiles around the center."
+    },
+    {
+      "name": "depthFocus",
+      "type": "number",
+      "default": "1.8",
+      "description": "Spread of the depth effect around the center."
+    },
+    {
+      "name": "lift",
+      "type": "number",
+      "default": "18",
+      "description": "Vertical compression of images as they bend."
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "default": ".72",
+      "description": "Opacity fade toward the edges."
+    },
+    {
+      "name": "fadeCurve",
+      "type": "number",
+      "default": "2.2",
+      "description": "Controls the edge fade curve."
+    },
+    {
+      "name": "snap",
+      "type": "boolean",
+      "default": "true",
+      "description": "Settle the nearest image at the center after scrolling."
+    },
+    {
+      "name": "wheelSpeed",
+      "type": "number",
+      "default": "1",
+      "description": "Multiplier for vertical wheel scrolling."
+    },
+    {
+      "name": "dragSpeed",
+      "type": "number",
+      "default": "1",
+      "description": "Multiplier for mouse/pen drag scrolling."
+    },
+    {
+      "name": "autoScroll",
+      "type": "number",
+      "default": "0",
+      "description": "Continuous scroll speed in pixels per second."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pause automatic movement while hovered."
+    },
+    {
+      "name": "vignette",
+      "type": "boolean",
+      "default": "true",
+      "description": "Overlay a soft edge vignette."
+    },
+    {
+      "name": "vignetteColor",
+      "type": "string",
+      "default": "rgba(0,0,0,.36)",
+      "description": "Color of the vignette."
+    },
+    {
+      "name": "fadeColor",
+      "type": "string",
+      "default": "#09090b",
+      "description": "Color used for the vignette edge."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "transparent",
+      "description": "Gallery background."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "Image gallery",
+      "description": "Accessible name of the scroll region."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "default": "—",
+      "description": "Called when a different tile is closest to the center."
+    }
+  ],
+  "variants": [
+    "Infinite or bounded image sequence",
+    "Fixed or automatic scrolling",
+    "Snap-centered or free scroll",
+    "Grayscale, depth and fade adjustments"
+  ],
+  "guidance": [
+    "Use meaningful alt text when passing image objects.",
+    "Keyboard users can focus the gallery and use Arrow or Page Up/Down keys to navigate.",
+    "Mouse and pen drag are supported; touch scroll remains native.",
+    "Reduced-motion preferences disable smooth snapping and automatic motion."
+  ]
+}

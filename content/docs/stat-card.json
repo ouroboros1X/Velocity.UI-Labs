@@ -1,0 +1,177 @@
+{
+  "id": "stat-card",
+  "name": "Stat Card",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/stat-card",
+  "variants": [
+    {
+      "id": "stat-card",
+      "route": "#ui/stat-card",
+      "label": "Stat Card",
+      "description": "KPI statistic card combining tabular metric readout, trend pill and crisp inline SVG sparkline.",
+      "source": "app/registry/stat-card/stat-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "StatCard"
+          ],
+          "file": "components/spectrumui/stat-card.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/stat-card",
+        "usage": "<StatCard label=\"Weekly Installs\" value=\"48,920\" delta=\"+18.4%\" />",
+        "version": "0.1.0",
+        "purpose": "KPI statistic card combining tabular metric readout, trend pill and crisp inline SVG sparkline.",
+        "guidance": [
+          "Auto-scales inline sparkline polyline smoothly to min/max of series.",
+          "Provide label, value, delta, trend (up/down), series data and accentColor."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/stat-card/stat-card-demo.tsx",
+          "url": "/examples/files/app/registry/stat-card/stat-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/stat-card.tsx",
+          "url": "/examples/files/components/spectrumui/stat-card.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/stat-card/stat-card-demo.tsx",
+          "exports": [
+            {
+              "name": "StatCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/stat-card.tsx",
+          "exports": [
+            {
+              "name": "StatCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label,\n  value,\n  delta = \"+14.2%\",\n  trend = \"up\",\n  series = [18, 24, 21, 32, 29, 44, 48, 56],\n  accentColor = \"#38bdf8\",\n  className,\n  ...props\n}: StatCardProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "delta",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"+14.2%\""
+                },
+                {
+                  "name": "trend",
+                  "type": "\"up\" | \"down\"",
+                  "required": false,
+                  "default": "\"up\""
+                },
+                {
+                  "name": "series",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "[18, 24, 21, 32, 29, 44, 48, 56]"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                },
+                {
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StatCardProps",
+              "kind": "type",
+              "signature": "export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  label: string\n  value: string\n  delta?: string\n  trend?: \"up\" | \"down\"\n  series?: number[]\n  accentColor?: string\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "delta",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"+14.2%\""
+                },
+                {
+                  "name": "trend",
+                  "type": "\"up\" | \"down\"",
+                  "required": false,
+                  "default": "\"up\""
+                },
+                {
+                  "name": "series",
+                  "type": "number[]",
+                  "required": false,
+                  "default": "[18, 24, 21, 32, 29, 44, 48, 56]"
+                },
+                {
+                  "name": "accentColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"#38bdf8\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StatCard"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "StatCard value=\"48,920\""
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/stat-card/stat-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/stat-card",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

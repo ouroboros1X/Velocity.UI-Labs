@@ -1,0 +1,241 @@
+{
+  "id": "suggestion-banner",
+  "name": "Suggestion Banner",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/suggestion-banner",
+  "variants": [
+    {
+      "id": "suggestion-banner",
+      "route": "#block/suggestion-banner",
+      "label": "Suggestion Banner",
+      "description": "An inline AI suggestion with apply and dismiss.",
+      "source": "components/blocks/examples/suggestion-banner.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SuggestionBanner"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/suggestion-banner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/suggestion-banner.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/suggestion-banner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/suggestion-banner",
+        "usage": "\"use client\"\n\nimport { SuggestionBanner } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SuggestionBanner suggestion=\"Review the summary\" onApply={() => {}} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Present an actionable suggestion.",
+        "guidance": [
+          "Connect apply and dismiss callbacks to your state.",
+          "Set state to show the current decision."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/suggestion-banner.tsx",
+          "url": "/examples/files/components/blocks/examples/suggestion-banner.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/suggestion-banner.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/suggestion-banner.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/suggestion-banner.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Inline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Inline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/suggestion-banner.tsx",
+          "exports": [
+            {
+              "name": "SuggestionState",
+              "kind": "type",
+              "signature": "export type SuggestionState = 'open' | 'applied' | 'dismissed';",
+              "fields": []
+            },
+            {
+              "name": "SuggestionBanner",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  suggestion = 'Flag Meridian Lines in the weekly carrier report',\n  detail = 'Based on the SLA breach found on the Rotterdam–Felixstowe lane.',\n  applyLabel = 'Apply',\n  state: stateProp,\n  onApply,\n  onDismiss,\n  variant = 'Inline',\n  className,\n}: SuggestionBannerProps)",
+              "fields": [
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Flag Meridian Lines in the weekly carrier report'"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Based on the SLA breach found on the Rotterdam–Felixstowe lane.'"
+                },
+                {
+                  "name": "applyLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Apply'"
+                },
+                {
+                  "name": "state",
+                  "type": "SuggestionState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onApply",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SuggestionBannerVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SuggestionBannerProps",
+              "kind": "type",
+              "signature": "export interface SuggestionBannerProps {\n  suggestion?: string;\n  detail?: string;\n  applyLabel?: string;\n  state?: SuggestionState;\n  onApply?: () => void;\n  onDismiss?: () => void;\n  variant?: SuggestionBannerVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "suggestion",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Flag Meridian Lines in the weekly carrier report'"
+                },
+                {
+                  "name": "detail",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Based on the SLA breach found on the Rotterdam–Felixstowe lane.'"
+                },
+                {
+                  "name": "applyLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Apply'"
+                },
+                {
+                  "name": "state",
+                  "type": "SuggestionState",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onApply",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onDismiss",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SuggestionBannerVariant",
+                  "required": false,
+                  "default": "'Inline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SuggestionBanner",
+        "SuggestionBannerDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SuggestionBanner variant={variant}",
+        "SuggestionBanner onApply={() => setState('applied')}",
+        "SuggestionBanner onDismiss={() => setState('dismissed')}",
+        "SuggestionBannerDemo variant={variant as 'Inline' | 'Floating'}"
+      ],
+      "events": [
+        "SuggestionBanner onApply={() => setState('applied')}",
+        "SuggestionBanner onDismiss={() => setState('dismissed')}",
+        "button onClick={dismiss}",
+        "button onClick={apply}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/suggestion-banner\"\n\nexport default function Example() {\n  return <Demo variant={\"Inline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Inline",
+        "Floating"
+      ],
+      "control": null
+    }
+  ]
+}

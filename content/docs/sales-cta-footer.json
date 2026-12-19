@@ -1,0 +1,367 @@
+{
+  "id": "sales-cta-footer",
+  "name": "Sales CTA Footer",
+  "category": "Footers",
+  "block": true,
+  "route": "#block/sales-cta-footer",
+  "variants": [
+    {
+      "id": "sales-cta-footer",
+      "route": "#block/sales-cta-footer",
+      "label": "Sales CTA Footer",
+      "description": "A seat slider that prices a tier live, beside the link grid.",
+      "source": "components/blocks/examples/sales-cta-footer.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SalesCtaFooter"
+          ],
+          "file": "components/spectrumui/blocks/footers/sales-cta-footer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/footers/sales-cta-footer.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/sales-cta-footer",
+        "usage": "\"use client\"\n\nimport { SalesCtaFooter } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<SalesCtaFooter brand=\"Northstar\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Sales CTA Footer block.",
+        "guidance": [
+          "Provide data and handlers for the interactions your application supports.",
+          "Use the exported prop types to configure content and appearance."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/sales-cta-footer.tsx",
+          "url": "/examples/files/components/blocks/examples/sales-cta-footer.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/sales-cta-footer.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/sales-cta-footer.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/footers/footer-kit.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "url": "/examples/files/components/spectrumui/blocks/footers/_fixtures/spectrum.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/sales-cta-footer.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Split\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Split\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/sales-cta-footer.tsx",
+          "exports": [
+            {
+              "name": "SalesCtaFooter",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  links,\n  socials,\n  brand,\n  headline = 'Priced per seat until it should not be.',\n  blurb = 'Move the slider for an indicative annual figure. Anything above four hundred seats is quoted, not listed.',\n  groups = [],\n  minSeats = 25,\n  maxSeats = 2000,\n  defaultSeats = 250,\n  pricePerSeat = 38,\n  currency = '$',\n  ctaLabel = 'Talk to sales',\n  onContact,\n  copyright,\n  variant = 'Split',\n  className,\n}: SalesCtaFooterProps)",
+              "fields": [
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Priced per seat until it should not be.'"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Move the slider for an indicative annual figure. Anything above four hundred seats is quoted, not listed.'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "minSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "25"
+                },
+                {
+                  "name": "maxSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                },
+                {
+                  "name": "defaultSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "250"
+                },
+                {
+                  "name": "pricePerSeat",
+                  "type": "number",
+                  "required": false,
+                  "default": "38"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Talk to sales'"
+                },
+                {
+                  "name": "onContact",
+                  "type": "(seats: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SalesCtaFooterVariant",
+                  "required": false,
+                  "default": "'Split'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SalesCtaFooterProps",
+              "kind": "type",
+              "signature": "export interface SalesCtaFooterProps {\n  links?: { label: string; href: string }[];\n  socials?: FooterSocial[];\n  brand: string;\n  headline?: string;\n  blurb?: string;\n  groups?: { title: string; links: { label: string; href: string }[] }[];\n  minSeats?: number;\n  maxSeats?: number;\n  defaultSeats?: number;\n  pricePerSeat?: number;\n  currency?: string;\n  ctaLabel?: string;\n  onContact?: (seats: number) => void;\n  copyright?: string;\n  variant?: SalesCtaFooterVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "links",
+                  "type": "{ label: string; href: string }[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "socials",
+                  "type": "FooterSocial[]",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "brand",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "headline",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Priced per seat until it should not be.'"
+                },
+                {
+                  "name": "blurb",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Move the slider for an indicative annual figure. Anything above four hundred seats is quoted, not listed.'"
+                },
+                {
+                  "name": "groups",
+                  "type": "{ title: string; links: { label: string; href: string }[] }[]",
+                  "required": false,
+                  "default": "[]"
+                },
+                {
+                  "name": "minSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "25"
+                },
+                {
+                  "name": "maxSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                },
+                {
+                  "name": "defaultSeats",
+                  "type": "number",
+                  "required": false,
+                  "default": "250"
+                },
+                {
+                  "name": "pricePerSeat",
+                  "type": "number",
+                  "required": false,
+                  "default": "38"
+                },
+                {
+                  "name": "currency",
+                  "type": "string",
+                  "required": false,
+                  "default": "'$'"
+                },
+                {
+                  "name": "ctaLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Talk to sales'"
+                },
+                {
+                  "name": "onContact",
+                  "type": "(seats: number) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "copyright",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "SalesCtaFooterVariant",
+                  "required": false,
+                  "default": "'Split'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/footer-kit.tsx",
+          "exports": [
+            {
+              "name": "SPECTRUM",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/footers/_fixtures/spectrum.ts",
+          "exports": [
+            {
+              "name": "SPECTRUM_SITEMAP",
+              "kind": "export",
+              "signature": "FooterLinkGroup[]"
+            },
+            {
+              "name": "SPECTRUM_UTILITY",
+              "kind": "export",
+              "signature": "See source declaration"
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Frame",
+        "SalesCtaFooter",
+        "SalesCtaDemo"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "SalesCtaFooter variant={variant}",
+        "SalesCtaDemo variant={variant as 'Split' | 'Stacked'}"
+      ],
+      "events": [
+        "input onChange={(event) => setSeats(Number(event.target.value))}",
+        "Button onClick={() => onContact?.(seats)}"
+      ],
+      "responsive": [
+        "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]",
+        "sm:p-6",
+        "sm:grid-cols-3",
+        "lg:grid-cols-6",
+        "lg:flex-row",
+        "lg:items-center",
+        "lg:justify-between"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/sales-cta-footer\"\n\nexport default function Example() {\n  return <Demo variant={\"Split\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/footers",
+      "external": false,
+      "options": [
+        "Split",
+        "Stacked"
+      ],
+      "control": null
+    }
+  ]
+}

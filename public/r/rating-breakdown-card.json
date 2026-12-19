@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-breakdown-card",
+  "type": "registry:component",
+  "title": "Rating Breakdown Card",
+  "description": "Customer review histogram card with interactive star-tier filtering and verified score summary.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/rating-breakdown-card/rating-breakdown-card.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/rating-breakdown-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Star } from \"lucide-react\"\n\nexport interface RatingBreakdownCardProps extends React.HTMLAttributes<HTMLDivElement> {}\n\nconst DISTRIBUTION = [\n  { stars: 5, pct: 76, count: 412 },\n  { stars: 4, pct: 16, count: 87 },\n  { stars: 3, pct: 5, count: 27 },\n  { stars: 2, pct: 2, count: 11 },\n  { stars: 1, pct: 1, count: 5 },\n]\n\n/** Filterable 5-star to 1-star rating histogram displaying average score and count distribution. */\nexport function RatingBreakdownCard({ className, ...props }: RatingBreakdownCardProps) {\n  const [selectedStar, setSelectedStar] = React.useState<number | null>(null)\n\n  return (\n    <div\n      className={[\n        \"mx-auto w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between pb-3\">\n        <div className=\"flex items-center gap-1.5\">\n          <span className=\"text-2xl font-bold\">4.8</span>\n          <Star className=\"size-4 fill-amber-400 text-amber-400\" />\n        </div>\n        <span className=\"text-xs text-neutral-500\">542 verified reviews</span>\n      </div>\n\n      <div className=\"space-y-1.5\">\n        {DISTRIBUTION.map((row) => {\n          const active = selectedStar === row.stars\n          return (\n            <button\n              key={row.stars}\n              type=\"button\"\n              onClick={() => setSelectedStar(active ? null : row.stars)}\n              className={`flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-xs transition ${\n                active ? \"bg-amber-500/10\" : \"hover:bg-neutral-50 dark:hover:bg-neutral-900\"\n              }`}\n            >\n              <span className=\"w-6 font-mono font-semibold\">{row.stars}\u2605</span>\n              <div className=\"h-2 flex-1 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-900\">\n                <div className=\"h-full rounded-full bg-amber-400\" style={{ width: `${row.pct}%` }} />\n              </div>\n              <span className=\"w-9 text-right font-mono text-[11px] text-neutral-500\">{row.count}</span>\n            </button>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-model-router",
+  "type": "registry:component",
+  "title": "AI Model Router",
+  "description": "Interactive LLM routing selector tuning between latency, balanced cost and deep reasoning presets.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/ai-model-router/ai-model-router.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/ai-model-router.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Cpu } from \"lucide-react\"\n\nexport interface AiModelRouterProps extends React.HTMLAttributes<HTMLDivElement> {}\n\nconst STRATEGIES = [\n  { id: \"speed\", label: \"Lowest Latency\", model: \"Gemini 4 Flash\", ttft: \"140ms\", cost: \"$0.15 / 1M\" },\n  { id: \"balanced\", label: \"Balanced Quality\", model: \"Claude 4.5 Sonnet\", ttft: \"310ms\", cost: \"$3.00 / 1M\" },\n  { id: \"reasoning\", label: \"Deep Reasoning\", model: \"Gemini 4 Pro\", ttft: \"680ms\", cost: \"$5.00 / 1M\" },\n] as const\n\n/** Interactive LLM routing selector tuning between latency, balanced cost and deep reasoning presets. */\nexport function AiModelRouter({ className, ...props }: AiModelRouterProps) {\n  const [strategy, setStrategy] = React.useState<(typeof STRATEGIES)[number][\"id\"]>(\"balanced\")\n  const active = STRATEGIES.find((s) => s.id === strategy) ?? STRATEGIES[1]\n\n  return (\n    <div\n      className={[\n        \"mx-auto w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n      {...props}\n    >\n      <div className=\"flex items-center gap-2 text-xs font-semibold text-neutral-900 dark:text-neutral-100\">\n        <Cpu className=\"size-4 text-sky-500\" />\n        <span>AI Model Router</span>\n      </div>\n\n      <div className=\"mt-3 grid grid-cols-3 gap-1.5\">\n        {STRATEGIES.map((s) => (\n          <button\n            key={s.id}\n            type=\"button\"\n            onClick={() => setStrategy(s.id)}\n            className={`rounded-xl border px-2.5 py-2 text-[11px] font-medium transition ${\n              strategy === s.id\n                ? \"border-sky-500 bg-sky-500/10 text-sky-600 dark:text-sky-300\"\n                : \"border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-900\"\n            }`}\n          >\n            {s.label}\n          </button>\n        ))}\n      </div>\n\n      <div className=\"mt-4 flex items-center justify-between rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-800 dark:bg-neutral-900\">\n        <div>\n          <span className=\"text-[10px] uppercase tracking-wider text-neutral-500\">Selected Target</span>\n          <p className=\"text-sm font-bold text-neutral-900 dark:text-neutral-100\">{active.model}</p>\n        </div>\n        <div className=\"text-right font-mono text-[11px]\">\n          <p className=\"text-emerald-600 dark:text-emerald-400\">TTFT {active.ttft}</p>\n          <p className=\"text-neutral-500\">{active.cost}</p>\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

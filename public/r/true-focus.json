@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "true-focus",
+  "type": "registry:component",
+  "title": "True Focus",
+  "description": "Word-by-word focal framing display that sharpens the active token with corner brackets while softening neighbors.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "app/registry/true-focus/true-focus.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/true-focus.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface TrueFocusProps extends React.HTMLAttributes<HTMLDivElement> {\n  sentence?: string\n  borderColor?: string\n  intervalMs?: number\n}\n\n/** Word-by-word focal framing display that sharpens the active token with corner brackets while softening neighbors. */\nexport function TrueFocus({\n  sentence = \"Design Systems At Scale\",\n  borderColor = \"#38bdf8\",\n  intervalMs = 1700,\n  className,\n  ...props\n}: TrueFocusProps) {\n  const words = sentence.split(\" \").filter(Boolean)\n  const [active, setActive] = React.useState(0)\n  const [hovered, setHovered] = React.useState<number | null>(null)\n\n  React.useEffect(() => {\n    if (hovered !== null || words.length < 2) return\n    const timer = window.setInterval(() => setActive((i) => (i + 1) % words.length), intervalMs)\n    return () => window.clearInterval(timer)\n  }, [hovered, words.length, intervalMs])\n\n  const current = hovered ?? active\n\n  return (\n    <div\n      className={[\"flex flex-wrap items-center justify-center gap-3 p-4 select-none\", className].filter(Boolean).join(\" \")}\n      {...props}\n    >\n      {words.map((word, idx) => {\n        const focused = idx === current\n        return (\n          <span\n            key={`${word}-${idx}`}\n            onMouseEnter={() => setHovered(idx)}\n            onMouseLeave={() => setHovered(null)}\n            className=\"relative cursor-pointer px-2 py-1 text-xl font-extrabold tracking-tight transition-all duration-300 sm:text-2xl\"\n            style={{\n              filter: focused ? \"blur(0px)\" : \"blur(2.5px)\",\n              opacity: focused ? 1 : 0.45,\n            }}\n          >\n            {word}\n            {focused ? (\n              <span\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-0 rounded-md border-2\"\n                style={{ borderColor }}\n              />\n            ) : null}\n          </span>\n        )\n      })}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

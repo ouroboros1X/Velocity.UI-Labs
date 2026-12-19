@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "luminous-type-demo",
+  "type": "registry:component",
+  "title": "Luminous Type Demo",
+  "description": "Interactive preview of Luminous Type.",
+  "files": [
+    {
+      "path": "app/registry/luminous-type/luminous-type-demo.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/luminous-type-demo.tsx",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { LuminousType } from '@/components/spectrumui/luminous-type'\n\nexport default function LuminousTypeDemo() {\n  const lights = React.useRef<{ lightsOn: () => void; lightsOff: () => void }>(null)\n  return <div className=\"flex min-h-64 flex-col items-center justify-center gap-6 px-6 py-10 text-center\">\n    <LuminousType lightsRef={lights} text=\"Look a little closer. There is more here than meets the eye.\" className=\"text-neutral-900 dark:text-white\" />\n    <div className=\"flex gap-2\"><button type=\"button\" onClick={() => lights.current?.lightsOn()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Lights on</button><button type=\"button\" onClick={() => lights.current?.lightsOff()} className=\"rounded-full border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700\">Lights off</button></div>\n  </div>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/glyph-lottery"
+  ]
+}

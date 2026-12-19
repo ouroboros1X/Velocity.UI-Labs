@@ -1,0 +1,196 @@
+{
+  "id": "text-states",
+  "name": "Text States",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/text-states",
+  "variants": [
+    {
+      "id": "text-states",
+      "route": "#ui/text-states",
+      "label": "Text States",
+      "description": "A status label that swaps its text in place, exiting up with blur and entering from below.",
+      "source": "app/registry/text-states/text-states-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TextStates"
+          ],
+          "file": "components/spectrumui/text-states.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/text-states/text-states-demo.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-states.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/text-states",
+        "usage": "\"use client\"\n\nimport { TextStates } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<TextStates text=\"Ready\" />)\n}",
+        "version": "0.1.0",
+        "purpose": "Animate changes between text values.",
+        "guidance": [
+          "Pass updated text when the state changes.",
+          "Tune duration, translateY and blur."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/text-states/text-states-demo.tsx",
+          "url": "/examples/files/app/registry/text-states/text-states-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/text-states.tsx",
+          "url": "/examples/files/components/spectrumui/text-states.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/text-states/text-states-demo.tsx",
+          "exports": [
+            {
+              "name": "TextStatesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/text-states.tsx",
+          "exports": [
+            {
+              "name": "TextStates",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  text,\n  duration = 150,\n  translateY = 4,\n  blur = 2,\n  className,\n}: TextStatesProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "150"
+                },
+                {
+                  "name": "translateY",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "blur",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TextStatesProps",
+              "kind": "type",
+              "signature": "export interface TextStatesProps {\n  /** Current text. Each change runs the exit/enter swap */\n  text: string;\n  /** Swap duration in ms (each phase). Default 150 */\n  duration?: number;\n  /** Travel distance in px. Default 4 */\n  translateY?: number;\n  /** Blur amount in px. Default 2 */\n  blur?: number;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "150"
+                },
+                {
+                  "name": "translateY",
+                  "type": "number",
+                  "required": false,
+                  "default": "4"
+                },
+                {
+                  "name": "blur",
+                  "type": "number",
+                  "required": false,
+                  "default": "2"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Loader2",
+        "Check",
+        "TextStates"
+      ],
+      "sampleText": [
+        "Click — the label exits up with blur and the next state enters from below."
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={save}"
+      ],
+      "events": [
+        "button onClick={save}"
+      ],
+      "responsive": [],
+      "tokens": [
+        "var(--text-swap-dur)",
+        "var(--text-swap-ease)",
+        "var(--text-swap-translate-y)",
+        "var(--text-swap-blur)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/text-states/text-states-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": "https://ui.spectrumhq.in/docs/text-states",
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

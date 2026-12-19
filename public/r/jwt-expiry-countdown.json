@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "jwt-expiry-countdown",
+  "type": "registry:component",
+  "title": "JWT Expiry Countdown",
+  "description": "Token TTL countdown pill with live tick and refresh simulation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/jwt-expiry-countdown/jwt-expiry-countdown.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/jwt-expiry-countdown.tsx",
+      "content": "\"use client\";\n\nimport React, { useEffect, useState } from \"react\";\nimport { KeyRound, RefreshCw } from \"lucide-react\";\n\nexport interface JwtExpiryCountdownProps {\n  className?: string;\n}\n\nexport function JwtExpiryCountdown({ className = \"\" }: JwtExpiryCountdownProps) {\n  const [ttl, setTtl] = useState(540);\n\n  useEffect(() => {\n    if (ttl <= 0) return;\n    const id = setInterval(() => setTtl((t) => Math.max(0, t - 1)), 1000);\n    return () => clearInterval(id);\n  }, [ttl]);\n\n  const mins = Math.floor(ttl / 60);\n  const secs = ttl % 60;\n\n  return (\n    <div\n      className={`inline-flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-2 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <KeyRound className=\"h-3.5 w-3.5 text-emerald-500\" />\n      <span>\n        JWT TTL:{\" \"}\n        <strong className=\"font-mono tabular-nums\">\n          {String(mins).padStart(2, \"0\")}:{String(secs).padStart(2, \"0\")}\n        </strong>\n      </span>\n      <button\n        type=\"button\"\n        onClick={() => setTtl(900)}\n        className=\"inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-2 py-1 text-[11px] font-medium hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800\"\n      >\n        <RefreshCw className=\"h-3 w-3\" />\n        Refresh\n      </button>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

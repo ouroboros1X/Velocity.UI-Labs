@@ -1,0 +1,147 @@
+{
+  "id": "cli-auth-device-code",
+  "name": "Cli Auth Device Code",
+  "category": "Saas-onboarding",
+  "block": true,
+  "route": "#block/cli-auth-device-code",
+  "variants": [
+    {
+      "id": "cli-auth-device-code",
+      "route": "#block/cli-auth-device-code",
+      "label": "Cli Auth Device Code",
+      "description": "Interactive Cli Auth Device Code block across Default, Split and Compact variants.",
+      "source": "components/blocks/examples/cli-auth-device-code.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CliAuthDeviceCode"
+          ],
+          "file": "components/spectrumui/blocks/saas-onboarding/cli-auth-device-code.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/cli-auth-device-code.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/cli-auth-device-code",
+        "usage": "<CliAuthDeviceCode />",
+        "version": "0.1.0",
+        "purpose": "Interactive Cli Auth Device Code block.",
+        "guidance": [
+          "Supports keyboard navigation and dark/light themes.",
+          "Pass variant prop to switch layouts."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/cli-auth-device-code.tsx",
+          "url": "/examples/files/components/blocks/examples/cli-auth-device-code.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/saas-onboarding/cli-auth-device-code.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/saas-onboarding/cli-auth-device-code.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cli-auth-device-code.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/saas-onboarding/cli-auth-device-code.tsx",
+          "exports": [
+            {
+              "name": "CliAuthDeviceCode",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ variant = \"Default\", className }: CliAuthDeviceCodeProps)",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CliAuthDeviceCodeVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CliAuthDeviceCodeProps",
+              "kind": "type",
+              "signature": "export interface CliAuthDeviceCodeProps {\n  variant?: CliAuthDeviceCodeVariant\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "CliAuthDeviceCodeVariant",
+                  "required": false,
+                  "default": "\"Default\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CliAuthDeviceCode"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "CliAuthDeviceCode variant={variant as 'Default' | 'Split' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => setConfirmed((c) => !c)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [
+        "sm:grid-cols-2",
+        "sm:grid-cols-3"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cli-auth-device-code\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/saas-onboarding",
+      "external": false,
+      "options": [
+        "Default",
+        "Split",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

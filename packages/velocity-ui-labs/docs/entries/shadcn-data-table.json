@@ -1,0 +1,54 @@
+{
+  "id": "shadcn-data-table",
+  "description": "Search, page, select and sort table records.",
+  "usage": "\"use client\"\n\nimport { FilterableDataTable } from \"velocity-ui-labs/catalog/shadcn-data-table\"\n\nexport default function Example() {\n  return (<FilterableDataTable label=\"Items\" rows={[\"Beta\",\"Alpha\",\"Delta\"]} columns={[{id:\"name\",header:\"Name\",cell:r=>r,sortValue:r=>r}]} getRowId={r=>r} searchText={r=>r} pageSize={2}/>)\n}",
+  "guidance": [
+    "Filtering precedes pagination. Sorting and select-all affect the current page. Keep row IDs stable and use text column labels.",
+    "Use a client component with the Tailwind 4 package stylesheet. Apply velocity-ui-labs to the document element for theme tokens."
+  ],
+  "props": [
+    {
+      "name": "FilterableDataTable",
+      "signature": "FilterableDataTable<T>({ rows, columns, getRowId, searchText, label, pageSize }: { rows: T[]; columns: DataGridColumn<T>[]; getRowId: (row: T) => string; searchText: (row: T) => string; label: string; pageSize?: number; }): import(\"react\").JSX.Element",
+      "fields": [
+        {
+          "name": "rows",
+          "type": "T[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "columns",
+          "type": "DataGridColumn<T>[]",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "searchText",
+          "type": "(row: T) => string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": "Required"
+        },
+        {
+          "name": "pageSize",
+          "type": "number | undefined",
+          "required": false,
+          "default": "10"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

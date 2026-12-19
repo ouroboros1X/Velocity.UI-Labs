@@ -1,0 +1,153 @@
+{
+  "id": "stipple-gradient",
+  "description": "A folded four-corner gradient rendered as a quantized stipple field with palette breathing, pointer stirring and color tides.",
+  "usage": "<StippleGradient colors={[\"#5227ff\", \"#ff6b4a\"]} layers={10} pixelSize={1} interactive />",
+  "props": [
+    {
+      "name": "width",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage width."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "default": "\"100%\"",
+      "description": "Stage height."
+    },
+    {
+      "name": "colors",
+      "type": "readonly [string, string]",
+      "default": "[\"#5227ff\", \"#ff6b4a\"]",
+      "description": "Top-left and bottom-right colors; intermediate corner tones are derived."
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "\"#0a0a0a\"",
+      "description": "Page color blended into one corner or transparent for a see-through field."
+    },
+    {
+      "name": "drift",
+      "type": "number",
+      "default": "32",
+      "description": "Amount of slow palette breathing."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "description": "Flow and color-breathing speed."
+    },
+    {
+      "name": "warp",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of the layered fold distortion."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "default": "1",
+      "description": "Size of the animated folds."
+    },
+    {
+      "name": "layers",
+      "type": "number",
+      "default": "10",
+      "description": "Number of stacked fold passes, clamped to 1–10."
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "default": "1",
+      "description": "How widely corner colors blend."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "default": "0",
+      "description": "Rotation of the gradient field in degrees."
+    },
+    {
+      "name": "levels",
+      "type": "number",
+      "default": "4",
+      "description": "Quantization levels per color channel."
+    },
+    {
+      "name": "pixelSize",
+      "type": "number",
+      "default": "1",
+      "description": "Minimum stipple pixel size in CSS pixels."
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "default": "0",
+      "description": "Deterministic variation for fold shape and stipple pattern."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "description": "Pointer movement stirs nearby folds; clicks send a color tide."
+    },
+    {
+      "name": "stir",
+      "type": "number",
+      "default": "1",
+      "description": "Pointer movement influence."
+    },
+    {
+      "name": "tide",
+      "type": "number",
+      "default": "1",
+      "description": "Strength of click and imperative color tides."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "default": "true",
+      "description": "Reveal the gradient on first appearance."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": "false",
+      "description": "Pause animation; reduced-motion preferences render a still frame."
+    },
+    {
+      "name": "quality",
+      "type": "number",
+      "default": ".65",
+      "description": "Resolution scale before the sample-budget cap."
+    },
+    {
+      "name": "ref",
+      "type": "StippleGradientHandle",
+      "default": "—",
+      "description": "replay() restarts the intro; tide(x?, y?) sends a color pulse at normalized coordinates."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "default": "—",
+      "description": "Content rendered above the gradient."
+    }
+  ],
+  "variants": [
+    "Two-color four-corner gradient with derived highlight and shadow tones",
+    "Layered animated folds with rotation and scale controls",
+    "Quantized stipple levels and pixel size",
+    "Pointer stirring and click-driven color tides",
+    "Imperative replay/tide methods, pause and reduced-motion still mode"
+  ],
+  "guidance": [
+    "A transparent background lets the page show through the bottom-left corner.",
+    "Increase pixelSize or lower quality on large canvases to reduce raster work.",
+    "Set levels to two or three for a bold, posterized print texture.",
+    "The children slot stays above the canvas and remains interactive.",
+    "Touch movement is left to normal page scrolling."
+  ]
+}

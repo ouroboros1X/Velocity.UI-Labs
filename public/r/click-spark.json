@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "click-spark",
+  "type": "registry:component",
+  "title": "Click Spark",
+  "description": "A button that emits a brief radial burst of sparks from the point of activation.",
+  "files": [
+    {
+      "path": "app/registry/click-spark/click-spark.tsx",
+      "type": "registry:component",
+      "target": "components/spectrumui/click-spark.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface ClickSparkProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Number of short rays emitted on activation. */\n  sparkCount?: number\n  /** Color used for the spark rays. */\n  sparkColor?: string\n}\n\ntype Spark = { id: number; angle: number; distance: number }\n\n/** A lightweight button that emits a brief radial spark burst when activated. */\nexport function ClickSpark({ children, sparkCount = 8, sparkColor = \"currentColor\", className, onClick, ...props }: ClickSparkProps) {\n  const [sparks, setSparks] = React.useState<Spark[]>([])\n  const nextId = React.useRef(0)\n  const clearTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)\n\n  React.useEffect(() => () => { if (clearTimer.current) clearTimeout(clearTimer.current) }, [])\n\n  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {\n    const rect = event.currentTarget.getBoundingClientRect()\n    const x = event.clientX ? event.clientX - rect.left : rect.width / 2\n    const y = event.clientY ? event.clientY - rect.top : rect.height / 2\n    const id = nextId.current++\n    const burst = Array.from({ length: Math.max(1, Math.min(24, sparkCount)) }, (_, index) => ({\n      id: id * 32 + index,\n      angle: index * (360 / Math.max(1, Math.min(24, sparkCount))) + Math.random() * 12,\n      distance: 18 + Math.random() * 18,\n    }))\n    setSparks((current) => [...current, ...burst])\n    if (clearTimer.current) clearTimeout(clearTimer.current)\n    clearTimer.current = setTimeout(() => setSparks([]), 650)\n    onClick?.(event)\n    ;(event.currentTarget as HTMLButtonElement).style.setProperty(\"--spark-x\", `${x}px`)\n    ;(event.currentTarget as HTMLButtonElement).style.setProperty(\"--spark-y\", `${y}px`)\n  }\n\n  return <button {...props} onClick={handleClick} className={cn(\"relative isolate overflow-visible\", className)}>\n    {children}\n    <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0\" style={{ color: sparkColor }}>\n      {sparks.map((spark) => <i key={spark.id} className=\"vui-click-spark\" style={{ \"--spark-angle\": `${spark.angle}deg`, \"--spark-distance\": `${spark.distance}px`, left: \"var(--spark-x, 50%)\", top: \"var(--spark-y, 50%)\" } as React.CSSProperties} />)}\n    </span>\n    <style jsx>{`.vui-click-spark{position:absolute;width:2px;height:8px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(var(--spark-angle));animation:vui-spark-out .55s ease-out forwards}@keyframes vui-spark-out{to{opacity:0;transform:translate(-50%,-50%) rotate(var(--spark-angle)) translateY(calc(var(--spark-distance) * -1))}}@media(prefers-reduced-motion:reduce){.vui-click-spark{animation-duration:.01ms}}`}</style>\n  </button>\n}\n"
+    }
+  ],
+  "registryDependencies": [
+    "@spectrumui/click-spark"
+  ]
+}

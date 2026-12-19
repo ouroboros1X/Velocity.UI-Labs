@@ -1,0 +1,217 @@
+{
+  "id": "activity-empty",
+  "name": "No Activity Yet",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/no-activity-yet",
+  "variants": [
+    {
+      "id": "activity-empty",
+      "route": "#block/no-activity-yet",
+      "label": "No Activity Yet",
+      "description": "An audit timeline with a dashed rail above its one real event.",
+      "source": "components/blocks/examples/activity-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ActivityEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/activity-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/activity-empty.tsx",
+          "facts": [
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/activity-empty",
+        "usage": "\"use client\"\n\nimport { ActivityEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ActivityEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the No Activity Yet block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/activity-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/activity-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/activity-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/activity-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/activity-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Timeline\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Timeline\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/activity-empty.tsx",
+          "exports": [
+            {
+              "name": "ActivityEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Activity',\n  title = 'Nothing has happened yet',\n  description = 'Deploys, key rotations, role changes and destructive actions all land here with who did them. Retention is 90 days on your plan.',\n  seed = SEED,\n  auditLabel = 'Open the audit log',\n  variant = 'Timeline',\n  className,\n}: ActivityEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Activity'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing has happened yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deploys, key rotations, role changes and destructive actions all land here with who did them. Retention is 90 days on your plan.'"
+                },
+                {
+                  "name": "seed",
+                  "type": "ActivitySeed",
+                  "required": false,
+                  "default": "SEED"
+                },
+                {
+                  "name": "auditLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Open the audit log'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ActivityEmptyVariant",
+                  "required": false,
+                  "default": "'Timeline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ActivityEmptyProps",
+              "kind": "type",
+              "signature": "export interface ActivityEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  /** The one thing that has happened. Every account has at least this. */\n  seed?: ActivitySeed;\n  auditLabel?: string;\n  variant?: ActivityEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Activity'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Nothing has happened yet'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Deploys, key rotations, role changes and destructive actions all land here with who did them. Retention is 90 days on your plan.'"
+                },
+                {
+                  "name": "seed",
+                  "type": "ActivitySeed",
+                  "required": false,
+                  "default": "SEED"
+                },
+                {
+                  "name": "auditLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Open the audit log'"
+                },
+                {
+                  "name": "variant",
+                  "type": "ActivityEmptyVariant",
+                  "required": false,
+                  "default": "'Timeline'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ActivityEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ActivityEmpty variant={variant as 'Timeline' | 'Compact'}"
+      ],
+      "events": [],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/activity-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Timeline\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Timeline",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "id": "webhook-empty",
+  "name": "Waiting for Events",
+  "category": "Empty states",
+  "block": true,
+  "route": "#block/waiting-for-events",
+  "variants": [
+    {
+      "id": "webhook-empty",
+      "route": "#block/waiting-for-events",
+      "label": "Waiting for Events",
+      "description": "A live endpoint waiting for its first delivery, with a test event that lands.",
+      "source": "components/blocks/examples/webhook-empty.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "install": "npm install @radix-ui/react-slot@^1.2.3 class-variance-authority@^0.7.1 clsx@^2.1.0 motion@^12.23.24 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WebhookEmpty"
+          ],
+          "file": "components/spectrumui/blocks/empty-states/webhook-empty.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/empty-states/webhook-empty.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers",
+            "Motion animation",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/webhook-empty",
+        "usage": "\"use client\"\n\nimport { WebhookEmpty } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<WebhookEmpty />)\n}",
+        "version": "0.1.0",
+        "purpose": "Renders the Waiting for Events block.",
+        "guidance": [
+          "Review the exported props for data and event handlers before integrating.",
+          "Pass the documented props and className to customize the block."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-empty.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-empty.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/webhook-empty.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/webhook-empty.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/empty-states/empty-state-kit.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/empty-states/empty-state-kit.tsx.txt"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "url": "/examples/files/components/ui/button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-empty.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Listening\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Listening\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/empty-states/webhook-empty.tsx",
+          "exports": [
+            {
+              "name": "WebhookEmpty",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  panelTitle = 'Webhook endpoint',\n  title = 'Listening for your first event',\n  description = 'This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response.',\n  endpoint = 'https://api.spectrumhq.in/hooks/9f3a1c',\n  snippet = 'curl -X POST $ENDPOINT -d \\'{\"type\":\"ping\"}\\'',\n  testLabel = 'Send test event',\n  firstEvent = FIRST_EVENT,\n  onTest,\n  variant = 'Listening',\n  className,\n}: WebhookEmptyProps)",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Webhook endpoint'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Listening for your first event'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response.'"
+                },
+                {
+                  "name": "endpoint",
+                  "type": "string",
+                  "required": false,
+                  "default": "'https://api.spectrumhq.in/hooks/9f3a1c'"
+                },
+                {
+                  "name": "snippet",
+                  "type": "string",
+                  "required": false,
+                  "default": "'curl -X POST $ENDPOINT -d \\'{\"type\":\"ping\"}\\''"
+                },
+                {
+                  "name": "testLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send test event'"
+                },
+                {
+                  "name": "firstEvent",
+                  "type": "WebhookEvent",
+                  "required": false,
+                  "default": "FIRST_EVENT"
+                },
+                {
+                  "name": "onTest",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "WebhookEmptyVariant",
+                  "required": false,
+                  "default": "'Listening'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WebhookEmptyProps",
+              "kind": "type",
+              "signature": "export interface WebhookEmptyProps {\n  panelTitle?: string;\n  title?: string;\n  description?: string;\n  endpoint?: string;\n  snippet?: string;\n  testLabel?: string;\n  firstEvent?: WebhookEvent;\n  onTest?: () => void;\n  variant?: WebhookEmptyVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "panelTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Webhook endpoint'"
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Listening for your first event'"
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "default": "'This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response.'"
+                },
+                {
+                  "name": "endpoint",
+                  "type": "string",
+                  "required": false,
+                  "default": "'https://api.spectrumhq.in/hooks/9f3a1c'"
+                },
+                {
+                  "name": "snippet",
+                  "type": "string",
+                  "required": false,
+                  "default": "'curl -X POST $ENDPOINT -d \\'{\"type\":\"ping\"}\\''"
+                },
+                {
+                  "name": "testLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Send test event'"
+                },
+                {
+                  "name": "firstEvent",
+                  "type": "WebhookEvent",
+                  "required": false,
+                  "default": "FIRST_EVENT"
+                },
+                {
+                  "name": "onTest",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "WebhookEmptyVariant",
+                  "required": false,
+                  "default": "'Listening'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WebhookEmpty"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "WebhookEmpty variant={variant as 'Listening' | 'Received'}"
+      ],
+      "events": [
+        "EmptyAction onClick={sendTest}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-empty\"\n\nexport default function Example() {\n  return <Demo variant={\"Listening\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/empty-states",
+      "external": false,
+      "options": [
+        "Listening",
+        "Received"
+      ],
+      "control": null
+    }
+  ]
+}

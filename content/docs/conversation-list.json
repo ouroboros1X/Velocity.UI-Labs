@@ -1,0 +1,197 @@
+{
+  "id": "conversation-list",
+  "name": "Conversation List",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/conversation-list",
+  "variants": [
+    {
+      "id": "conversation-list",
+      "route": "#block/conversation-list",
+      "label": "Conversation List",
+      "description": "A date-grouped conversation sidebar with pinning.",
+      "source": "components/blocks/examples/conversation-list.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ConversationList"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/conversation-list.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/conversation-list.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/conversation-list",
+        "usage": "\"use client\"\n\nimport { ConversationList } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<ConversationList conversations={[{id: \"1\", title: \"Project notes\", group: \"Today\"}]} />)\n}",
+        "version": "0.1.0",
+        "purpose": "List conversations by group.",
+        "guidance": [
+          "Connect onSelect and onTogglePin to your data.",
+          "Use activeId to identify the selected conversation."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/conversation-list.tsx",
+          "url": "/examples/files/components/blocks/examples/conversation-list.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/conversation-list.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/conversation-list.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/conversation-list.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/conversation-list.tsx",
+          "exports": [
+            {
+              "name": "ConversationList",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  conversations,\n  activeId: activeProp,\n  onSelect,\n  onTogglePin,\n  variant = 'Default',\n  className,\n}: ConversationListProps)",
+              "fields": [
+                {
+                  "name": "conversations",
+                  "type": "ConversationEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onTogglePin",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ConversationListVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ConversationListProps",
+              "kind": "type",
+              "signature": "export interface ConversationListProps {\n  conversations: ConversationEntry[];\n  activeId?: string;\n  onSelect?: (id: string) => void;\n  onTogglePin?: (id: string) => void;\n  variant?: ConversationListVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "conversations",
+                  "type": "ConversationEntry[]",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "activeId",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onSelect",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "onTogglePin",
+                  "type": "(id: string) => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "ConversationListVariant",
+                  "required": false,
+                  "default": "'Default'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConversationList"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "ConversationList variant={variant as 'Default' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={() => select(conversation.id)}",
+        "button onClick={() => togglePin(conversation.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/conversation-list\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

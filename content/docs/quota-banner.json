@@ -1,0 +1,210 @@
+{
+  "id": "quota-banner",
+  "name": "Quota Banner",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/quota-banner",
+  "variants": [
+    {
+      "id": "quota-banner",
+      "route": "#block/quota-banner",
+      "label": "Quota Banner",
+      "description": "A message-quota banner with a live reset countdown.",
+      "source": "components/blocks/examples/quota-banner.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QuotaBanner"
+          ],
+          "file": "components/spectrumui/blocks/ai-assistants/quota-banner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/quota-banner.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/blocks/quota-banner",
+        "usage": "\"use client\"\n\nimport { QuotaBanner } from \"velocity-ui-labs\"\n\nexport default function Example() {\n  return (<QuotaBanner used={75} limit={100} />)\n}",
+        "version": "0.1.0",
+        "purpose": "Show usage against a quota.",
+        "guidance": [
+          "Provide usage and limit in the same units.",
+          "Connect onUpgrade to your application flow."
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/examples/quota-banner.tsx",
+          "url": "/examples/files/components/blocks/examples/quota-banner.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/blocks/ai-assistants/quota-banner.tsx",
+          "url": "/examples/files/components/spectrumui/blocks/ai-assistants/quota-banner.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/quota-banner.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Banner\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Banner\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/blocks/ai-assistants/quota-banner.tsx",
+          "exports": [
+            {
+              "name": "QuotaBanner",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  used,\n  limit,\n  resetsInSeconds,\n  upgradeLabel = 'Upgrade',\n  onUpgrade,\n  variant = 'Banner',\n  className,\n}: QuotaBannerProps)",
+              "fields": [
+                {
+                  "name": "used",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "resetsInSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "upgradeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Upgrade'"
+                },
+                {
+                  "name": "onUpgrade",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "QuotaBannerVariant",
+                  "required": false,
+                  "default": "'Banner'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuotaBannerProps",
+              "kind": "type",
+              "signature": "export interface QuotaBannerProps {\n  used: number;\n  limit: number;\n  resetsInSeconds?: number;\n  upgradeLabel?: string;\n  onUpgrade?: () => void;\n  variant?: QuotaBannerVariant;\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "used",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "limit",
+                  "type": "number",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "resetsInSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "upgradeLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "'Upgrade'"
+                },
+                {
+                  "name": "onUpgrade",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "variant",
+                  "type": "QuotaBannerVariant",
+                  "required": false,
+                  "default": "'Banner'"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QuotaBanner"
+      ],
+      "sampleText": [],
+      "attributes": [
+        "QuotaBanner variant={variant as 'Banner' | 'Compact'}"
+      ],
+      "events": [
+        "button onClick={onUpgrade}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/quota-banner\"\n\nexport default function Example() {\n  return <Demo variant={\"Banner\"} />\n}",
+      "url": "https://ui.spectrumhq.in/blocks/ai-assistants",
+      "external": false,
+      "options": [
+        "Banner",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

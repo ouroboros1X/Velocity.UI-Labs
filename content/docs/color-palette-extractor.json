@@ -1,0 +1,121 @@
+{
+  "id": "color-palette-extractor",
+  "name": "Color Palette Extractor",
+  "category": "Colors",
+  "block": false,
+  "route": "#ui/color-palette-extractor",
+  "variants": [
+    {
+      "id": "color-palette-extractor",
+      "route": "#ui/color-palette-extractor",
+      "label": "Color Palette Extractor",
+      "description": "Interactive 5-stop shade generator from a base hex color with click-to-copy chips.",
+      "source": "app/registry/color-palette-extractor/color-palette-extractor-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ColorPaletteExtractor"
+          ],
+          "file": "components/spectrumui/color-palette-extractor.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/spectrumui/color-palette-extractor.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/color-palette-extractor",
+        "usage": "import { ColorPaletteExtractor } from \"velocity-ui-labs\"\n\n<ColorPaletteExtractor />",
+        "version": "0.1.0",
+        "purpose": "Interactive 5-stop shade generator from a base hex color with click-to-copy chips.",
+        "guidance": [
+          "Self-contained interactive component with light and dark Tailwind styling.",
+          "Supports keyboard navigation and accessible button/input semantics."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/color-palette-extractor/color-palette-extractor-demo.tsx",
+          "url": "/examples/files/app/registry/color-palette-extractor/color-palette-extractor-demo.tsx.txt"
+        },
+        {
+          "path": "components/spectrumui/color-palette-extractor.tsx",
+          "url": "/examples/files/components/spectrumui/color-palette-extractor.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/color-palette-extractor/color-palette-extractor-demo.tsx",
+          "exports": [
+            {
+              "name": "ColorPaletteExtractorDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/spectrumui/color-palette-extractor.tsx",
+          "exports": [
+            {
+              "name": "ColorPaletteExtractor",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ className = \"\" }: ColorPaletteExtractorProps)",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "ColorPaletteExtractorProps",
+              "kind": "type",
+              "signature": "export interface ColorPaletteExtractorProps {\n  className?: string;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ColorPaletteExtractor"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setBase(e.target.value)}",
+        "button onClick={() => copyStop(stop.hex)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/color-palette-extractor/color-palette-extractor-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
