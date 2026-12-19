@@ -384,7 +384,7 @@ export function CommandPalette({ isOpen, onClose, className }: CommandPalettePro
                 <span>and</span>
                 <kbd className="rounded border border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900 px-1 font-mono text-[9px]">Enter</kbd>
               </div>
-              <div>Spectrum Palette</div>
+              <div>Velocity Palette</div>
             </div>
 
           </motion.div>

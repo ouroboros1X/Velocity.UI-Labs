@@ -21,7 +21,7 @@ export default function ShareButtonDemo() {
           Designing calmer micro-interactions
         </p>
         <div className="mt-4 flex items-center justify-between">
-          <ShareButton copyValue="https://ui.spectrumhq.in" actions={actions} />
+          <ShareButton copyValue="https://velocityui.dev" actions={actions} />
           <span className="text-sm text-neutral-500 dark:text-neutral-400">
             128 likes
           </span>

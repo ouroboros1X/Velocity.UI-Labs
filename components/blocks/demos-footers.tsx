@@ -70,13 +70,13 @@ function MegaSitemapDemo({ variant }: { variant: 'Expanded' | 'Compact' }) {
     <Frame>
       <MegaSitemapFooter
         brand={SPECTRUM.name}
-        tagline={`${SPECTRUM.tagline} Fifty-eight components and ninety-three blocks, installed with the shadcn CLI or copied straight out of the page.`}
+        tagline={`${SPECTRUM.tagline} Fifty-eight components and ninety-three blocks, installed with the Velocity CLI or copied straight out of the page.`}
         columns={SPECTRUM_COLUMNS}
         legal={SPECTRUM_UTILITY}
         regions={SPECTRUM_REGIONS.map((region) => region.name)}
         languages={['English (US)', 'Deutsch', '日本語', 'Português']}
         newsletter={{
-          eyebrow: 'The Spectrum brief',
+          eyebrow: 'The Velocity brief',
           blurb: 'New blocks, breaking changes and the occasional teardown. Once a month.',
           cta: 'Subscribe',
         }}
@@ -206,7 +206,7 @@ function PolicyDemo({ variant }: { variant: 'Bar' | 'Panel' }) {
           locked: category.required,
         }))}
         legal={SPECTRUM_UTILITY}
-        entities={['Spectrum UI', 'ui.spectrumhq.in', 'Registry CDN']}
+        entities={['Velocity UI', 'velocityui.dev', 'Registry CDN']}
         copyright={SPECTRUM.copyright}
         variant={variant}
       />
@@ -358,7 +358,7 @@ function SocialProofDemo({ variant }: { variant: 'Marquee' | 'Grid' }) {
       <SocialProofFooter
         brand={SPECTRUM.name}
         stats={SPECTRUM_STATS}
-        eyebrow="Shipping on Spectrum UI"
+        eyebrow="Shipping on Velocity UI"
         groups={SHORT_GROUPS}
         links={SPECTRUM_UTILITY}
         copyright={SPECTRUM.copyright}
@@ -390,7 +390,7 @@ function WaitlistDemo({ variant }: { variant: 'Waitlist' | 'Launched' }) {
     <Frame>
       <WaitlistFooter
         brand={SPECTRUM.name}
-        headline="Spectrum Pro. Get in before we open the doors."
+        headline="Velocity Pro. Get in before we open the doors."
         blurb="Templates, Figma kits and the private blocks. Invites go out in the order they were requested."
         avatars={SPECTRUM_WAITLIST_AVATARS}
         links={SPECTRUM_UTILITY}

@@ -10,22 +10,22 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between">
           <div className="mb-8 md:mb-0">
             <Link href="/" className="flex items-center gap-2">
-              <h2 className="text-lg font-bold">Spectrum UI</h2>
+              <h2 className="text-lg font-bold">Velocity UI</h2>
             </Link>
 
             <h1 className="dark:text-gray-300 mt-4">
               Build by{" "}
               <span className="dark:text-[#039ee4]">
-                <Link href="https://x.com/arihantCodes">@Arihantjain</Link>
+                <Link href="https://github.com/ouroboros1X">@VelocityUI</Link>
               </span>
             </h1>
             <div className="mt-2">
-              <Link href="https://x.com/compose/tweet?text=I%27ve%20been%20using%20%23SpectrumUI%20 share%20yourtought%20%40arihantCodes%20">
+              <Link href="https://x.com/compose/tweet?text=I%27ve%20been%20using%20%23SpectrumUI%20 share%20yourtought%20%40VelocityUI%20">
                 <Button variant="secondary">Share Your Thoughts On</Button>
               </Link>
             </div>
             <p className="text-sm dark:text-gray-400 mt-5">
-              © {new Date().getFullYear()} Spectrum UI. All rights reserved.
+              © {new Date().getFullYear()} Velocity UI. All rights reserved.
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -56,7 +56,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 <li>
                   <Link
-                    href="https://github.com/arihantcodes/spectrum-ui"
+                    href="https://github.com/ouroboros1X/Velocity.UI-Labs"
                     className="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white"
                   >
                     Github
@@ -64,7 +64,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="https://www.linkedin.com/in/arihantcodes"
+                    href="https://www.linkedin.com/in/vinayakdhemare/"
                     className="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white"
                   >
                     LinkedIn
@@ -72,7 +72,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="https://x.com/arihantcodes"
+                    href="https://github.com/ouroboros1X"
                     className="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white"
                   >
                     X
@@ -105,7 +105,7 @@ export default function Footer() {
         </div>
         <div className=" w-full flex mt-4 items-center justify-center   ">
           <h1 className="text-center text-3xl md:text-5xl lg:text-[10rem] font-bold bg-clip-text text-transparent bg-linear-to-b from-neutral-700 to-neutral-900 select-none">
-            SPECTRUM UI
+            VELOCITY UI
           </h1>
         </div>
       </div>

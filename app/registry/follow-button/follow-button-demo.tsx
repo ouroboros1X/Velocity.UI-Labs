@@ -29,7 +29,7 @@ export default function FollowButtonDemo() {
           <p className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
             Arihant Jain
           </p>
-          <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">@arihantcodes</p>
+          <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">@velocityui</p>
           <p className="mt-0.5 flex items-baseline gap-1 text-xs text-neutral-500 dark:text-neutral-400">
             <span className="relative inline-flex overflow-hidden font-medium tabular-nums text-neutral-900 dark:text-neutral-100">
               <AnimatePresence mode="popLayout" initial={false}>

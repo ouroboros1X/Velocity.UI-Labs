@@ -27,7 +27,7 @@ export default function ToastStackDemo() {
       updateToast(id, {
         status: 'success',
         title: 'Deployed',
-        description: 'spectrum-ui · 42s · 3 regions',
+        description: 'velocity-ui · 42s · 3 regions',
         duration: 4200,
         action: { label: 'Open', onClick: () => undefined },
       });

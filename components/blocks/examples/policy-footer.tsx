@@ -19,7 +19,7 @@ function PolicyDemo({ variant }: { variant: 'Bar' | 'Panel' }) {
           locked: category.required,
         }))}
         legal={SPECTRUM_UTILITY}
-        entities={['Spectrum UI', 'ui.spectrumhq.in', 'Registry CDN']}
+        entities={['Velocity UI', 'velocityui.dev', 'Registry CDN']}
         copyright={SPECTRUM.copyright}
         variant={variant}
       />

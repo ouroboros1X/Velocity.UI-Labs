@@ -90,7 +90,7 @@ export default function WalletProfile() {
                 </motion.div>
               </div>
               <p className="text-neutral-500 dark:text-neutral-400 text-sm">
-                Product Designer • hey@arihantcodes.in
+                Product Designer • hello@velocityui.dev
               </p>
             </div>
             <motion.button
@@ -299,7 +299,7 @@ export default function WalletProfile() {
                     </svg>
                   </motion.div>
                   <span className="text-neutral-900 dark:text-white font-medium">
-                    Spectrum UI
+                    Velocity UI
                   </span>
                 </div>
                 <div className="text-neutral-500 dark:text-neutral-400 text-sm">

@@ -11,7 +11,7 @@ function MegaSitemapDemo({ variant }: { variant: 'Expanded' | 'Compact' }) {
     <Frame>
       <MegaSitemapFooter
         brand={SPECTRUM.name}
-        tagline={`${SPECTRUM.tagline} Fifty-eight components and ninety-three blocks, installed with the shadcn CLI or copied straight out of the page.`}
+        tagline={`${SPECTRUM.tagline} Fifty-eight components and ninety-three blocks, installed with the Velocity CLI or copied straight out of the page.`}
         columns={SPECTRUM_COLUMNS}
         legal={SPECTRUM_UTILITY}
         regions={SPECTRUM_REGIONS.map((region) => region.name)}
