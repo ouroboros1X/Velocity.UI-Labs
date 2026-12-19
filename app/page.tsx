@@ -1008,7 +1008,7 @@ export default function Gallery() {
             </a>
           ))}
           <a href="/docs/guide/introduction">Documentation</a>
-          <a href="/docs/guide/velocity-mcp">MCP</a>
+          <a href="/mcp">MCP</a>
   
         </nav>
         <div className="grow" />
