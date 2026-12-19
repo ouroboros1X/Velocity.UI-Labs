@@ -1778,3 +1778,242 @@ html.dark body:has(.demo-mini) {
   background: var(--ink);
   border-radius: 1px;
 }
+
+/* Redesigned Landing Page: Spotlight Hero, Interactive Bento Stage, Ecosystem Bar, Category Explorer */
+.v-hero {
+  position: relative;
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 96px) 0 48px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 22px;
+}
+.v-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px -20px auto;
+  height: 420px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 60% at 50% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%);
+  z-index: -1;
+}
+.v-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--sub);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.18s, color 0.18s;
+}
+.v-hero-badge:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+.v-hero-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.v-hero h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+.v-hero-sub {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--sub);
+}
+.v-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.v-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.18s, background 0.18s;
+}
+.v-hero-secondary:hover {
+  border-color: var(--muted);
+  background: var(--raised);
+}
+.v-hero-bento {
+  width: 100%;
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+@media (max-width: 960px) {
+  .v-hero-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.v-hero-card {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ink) 4%, transparent), transparent 65%),
+    var(--surface);
+  min-height: 250px;
+}
+.v-hero-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.v-hero-card-head a {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.v-hero-card-stage {
+  display: grid;
+  place-items: center;
+  min-height: 136px;
+}
+.v-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v-swatches-dots {
+  display: flex;
+  gap: 8px;
+}
+.v-swatches-dots button {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.v-swatches-dots button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.v-eco-bar {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto 64px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 16px;
+}
+.v-eco-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.v-eco-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.v-eco-stat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.v-eco-stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.v-eco-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.v-eco-logos span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.v-catdir {
+  display: grid;
+  gap: 20px;
+}
+.v-catdir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.v-catdir-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.16s, background 0.16s;
+}
+.v-catdir-card:hover {
+  border-color: var(--muted);
+  background: var(--raised);
+}
+.v-catdir-card span {
+  font-size: 14px;
+  font-weight: 550;
+}
+.v-catdir-card small {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

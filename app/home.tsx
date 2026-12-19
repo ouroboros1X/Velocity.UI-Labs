@@ -11,10 +11,11 @@ import { QuantityStepper } from "@/components/spectrumui/quantity-stepper"
 import { Button } from "@/components/shadcn/button"
 import { Card } from "@/components/shadcn/card"
 import { CodePanel } from "./code-panel"
+import { HoverLetters } from "@/components/velocity/hover-letters"
 import { Logo } from "./brand"
-import { hrefFor, familyFor, type Family } from "./catalog"
+import { catalog, hrefFor, familyFor, type Family } from "./catalog"
 import { RecordPlayer } from "./record"
-import { CollectionHero, BlockShelf } from "./collection"
+import { BlockShelf } from "./collection"
 import { Assembly } from "./assembly"
 
 const NotificationBell = dynamic(
@@ -561,12 +562,249 @@ function EcosystemPulse() {
     </section>
   )
 }
+const finishes = ["#10b981", "#3b82f6", "#f97316", "#eab308"]
+const finishNames = ["Emerald", "Cobalt", "Coral", "Amber"]
+const categorySlug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-")
+
+function HeroStage({ search }: { search: (q: string) => void }) {
+  const [finish, setFinish] = useState(0)
+  const [motionOn, setMotionOn] = useState(true)
+  const [alerts, setAlerts] = useState(3)
+  const [qty, setQty] = useState(2)
+  const [rating, setRating] = useState(5)
+
+  const componentCount = catalog.filter((x) => !x.block).length
+  const blockCount = catalog.filter((x) => x.block).length
+
+  return (
+    <section className="v-hero" aria-label="Velocity UI Overview">
+      <a className="v-hero-badge" href="/docs/guide/velocity-mcp">
+        <i aria-hidden />
+        <span>
+          {componentCount} Components · {blockCount} Blocks · Velocity MCP Ready
+        </span>
+        <ArrowUpRight size={13} />
+      </a>
+      <h1 aria-label="Ship interfaces at velocity.">
+        <HoverLetters>Ship interfaces</HoverLetters>
+        <br />
+        <HoverLetters>at </HoverLetters>
+        <span className="live-switch">
+          <AnimatedSwitch
+            size="lg"
+            label="Toggle hero motion"
+            checked={motionOn}
+            onCheckedChange={setMotionOn}
+            onIcon={<Check size={14} />}
+          />
+        </span>
+        <HoverLetters> velocity.</HoverLetters>
+      </h1>
+      <p className="v-hero-sub">
+        Original React &amp; TypeScript components, full-page blocks, and design tokens across ten ecosystems — ready for
+        copy-paste, npm packages, and Velocity MCP.
+      </p>
+      <div className="v-hero-actions">
+        <Explore />
+        <a className="v-hero-secondary" href="#blocks">
+          Browse blocks <ArrowUpRight size={16} />
+        </a>
+        <a className="v-hero-secondary" href="/velocity-1/visualizer">
+          Open Velocity-1 <ArrowUpRight size={16} />
+        </a>
+      </div>
+
+      <div className="v-hero-bento">
+        <article className="v-hero-card">
+          <div className="v-hero-card-head">
+            <span>3D Tilt &amp; Surface</span>
+            <a href={hrefFor("tilt-card")}>
+              Tilt Card <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <div className="v-hero-card-stage">
+            <TiltCard glare={motionOn} className="pass" maxTilt={motionOn ? 18 : 0}>
+              <div
+                style={{
+                  borderColor: finishes[finish],
+                  boxShadow: `0 12px 34px -16px ${finishes[finish]}`,
+                }}
+              >
+                <b>Velocity</b>
+                <AudioLines size={30} style={{ color: finishes[finish] }} />
+                <small>
+                  EDITION 2026
+                  <br />
+                  {finishNames[finish].toUpperCase()}
+                </small>
+                <i />
+              </div>
+            </TiltCard>
+          </div>
+          <div className="v-swatches">
+            <span style={{ fontSize: 12.5, color: "var(--muted)" }}>
+              Finish: <strong style={{ color: "var(--ink)" }}>{finishNames[finish]}</strong>
+            </span>
+            <div className="v-swatches-dots" role="group" aria-label="Pass finish">
+              {finishes.map((color, i) => (
+                <button
+                  key={color}
+                  type="button"
+                  aria-label={finishNames[i]}
+                  aria-pressed={finish === i}
+                  style={{ background: color }}
+                  onClick={() => setFinish(i)}
+                />
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <article className="v-hero-card">
+          <div className="v-hero-card-head">
+            <span>Command &amp; Search</span>
+            <a href={hrefFor("beam-search")}>
+              Beam Search <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <div className="v-hero-card-stage" style={{ width: "100%" }}>
+            <div style={{ width: "100%", display: "grid", gap: 14 }}>
+              <BeamSearch
+                theme="dark"
+                colorVariant="mono"
+                onSubmit={(q) => search(q.trim())}
+                placeholder="Search components & blocks..."
+                trailing={<span aria-hidden>↵</span>}
+              />
+              <div className="v-doc-chips">
+                {["Buttons", "Cards", "Navigation", "Data display", "Effects"].map((cat) => (
+                  <a key={cat} className="v-doc-chip" href={"#components/" + categorySlug(cat)}>
+                    {cat}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div style={{ fontSize: 12.5, color: "var(--muted)" }}>
+            Press <code style={{ fontFamily: "var(--mono)" }}>⌘K</code> anywhere to jump straight to a component.
+          </div>
+        </article>
+
+        <article className="v-hero-card">
+          <div className="v-hero-card-head">
+            <span>Interactive Micro-UX</span>
+            <a href={hrefFor("notification-bell")}>
+              Notification Bell <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <div className="v-hero-card-stage">
+            <div style={{ display: "grid", gap: 16, justifyItems: "center" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <NotificationBell count={alerts} size="lg" onClick={() => setAlerts(alerts ? 0 : 3)} />
+                <QuantityStepper value={qty} min={1} max={12} onValueChange={setQty} />
+              </div>
+              <StarRating value={rating} onValueChange={setRating} size="md" />
+            </div>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5, color: "var(--muted)" }}>
+            <span>{alerts ? `${alerts} unread alerts` : "All caught up"}</span>
+            <span>
+              Qty: <strong style={{ color: "var(--ink)" }}>{qty}</strong> · {rating}/5
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+function EcosystemBar() {
+  const componentCount = catalog.filter((x) => !x.block).length
+  const blockCount = catalog.filter((x) => x.block).length
+  const categoryCount = new Set(catalog.map((x) => x.category)).size
+  const ecosystems = [
+    "HeroUI",
+    "shadcn/ui",
+    "Aceternity UI",
+    "Magic UI",
+    "React Bits",
+    "21st.dev",
+    "Material UI",
+    "Ant Design",
+    "Mantine",
+    "Tailwind Plus",
+  ]
+  return (
+    <section className="v-eco-bar" aria-label="Library Coverage">
+      <div className="v-eco-stats">
+        <div className="v-eco-stat">
+          <strong>{componentCount}</strong>
+          <span>Verified Components</span>
+        </div>
+        <div className="v-eco-stat">
+          <strong>{blockCount}</strong>
+          <span>Production Blocks</span>
+        </div>
+        <div className="v-eco-stat">
+          <strong>{categoryCount}</strong>
+          <span>Categories</span>
+        </div>
+        <div className="v-eco-stat">
+          <strong>5 Tools</strong>
+          <span>Velocity MCP Server</span>
+        </div>
+      </div>
+      <div className="v-eco-logos" aria-label="Reference ecosystems">
+        {ecosystems.map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function CategoryExplorer() {
+  const [kind, setKind] = useState<"components" | "blocks">("components")
+  const map = new Map<string, number>()
+  for (const item of catalog) {
+    if (Boolean(item.block) !== (kind === "blocks")) continue
+    map.set(item.category, (map.get(item.category) ?? 0) + 1)
+  }
+  const list = Array.from(map.entries()).sort((a, b) => b[1] - a[1])
+
+  return (
+    <section className="edition v-catdir" aria-label="Browse by category">
+      <div className="section-top" style={{ marginBottom: 0 }}>
+        <h2>Browse by category.</h2>
+        <div className="v-doc-tabs" role="group" aria-label="Library kind">
+          <button type="button" aria-pressed={kind === "components"} onClick={() => setKind("components")}>
+            Components
+          </button>
+          <button type="button" aria-pressed={kind === "blocks"} onClick={() => setKind("blocks")}>
+            Blocks
+          </button>
+        </div>
+      </div>
+      <div className="v-catdir-grid">
+        {list.map(([cat, count]) => (
+          <a key={cat} className="v-catdir-card" href={`#${kind}/${categorySlug(cat)}`}>
+            <span>{cat}</span>
+            <small>{count}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function Home({ save, search }: { save: Save; search: (q: string) => void }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="landing">
-        <CollectionHero />
+        <HeroStage search={search} />
+        <EcosystemBar />
         <Wall save={save} search={search} />
+        <CategoryExplorer />
         <Assembly />
         <BlockShelf />
         <Movement />
