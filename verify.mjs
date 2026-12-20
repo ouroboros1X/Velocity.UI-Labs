@@ -13,14 +13,14 @@ for (const block of originals) {
   assert.equal(resource.type, "registry:block")
   assert.equal(resource.files[0].content, read("components/blocks/examples/" + block.slug + ".tsx"))
 }
-assert.equal(names.size, 1179 + originals.length)
+assert.equal(names.size, 1182 + originals.length)
 assert.deepEqual([...names].sort(), json("public/r/registry.json").items.map(x => x.name).sort())
 for (const item of items) {
   assert.equal(json("public/r/" + item.name + ".json").name, item.name)
   for (const file of item.files) assert(statSync(file.path === "app/registry/icon.tsx" ? "components/legacy-icons.tsx" : file.path).size, file.path)
 }
 const resources = readdirSync("public/r").filter(f => f.endsWith(".json") && f !== "registry.json")
-assert.equal(resources.length, 1248 + originals.length)
+assert.equal(resources.length, 1251 + originals.length)
 for (const name of resources) {
   const { files } = json("public/r/" + name)
   assert(files.length, name)

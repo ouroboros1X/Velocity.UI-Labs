@@ -1,3 +1,4 @@
+import {pageMetadata} from "@/lib/seo"
 import {notFound} from "next/navigation"
 import {guides} from "../../guides"
 import {DocsShell,Heading} from "../../shell"
@@ -7,6 +8,11 @@ const examples:Record<string,{code:string;language:string}>={
  styling:{language:"CSS",code:'@import "./typeset.css" layer(base);\n@import "tailwindcss";\n@import "tw-animate-css";'},
  "first-component":{language:"TSX",code:'"use client"\n\nimport { Button } from "@/components/shadcn/button"\n\nexport default function Example() {\n  return <Button onClick={() => alert("Saved")}>Save</Button>\n}'},
  blocks:{language:"TSX",code:'"use client"\n\nimport Demo from "@/components/blocks/examples/gradient-tiers"\n\nexport default function Pricing() {\n  return <Demo variant="Tinted" />\n}'}
+}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}) {
+ const {id}=await params
+ const guide=guides.find(x=>x.id===id)
+ return guide?pageMetadata(guide.title,guide.intro,"/docs/guide/"+id):{robots:{index:false,follow:false}}
 }
 export default async function Page({params}:{params:Promise<{id:string}>}) {
  const {id}=await params

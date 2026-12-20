@@ -1,6 +1,9 @@
 import { lazy, type ComponentType } from "react"
 
 export const previews: Record<string, ComponentType> = {
+  "ace-hover-border-gradient": lazy(() => import("@/components/velocity/hover-border-gradient")),
+  "ace-text-hover-effect": lazy(() => import("@/components/velocity/text-hover-effect")),
+  "ace-sparkles": lazy(() => import("@/components/velocity/sparkles")),
   "ai-source-pill-list": lazy(() => import("@/app/registry/ai-source-pill-list/ai-source-pill-list-demo")),
   "faq-accordion-plus": lazy(() => import("@/app/registry/faq-accordion-plus/faq-accordion-plus-demo")),
   "tracing-beam-article": lazy(() => import("@/app/registry/tracing-beam-article/tracing-beam-article-demo")),

@@ -9,25 +9,111 @@
       "id": "ace-text-hover-effect",
       "route": "#ui/text-hover-effect",
       "label": "Text Hover Effect",
-      "description": null,
-      "source": null,
-      "entry": null,
+      "description": "Outlined React typography that reveals a customizable gradient under the pointer.",
+      "source": "components/velocity/text-hover-effect.tsx",
+      "entry": "default",
       "dependencies": [],
       "install": "",
       "parts": [],
-      "sourceFacts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/text-hover-effect.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
       "packageInfo": null,
-      "files": [],
-      "interfaces": [],
+      "files": [
+        {
+          "path": "components/velocity/text-hover-effect.tsx",
+          "url": "/examples/files/components/velocity/text-hover-effect.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/text-hover-effect.tsx",
+          "exports": [
+            {
+              "name": "TextHoverEffectProps",
+              "kind": "type",
+              "signature": "export type TextHoverEffectProps = {\n  text?: string\n  colors?: [string, string]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#ff9b54\", \"#57b9eb\"]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            },
+            {
+              "name": "TextHoverEffect",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ text = \"VELOCITY\", colors = [\"#ff9b54\", \"#57b9eb\"], className = \"\" }: TextHoverEffectProps)",
+              "fields": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VELOCITY\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#ff9b54\", \"#57b9eb\"]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "elements": [],
       "sampleText": [],
-      "attributes": [],
-      "events": [],
+      "attributes": [
+        "span onPointerMove={track}",
+        "span onPointerLeave={() => setPoint(p => ({ ...p, active: false }))}",
+        "span onFocus={() => setPoint(p => ({ ...p, active: true }))}",
+        "span onBlur={() => setPoint(p => ({ ...p, active: false }))}"
+      ],
+      "events": [
+        "span onPointerMove={track}",
+        "span onPointerLeave={() => setPoint(p => ({ ...p, active: false }))}",
+        "span onFocus={() => setPoint(p => ({ ...p, active: true }))}",
+        "span onBlur={() => setPoint(p => ({ ...p, active: false }))}"
+      ],
       "responsive": [],
-      "tokens": [],
-      "usage": null,
+      "tokens": [
+        "var(--v-text-x)",
+        "var(--v-text-y)",
+        "var(--v-text-a)",
+        "var(--v-text-b)",
+        "var(--v-text-opacity)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/text-hover-effect\"\n\nexport default function Example() {\n  return <Demo />\n}",
       "url": null,
-      "external": true,
+      "external": false,
       "options": [],
       "control": null
     }

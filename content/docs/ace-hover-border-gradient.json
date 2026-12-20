@@ -9,25 +9,121 @@
       "id": "ace-hover-border-gradient",
       "route": "#ui/hover-border-gradient",
       "label": "Hover Border Gradient",
-      "description": null,
-      "source": null,
-      "entry": null,
+      "description": "A React button with a pointer-following gradient border and keyboard focus styling.",
+      "source": "components/velocity/hover-border-gradient.tsx",
+      "entry": "default",
       "dependencies": [],
       "install": "",
       "parts": [],
-      "sourceFacts": [],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/hover-border-gradient.tsx",
+          "facts": [
+            "Local React state",
+            "Reduced-motion handling"
+          ]
+        }
+      ],
       "packageInfo": null,
-      "files": [],
-      "interfaces": [],
+      "files": [
+        {
+          "path": "components/velocity/hover-border-gradient.tsx",
+          "url": "/examples/files/components/velocity/hover-border-gradient.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/velocity/hover-border-gradient.tsx",
+          "exports": [
+            {
+              "name": "HoverBorderGradientProps",
+              "kind": "type",
+              "signature": "export type HoverBorderGradientProps = {\n  children?: React.ReactNode\n  colors?: [string, string]\n  className?: string\n  onClick?: () => void\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "\"Explore Velocity\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#ff9b54\", \"#5bc8b3\"]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HoverBorderGradient",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({\n  children = \"Explore Velocity\",\n  colors = [\"#ff9b54\", \"#5bc8b3\"],\n  className = \"\",\n  onClick,\n}: HoverBorderGradientProps)",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "\"Explore Velocity\""
+                },
+                {
+                  "name": "colors",
+                  "type": "[string, string]",
+                  "required": false,
+                  "default": "[\"#ff9b54\", \"#5bc8b3\"]"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "onClick",
+                  "type": "() => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "elements": [],
       "sampleText": [],
-      "attributes": [],
-      "events": [],
+      "attributes": [
+        "button type=\"button\"",
+        "button onPointerMove={track}",
+        "button onPointerLeave={() => setPosition({ x: 50, y: 50 })}",
+        "button onClick={onClick}"
+      ],
+      "events": [
+        "button onPointerMove={track}",
+        "button onPointerLeave={() => setPosition({ x: 50, y: 50 })}",
+        "button onClick={onClick}"
+      ],
       "responsive": [],
-      "tokens": [],
-      "usage": null,
+      "tokens": [
+        "var(--v-border-x)",
+        "var(--v-border-y)",
+        "var(--v-border-a)",
+        "var(--v-border-b)"
+      ],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/velocity/hover-border-gradient\"\n\nexport default function Example() {\n  return <Demo />\n}",
       "url": null,
-      "external": true,
+      "external": false,
       "options": [],
       "control": null
     }

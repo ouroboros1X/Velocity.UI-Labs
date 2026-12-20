@@ -1,3 +1,5 @@
+import { siteUrl, siteDescription } from "@/lib/seo"
+import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "next-themes"
 import { GeistSans } from "geist/font/sans"
@@ -5,12 +7,13 @@ import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 
 const title = "Velocity UI — React Components and Blocks"
-const description =
-  "Explore React components and complete UI blocks. Try live variants, test responsive layouts and copy the code into your project."
-export const metadata = {
-  title,
+const description = siteDescription
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | Velocity UI" },
   description,
-  openGraph: { type: "website", siteName: "Velocity UI", title, description },
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Velocity UI", title, description, url: "/" },
   twitter: { card: "summary", title, description },
 }
 
