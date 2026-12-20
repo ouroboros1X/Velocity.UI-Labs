@@ -400,9 +400,10 @@ function InlineDocs({
   next?: Family
 }) {
   const [installTab, setInstallTab] = useState<"cli" | "manual">("cli")
+  const [manager, setManager] = useState<"npm" | "pnpm" | "yarn" | "bun">("npm")
   const [activeSection, setActiveSection] = useState("doc-installation")
   const packed = (velocityImports as Record<string, { path: string; symbol: string }>)[item.slug]
-  const install = packed ? "npx velocity-ui-labs add " + packed.path.slice("velocity-ui-labs/".length) : ""
+  const install = item.block ? "npx velocity-ui-labs add blocks/" + item.slug : packed ? "npx velocity-ui-labs add " + packed.path.slice("velocity-ui-labs/".length) : ""
   const exportSymbol = packed?.symbol || family.name.replace(/[^A-Za-z0-9]/g, "")
   const activeVariant = item.variants?.[choice]
   const hasVariants = (item.variants && item.variants.length > 0) || family.examples.length > 1
@@ -463,8 +464,8 @@ function InlineDocs({
         <div id="doc-installation" className="v-doc-section">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
             <h2>Installation</h2>
-            {packed && <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <CopyButton value={packed.path} label={packed.path} />
+            {(packed || item.block) && <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <CopyButton value={item.block ? item.slug : packed!.path} label={item.block ? item.slug : packed!.path} />
               <div className="v-doc-tabs" role="group" aria-label="Installation method">
                 <button type="button" aria-pressed={installTab === "cli"} onClick={() => setInstallTab("cli")}>
                   CLI
@@ -475,11 +476,20 @@ function InlineDocs({
               </div>
             </div>}
           </div>
-          {!packed ? <p>Website example. See the <a href="/docs/guide/installation">source setup guide</a> for manual installation.</p> : installTab === "cli" ? (
-            <CodePanel code={install} language="Shell" />
+          {!packed && !item.block ? <p>Website example. See the <a href="/docs/guide/installation">source setup guide</a> for manual installation.</p> : installTab === "cli" ? (
+            <>
+              <div className="v-doc-tabs" role="group" aria-label="Package manager">
+                {(["npm", "pnpm", "yarn", "bun"] as const).map(m => (
+                  <button key={m} type="button" aria-pressed={manager === m} onClick={() => setManager(m)}>{m}</button>
+                ))}
+              </div>
+              <CodePanel code={manager === "npm" ? install : manager === "pnpm" ? "pnpm dlx " + install.slice(4) : manager === "yarn" ? "yarn dlx " + install.slice(4) : "bunx " + install.slice(4)} language="Shell" />
+            </>
+          ) : item.block ? (
+            <p>Download the <a href={"/r/" + item.slug + ".json"}>block registry resource</a> for its source files and dependencies.</p>
           ) : (
             <CodePanel
-              code={`npm install velocity-ui-labs\n\nimport { ${exportSymbol} } from "${packed.path}"`}
+              code={`npm install velocity-ui-labs\n\nimport { ${exportSymbol} } from "${packed!.path}"`}
               language="TSX"
             />
           )}

@@ -1,13 +1,17 @@
 {
   "name": "deployment-pipeline-status-block",
-  "type": "registry:block",
   "title": "Deployment Pipeline Status Block",
   "description": "Multi-stage CI/CD release matrix with one-click rollback simulation.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "components/blocks/examples/deployment-pipeline-status-block.tsx",
-      "type": "registry:block",
       "target": "components/blocks/examples/deployment-pipeline-status-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CheckCircle2, RotateCcw } from \"lucide-react\"\n\nconst STAGES = [\n  { name: \"Build & Typecheck\", duration: \"34s\", status: \"Passed\" },\n  { name: \"Registry Validation\", duration: \"11s\", status: \"Passed\" },\n  { name: \"Edge Rollout (100%)\", duration: \"18s\", status: \"Live\" },\n]\n\nexport default function DeploymentPipelineStatusBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [rolledBack, setRolledBack] = React.useState(false)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-4xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3 mb-4\">\n        <div>\n          <h2 className=\"text-base font-bold\">Release v2.14.0 · main</h2>\n          <p className=\"text-xs text-zinc-500\">\n            {rolledBack ? \"Rolled back to v2.13.9\" : \"All deployment gates verified\"}\n          </p>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => setRolledBack((r) => !r)}\n          className=\"inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 px-3 py-1.5 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          <RotateCcw className=\"w-3.5 h-3.5\" /> {rolledBack ? \"Re-deploy v2.14.0\" : \"Rollback\"}\n        </button>\n      </div>\n      <div className=\"grid grid-cols-1 sm:grid-cols-3 gap-3\">\n        {STAGES.map((stage) => (\n          <div key={stage.name} className=\"rounded-xl border border-zinc-200 dark:border-zinc-800 p-4\">\n            <div className=\"flex items-center justify-between text-xs mb-2\">\n              <CheckCircle2 className=\"w-4 h-4 text-emerald-500\" />\n              <span className=\"font-mono text-zinc-500\">{stage.duration}</span>\n            </div>\n            <div className=\"text-xs font-semibold\">{stage.name}</div>\n            <div className=\"text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5\">\n              {rolledBack ? \"Superseded\" : stage.status}\n            </div>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
     }
   ]

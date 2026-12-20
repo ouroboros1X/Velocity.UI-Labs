@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "graphql-explorer-block",
-  "type": "registry:block",
   "title": "GraphQL Explorer Block",
   "description": "Interactive GraphQL query explorer with preset selector, run execution and JSON response pane.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/ai-assistants/graphql-explorer-block.tsx",
+      "path": "components/blocks/examples/graphql-explorer-block.tsx",
+      "target": "components/blocks/examples/graphql-explorer-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\";\nimport { GraphQLExplorerBlock } from '@/components/velocity/library/blocks/ai-assistants/graphql-explorer-block';\nconst renderDemo: (variant: string) => React.ReactNode = (variant) => <GraphQLExplorerBlock variant={variant as 'Split' | 'Stacked'} />;\nexport default function Demo({ variant = \"Split\" }: { variant?: string }) { return renderDemo(variant) }\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/ai-assistants/graphql-explorer-block.tsx",
+      "target": "components/velocity/library/blocks/ai-assistants/graphql-explorer-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Play } from \"lucide-react\"\n\nexport type GraphQLExplorerBlockVariant = \"Split\" | \"Stacked\"\n\nexport interface GraphQLExplorerBlockProps {\n  variant?: GraphQLExplorerBlockVariant\n  className?: string\n}\n\nconst PRESETS = [\n  {\n    id: \"registry\",\n    label: \"Registry\",\n    query: `query GetRegistry {\\n  registry(limit: 3) {\\n    name\\n    category\\n  }\\n}`,\n    response: `{\\n  \"data\": {\\n    \"registry\": [\\n      { \"name\": \"globe-3d\", \"category\": \"Data\" },\\n      { \"name\": \"credit-card-3d\", \"category\": \"3D\" }\\n    ]\\n  }\\n}`,\n  },\n  {\n    id: \"metrics\",\n    label: \"Metrics\",\n    query: `query GetMetrics {\\n  uptime(window: \"30d\") {\\n    p95Ms\\n    ratio\\n  }\\n}`,\n    response: `{\\n  \"data\": {\\n    \"uptime\": { \"p95Ms\": 14, \"ratio\": 0.9998 }\\n  }\\n}`,\n  },\n] as const\n\n/** Interactive GraphQL query explorer with preset selector, run execution and JSON response pane. */\nexport function GraphQLExplorerBlock({ variant = \"Split\", className }: GraphQLExplorerBlockProps) {\n  const [presetIdx, setPresetIdx] = React.useState(0)\n  const [ranCount, setRanCount] = React.useState(1)\n  const active = PRESETS[presetIdx] ?? PRESETS[0]\n\n  return (\n    <section\n      className={[\n        \"w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-950 text-neutral-100 dark:border-neutral-800\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 px-4 py-2.5\">\n        <div className=\"flex items-center gap-1.5\">\n          {PRESETS.map((p, idx) => (\n            <button\n              key={p.id}\n              type=\"button\"\n              onClick={() => setPresetIdx(idx)}\n              className={`rounded-md px-2.5 py-1 text-xs font-medium ${\n                presetIdx === idx ? \"bg-sky-500/20 text-sky-300\" : \"text-neutral-400 hover:bg-neutral-900\"\n              }`}\n            >\n              {p.label}\n            </button>\n          ))}\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => setRanCount((c) => c + 1)}\n          className=\"inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-600\"\n        >\n          <Play className=\"size-3\" />\n          Run #{ranCount}\n        </button>\n      </div>\n\n      <div className={variant === \"Stacked\" ? \"divide-y divide-neutral-800\" : \"grid grid-cols-1 divide-y divide-neutral-800 md:grid-cols-2 md:divide-x md:divide-y-0\"}>\n        <pre className=\"overflow-x-auto p-4 font-mono text-xs text-sky-200\">{active.query}</pre>\n        <pre className=\"overflow-x-auto bg-black/40 p-4 font-mono text-xs text-emerald-300\">{active.response}</pre>\n      </div>\n    </section>\n  )\n}\n"
     }
   ]

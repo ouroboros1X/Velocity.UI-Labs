@@ -1,13 +1,15 @@
 {
   "name": "newsletter-footer-block",
-  "type": "registry:block",
   "title": "Newsletter Footer Block",
   "description": "Multi-column product footer with interactive newsletter subscription.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
   "files": [
     {
       "path": "components/blocks/examples/newsletter-footer-block.tsx",
-      "type": "registry:block",
       "target": "components/blocks/examples/newsletter-footer-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\n\nexport function NewsletterFooterBlock({ variant = \"Columns\" }: { variant?: string }) {\n  const [email, setEmail] = useState(\"\");\n  const [subscribed, setSubscribed] = useState(false);\n\n  return (\n    <footer className=\"w-full rounded-2xl border border-zinc-200 bg-white p-6 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950\">\n      <div className=\"grid gap-6 md:grid-cols-4\">\n        <div className=\"md:col-span-2\">\n          <div className=\"text-sm font-bold text-zinc-950 dark:text-zinc-50\">Velocity UI ({variant})</div>\n          <p className=\"mt-1 max-w-xs text-zinc-500\">Get release notes whenever new components and blocks ship.</p>\n          <form\n            onSubmit={(e) => {\n              e.preventDefault();\n              if (email.trim()) setSubscribed(true);\n            }}\n            className=\"mt-3 flex max-w-xs gap-2\"\n          >\n            <input\n              type=\"email\"\n              required\n              value={email}\n              onChange={(e) => {\n                setEmail(e.target.value);\n                setSubscribed(false);\n              }}\n              placeholder=\"you@domain.com\"\n              className=\"flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 outline-none focus:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-900\"\n            />\n            <button type=\"submit\" className=\"rounded-xl bg-zinc-950 px-3.5 py-1.5 font-semibold text-white dark:bg-indigo-500\">\n              {subscribed ? \"Joined\" : \"Subscribe\"}\n            </button>\n          </form>\n        </div>\n\n        <div>\n          <div className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Library</div>\n          <ul className=\"mt-2 space-y-1.5 text-zinc-500\">\n            <li>Components</li>\n            <li>Blocks</li>\n            <li>Velocity MCP</li>\n          </ul>\n        </div>\n\n        <div>\n          <div className=\"font-semibold text-zinc-900 dark:text-zinc-100\">Resources</div>\n          <ul className=\"mt-2 space-y-1.5 text-zinc-500\">\n            <li>Documentation</li>\n            <li>Changelog</li>\n            <li>Apache-2.0 License</li>\n          </ul>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport function Demo({ variant = \"Columns\" }: { variant?: string }) {\n  return <NewsletterFooterBlock variant={variant} />;\n}\n\nexport default Demo;\n"
     }
   ]

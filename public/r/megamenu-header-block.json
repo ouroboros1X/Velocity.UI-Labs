@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "megamenu-header-block",
-  "type": "registry:block",
   "title": "Mega Menu Header Block",
   "description": "Top navigation header with expandable multi-column mega-menu dropdown panels.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/ai-assistants/megamenu-header-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/ai-assistants/megamenu-header-block.tsx",
+      "path": "components/blocks/examples/megamenu-header-block.tsx",
+      "target": "components/blocks/examples/megamenu-header-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\";\nimport { MegaMenuHeaderBlock } from '@/components/velocity/library/blocks/ai-assistants/megamenu-header-block';\nconst renderDemo: (variant: string) => React.ReactNode = (variant) => <MegaMenuHeaderBlock variant={variant as 'Full' | 'Compact'} />;\nexport default function Demo({ variant = \"Full\" }: { variant?: string }) { return renderDemo(variant) }\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/ai-assistants/megamenu-header-block.tsx",
+      "target": "components/velocity/library/blocks/ai-assistants/megamenu-header-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nexport type MegaMenuHeaderBlockVariant = \"Full\" | \"Compact\"\n\nexport interface MegaMenuHeaderBlockProps {\n  variant?: MegaMenuHeaderBlockVariant\n  className?: string\n}\n\nconst MENUS = {\n  Products: [\n    { title: \"Components\", desc: \"245+ accessible React primitives\" },\n    { title: \"Shaders & 3D\", desc: \"Canvas2D backgrounds & 3D globes\" },\n    { title: \"MCP Server\", desc: \"Direct AI agent component search\" },\n  ],\n  Solutions: [\n    { title: \"SaaS Dashboards\", desc: \"Data tables, charts & billing\" },\n    { title: \"AI Workspaces\", desc: \"Prompts, traces & subagents\" },\n    { title: \"Design Systems\", desc: \"Tokenized dark & light themes\" },\n  ],\n} as const\n\n/** Top navigation header with expandable multi-column mega-menu dropdown panels. */\nexport function MegaMenuHeaderBlock({ variant = \"Full\", className }: MegaMenuHeaderBlockProps) {\n  const [openMenu, setOpenMenu] = React.useState<\"Products\" | \"Solutions\" | null>(\"Products\")\n\n  return (\n    <header\n      className={[\n        \"w-full rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"flex items-center justify-between gap-4\">\n        <span className=\"text-sm font-bold tracking-tight\">Velocity Studio ({variant})</span>\n        <nav className=\"flex items-center gap-2\">\n          {([\"Products\", \"Solutions\"] as const).map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => setOpenMenu((cur) => (cur === m ? null : m))}\n              className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition ${\n                openMenu === m\n                  ? \"bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900\"\n                  : \"text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900\"\n              }`}\n            >\n              <span>{m}</span>\n              <ChevronDown className={`size-3.5 transition-transform ${openMenu === m ? \"rotate-180\" : \"\"}`} />\n            </button>\n          ))}\n        </nav>\n      </div>\n\n      {openMenu ? (\n        <div className=\"mt-3 grid grid-cols-1 gap-2 border-t border-neutral-200 pt-3 dark:border-neutral-800 sm:grid-cols-3\">\n          {MENUS[openMenu].map((item) => (\n            <div key={item.title} className=\"rounded-xl border border-neutral-200/80 p-3 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900\">\n              <p className=\"text-xs font-semibold\">{item.title}</p>\n              <p className=\"mt-0.5 text-[11px] text-neutral-500\">{item.desc}</p>\n            </div>\n          ))}\n        </div>\n      ) : null}\n    </header>\n  )\n}\n"
     }
   ]

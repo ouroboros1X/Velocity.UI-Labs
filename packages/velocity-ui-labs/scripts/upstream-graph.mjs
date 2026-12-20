@@ -58,16 +58,20 @@ export function emitUpstreamGraph(root,pkg,entries,write){
    for(const statement of parsed.statements)if(ts.isVariableStatement(statement)){
     for(const declaration of statement.declarationList.declarations){
      const name=declaration.name.getText(parsed)
-     if(["SPECTRUM_GROUPS","SPECTRUM_LEGAL","SPECTRUM_SOCIALS"].includes(name)&&declaration.initializer)
+     if(["SPECTRUM_GROUPS","SPECTRUM_LEGAL","SPECTRUM_SOCIALS","VELOCITY_GROUPS","VELOCITY_LEGAL","VELOCITY_SOCIALS"].includes(name)&&declaration.initializer)
       replacements.push([declaration.initializer.getStart(parsed),declaration.initializer.end,"[]"])
-     if(name==="SPECTRUM"&&declaration.initializer)
+     if(["SPECTRUM","VELOCITY"].includes(name)&&declaration.initializer)
       replacements.push([declaration.initializer.getStart(parsed),declaration.initializer.end,'{ name: "Example", tagline: "", url: "", copyright: "" }'])
     }
    }
-   const logo=parsed.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==="SpectrumLogo")
+   const logo=parsed.statements.find(n=>ts.isFunctionDeclaration(n)&&["SpectrumLogo","VelocityLogo"].includes(n.name?.text))
    if(!logo)throw Error("Missing footer mark")
-   replacements.push([logo.body.getStart(parsed),logo.body.end,'{ return null }'])
+   if(!source.includes("/velocity-nav.svg")) replacements.push([logo.body.getStart(parsed),logo.body.end,'{ return null }'])
    for(const [start,end,value] of replacements.sort((a,b)=>b[0]-a[0]))source=source.slice(0,start)+value+source.slice(end)
+   if(source.includes("/velocity-nav.svg")){
+    const image=fs.readFileSync(path.join(root,"public/velocity-nav.svg")).toString("base64")
+    source=source.replaceAll("/velocity-nav.svg","data:image/svg+xml;base64,"+image)
+   }
   }
 
   const out=dest(file)

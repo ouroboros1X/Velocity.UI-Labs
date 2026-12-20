@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "feature-comparison-matrix-block",
-  "type": "registry:block",
   "title": "Feature Comparison Matrix Block",
   "description": "Filterable capability comparison matrix across Starter, Growth, and Scale plans.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/pricing/feature-comparison-matrix-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/pricing/feature-comparison-matrix-block.tsx",
+      "path": "components/blocks/examples/feature-comparison-matrix-block.tsx",
+      "target": "components/blocks/examples/feature-comparison-matrix-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { FeatureComparisonMatrixBlock, type FeatureComparisonMatrixBlockVariant } from \"@/components/velocity/library/blocks/pricing/feature-comparison-matrix-block\"\n\nexport function Demo({ variant = \"All\" }: { variant?: string }) {\n  return <FeatureComparisonMatrixBlock variant={variant as FeatureComparisonMatrixBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/pricing/feature-comparison-matrix-block.tsx",
+      "target": "components/velocity/library/blocks/pricing/feature-comparison-matrix-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useMemo, useState } from \"react\";\nimport { Check, Minus } from \"lucide-react\";\n\nexport type FeatureComparisonMatrixBlockVariant = \"All\" | \"Security\";\n\nexport interface FeatureComparisonMatrixBlockProps {\n  variant?: FeatureComparisonMatrixBlockVariant;\n  className?: string;\n}\n\nconst CAPABILITIES = [\n  { group: \"Security\", name: \"SAML 2.0 & OIDC SSO\", starter: false, growth: false, scale: true },\n  { group: \"Security\", name: \"Audit Log Retention\", starter: \"7 days\", growth: \"90 days\", scale: \"365 days\" },\n  { group: \"Analytics\", name: \"Live Telemetry Stream\", starter: true, growth: true, scale: true },\n  { group: \"Support\", name: \"Dedicated Slack Channel\", starter: false, growth: true, scale: true },\n];\n\nexport function FeatureComparisonMatrixBlock({\n  variant = \"All\",\n  className = \"\",\n}: FeatureComparisonMatrixBlockProps) {\n  const [group, setGroup] = useState<string>(variant);\n\n  const visible = useMemo(\n    () => (group === \"All\" ? CAPABILITIES : CAPABILITIES.filter((c) => c.group === group)),\n    [group]\n  );\n\n  const renderCell = (val: boolean | string) => {\n    if (typeof val === \"string\") return <span className=\"font-medium\">{val}</span>;\n    return val ? (\n      <Check className=\"mx-auto h-4 w-4 text-emerald-500\" />\n    ) : (\n      <Minus className=\"mx-auto h-4 w-4 text-zinc-400\" />\n    );\n  };\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2 pb-4\">\n        <h3 className=\"text-sm font-semibold\">Capability Matrix</h3>\n        <div className=\"flex gap-1\">\n          {[\"All\", \"Security\", \"Analytics\", \"Support\"].map((g) => (\n            <button\n              key={g}\n              type=\"button\"\n              onClick={() => setGroup(g)}\n              className={`rounded-full px-2.5 py-1 text-xs font-medium ${\n                group === g\n                  ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950\"\n                  : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n              }`}\n            >\n              {g}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <table className=\"w-full text-left text-xs\">\n        <thead>\n          <tr className=\"border-b border-zinc-200 text-zinc-500 dark:border-zinc-800\">\n            <th className=\"py-2 font-medium\">Feature</th>\n            <th className=\"py-2 text-center font-medium\">Starter</th>\n            <th className=\"py-2 text-center font-medium\">Growth</th>\n            <th className=\"py-2 text-center font-medium\">Scale</th>\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-zinc-200 dark:divide-zinc-800\">\n          {visible.map((row) => (\n            <tr key={row.name}>\n              <td className=\"py-2.5 font-medium\">{row.name}</td>\n              <td className=\"py-2.5 text-center\">{renderCell(row.starter)}</td>\n              <td className=\"py-2.5 text-center\">{renderCell(row.growth)}</td>\n              <td className=\"py-2.5 text-center\">{renderCell(row.scale)}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
     }
   ]

@@ -82,3 +82,13 @@
 - All 9 earlier batches committed and pushed to `main`.
 
 Next action: Implement and register Batch 11 of genuine missing components/blocks.
+
+
+## Block branding and verification checkpoint
+
+- Migrated the website block previews to Velocity paths and regenerated 458 block registry resources and bundled CLI resources.
+- Production webpack build, TypeScript, registry and documentation checks passed.
+- Browser checks passed for 764 variants, 1,528 standalone theme previews and 3,056 detail views across 21 sidebar categories.
+- The reachable block source scan found zero matches. The legacy upstream block tree still contains 47 matching lines across 212 files and retains compatibility and provenance paths.
+- Tested a real npm installation and TypeScript compilation of `loading-state` in an isolated project. No package was published.
+- Next action: migrate package source references away from the legacy block tree while retaining required license/provenance evidence, then rerun source, package and browser checks. See `BLOCK_AUDIT.md`.

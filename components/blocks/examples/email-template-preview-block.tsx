@@ -1,6 +1,6 @@
 "use client"
 
-import { EmailTemplatePreviewBlock, type EmailTemplatePreviewBlockVariant } from "@/components/spectrumui/blocks/footers/email-template-preview-block"
+import { EmailTemplatePreviewBlock, type EmailTemplatePreviewBlockVariant } from "@/components/velocity/library/blocks/footers/email-template-preview-block"
 
 export function Demo({ variant = "Desktop" }: { variant?: string }) {
   return <EmailTemplatePreviewBlock variant={variant as EmailTemplatePreviewBlockVariant} />

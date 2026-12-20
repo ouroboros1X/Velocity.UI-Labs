@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "notification-digest-rules-block",
-  "type": "registry:block",
   "title": "Notification Digest Rules Block",
   "description": "Channel notification routing matrix across Email, Slack, and In-App alerts.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/footers/notification-digest-rules-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/footers/notification-digest-rules-block.tsx",
+      "path": "components/blocks/examples/notification-digest-rules-block.tsx",
+      "target": "components/blocks/examples/notification-digest-rules-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { NotificationDigestRulesBlock, type NotificationDigestRulesBlockVariant } from \"@/components/velocity/library/blocks/footers/notification-digest-rules-block\"\n\nexport function Demo({ variant = \"Matrix\" }: { variant?: string }) {\n  return <NotificationDigestRulesBlock variant={variant as NotificationDigestRulesBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/footers/notification-digest-rules-block.tsx",
+      "target": "components/velocity/library/blocks/footers/notification-digest-rules-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { BellRing } from \"lucide-react\";\n\nexport type NotificationDigestRulesBlockVariant = \"Matrix\" | \"Compact\";\n\nexport interface NotificationDigestRulesBlockProps {\n  variant?: NotificationDigestRulesBlockVariant;\n  className?: string;\n}\n\nconst EVENTS = [\"Deployment Failed\", \"New Team Member\", \"Usage Threshold 85%\"];\nconst CHANNELS = [\"Email\", \"Slack\", \"In-App\"] as const;\n\nexport function NotificationDigestRulesBlock({\n  variant = \"Matrix\",\n  className = \"\",\n}: NotificationDigestRulesBlockProps) {\n  const [prefs, setPrefs] = useState<Record<string, boolean>>({\n    \"Deployment Failed:Email\": true,\n    \"Deployment Failed:Slack\": true,\n    \"Deployment Failed:In-App\": true,\n    \"New Team Member:In-App\": true,\n    \"Usage Threshold 85%:Email\": true,\n    \"Usage Threshold 85%:Slack\": true,\n  });\n\n  const toggle = (key: string) => {\n    setPrefs((prev) => ({ ...prev, [key]: !prev[key] }));\n  };\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-4 text-xs font-semibold\">\n        <BellRing className=\"h-4 w-4 text-indigo-500\" />\n        <span>Notification Routing Rules ({variant})</span>\n      </div>\n\n      <table className=\"w-full text-left text-xs\">\n        <thead>\n          <tr className=\"border-b border-zinc-200 text-zinc-500 dark:border-zinc-800\">\n            <th className=\"py-2 font-medium\">Event</th>\n            {CHANNELS.map((c) => (\n              <th key={c} className=\"py-2 text-center font-medium\">\n                {c}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-zinc-200 dark:divide-zinc-800\">\n          {EVENTS.map((ev) => (\n            <tr key={ev}>\n              <td className=\"py-2.5 font-medium\">{ev}</td>\n              {CHANNELS.map((ch) => {\n                const key = `${ev}:${ch}`;\n                const on = Boolean(prefs[key]);\n                return (\n                  <td key={ch} className=\"py-2.5 text-center\">\n                    <button\n                      type=\"button\"\n                      aria-label={`${ev} via ${ch}`}\n                      aria-pressed={on}\n                      onClick={() => toggle(key)}\n                      className={`h-5 w-9 rounded-full p-0.5 transition ${\n                        on ? \"bg-indigo-600\" : \"bg-zinc-300 dark:bg-zinc-700\"\n                      }`}\n                    >\n                      <span\n                        className={`block h-4 w-4 rounded-full bg-white transition ${\n                          on ? \"translate-x-4\" : \"translate-x-0\"\n                        }`}\n                      />\n                    </button>\n                  </td>\n                );\n              })}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
     }
   ]

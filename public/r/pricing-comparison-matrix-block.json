@@ -1,13 +1,17 @@
 {
   "name": "pricing-comparison-matrix-block",
-  "type": "registry:block",
   "title": "Pricing Comparison Matrix Block",
   "description": "Filterable plan comparison matrix across Starter, Growth, and Scale.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "components/blocks/examples/pricing-comparison-matrix-block.tsx",
-      "type": "registry:block",
       "target": "components/blocks/examples/pricing-comparison-matrix-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Check, Minus } from \"lucide-react\";\n\nconst MATRIX = [\n  { group: \"Core\", feature: \"Standalone TSX modules\", starter: true, growth: true, scale: true },\n  { group: \"Core\", feature: \"Dark mode & Tailwind v4 tokens\", starter: true, growth: true, scale: true },\n  { group: \"Automation\", feature: \"Velocity MCP server sync\", starter: false, growth: true, scale: true },\n  { group: \"Governance\", feature: \"Custom provenance & SLA\", starter: false, growth: false, scale: true },\n];\n\nexport function PricingComparisonMatrixBlock({ variant = \"Matrix\" }: { variant?: string }) {\n  const [group, setGroup] = useState<\"All\" | \"Core\" | \"Automation\" | \"Governance\">(\"All\");\n  const rows = group === \"All\" ? MATRIX : MATRIX.filter((r) => r.group === group);\n\n  const Cell = ({ ok }: { ok: boolean }) =>\n    ok ? <Check className=\"mx-auto h-4 w-4 text-emerald-500\" /> : <Minus className=\"mx-auto h-4 w-4 text-zinc-300 dark:text-zinc-700\" />;\n\n  return (\n    <div className=\"w-full max-w-xl space-y-3 rounded-2xl border border-zinc-200 bg-white p-5 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950\">\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <span className=\"text-sm font-semibold text-zinc-900 dark:text-zinc-100\">Plan Comparison ({variant})</span>\n        <div className=\"flex gap-1\">\n          {([\"All\", \"Core\", \"Automation\", \"Governance\"] as const).map((g) => (\n            <button\n              key={g}\n              type=\"button\"\n              onClick={() => setGroup(g)}\n              className={`rounded-lg px-2 py-1 text-[11px] ${\n                group === g ? \"bg-zinc-900 text-white dark:bg-indigo-500\" : \"bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400\"\n              }`}\n            >\n              {g}\n            </button>\n          ))}\n        </div>\n      </div>\n\n      <table className=\"w-full text-left\">\n        <thead>\n          <tr className=\"border-b border-zinc-200 text-[11px] text-zinc-500 dark:border-zinc-800\">\n            <th className=\"py-2 font-medium\">Capability</th>\n            <th className=\"py-2 text-center font-medium\">Starter</th>\n            <th className=\"py-2 text-center font-medium\">Growth</th>\n            <th className=\"py-2 text-center font-medium\">Scale</th>\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-zinc-200 dark:divide-zinc-800\">\n          {rows.map((r) => (\n            <tr key={r.feature}>\n              <td className=\"py-2.5 text-zinc-800 dark:text-zinc-200\">{r.feature}</td>\n              <td className=\"py-2.5\"><Cell ok={r.starter} /></td>\n              <td className=\"py-2.5\"><Cell ok={r.growth} /></td>\n              <td className=\"py-2.5\"><Cell ok={r.scale} /></td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport function Demo({ variant = \"Matrix\" }: { variant?: string }) {\n  return <PricingComparisonMatrixBlock variant={variant} />;\n}\n\nexport default Demo;\n"
     }
   ]

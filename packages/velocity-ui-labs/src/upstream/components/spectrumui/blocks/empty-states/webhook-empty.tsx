@@ -51,7 +51,7 @@ export function WebhookEmpty({
   panelTitle = 'Webhook endpoint',
   title = 'Listening for your first event',
   description = 'This endpoint is live and has not been called yet. Send anything to it — the first delivery appears here with its payload and response.',
-  endpoint = 'https://api.spectrumhq.in/hooks/9f3a1c',
+  endpoint = 'https://api.velocityui.dev/hooks/9f3a1c',
   snippet = 'curl -X POST $ENDPOINT -d \'{"type":"ping"}\'',
   testLabel = 'Send test event',
   firstEvent = FIRST_EVENT,

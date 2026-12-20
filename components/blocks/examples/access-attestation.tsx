@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { AccessAttestation, type AccessDecision } from "@/components/spectrumui/blocks/tables/access-attestation"
+import { AccessAttestation, type AccessDecision } from "@/components/velocity/library/blocks/tables/access-attestation"
 
 const grants = [
   { id: "g1", principal: "Mira Chen", resource: "Build artifacts", role: "Viewer", reason: "The release team uses this grant for weekly checks." },

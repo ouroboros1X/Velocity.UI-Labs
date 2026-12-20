@@ -1,13 +1,17 @@
 {
   "name": "ai-workflow-canvas-block",
-  "type": "registry:block",
   "title": "AI Workflow Canvas Block",
   "description": "Interactive AI prompt composer with model selector and temperature slider.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "components/blocks/examples/ai-workflow-canvas-block.tsx",
-      "type": "registry:block",
       "target": "components/blocks/examples/ai-workflow-canvas-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Play, Sparkles } from \"lucide-react\"\n\nexport default function AiWorkflowCanvasBlock({ variant = \"Compact\" }: { variant?: string }) {\n  const [model, setModel] = React.useState(\"velocity-sonnet-4\")\n  const [temp, setTemp] = React.useState(0.3)\n  const [prompt, setPrompt] = React.useState(\"Generate a responsive billing table with annual toggle.\")\n  const [ran, setRan] = React.useState(false)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-4xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800\">\n        <div className=\"flex items-center gap-2 text-sm font-semibold\">\n          <Sparkles className=\"w-4 h-4 text-emerald-500\" />\n          AI Workflow Composer\n        </div>\n        <div className=\"flex items-center gap-3 text-xs\">\n          <select\n            aria-label=\"Model\"\n            value={model}\n            onChange={(e) => setModel(e.target.value)}\n            className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-1.5\"\n          >\n            <option value=\"velocity-sonnet-4\">velocity-sonnet-4</option>\n            <option value=\"velocity-flash-2\">velocity-flash-2</option>\n          </select>\n          <label className=\"flex items-center gap-2\">\n            Temp: <span className=\"font-mono\">{temp}</span>\n            <input\n              type=\"range\"\n              min={0}\n              max={1}\n              step={0.1}\n              value={temp}\n              onChange={(e) => setTemp(Number(e.target.value))}\n              className=\"w-20 accent-emerald-500\"\n            />\n          </label>\n        </div>\n      </div>\n      <div className=\"mt-4 grid gap-3\">\n        <textarea\n          rows={3}\n          value={prompt}\n          onChange={(e) => setPrompt(e.target.value)}\n          className=\"w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500\"\n        />\n        <div className=\"flex items-center justify-between\">\n          <span className=\"text-xs text-zinc-500\">\n            {ran ? `Executed on ${model} (temp ${temp}) · 142 tokens` : \"Ready to run via Velocity MCP\"}\n          </span>\n          <button\n            type=\"button\"\n            onClick={() => setRan(true)}\n            className=\"inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500\"\n          >\n            <Play className=\"w-3.5 h-3.5\" /> Run Workflow\n          </button>\n        </div>\n      </div>\n    </section>\n  )\n}\n"
     }
   ]

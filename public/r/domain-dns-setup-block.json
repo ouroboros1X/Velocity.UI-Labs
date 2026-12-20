@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "domain-dns-setup-block",
-  "type": "registry:block",
   "title": "Domain DNS Setup Block",
   "description": "Custom domain DNS verification block with A, CNAME, and TXT record copy.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/tables/domain-dns-setup-block.tsx",
+      "path": "components/blocks/examples/domain-dns-setup-block.tsx",
+      "target": "components/blocks/examples/domain-dns-setup-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { DomainDnsSetupBlock, type DomainDnsSetupBlockVariant } from \"@/components/velocity/library/blocks/tables/domain-dns-setup-block\"\n\nexport function Demo({ variant = \"Apex\" }: { variant?: string }) {\n  return <DomainDnsSetupBlock variant={variant as DomainDnsSetupBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/tables/domain-dns-setup-block.tsx",
+      "target": "components/velocity/library/blocks/tables/domain-dns-setup-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { CheckCircle2, Copy, Globe, RefreshCw } from \"lucide-react\";\n\nexport type DomainDnsSetupBlockVariant = \"Apex\" | \"Subdomain\";\n\nexport interface DomainDnsSetupBlockProps {\n  variant?: DomainDnsSetupBlockVariant;\n  className?: string;\n}\n\nconst RECORDS = [\n  { type: \"A\", host: \"@\", value: \"76.76.21.21\" },\n  { type: \"CNAME\", host: \"www\", value: \"cname.velocityui.dev\" },\n  { type: \"TXT\", host: \"_velocity\", value: \"vel-verify=9a82f1c0\" },\n];\n\nexport function DomainDnsSetupBlock({\n  variant = \"Apex\",\n  className = \"\",\n}: DomainDnsSetupBlockProps) {\n  const [verified, setVerified] = useState(false);\n  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);\n\n  const copyVal = (val: string, idx: number) => {\n    navigator.clipboard?.writeText(val).catch(() => {});\n    setCopiedIdx(idx);\n    setTimeout(() => setCopiedIdx(null), 1200);\n  };\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2 pb-4\">\n        <div className=\"flex items-center gap-2 text-xs font-semibold\">\n          <Globe className=\"h-4 w-4 text-emerald-500\" />\n          <span>Custom Domain DNS ({variant})</span>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => setVerified(true)}\n          className=\"inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500\"\n        >\n          {verified ? <CheckCircle2 className=\"h-3.5 w-3.5\" /> : <RefreshCw className=\"h-3.5 w-3.5\" />}\n          {verified ? \"DNS Verified\" : \"Verify Records\"}\n        </button>\n      </div>\n\n      <div className=\"space-y-2\">\n        {RECORDS.map((rec, idx) => (\n          <div\n            key={rec.type}\n            className=\"flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900\"\n          >\n            <div className=\"flex items-center gap-3 font-mono\">\n              <span className=\"w-12 rounded bg-zinc-200 px-1.5 py-0.5 text-center text-[10px] font-bold dark:bg-zinc-800\">\n                {rec.type}\n              </span>\n              <span className=\"text-zinc-500\">{rec.host}</span>\n              <span className=\"font-semibold\">{rec.value}</span>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => copyVal(rec.value, idx)}\n              className=\"inline-flex items-center gap-1 text-[11px] text-indigo-600 dark:text-indigo-400\"\n            >\n              <Copy className=\"h-3 w-3\" />\n              {copiedIdx === idx ? \"Copied\" : \"Copy\"}\n            </button>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
     }
   ]

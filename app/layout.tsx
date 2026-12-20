@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         >
           {children}
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   )

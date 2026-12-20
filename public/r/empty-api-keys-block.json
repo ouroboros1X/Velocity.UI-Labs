@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-api-keys-block",
-  "type": "registry:block",
   "title": "Empty API Keys Block",
   "description": "First-time API keys onboarding state with instant key generation.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/empty-states/empty-api-keys-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/empty-states/empty-api-keys-block.tsx",
+      "path": "components/blocks/examples/empty-api-keys-block.tsx",
+      "target": "components/blocks/examples/empty-api-keys-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { EmptyApiKeysBlock, type EmptyApiKeysBlockVariant } from \"@/components/velocity/library/blocks/empty-states/empty-api-keys-block\"\n\nexport function Demo({ variant = \"Guided\" }: { variant?: string }) {\n  return <EmptyApiKeysBlock variant={variant as EmptyApiKeysBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/empty-states/empty-api-keys-block.tsx",
+      "target": "components/velocity/library/blocks/empty-states/empty-api-keys-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { KeyRound, Plus } from \"lucide-react\";\n\nexport type EmptyApiKeysBlockVariant = \"Guided\" | \"Minimal\";\n\nexport interface EmptyApiKeysBlockProps {\n  variant?: EmptyApiKeysBlockVariant;\n  className?: string;\n}\n\nexport function EmptyApiKeysBlock({\n  variant = \"Guided\",\n  className = \"\",\n}: EmptyApiKeysBlockProps) {\n  const [createdKey, setCreatedKey] = useState<string | null>(null);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-dashed border-zinc-300 bg-white p-6 text-center text-xs text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-500\">\n        <KeyRound className=\"h-5 w-5\" />\n      </div>\n      <h3 className=\"mt-3 text-sm font-semibold\">No API Keys Created Yet ({variant})</h3>\n      <p className=\"mt-1 text-zinc-500 dark:text-zinc-400\">\n        Generate your first scoped secret key to authenticate CLI and MCP requests.\n      </p>\n\n      {createdKey && (\n        <div className=\"mx-auto mt-3 max-w-sm rounded-lg bg-zinc-950 px-3 py-2 font-mono text-[11px] text-emerald-300\">\n          {createdKey}\n        </div>\n      )}\n\n      <button\n        type=\"button\"\n        onClick={() => setCreatedKey(\"vel_live_98c4f1a0e22b4d91\")}\n        className=\"mt-4 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 font-semibold text-white hover:bg-indigo-500\"\n      >\n        <Plus className=\"h-3.5 w-3.5\" />\n        Create First API Key\n      </button>\n    </div>\n  );\n}\n"
     }
   ]

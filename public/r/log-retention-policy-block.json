@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "log-retention-policy-block",
-  "type": "registry:block",
   "title": "Log Retention Policy Block",
   "description": "Compliance log retention configurator with hot/cold storage cost estimate.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/tables/log-retention-policy-block.tsx",
+      "path": "components/blocks/examples/log-retention-policy-block.tsx",
+      "target": "components/blocks/examples/log-retention-policy-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { LogRetentionPolicyBlock, type LogRetentionPolicyBlockVariant } from \"@/components/velocity/library/blocks/tables/log-retention-policy-block\"\n\nexport function Demo({ variant = \"Tiers\" }: { variant?: string }) {\n  return <LogRetentionPolicyBlock variant={variant as LogRetentionPolicyBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/tables/log-retention-policy-block.tsx",
+      "target": "components/velocity/library/blocks/tables/log-retention-policy-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Archive } from \"lucide-react\";\n\nexport type LogRetentionPolicyBlockVariant = \"Tiers\" | \"Compact\";\n\nexport interface LogRetentionPolicyBlockProps {\n  variant?: LogRetentionPolicyBlockVariant;\n  className?: string;\n}\n\nexport function LogRetentionPolicyBlock({\n  variant = \"Tiers\",\n  className = \"\",\n}: LogRetentionPolicyBlockProps) {\n  const [hotDays, setHotDays] = useState(30);\n  const [coldDays, setColdDays] = useState(365);\n\n  const estMonthly = Math.round(hotDays * 1.8 + coldDays * 0.12);\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center justify-between pb-4\">\n        <span className=\"inline-flex items-center gap-2 text-sm font-semibold\">\n          <Archive className=\"h-4 w-4 text-violet-500\" />\n          Log Retention Policy ({variant})\n        </span>\n        <span className=\"font-mono font-semibold text-violet-600 dark:text-violet-400\">\n          ~${estMonthly}/mo\n        </span>\n      </div>\n\n      <div className=\"grid gap-4 sm:grid-cols-2\">\n        <label className=\"block\">\n          <div className=\"flex justify-between font-medium\">\n            <span>Hot Searchable Index</span>\n            <span className=\"font-mono\">{hotDays} days</span>\n          </div>\n          <input\n            type=\"range\"\n            min={7}\n            max={90}\n            value={hotDays}\n            onChange={(e) => setHotDays(Number(e.target.value))}\n            className=\"mt-1.5 w-full accent-violet-500\"\n          />\n        </label>\n\n        <label className=\"block\">\n          <div className=\"flex justify-between font-medium\">\n            <span>Cold S3 Archive</span>\n            <span className=\"font-mono\">{coldDays} days</span>\n          </div>\n          <input\n            type=\"range\"\n            min={30}\n            max={730}\n            step={30}\n            value={coldDays}\n            onChange={(e) => setColdDays(Number(e.target.value))}\n            className=\"mt-1.5 w-full accent-violet-500\"\n          />\n        </label>\n      </div>\n    </div>\n  );\n}\n"
     }
   ]

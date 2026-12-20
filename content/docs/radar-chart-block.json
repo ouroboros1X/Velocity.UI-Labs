@@ -1,0 +1,190 @@
+{
+  "id": "radar-chart-block",
+  "name": "Radar Chart",
+  "category": "Charts",
+  "block": true,
+  "route": "#block/radar-chart",
+  "variants": [
+    {
+      "id": "radar-chart-block",
+      "route": "#block/radar-chart",
+      "label": "Radar Chart",
+      "description": "Radar plots with filled or outline series, circle grids and glow.",
+      "source": "components/blocks/examples/radar-chart-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "recharts",
+        "tailwind-merge"
+      ],
+      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CircleGridRadarChart",
+            "DefaultRadarChart",
+            "GlowingRadarChart",
+            "LinesRadarChart"
+          ],
+          "file": "components/velocity/charts/radar-chart.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/charts/radar-chart.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/radar-chart-block.tsx",
+          "url": "/examples/files/components/blocks/examples/radar-chart-block.tsx.txt"
+        },
+        {
+          "path": "components/velocity/charts/radar-chart.tsx",
+          "url": "/examples/files/components/velocity/charts/radar-chart.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/charts/chart-kit.tsx",
+          "url": "/examples/files/components/velocity/charts/chart-kit.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/radar-chart-block.tsx",
+          "exports": [
+            {
+              "name": "Demo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/charts/radar-chart.tsx",
+          "exports": [
+            {
+              "name": "DefaultRadarChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: VelocityRadarChartProps)",
+              "fields": []
+            },
+            {
+              "name": "LinesRadarChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: VelocityRadarChartProps)",
+              "fields": []
+            },
+            {
+              "name": "CircleGridRadarChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: VelocityRadarChartProps)",
+              "fields": []
+            },
+            {
+              "name": "GlowingRadarChart",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "(props: VelocityRadarChartProps)",
+              "fields": []
+            },
+            {
+              "name": "VelocityRadarChartProps",
+              "kind": "type",
+              "signature": "export interface VelocityRadarChartProps {\n  className?: string;\n  data?: typeof RADAR_METRICS;\n  variant?: RadarFillVariant;\n  gridType?: RadarGridType;\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "fields": [
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "data",
+                  "type": "typeof RADAR_METRICS",
+                  "required": false,
+                  "default": "RADAR_METRICS"
+                },
+                {
+                  "name": "variant",
+                  "type": "RadarFillVariant",
+                  "required": false,
+                  "default": "'filled'"
+                },
+                {
+                  "name": "gridType",
+                  "type": "RadarGridType",
+                  "required": false,
+                  "default": "'polygon'"
+                },
+                {
+                  "name": "glowing",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "showLegend",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "LinesRadarChart",
+        "CircleGridRadarChart",
+        "GlowingRadarChart",
+        "DefaultRadarChart"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "RechartsRadarChart onMouseLeave={() => setActiveKey(null)}",
+        "Radar onMouseEnter={() => setActiveKey('desktop')}",
+        "Radar onMouseEnter={() => setActiveKey('mobile')}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/radar-chart-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Lines",
+        "Circle",
+        "Glowing"
+      ],
+      "control": null
+    }
+  ]
+}

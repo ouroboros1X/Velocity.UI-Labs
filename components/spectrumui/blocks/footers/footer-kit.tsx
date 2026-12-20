@@ -183,7 +183,7 @@ export function IconEnter(props: IconProps) {
    Solid, because a logo drawn in outline is not that logo. */
 
 /** Compatibility name for the Velocity UI brand mark. */
-export function SpectrumLogo(props: IconProps) {
+export function VelocityLogo(props: IconProps) {
   return (
     <svg viewBox="0 0 1444 228" fill="currentColor" aria-hidden="true"
       style={{ mask: 'url(/velocity-nav.svg) center / contain no-repeat' }} {...props}>
@@ -191,6 +191,9 @@ export function SpectrumLogo(props: IconProps) {
     </svg>
   );
 }
+
+/** Compatibility export for existing consumers. */
+export const SpectrumLogo = VelocityLogo;
 
 export function IconGitHub(props: IconProps) {
   return (
@@ -219,7 +222,7 @@ export function IconLinkedIn(props: IconProps) {
 /* ── Brand data ─────────────────────────────────────────────
    Real routes, so the previews link somewhere rather than to `#`. */
 
-export const SPECTRUM = {
+export const VELOCITY = {
   name: 'Velocity UI',
   tagline: 'Animation-ready React components and blocks, with the source on the page.',
   url: '/',
@@ -232,14 +235,14 @@ export interface FooterSocial {
   icon: React.ComponentType<IconProps>;
 }
 
-export const SPECTRUM_SOCIALS: FooterSocial[] = [];
+export const VELOCITY_SOCIALS: FooterSocial[] = [];
 
 export interface FooterLinkGroup {
   title: string;
   links: { label: string; href: string; badge?: string }[];
 }
 
-export const SPECTRUM_GROUPS: FooterLinkGroup[] = [
+export const VELOCITY_GROUPS: FooterLinkGroup[] = [
   {
     title: 'Library',
     links: [
@@ -276,17 +279,17 @@ export const SPECTRUM_GROUPS: FooterLinkGroup[] = [
   {
     title: 'Project',
     links: [
-      { label: 'GitHub', href: 'https://github.com/arihantcodes/spectrum-ui' },
+      { label: 'GitHub', href: 'https://github.com/ouroboros1X/Velocity.UI-Labs' },
       { label: 'Sponsor', href: '/sponsor' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'FAQs', href: '/faqs' },
       { label: 'Founder story', href: '/founder-story' },
-      { label: 'Contact', href: 'https://x.com/arihantcodes' },
+      { label: 'Contact', href: '/docs/guide/introduction' },
     ],
   },
 ];
 
-export const SPECTRUM_LEGAL = [
+export const VELOCITY_LEGAL = [
   { label: 'Privacy', href: '/privacy-policy' },
   { label: 'Terms', href: '/tos' },
   { label: 'License', href: '/docs/license' },
@@ -301,7 +304,7 @@ export type FooterTone = 'auto' | 'dark';
 
 /** The mark and the wordmark, locked up. */
 export function BrandLockup({
-  brand = SPECTRUM.name,
+  brand = VELOCITY.name,
   href = '/',
   tone = 'auto',
   className,
@@ -327,7 +330,7 @@ export function BrandLockup({
             : 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900',
         )}
       >
-        <SpectrumLogo className="h-3.5 w-auto" />
+        <VelocityLogo className="h-3.5 w-auto" />
       </span>
       <span className="whitespace-nowrap text-[14.5px] font-semibold tracking-[-0.3px]">
         {brand}
@@ -338,7 +341,7 @@ export function BrandLockup({
 
 /** The social row. Solid marks, 32px hit area, one hover transition. */
 export function FooterSocials({
-  socials = SPECTRUM_SOCIALS,
+  socials = VELOCITY_SOCIALS,
   tone = 'auto',
   className,
 }: {
@@ -377,10 +380,10 @@ export function FooterSocials({
  * copies, which is the only way they stay identical.
  */
 export function FooterBar({
-  brand = SPECTRUM.name,
+  brand = VELOCITY.name,
   copyright,
-  links = SPECTRUM_LEGAL,
-  socials = SPECTRUM_SOCIALS,
+  links = VELOCITY_LEGAL,
+  socials = VELOCITY_SOCIALS,
   tone = 'auto',
   showLockup = true,
   className,
@@ -406,7 +409,7 @@ export function FooterBar({
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {showLockup && <BrandLockup brand={brand} tone={tone} />}
-          <p className={cn('text-[12px] tabular-nums', muted)}>{copyright ?? SPECTRUM.copyright}</p>
+          <p className={cn('text-[12px] tabular-nums', muted)}>{copyright ?? VELOCITY.copyright}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -431,3 +434,5 @@ export function FooterBar({
     </div>
   );
 }
+
+export { VELOCITY as SPECTRUM, VELOCITY_GROUPS as SPECTRUM_GROUPS, VELOCITY_SOCIALS as SPECTRUM_SOCIALS, VELOCITY_LEGAL as SPECTRUM_LEGAL };

@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckoutUpsellAddonBlock, type CheckoutUpsellAddonBlockVariant } from "@/components/spectrumui/blocks/pricing/checkout-upsell-addon-block"
+import { CheckoutUpsellAddonBlock, type CheckoutUpsellAddonBlockVariant } from "@/components/velocity/library/blocks/pricing/checkout-upsell-addon-block"
 
 export function Demo({ variant = "Checklist" }: { variant?: string }) {
   return <CheckoutUpsellAddonBlock variant={variant as CheckoutUpsellAddonBlockVariant} />

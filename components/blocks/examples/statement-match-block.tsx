@@ -1,4 +1,4 @@
-import { StatementMatchBlock } from "@/components/spectrumui/blocks/tables/statement-match-block"
+import { StatementMatchBlock } from "@/components/velocity/library/blocks/tables/statement-match-block"
 
 const statement = [
   { id: "s1", label: "Cloud hosting", date: "Dec 12", amount: -4800 },

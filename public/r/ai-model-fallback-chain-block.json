@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ai-model-fallback-chain-block",
-  "type": "registry:block",
   "title": "AI Model Fallback Chain Block",
   "description": "Ordered LLM fallback chain with latency budgets and bypass toggles.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+      "path": "components/blocks/examples/ai-model-fallback-chain-block.tsx",
+      "target": "components/blocks/examples/ai-model-fallback-chain-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { AiModelFallbackChainBlock, type AiModelFallbackChainBlockVariant } from \"@/components/velocity/library/blocks/ai-assistants/ai-model-fallback-chain-block\"\n\nexport function Demo({ variant = \"Chain\" }: { variant?: string }) {\n  return <AiModelFallbackChainBlock variant={variant as AiModelFallbackChainBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+      "target": "components/velocity/library/blocks/ai-assistants/ai-model-fallback-chain-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ArrowDown, Cpu } from \"lucide-react\";\n\nexport type AiModelFallbackChainBlockVariant = \"Chain\" | \"Compact\";\n\nexport interface AiModelFallbackChainBlockProps {\n  variant?: AiModelFallbackChainBlockVariant;\n  className?: string;\n}\n\nconst INITIAL_CHAIN = [\n  { id: \"primary\", name: \"Velocity-Pro\", timeoutMs: 2500, enabled: true },\n  { id: \"secondary\", name: \"Velocity-Flash\", timeoutMs: 1200, enabled: true },\n  { id: \"local\", name: \"Velocity-Mini (Edge)\", timeoutMs: 600, enabled: false },\n];\n\nexport function AiModelFallbackChainBlock({\n  variant = \"Chain\",\n  className = \"\",\n}: AiModelFallbackChainBlockProps) {\n  const [nodes, setNodes] = useState(INITIAL_CHAIN);\n\n  const toggle = (id: string) => {\n    setNodes((prev) => prev.map((n) => (n.id === id ? { ...n, enabled: !n.enabled } : n)));\n  };\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-3.5 text-sm font-semibold\">\n        <Cpu className=\"h-4 w-4 text-violet-500\" />\n        <span>Model Fallback Chain ({variant})</span>\n      </div>\n\n      <div className=\"space-y-1.5\">\n        {nodes.map((node, idx) => (\n          <React.Fragment key={node.id}>\n            <div className=\"flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900\">\n              <div>\n                <div className=\"font-semibold\">{node.name}</div>\n                <div className=\"font-mono text-[10px] text-zinc-500\">Timeout: {node.timeoutMs}ms</div>\n              </div>\n              <button\n                type=\"button\"\n                onClick={() => toggle(node.id)}\n                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${\n                  node.enabled\n                    ? \"bg-emerald-500/15 text-emerald-600 dark:text-emerald-400\"\n                    : \"bg-zinc-200 text-zinc-500 dark:bg-zinc-800\"\n                }`}\n              >\n                {node.enabled ? \"Active\" : \"Bypassed\"}\n              </button>\n            </div>\n            {idx < nodes.length - 1 && (\n              <div className=\"flex justify-center text-zinc-400\">\n                <ArrowDown className=\"h-3.5 w-3.5\" />\n              </div>\n            )}\n          </React.Fragment>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
     }
   ]

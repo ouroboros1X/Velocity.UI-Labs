@@ -1,6 +1,6 @@
 "use client"
 
-import { WorkspaceDangerZoneBlock, type WorkspaceDangerZoneBlockVariant } from "@/components/spectrumui/blocks/empty-states/workspace-danger-zone-block"
+import { WorkspaceDangerZoneBlock, type WorkspaceDangerZoneBlockVariant } from "@/components/velocity/library/blocks/empty-states/workspace-danger-zone-block"
 
 export function Demo({ variant = "Confirm" }: { variant?: string }) {
   return <WorkspaceDangerZoneBlock variant={variant as WorkspaceDangerZoneBlockVariant} />

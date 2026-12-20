@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ip-allowlist-rules-block",
-  "type": "registry:block",
   "title": "IP Allowlist Rules Block",
   "description": "Security CIDR allowlist manager with add and remove controls.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/tables/ip-allowlist-rules-block.tsx",
+      "path": "components/blocks/examples/ip-allowlist-rules-block.tsx",
+      "target": "components/blocks/examples/ip-allowlist-rules-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { IpAllowlistRulesBlock, type IpAllowlistRulesBlockVariant } from \"@/components/velocity/library/blocks/tables/ip-allowlist-rules-block\"\n\nexport function Demo({ variant = \"CIDR\" }: { variant?: string }) {\n  return <IpAllowlistRulesBlock variant={variant as IpAllowlistRulesBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/tables/ip-allowlist-rules-block.tsx",
+      "target": "components/velocity/library/blocks/tables/ip-allowlist-rules-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { Plus, Shield, Trash2 } from \"lucide-react\";\n\nexport type IpAllowlistRulesBlockVariant = \"CIDR\" | \"Compact\";\n\nexport interface IpAllowlistRulesBlockProps {\n  variant?: IpAllowlistRulesBlockVariant;\n  className?: string;\n}\n\nconst INITIAL_IPS = [\n  { id: \"ip1\", cidr: \"198.51.100.0/24\", label: \"SF HQ VPN\" },\n  { id: \"ip2\", cidr: \"203.0.113.14/32\", label: \"GitHub Actions Runner\" },\n];\n\nexport function IpAllowlistRulesBlock({\n  variant = \"CIDR\",\n  className = \"\",\n}: IpAllowlistRulesBlockProps) {\n  const [rules, setRules] = useState(INITIAL_IPS);\n  const [cidr, setCidr] = useState(\"\");\n\n  const addIp = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!cidr.trim()) return;\n    setRules((prev) => [...prev, { id: `ip-${Date.now()}`, cidr: cidr.trim(), label: \"Custom Rule\" }]);\n    setCidr(\"\");\n  };\n\n  return (\n    <div\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-5 text-xs text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"flex items-center gap-2 pb-3.5 text-sm font-semibold\">\n        <Shield className=\"h-4 w-4 text-emerald-500\" />\n        <span>IP Allowlist ({variant})</span>\n      </div>\n\n      <div className=\"space-y-2\">\n        {rules.map((r) => (\n          <div\n            key={r.id}\n            className=\"flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900\"\n          >\n            <div>\n              <code className=\"font-mono font-semibold\">{r.cidr}</code>\n              <div className=\"text-[11px] text-zinc-500\">{r.label}</div>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => setRules((prev) => prev.filter((x) => x.id !== r.id))}\n              aria-label={`Remove ${r.cidr}`}\n              className=\"text-zinc-400 hover:text-rose-500\"\n            >\n              <Trash2 className=\"h-3.5 w-3.5\" />\n            </button>\n          </div>\n        ))}\n      </div>\n\n      <form onSubmit={addIp} className=\"mt-3 flex gap-2\">\n        <input\n          type=\"text\"\n          value={cidr}\n          onChange={(e) => setCidr(e.target.value)}\n          placeholder=\"192.0.2.0/24\"\n          className=\"h-8 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 font-mono outline-none dark:border-zinc-800 dark:bg-zinc-900\"\n        />\n        <button\n          type=\"submit\"\n          className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 px-3 font-medium text-white dark:bg-emerald-500 dark:text-zinc-950\"\n        >\n          <Plus className=\"h-3.5 w-3.5\" />\n          Allow\n        </button>\n      </form>\n    </div>\n  );\n}\n"
     }
   ]

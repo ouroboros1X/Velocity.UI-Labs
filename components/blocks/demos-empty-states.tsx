@@ -1,30 +1,30 @@
 'use client';
 
-import { AccessEmpty } from '@/components/spectrumui/blocks/empty-states/access-empty';
-import { ActivityEmpty } from '@/components/spectrumui/blocks/empty-states/activity-empty';
-import { ApiKeyEmpty } from '@/components/spectrumui/blocks/empty-states/api-key-empty';
-import { BoardEmpty } from '@/components/spectrumui/blocks/empty-states/board-empty';
-import { CartEmpty } from '@/components/spectrumui/blocks/empty-states/cart-empty';
-import { ChartEmpty } from '@/components/spectrumui/blocks/empty-states/chart-empty';
-import { ErrorEmpty } from '@/components/spectrumui/blocks/empty-states/error-empty';
-import { FilterEmpty } from '@/components/spectrumui/blocks/empty-states/filter-empty';
-import { InboxEmpty } from '@/components/spectrumui/blocks/empty-states/inbox-empty';
-import { IntegrationEmpty } from '@/components/spectrumui/blocks/empty-states/integration-empty';
-import { InviteEmpty } from '@/components/spectrumui/blocks/empty-states/invite-empty';
-import { LockedEmpty } from '@/components/spectrumui/blocks/empty-states/locked-empty';
-import { MaintenanceEmpty } from '@/components/spectrumui/blocks/empty-states/maintenance-empty';
-import { NotFoundEmpty } from '@/components/spectrumui/blocks/empty-states/not-found-empty';
-import { NotificationEmpty } from '@/components/spectrumui/blocks/empty-states/notification-empty';
-import { OfflineEmpty } from '@/components/spectrumui/blocks/empty-states/offline-empty';
-import { ProjectEmpty } from '@/components/spectrumui/blocks/empty-states/project-empty';
-import { QuotaEmpty } from '@/components/spectrumui/blocks/empty-states/quota-empty';
-import { SavedEmpty } from '@/components/spectrumui/blocks/empty-states/saved-empty';
-import { ScheduleEmpty } from '@/components/spectrumui/blocks/empty-states/schedule-empty';
-import { SearchEmpty } from '@/components/spectrumui/blocks/empty-states/search-empty';
-import { TableEmpty } from '@/components/spectrumui/blocks/empty-states/table-empty';
-import { TrashEmpty } from '@/components/spectrumui/blocks/empty-states/trash-empty';
-import { UploadEmpty } from '@/components/spectrumui/blocks/empty-states/upload-empty';
-import { WebhookEmpty } from '@/components/spectrumui/blocks/empty-states/webhook-empty';
+import { AccessEmpty } from '@/components/velocity/library/blocks/empty-states/access-empty';
+import { ActivityEmpty } from '@/components/velocity/library/blocks/empty-states/activity-empty';
+import { ApiKeyEmpty } from '@/components/velocity/library/blocks/empty-states/api-key-empty';
+import { BoardEmpty } from '@/components/velocity/library/blocks/empty-states/board-empty';
+import { CartEmpty } from '@/components/velocity/library/blocks/empty-states/cart-empty';
+import { ChartEmpty } from '@/components/velocity/library/blocks/empty-states/chart-empty';
+import { ErrorEmpty } from '@/components/velocity/library/blocks/empty-states/error-empty';
+import { FilterEmpty } from '@/components/velocity/library/blocks/empty-states/filter-empty';
+import { InboxEmpty } from '@/components/velocity/library/blocks/empty-states/inbox-empty';
+import { IntegrationEmpty } from '@/components/velocity/library/blocks/empty-states/integration-empty';
+import { InviteEmpty } from '@/components/velocity/library/blocks/empty-states/invite-empty';
+import { LockedEmpty } from '@/components/velocity/library/blocks/empty-states/locked-empty';
+import { MaintenanceEmpty } from '@/components/velocity/library/blocks/empty-states/maintenance-empty';
+import { NotFoundEmpty } from '@/components/velocity/library/blocks/empty-states/not-found-empty';
+import { NotificationEmpty } from '@/components/velocity/library/blocks/empty-states/notification-empty';
+import { OfflineEmpty } from '@/components/velocity/library/blocks/empty-states/offline-empty';
+import { ProjectEmpty } from '@/components/velocity/library/blocks/empty-states/project-empty';
+import { QuotaEmpty } from '@/components/velocity/library/blocks/empty-states/quota-empty';
+import { SavedEmpty } from '@/components/velocity/library/blocks/empty-states/saved-empty';
+import { ScheduleEmpty } from '@/components/velocity/library/blocks/empty-states/schedule-empty';
+import { SearchEmpty } from '@/components/velocity/library/blocks/empty-states/search-empty';
+import { TableEmpty } from '@/components/velocity/library/blocks/empty-states/table-empty';
+import { TrashEmpty } from '@/components/velocity/library/blocks/empty-states/trash-empty';
+import { UploadEmpty } from '@/components/velocity/library/blocks/empty-states/upload-empty';
+import { WebhookEmpty } from '@/components/velocity/library/blocks/empty-states/webhook-empty';
 
 /**
  * The empty-state demos, keyed by block slug.

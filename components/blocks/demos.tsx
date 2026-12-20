@@ -1,42 +1,42 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { LoadingState } from '@/components/spectrumui/blocks/ai-assistants/loading-state';
-import { ReasoningTrace } from '@/components/spectrumui/blocks/ai-assistants/reasoning-trace';
-import { StreamingText } from '@/components/spectrumui/blocks/ai-assistants/streaming-text';
-import { PromptComposer } from '@/components/spectrumui/blocks/ai-assistants/prompt-composer';
-import { ChatEmptyState } from '@/components/spectrumui/blocks/ai-assistants/chat-empty-state';
-import { MessageActions } from '@/components/spectrumui/blocks/ai-assistants/message-actions';
-import { CitationSources } from '@/components/spectrumui/blocks/ai-assistants/citation-sources';
-import { AgentSteps } from '@/components/spectrumui/blocks/ai-assistants/agent-steps';
-import { ToolChips } from '@/components/spectrumui/blocks/ai-assistants/tool-chips';
-import { ApprovalCard } from '@/components/spectrumui/blocks/ai-assistants/approval-card';
-import { ModelSelector } from '@/components/spectrumui/blocks/ai-assistants/model-selector';
-import { UsageMeter } from '@/components/spectrumui/blocks/ai-assistants/usage-meter';
-import { VoiceInput } from '@/components/spectrumui/blocks/ai-assistants/voice-input';
-import { InlineEdit } from '@/components/spectrumui/blocks/ai-assistants/inline-edit';
-import { ThinkingDots } from '@/components/spectrumui/blocks/ai-assistants/thinking-dots';
-import { TaskRows, type TaskRow } from '@/components/spectrumui/blocks/ai-assistants/task-rows';
-import { AgentPlan } from '@/components/spectrumui/blocks/ai-assistants/agent-plan';
+import { LoadingState } from '@/components/velocity/library/blocks/ai-assistants/loading-state';
+import { ReasoningTrace } from '@/components/velocity/library/blocks/ai-assistants/reasoning-trace';
+import { StreamingText } from '@/components/velocity/library/blocks/ai-assistants/streaming-text';
+import { PromptComposer } from '@/components/velocity/library/blocks/ai-assistants/prompt-composer';
+import { ChatEmptyState } from '@/components/velocity/library/blocks/ai-assistants/chat-empty-state';
+import { MessageActions } from '@/components/velocity/library/blocks/ai-assistants/message-actions';
+import { CitationSources } from '@/components/velocity/library/blocks/ai-assistants/citation-sources';
+import { AgentSteps } from '@/components/velocity/library/blocks/ai-assistants/agent-steps';
+import { ToolChips } from '@/components/velocity/library/blocks/ai-assistants/tool-chips';
+import { ApprovalCard } from '@/components/velocity/library/blocks/ai-assistants/approval-card';
+import { ModelSelector } from '@/components/velocity/library/blocks/ai-assistants/model-selector';
+import { UsageMeter } from '@/components/velocity/library/blocks/ai-assistants/usage-meter';
+import { VoiceInput } from '@/components/velocity/library/blocks/ai-assistants/voice-input';
+import { InlineEdit } from '@/components/velocity/library/blocks/ai-assistants/inline-edit';
+import { ThinkingDots } from '@/components/velocity/library/blocks/ai-assistants/thinking-dots';
+import { TaskRows, type TaskRow } from '@/components/velocity/library/blocks/ai-assistants/task-rows';
+import { AgentPlan } from '@/components/velocity/library/blocks/ai-assistants/agent-plan';
 import {
   WebSearch,
   type SearchResult,
-} from '@/components/spectrumui/blocks/ai-assistants/web-search';
-import { DiffView } from '@/components/spectrumui/blocks/ai-assistants/diff-view';
-import { CodeBlock } from '@/components/spectrumui/blocks/ai-assistants/code-block';
-import { InsightCards } from '@/components/spectrumui/blocks/ai-assistants/insight-cards';
-import { ErrorState } from '@/components/spectrumui/blocks/ai-assistants/error-state';
-import { QuotaBanner } from '@/components/spectrumui/blocks/ai-assistants/quota-banner';
+} from '@/components/velocity/library/blocks/ai-assistants/web-search';
+import { DiffView } from '@/components/velocity/library/blocks/ai-assistants/diff-view';
+import { CodeBlock } from '@/components/velocity/library/blocks/ai-assistants/code-block';
+import { InsightCards } from '@/components/velocity/library/blocks/ai-assistants/insight-cards';
+import { ErrorState } from '@/components/velocity/library/blocks/ai-assistants/error-state';
+import { QuotaBanner } from '@/components/velocity/library/blocks/ai-assistants/quota-banner';
 import {
   MemoryChips,
   type MemoryItem,
-} from '@/components/spectrumui/blocks/ai-assistants/memory-chips';
+} from '@/components/velocity/library/blocks/ai-assistants/memory-chips';
 import {
   SuggestionBanner,
   type SuggestionState,
-} from '@/components/spectrumui/blocks/ai-assistants/suggestion-banner';
-import { StatusTracker } from '@/components/spectrumui/blocks/ai-assistants/status-tracker';
-import { ConversationList } from '@/components/spectrumui/blocks/ai-assistants/conversation-list';
+} from '@/components/velocity/library/blocks/ai-assistants/suggestion-banner';
+import { StatusTracker } from '@/components/velocity/library/blocks/ai-assistants/status-tracker';
+import { ConversationList } from '@/components/velocity/library/blocks/ai-assistants/conversation-list';
 import {
   PORTSIDE_CITATIONS,
   PORTSIDE_GREETING,
@@ -45,44 +45,44 @@ import {
   PORTSIDE_SUGGESTED_PROMPTS,
   PORTSIDE_TOOL_CALLS,
   PORTSIDE_USAGE,
-} from '@/components/spectrumui/blocks/ai-assistants/_fixtures/conversation';
-import { PaymentsTable } from '@/components/spectrumui/blocks/tables/payments-table';
-import { TeamMembersTable } from '@/components/spectrumui/blocks/tables/team-members-table';
-import { InvoicesTable } from '@/components/spectrumui/blocks/tables/invoices-table';
-import { OrdersTable } from '@/components/spectrumui/blocks/tables/orders-table';
-import { CustomersTable } from '@/components/spectrumui/blocks/tables/customers-table';
-import { ApiKeysTable } from '@/components/spectrumui/blocks/tables/api-keys-table';
-import { AuditLogTable } from '@/components/spectrumui/blocks/tables/audit-log-table';
-import { DeploymentsTable } from '@/components/spectrumui/blocks/tables/deployments-table';
-import { FeatureFlagsTable } from '@/components/spectrumui/blocks/tables/feature-flags-table';
-import { TicketsTable } from '@/components/spectrumui/blocks/tables/tickets-table';
-import { TopPagesTable } from '@/components/spectrumui/blocks/tables/top-pages-table';
-import { MarketTable } from '@/components/spectrumui/blocks/tables/market-table';
-import { InventoryTable } from '@/components/spectrumui/blocks/tables/inventory-table';
-import { LeaderboardTable } from '@/components/spectrumui/blocks/tables/leaderboard-table';
-import { FilesTable } from '@/components/spectrumui/blocks/tables/files-table';
+} from '@/components/velocity/library/blocks/ai-assistants/_fixtures/conversation';
+import { PaymentsTable } from '@/components/velocity/library/blocks/tables/payments-table';
+import { TeamMembersTable } from '@/components/velocity/library/blocks/tables/team-members-table';
+import { InvoicesTable } from '@/components/velocity/library/blocks/tables/invoices-table';
+import { OrdersTable } from '@/components/velocity/library/blocks/tables/orders-table';
+import { CustomersTable } from '@/components/velocity/library/blocks/tables/customers-table';
+import { ApiKeysTable } from '@/components/velocity/library/blocks/tables/api-keys-table';
+import { AuditLogTable } from '@/components/velocity/library/blocks/tables/audit-log-table';
+import { DeploymentsTable } from '@/components/velocity/library/blocks/tables/deployments-table';
+import { FeatureFlagsTable } from '@/components/velocity/library/blocks/tables/feature-flags-table';
+import { TicketsTable } from '@/components/velocity/library/blocks/tables/tickets-table';
+import { TopPagesTable } from '@/components/velocity/library/blocks/tables/top-pages-table';
+import { MarketTable } from '@/components/velocity/library/blocks/tables/market-table';
+import { InventoryTable } from '@/components/velocity/library/blocks/tables/inventory-table';
+import { LeaderboardTable } from '@/components/velocity/library/blocks/tables/leaderboard-table';
+import { FilesTable } from '@/components/velocity/library/blocks/tables/files-table';
 import { CHART_BLOCK_DEMOS } from '@/components/blocks/chart-demos';
 import { FOOTER_DEMOS } from '@/components/blocks/demos-footers';
 import { EMPTY_STATE_DEMOS } from '@/components/blocks/demos-empty-states';
-import { BannerTiers } from '@/components/spectrumui/blocks/pricing/banner-tiers';
-import { ReceiptTiers } from '@/components/spectrumui/blocks/pricing/receipt-tiers';
-import { BlueprintTiers } from '@/components/spectrumui/blocks/pricing/blueprint-tiers';
-import { DarkMatrix } from '@/components/spectrumui/blocks/pricing/dark-matrix';
-import { GradientTiers } from '@/components/spectrumui/blocks/pricing/gradient-tiers';
-import { OffsetTiers } from '@/components/spectrumui/blocks/pricing/offset-tiers';
-import { SerifTiers } from '@/components/spectrumui/blocks/pricing/serif-tiers';
+import { BannerTiers } from '@/components/velocity/library/blocks/pricing/banner-tiers';
+import { ReceiptTiers } from '@/components/velocity/library/blocks/pricing/receipt-tiers';
+import { BlueprintTiers } from '@/components/velocity/library/blocks/pricing/blueprint-tiers';
+import { DarkMatrix } from '@/components/velocity/library/blocks/pricing/dark-matrix';
+import { GradientTiers } from '@/components/velocity/library/blocks/pricing/gradient-tiers';
+import { OffsetTiers } from '@/components/velocity/library/blocks/pricing/offset-tiers';
+import { SerifTiers } from '@/components/velocity/library/blocks/pricing/serif-tiers';
 import {
   CORMORANT_PLANS,
   NORTHGATE_TIERS,
   PORTSIDE_COMPARISON,
   PORTSIDE_LADDER,
   PORTSIDE_PLANS,
-} from '@/components/spectrumui/blocks/pricing/_fixtures/plans';
+} from '@/components/velocity/library/blocks/pricing/_fixtures/plans';
 import type {
   Attachment,
   ToolCall,
   ToolCallStatus,
-} from '@/components/spectrumui/blocks/ai-assistants/types';
+} from '@/components/velocity/library/blocks/ai-assistants/types';
 
 /* Per-block arrangements of the shared price book: each reference design shows
    three tiers, so every demo picks its three and adjusts only presentation

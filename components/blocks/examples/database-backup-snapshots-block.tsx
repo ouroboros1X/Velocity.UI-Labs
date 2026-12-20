@@ -1,6 +1,6 @@
 "use client"
 
-import { DatabaseBackupSnapshotsBlock, type DatabaseBackupSnapshotsBlockVariant } from "@/components/spectrumui/blocks/tables/database-backup-snapshots-block"
+import { DatabaseBackupSnapshotsBlock, type DatabaseBackupSnapshotsBlockVariant } from "@/components/velocity/library/blocks/tables/database-backup-snapshots-block"
 
 export function Demo({ variant = "Snapshots" }: { variant?: string }) {
   return <DatabaseBackupSnapshotsBlock variant={variant as DatabaseBackupSnapshotsBlockVariant} />

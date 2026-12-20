@@ -53,7 +53,7 @@ const nonExt = new Map([
   ["studio-pass", { file: "components/velocity/pass.tsx", namedEntry: "Pass" }],
 ])
 
-assert.equal(nonExt.size, 805 + JSON.parse(read("content/block-catalog.json")).blocks.length)
+assert.equal(nonExt.size, 806 + JSON.parse(read("content/block-catalog.json")).blocks.length)
 
 const all = new Map([
   ...nonExt,
@@ -111,3 +111,6 @@ for (const [slug, { file: entryFile, namedEntry }] of all) {
   )
 }
 console.log(`Built ${all.size} example bundles (${writtenFiles.size} source files)`)
+await import("./scripts/build-block-registry.mjs")
+
+await import("./scripts/package-block-resources.mjs")

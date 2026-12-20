@@ -107,12 +107,12 @@ export const SPECTRUM_COLUMNS: { groups: FooterLinkGroup[] }[] = [
     groups: [
       SPECTRUM_SITEMAP[3],
       {
-        title: 'Compare',
+        title: 'Explore',
         links: [
-          { label: 'vs MUI', href: '/compare' },
-          { label: 'vs Chakra', href: '/compare' },
-          { label: 'vs Mantine', href: '/compare' },
-          { label: 'vs Flowbite', href: '/compare' },
+          { label: 'Components', href: '/docs/components' },
+          { label: 'Blocks', href: '/blocks' },
+          { label: 'Installation', href: '/docs/installation' },
+          { label: 'MCP', href: '/docs/mcp' },
         ],
       },
     ],

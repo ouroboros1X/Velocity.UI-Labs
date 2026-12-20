@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "footer-sitemap-newsletter-block",
-  "type": "registry:block",
   "title": "Footer Sitemap Newsletter Block",
   "description": "Full-width product footer with sitemap columns and newsletter signup.",
+  "type": "registry:block",
   "dependencies": [
     "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
-      "path": "components/spectrumui/blocks/footers/footer-sitemap-newsletter-block.tsx",
-      "type": "registry:component",
-      "target": "components/spectrumui/blocks/footers/footer-sitemap-newsletter-block.tsx",
+      "path": "components/blocks/examples/footer-sitemap-newsletter-block.tsx",
+      "target": "components/blocks/examples/footer-sitemap-newsletter-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport { FooterSitemapNewsletterBlock, type FooterSitemapNewsletterBlockVariant } from \"@/components/velocity/library/blocks/footers/footer-sitemap-newsletter-block\"\n\nexport function Demo({ variant = \"Full\" }: { variant?: string }) {\n  return <FooterSitemapNewsletterBlock variant={variant as FooterSitemapNewsletterBlockVariant} />\n}\n\nexport default Demo\n"
+    },
+    {
+      "path": "components/velocity/library/blocks/footers/footer-sitemap-newsletter-block.tsx",
+      "target": "components/velocity/library/blocks/footers/footer-sitemap-newsletter-block.tsx",
+      "type": "registry:block",
       "content": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { CheckCircle2, Send } from \"lucide-react\";\n\nexport type FooterSitemapNewsletterBlockVariant = \"Full\" | \"Compact\";\n\nexport interface FooterSitemapNewsletterBlockProps {\n  variant?: FooterSitemapNewsletterBlockVariant;\n  className?: string;\n}\n\nconst COLUMNS = [\n  { heading: \"Product\", links: [\"Components\", \"Blocks\", \"Templates\", \"Changelog\"] },\n  { heading: \"Developers\", links: [\"Documentation\", \"CLI\", \"MCP Server\", \"Registry\"] },\n  { heading: \"Company\", links: [\"About\", \"Security\", \"License\", \"Contact\"] },\n];\n\nexport function FooterSitemapNewsletterBlock({\n  variant = \"Full\",\n  className = \"\",\n}: FooterSitemapNewsletterBlockProps) {\n  const [email, setEmail] = useState(\"\");\n  const [joined, setJoined] = useState(false);\n\n  const submit = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!email.includes(\"@\")) return;\n    setJoined(true);\n  };\n\n  return (\n    <footer\n      className={`w-full rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${className}`}\n    >\n      <div className=\"grid gap-6 lg:grid-cols-5\">\n        <div className=\"lg:col-span-2\">\n          <div className=\"text-sm font-bold\">Velocity UI</div>\n          <p className=\"mt-1.5 text-xs text-zinc-500 dark:text-zinc-400\">\n            Production React & Tailwind components ({variant} footer).\n          </p>\n          {joined ? (\n            <div className=\"mt-3 inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400\">\n              <CheckCircle2 className=\"h-4 w-4\" />\n              Subscribed {email}\n            </div>\n          ) : (\n            <form onSubmit={submit} className=\"mt-3 flex gap-2\">\n              <input\n                type=\"email\"\n                value={email}\n                onChange={(e) => setEmail(e.target.value)}\n                placeholder=\"you@domain.com\"\n                className=\"h-8 flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs outline-none dark:border-zinc-800 dark:bg-zinc-900\"\n              />\n              <button\n                type=\"submit\"\n                className=\"inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 px-3 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-950\"\n              >\n                <Send className=\"h-3 w-3\" />\n                Join\n              </button>\n            </form>\n          )}\n        </div>\n\n        <div className=\"grid grid-cols-3 gap-4 lg:col-span-3\">\n          {COLUMNS.map((col) => (\n            <div key={col.heading}>\n              <div className=\"text-xs font-semibold\">{col.heading}</div>\n              <ul className=\"mt-2 space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400\">\n                {col.links.map((l) => (\n                  <li key={l}>{l}</li>\n                ))}\n              </ul>\n            </div>\n          ))}\n        </div>\n      </div>\n    </footer>\n  );\n}\n"
     }
   ]

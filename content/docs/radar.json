@@ -10,31 +10,39 @@
       "route": "#ui/radar",
       "label": "Radar",
       "description": "Radar interactive Velocity UI component.",
-      "source": "components/blocks/examples/radar.tsx",
+      "source": "app/registry/radar/radar-demo.tsx",
       "entry": "default",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "recharts",
-        "tailwind-merge"
-      ],
-      "install": "npm install clsx@^2.1.0 framer-motion@^12.23.24 recharts@^2.15.3 tailwind-merge@^2.3.0",
+      "dependencies": [],
+      "install": "",
       "parts": [
         {
           "names": [
-            "CircleGridRadarChart",
-            "DefaultRadarChart",
-            "GlowingRadarChart",
-            "LinesRadarChart"
+            "VelocityViewportCanvas"
           ],
-          "file": "app/registry/charts/radar-chart.tsx"
+          "file": "components/velocity/velocity-viewport-canvas.tsx"
+        },
+        {
+          "names": [
+            "Radar"
+          ],
+          "file": "components/velocity/rb/radar.tsx"
         }
       ],
       "sourceFacts": [
         {
-          "file": "app/registry/charts/radar-chart.tsx",
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
           "facts": [
-            "Local React state"
+            "Local React state",
+            "React effects",
+            "Browser APIs"
+          ]
+        },
+        {
+          "file": "components/velocity/rb/radar.tsx",
+          "facts": [
+            "React effects",
+            "Browser APIs",
+            "Reduced-motion handling"
           ]
         }
       ],
@@ -50,119 +58,456 @@
       },
       "files": [
         {
-          "path": "components/blocks/examples/radar.tsx",
-          "url": "/examples/files/components/blocks/examples/radar.tsx.txt"
+          "path": "app/registry/radar/radar-demo.tsx",
+          "url": "/examples/files/app/registry/radar/radar-demo.tsx.txt"
         },
         {
-          "path": "app/registry/charts/radar-chart.tsx",
-          "url": "/examples/files/app/registry/charts/radar-chart.tsx.txt"
+          "path": "components/velocity/velocity-viewport-canvas.tsx",
+          "url": "/examples/files/components/velocity/velocity-viewport-canvas.tsx.txt"
         },
         {
-          "path": "lib/utils.ts",
-          "url": "/examples/files/lib/utils.ts.txt"
-        },
-        {
-          "path": "app/registry/charts/chart-kit.tsx",
-          "url": "/examples/files/app/registry/charts/chart-kit.tsx.txt"
+          "path": "components/velocity/rb/radar.tsx",
+          "url": "/examples/files/components/velocity/rb/radar.tsx.txt"
         }
       ],
       "interfaces": [
         {
-          "file": "components/blocks/examples/radar.tsx",
+          "file": "app/registry/radar/radar-demo.tsx",
           "exports": [
             {
-              "name": "Demo",
+              "name": "RadarDemo",
               "defaultExport": true,
               "kind": "function",
-              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/velocity-viewport-canvas.tsx",
+          "exports": [
+            {
+              "name": "VelocityViewportCanvas",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  children,\n  rootMargin = \"160px\",\n  className = \"\",\n  minHeight = 220,\n  requireWebGL = false,\n  fallback,\n}: VelocityViewportCanvasProps)",
               "fields": [
                 {
-                  "name": "variant",
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
                   "type": "string",
                   "required": false,
-                  "default": "\"Default\""
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VelocityViewportCanvasProps",
+              "kind": "type",
+              "signature": "export interface VelocityViewportCanvasProps {\n  children: React.ReactNode\n  rootMargin?: string\n  className?: string\n  minHeight?: number | string\n  requireWebGL?: boolean\n  fallback?: React.ReactNode\n}",
+              "fields": [
+                {
+                  "name": "children",
+                  "type": "React.ReactNode",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "rootMargin",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"160px\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"\""
+                },
+                {
+                  "name": "minHeight",
+                  "type": "number | string",
+                  "required": false,
+                  "default": "220"
+                },
+                {
+                  "name": "requireWebGL",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "fallback",
+                  "type": "React.ReactNode",
+                  "required": false,
+                  "default": "—"
                 }
               ]
             }
           ]
         },
         {
-          "file": "app/registry/charts/radar-chart.tsx",
+          "file": "components/velocity/rb/radar.tsx",
           "exports": [
             {
-              "name": "DefaultRadarChart",
-              "defaultExport": false,
+              "name": "Radar",
+              "defaultExport": true,
               "kind": "function",
-              "signature": "(props: SpectrumRadarChartProps)",
-              "fields": []
-            },
-            {
-              "name": "LinesRadarChart",
-              "defaultExport": false,
-              "kind": "function",
-              "signature": "(props: SpectrumRadarChartProps)",
-              "fields": []
-            },
-            {
-              "name": "CircleGridRadarChart",
-              "defaultExport": false,
-              "kind": "function",
-              "signature": "(props: SpectrumRadarChartProps)",
-              "fields": []
-            },
-            {
-              "name": "GlowingRadarChart",
-              "defaultExport": false,
-              "kind": "function",
-              "signature": "(props: SpectrumRadarChartProps)",
-              "fields": []
-            },
-            {
-              "name": "SpectrumRadarChartProps",
-              "kind": "type",
-              "signature": "export interface SpectrumRadarChartProps {\n  className?: string;\n  data?: typeof RADAR_METRICS;\n  variant?: RadarFillVariant;\n  gridType?: RadarGridType;\n  glowing?: boolean;\n  isLoading?: boolean;\n  showLegend?: boolean;\n}",
+              "signature": "({\n  color = '#3ef09a',\n  backgroundColor = 'transparent',\n  mode = 'sweep',\n  speed = 1,\n  trail = 0.35,\n  scale = 0.9,\n  ringCount = 6,\n  spokeCount = 12,\n  ticks = true,\n  targets = 6,\n  clutter = 0.35,\n  glow = 1,\n  brightness = 1,\n  gridOpacity = 1,\n  lineWidth = 1,\n  tilt = 0,\n  centerX = 0.5,\n  centerY = 0.5,\n  mouseInteraction = true,\n  intro = true,\n  grain = 0.03,\n  fade = 0,\n  opacity = 1,\n  lightMode = false,\n  paused = false,\n  dpr,\n  className = '',\n  ...rest\n}: RadarProps)",
               "fields": [
                 {
-                  "name": "className",
+                  "name": "color",
                   "type": "string",
+                  "required": false,
+                  "default": "'#3ef09a'"
+                },
+                {
+                  "name": "backgroundColor",
+                  "type": "string",
+                  "required": false,
+                  "default": "'transparent'"
+                },
+                {
+                  "name": "mode",
+                  "type": "RadarMode",
+                  "required": false,
+                  "default": "'sweep'"
+                },
+                {
+                  "name": "speed",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "trail",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "ringCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "spokeCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "ticks",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "targets",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "clutter",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "gridOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lineWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "centerX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "centerY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.03"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
                   "required": false,
                   "default": "—"
                 },
                 {
-                  "name": "data",
-                  "type": "typeof RADAR_METRICS",
+                  "name": "className",
+                  "type": "See parameter type",
+                  "required": null,
+                  "default": "''"
+                }
+              ]
+            },
+            {
+              "name": "RadarProps",
+              "kind": "type",
+              "signature": "export interface RadarProps extends HTMLAttributes<HTMLDivElement> {\n  color?: string;\n  backgroundColor?: string;\n  mode?: RadarMode;\n  speed?: number;\n  trail?: number;\n  scale?: number;\n  ringCount?: number;\n  spokeCount?: number;\n  ticks?: boolean;\n  targets?: number;\n  clutter?: number;\n  glow?: number;\n  brightness?: number;\n  gridOpacity?: number;\n  lineWidth?: number;\n  tilt?: number;\n  centerX?: number;\n  centerY?: number;\n  mouseInteraction?: boolean;\n  intro?: boolean;\n  grain?: number;\n  fade?: number;\n  opacity?: number;\n  lightMode?: boolean;\n  paused?: boolean;\n  dpr?: number;\n}",
+              "fields": [
+                {
+                  "name": "color",
+                  "type": "string",
                   "required": false,
-                  "default": "RADAR_METRICS"
+                  "default": "'#3ef09a'"
                 },
                 {
-                  "name": "variant",
-                  "type": "RadarFillVariant",
+                  "name": "backgroundColor",
+                  "type": "string",
                   "required": false,
-                  "default": "'filled'"
+                  "default": "'transparent'"
                 },
                 {
-                  "name": "gridType",
-                  "type": "RadarGridType",
+                  "name": "mode",
+                  "type": "RadarMode",
                   "required": false,
-                  "default": "'polygon'"
+                  "default": "'sweep'"
                 },
                 {
-                  "name": "glowing",
-                  "type": "boolean",
+                  "name": "speed",
+                  "type": "number",
                   "required": false,
-                  "default": "false"
+                  "default": "1"
                 },
                 {
-                  "name": "isLoading",
-                  "type": "boolean",
+                  "name": "trail",
+                  "type": "number",
                   "required": false,
-                  "default": "false"
+                  "default": "0.35"
                 },
                 {
-                  "name": "showLegend",
+                  "name": "scale",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.9"
+                },
+                {
+                  "name": "ringCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "spokeCount",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "ticks",
                   "type": "boolean",
                   "required": false,
                   "default": "true"
+                },
+                {
+                  "name": "targets",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "clutter",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.35"
+                },
+                {
+                  "name": "glow",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "brightness",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "gridOpacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lineWidth",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "tilt",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "centerX",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "centerY",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.5"
+                },
+                {
+                  "name": "mouseInteraction",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "intro",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "grain",
+                  "type": "number",
+                  "required": false,
+                  "default": "0.03"
+                },
+                {
+                  "name": "fade",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "opacity",
+                  "type": "number",
+                  "required": false,
+                  "default": "1"
+                },
+                {
+                  "name": "lightMode",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "paused",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "false"
+                },
+                {
+                  "name": "dpr",
+                  "type": "number",
+                  "required": false,
+                  "default": "—"
                 }
               ]
             }
@@ -170,21 +515,15 @@
         }
       ],
       "elements": [
-        "LinesRadarChart",
-        "CircleGridRadarChart",
-        "GlowingRadarChart",
-        "DefaultRadarChart"
+        "VelocityViewportCanvas",
+        "Radar"
       ],
       "sampleText": [],
       "attributes": [],
-      "events": [
-        "RechartsRadarChart onMouseLeave={() => setActiveKey(null)}",
-        "Radar onMouseEnter={() => setActiveKey('desktop')}",
-        "Radar onMouseEnter={() => setActiveKey('mobile')}"
-      ],
+      "events": [],
       "responsive": [],
       "tokens": [],
-      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/radar\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/radar/radar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
       "url": null,
       "external": false,
       "options": [],

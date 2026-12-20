@@ -9,7 +9,7 @@ import {
   HatchedAreaChart,
   SolidAreaChart,
   StackedAreaChart,
-} from '@/app/registry/charts/area-chart';
+} from '@/components/velocity/charts/area-chart';
 import {
   DefaultBarChart,
   DuotoneBarChart,
@@ -21,29 +21,29 @@ import {
   PercentBarChart,
   StackedBarChart,
   StrippedBarChart,
-} from '@/app/registry/charts/bar-chart';
+} from '@/components/velocity/charts/bar-chart';
 import {
   DefaultCalendarHeatmap,
   DeploysCalendarHeatmap,
-} from '@/app/registry/charts/calendar-heatmap';
+} from '@/components/velocity/charts/calendar-heatmap';
 import {
   DefaultCandlestickChart,
   HollowCandlestickChart,
   StockCandlestickChart,
   VolumeCandlestickChart,
-} from '@/app/registry/charts/candlestick-chart';
-import { FetchRecipe, QueryRecipe, StreamRecipe } from '@/app/registry/charts/chart-data';
-import { DefaultCohortChart, WeeklyCohortChart } from '@/app/registry/charts/cohort-chart';
+} from '@/components/velocity/charts/candlestick-chart';
+import { FetchRecipe, QueryRecipe, StreamRecipe } from '@/components/velocity/charts/chart-data';
+import { DefaultCohortChart, WeeklyCohortChart } from '@/components/velocity/charts/cohort-chart';
 import {
   DashedComposedChart,
   DefaultComposedChart,
   DuotoneComposedChart,
   GlowingComposedChart,
   HatchedComposedChart,
-} from '@/app/registry/charts/composed-chart';
-import { BitcoinDepthChart, DefaultDepthChart } from '@/app/registry/charts/depth-chart';
-import { DefaultHistogramChart, OrderValueHistogram } from '@/app/registry/charts/histogram-chart';
-import { DefaultIndicatorChart, StockIndicatorChart } from '@/app/registry/charts/indicator-chart';
+} from '@/components/velocity/charts/composed-chart';
+import { BitcoinDepthChart, DefaultDepthChart } from '@/components/velocity/charts/depth-chart';
+import { DefaultHistogramChart, OrderValueHistogram } from '@/components/velocity/charts/histogram-chart';
+import { DefaultIndicatorChart, StockIndicatorChart } from '@/components/velocity/charts/indicator-chart';
 import {
   BumpLineChart,
   DashedLineChart,
@@ -51,7 +51,7 @@ import {
   GlowingLineChart,
   GradientLineChart,
   StepLineChart,
-} from '@/app/registry/charts/line-chart';
+} from '@/components/velocity/charts/line-chart';
 import {
   AreaMarketChart,
   BitcoinMarketChart,
@@ -59,38 +59,38 @@ import {
   DefaultMarketChart,
   LiveMarketChart,
   StockMarketChart,
-} from '@/app/registry/charts/market-chart';
+} from '@/components/velocity/charts/market-chart';
 import {
   DefaultOrderBook,
   EthereumOrderBook,
   LiveOrderBook,
-} from '@/app/registry/charts/order-book';
+} from '@/components/velocity/charts/order-book';
 import {
   DefaultPieChart,
   DonutPieChart,
   GlowingPieChart,
   LabeledPieChart,
   PaddedPieChart,
-} from '@/app/registry/charts/pie-chart';
-import { DefaultPortfolioChart, FlatPortfolioChart } from '@/app/registry/charts/portfolio-chart';
+} from '@/components/velocity/charts/pie-chart';
+import { DefaultPortfolioChart, FlatPortfolioChart } from '@/components/velocity/charts/portfolio-chart';
 import {
   ComparePriceChart,
   DefaultPriceChart,
   StockPriceChart,
   TvlPriceChart,
-} from '@/app/registry/charts/price-chart';
+} from '@/components/velocity/charts/price-chart';
 import {
   CircleGridRadarChart,
   DefaultRadarChart,
   GlowingRadarChart,
   LinesRadarChart,
-} from '@/app/registry/charts/radar-chart';
+} from '@/components/velocity/charts/radar-chart';
 import {
   DefaultRadialChart,
   GlowingRadialChart,
   SemiRadialChart,
-} from '@/app/registry/charts/radial-chart';
-import { BudgetStatCards, DefaultStatCards } from '@/app/registry/charts/stat-cards';
+} from '@/components/velocity/charts/radial-chart';
+import { BudgetStatCards, DefaultStatCards } from '@/components/velocity/charts/stat-cards';
 
 /**
  * Live previews for the Charts category. Each chart type is one block whose
@@ -293,7 +293,7 @@ export const CHART_BLOCK_DEMOS: Record<string, (variant: string) => React.ReactN
         return <DefaultPriceChart />;
     }
   },
-  radar: (variant) => {
+  "radar-chart-block": (variant) => {
     switch (variant) {
       case 'Lines':
         return <LinesRadarChart />;

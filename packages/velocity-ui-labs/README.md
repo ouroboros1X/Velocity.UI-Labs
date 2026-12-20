@@ -38,3 +38,13 @@ Velocity UI packages ship with clean React + TypeScript source and MIT / Apache-
 ## Registry
 
 `velocity-ui-labs/registry.json` exposes schema version 1. The accompanying `registry.schema.json` describes the fields. IDs correspond to catalog examples. Empty variants or assets indicate no separately recorded items. Source paths refer to the package source tree. Documentation paths refer to the local Velocity UI site.
+
+### Install block source
+
+From a React, TypeScript and Tailwind CSS 4 project with the `@/` alias pointing to the project root:
+
+```sh
+npx velocity-ui-labs add blocks/loading-state
+```
+
+The CLI installs dependencies and writes the block and its local imports into the project. Existing files with different contents are preserved and cause the command to stop. Use `npx velocity-ui-labs search <keyword>` to find blocks.

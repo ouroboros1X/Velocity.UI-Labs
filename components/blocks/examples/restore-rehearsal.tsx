@@ -1,6 +1,6 @@
 "use client"
 
-import { RestoreRehearsal, type RestoreRehearsalProps } from "@/components/spectrumui/blocks/tables/restore-rehearsal"
+import { RestoreRehearsal, type RestoreRehearsalProps } from "@/components/velocity/library/blocks/tables/restore-rehearsal"
 
 const snapshots = [
   { id: "nightly", label: "Nightly backup", capturedAt: "Dec 18" },

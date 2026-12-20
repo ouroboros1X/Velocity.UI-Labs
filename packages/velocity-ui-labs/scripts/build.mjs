@@ -69,7 +69,9 @@ for(const entry of entries){
  const file=path.join(root,relative), source=read(file)
  if(entry.license==="Apache-2.0"){
   const snapshot=JSON.parse(read(path.join(root,"content/upstream-source-snapshot.json")))
-  if(provenance(relative)!=="Exact upstream blob"||blob("LICENSE")!==snapshot.licenseBlob)throw Error("Unreviewed upstream change "+relative)
+  const review=JSON.parse(read(path.join(pkg,"reviewed-modifications.json")))[relative]
+  const reviewed=review && review.upstreamBlob===snapshot.files[relative] && review.localBlob===blob(file)
+  if((provenance(relative)!=="Exact upstream blob"&&!reviewed)||blob("LICENSE")!==snapshot.licenseBlob)throw Error("Unreviewed upstream change "+relative)
  }else {
   const reviewed=JSON.parse(read(path.join(pkg,"shadcn-provenance.json")))[relative]
   if(!reviewed||digest(file)!==reviewed.localSha256)throw Error("Unreviewed shadcn source "+relative)

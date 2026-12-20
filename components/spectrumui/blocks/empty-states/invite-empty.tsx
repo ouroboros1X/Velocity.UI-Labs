@@ -77,7 +77,7 @@ export function InviteEmpty({
   description = 'Everything you build stays private until someone else can see it. Invite one of the people you already work with, or type any address.',
   owner = OWNER,
   candidates = CANDIDATES,
-  inviteLink = 'spectrumhq.in/join/9K2-QT4',
+  inviteLink = 'velocityui.dev/join/9K2-QT4',
   placeholder = 'teammate@company.com',
   sendLabel = 'Send invite',
   onInvite,
