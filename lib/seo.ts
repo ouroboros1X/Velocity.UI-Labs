@@ -9,7 +9,7 @@ export function pageMetadata(title: string, description: string, path: string, i
     title, description,
     alternates: { canonical: url },
     robots: { index, follow: true },
-    openGraph: { type: "website", title, description, url, siteName: "Velocity UI" },
-    twitter: { card: "summary", title, description },
+    openGraph: { type: "website", title: title + " | Velocity UI", description, url, siteName: "Velocity UI" },
+    twitter: { card: "summary", title: title + " | Velocity UI", description },
   }
 }

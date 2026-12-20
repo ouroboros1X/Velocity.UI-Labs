@@ -92,3 +92,7 @@ Next action: Implement and register Batch 11 of genuine missing components/block
 - The reachable block source scan found zero matches. The legacy upstream block tree still contains 47 matching lines across 212 files and retains compatibility and provenance paths.
 - Tested a real npm installation and TypeScript compilation of `loading-state` in an isolated project. No package was published.
 - Next action: migrate package source references away from the legacy block tree while retaining required license/provenance evidence, then rerun source, package and browser checks. See `BLOCK_AUDIT.md`.
+
+## SEO verification
+
+Production build passed. Run node scripts/check-seo.mjs against the production server on port 3002. Verified 1,322 unique URLs including 1,311 local docs, seven metadata checks and three noindex checks. Search engine indexing remains unverified.

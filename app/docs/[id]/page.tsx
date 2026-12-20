@@ -1,26 +1,33 @@
-import {pageMetadata, siteUrl} from "@/lib/seo"
-import fs from "node:fs"
-import {notFound} from "next/navigation"
-import index from "@/content/docs/index.json"
-import type {DocFamily} from "../types"
-import {DocPage} from "../view"
+import { pageMetadata, siteUrl } from "@/lib/seo"
+import { getDocument, searchable } from "../document"
+import { DocPage } from "../view"
 
-export async function generateMetadata({params}:{params:Promise<{id:string}>}) {
- const {id}=await params
- const family=index.find(x=>x.id===id||x.variants.some(v=>v.id===id))
- if(!family)return {robots:{index:false,follow:false}}
- const doc=JSON.parse(fs.readFileSync(process.cwd()+"/content/docs/"+family.id+".json","utf8")) as DocFamily
- const variant=doc.variants.find(v=>v.id===id)
- const description=variant?.description || `Explore ${family.name}, a Velocity UI React ${family.block?"block":"component"} with source code, usage and setup instructions.`
- return pageMetadata(family.name+" — React "+(family.block?"Block":"Component"),description,"/docs/"+id,!!variant?.source)
+type Props = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params
+  const { title, description, variant } = getDocument(id)
+  return pageMetadata(title, description, "/docs/" + id, searchable(variant))
 }
 
-export default async function Page({params}:{params:Promise<{id:string}>}) {
- const {id}=await params
- const family=index.find(x=>x.id===id||x.variants.some(v=>v.id===id))
- if(!family)notFound()
- const doc=JSON.parse(fs.readFileSync(process.cwd()+"/content/docs/"+family.id+".json","utf8")) as DocFamily
- const variant=doc.variants.find(v=>v.id===id)
- const structured={"@context":"https://schema.org","@type":"TechArticle",headline:doc.name+" — Velocity UI",description:variant?.description||"React component documentation",url:siteUrl+"/docs/"+id}
- return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,"\\u003c")}}/><DocPage doc={doc} selected={id}/></>
+export default async function Page({ params }: Props) {
+  const { id } = await params
+  const { doc, variant, title, description } = getDocument(id)
+  const url = siteUrl + "/docs/" + id
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "TechArticle", headline: title, description, url, articleSection: doc.category },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Velocity UI", item: siteUrl + "/" },
+        { "@type": "ListItem", position: 2, name: "Docs", item: siteUrl + "/docs/guide/introduction" },
+        { "@type": "ListItem", position: 3, name: title, item: url },
+      ] },
+    ],
+  }
+  return <>
+    {searchable(variant) && <script type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
+    <DocPage doc={doc} selected={id} />
+  </>
 }
