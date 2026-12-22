@@ -58,6 +58,8 @@ assert.equal(nonExt.size, 809 + JSON.parse(read("content/block-catalog.json")).b
 const all = new Map([
   ...nonExt,
   ...parseLazyMap("app/extensions.ts"),
+  // The catalog retains the Toast slug while the preview uses Sonner.
+  ["shadcn-toast", { file: "components/shadcn/sonner-demo.tsx", namedEntry: null }],
 ])
 
 const writtenFiles = new Set()
