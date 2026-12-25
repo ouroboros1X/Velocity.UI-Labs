@@ -1,0 +1,173 @@
+{
+  "id": "trip-countdown-banner",
+  "name": "Trip Countdown Banner",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/trip-countdown-banner",
+  "variants": [
+    {
+      "id": "trip-countdown-banner",
+      "route": "#ui/trip-countdown-banner",
+      "label": "Trip Countdown Banner",
+      "description": "Destination trip countdown banner displaying remote local time and packing checklist progress.",
+      "source": "app/registry/trip-countdown-banner/trip-countdown-banner-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TripCountdownBanner"
+          ],
+          "file": "components/velocity/widgets/travel/trip-countdown-banner.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/travel/trip-countdown-banner.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/trip-countdown-banner",
+        "usage": "<TripCountdownBanner />",
+        "version": "0.1.0",
+        "purpose": "Destination trip countdown banner displaying remote local time and packing checklist progress.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/trip-countdown-banner/trip-countdown-banner-demo.tsx",
+          "url": "/examples/files/app/registry/trip-countdown-banner/trip-countdown-banner-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/travel/trip-countdown-banner.tsx",
+          "url": "/examples/files/components/velocity/widgets/travel/trip-countdown-banner.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/trip-countdown-banner/trip-countdown-banner-demo.tsx",
+          "exports": [
+            {
+              "name": "TripCountdownBannerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/travel/trip-countdown-banner.tsx",
+          "exports": [
+            {
+              "name": "TripCountdownBanner",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  destination = \"Tokyo, JP\",\n  daysLeft = 16,\n  className,\n}: TripCountdownBannerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "destination",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tokyo, JP\""
+                },
+                {
+                  "name": "daysLeft",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TripCountdownBannerProps",
+              "kind": "type",
+              "signature": "export interface TripCountdownBannerProps {\n  surface?: VelocityWidgetSurface\n  destination?: string\n  daysLeft?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "destination",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Tokyo, JP\""
+                },
+                {
+                  "name": "daysLeft",
+                  "type": "number",
+                  "required": false,
+                  "default": "16"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TripCountdownBanner"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setPacked((p) => (p >= totalItems ? 6 : p + 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/trip-countdown-banner/trip-countdown-banner-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -91,3 +91,43 @@ export * from "./ai-telemetry/ai-token-usage"
 export * from "./ai-telemetry/quick-ai-prompt-tile"
 export * from "./ai-telemetry/system-resources-gauges"
 export * from "./ai-telemetry/battery-devices-tile"
+
+// 12. Smart Home & IoT Controls (6)
+export * from "./smart-home/thermostat-dial"
+export * from "./smart-home/smart-light-dimmer"
+export * from "./smart-home/home-security-tile"
+export * from "./smart-home/energy-consumption-card"
+export * from "./smart-home/room-climate-grid"
+export * from "./smart-home/smart-plug-scenes"
+
+// 13. Travel, Flight & Maps (6)
+export * from "./travel/flight-boarding-tile"
+export * from "./travel/commute-eta-card"
+export * from "./travel/trip-countdown-banner"
+export * from "./travel/currency-travel-wallet"
+export * from "./travel/hotel-checkin-card"
+export * from "./travel/distance-compass-tile"
+
+// 14. Design, Color & Creator Tools (6)
+export * from "./design-creator/color-palette-widget"
+export * from "./design-creator/contrast-checker-tile"
+export * from "./design-creator/typography-scale-card"
+export * from "./design-creator/css-shadow-lab"
+export * from "./design-creator/aspect-ratio-calc"
+export * from "./design-creator/creator-revenue-card"
+
+// 15. Sports, Gaming & Esports (6)
+export * from "./esports/live-match-scoreboard"
+export * from "./esports/esports-series-tracker"
+export * from "./esports/player-kd-stats"
+export * from "./esports/server-ping-grid"
+export * from "./esports/xp-level-progress"
+export * from "./esports/tournament-bracket-mini"
+
+// 16. SaaS Operations & Support (6)
+export * from "./saas-ops/support-ticket-queue"
+export * from "./saas-ops/nps-score-gauge"
+export * from "./saas-ops/feature-flag-toggles"
+export * from "./saas-ops/webhook-delivery-log"
+export * from "./saas-ops/active-sessions-map"
+export * from "./saas-ops/changelog-release-tile"

@@ -1,0 +1,151 @@
+{
+  "id": "smart-light-dimmer",
+  "name": "Smart Light Dimmer",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/smart-light-dimmer",
+  "variants": [
+    {
+      "id": "smart-light-dimmer",
+      "route": "#ui/smart-light-dimmer",
+      "label": "Smart Light Dimmer",
+      "description": "Vertical brightness dimmer slider with power toggle and 4 color-temperature swatches.",
+      "source": "app/registry/smart-light-dimmer/smart-light-dimmer-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SmartLightDimmer"
+          ],
+          "file": "components/velocity/widgets/smart-home/smart-light-dimmer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/smart-home/smart-light-dimmer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/smart-light-dimmer",
+        "usage": "<SmartLightDimmer />",
+        "version": "0.1.0",
+        "purpose": "Vertical brightness dimmer slider with power toggle and 4 color-temperature swatches.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/smart-light-dimmer/smart-light-dimmer-demo.tsx",
+          "url": "/examples/files/app/registry/smart-light-dimmer/smart-light-dimmer-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/smart-home/smart-light-dimmer.tsx",
+          "url": "/examples/files/components/velocity/widgets/smart-home/smart-light-dimmer.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/smart-light-dimmer/smart-light-dimmer-demo.tsx",
+          "exports": [
+            {
+              "name": "SmartLightDimmerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/smart-home/smart-light-dimmer.tsx",
+          "exports": [
+            {
+              "name": "SmartLightDimmer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SmartLightDimmerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SmartLightDimmerProps",
+              "kind": "type",
+              "signature": "export interface SmartLightDimmerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SmartLightDimmer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setOn((v) => !v)}",
+        "div onClick={(e) => {\n            const rect = e.currentTarget.getBoundingClientRect()\n            const pct = Math.max(5, Math.min(100, Math.round(((rect.bottom - e.clientY) / rect.height) * 100)))\n            setOn(true)\n            setLevel(pct)\n          }}",
+        "button onClick={() => { setToneIdx(idx); setOn(true) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/smart-light-dimmer/smart-light-dimmer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

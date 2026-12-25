@@ -1,0 +1,150 @@
+{
+  "id": "support-ticket-queue",
+  "name": "Support Ticket Queue",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/support-ticket-queue",
+  "variants": [
+    {
+      "id": "support-ticket-queue",
+      "route": "#ui/support-ticket-queue",
+      "label": "Support Ticket Queue",
+      "description": "Live SaaS support queue with priority indicators, SLA timers, and Assign/Resolve actions.",
+      "source": "app/registry/support-ticket-queue/support-ticket-queue-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SupportTicketQueue"
+          ],
+          "file": "components/velocity/widgets/saas-ops/support-ticket-queue.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/saas-ops/support-ticket-queue.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/support-ticket-queue",
+        "usage": "<SupportTicketQueue />",
+        "version": "0.1.0",
+        "purpose": "Live SaaS support queue with priority indicators, SLA timers, and Assign/Resolve actions.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/support-ticket-queue/support-ticket-queue-demo.tsx",
+          "url": "/examples/files/app/registry/support-ticket-queue/support-ticket-queue-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/saas-ops/support-ticket-queue.tsx",
+          "url": "/examples/files/components/velocity/widgets/saas-ops/support-ticket-queue.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/support-ticket-queue/support-ticket-queue-demo.tsx",
+          "exports": [
+            {
+              "name": "SupportTicketQueueDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/saas-ops/support-ticket-queue.tsx",
+          "exports": [
+            {
+              "name": "SupportTicketQueue",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SupportTicketQueueProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SupportTicketQueueProps",
+              "kind": "type",
+              "signature": "export interface SupportTicketQueueProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SupportTicketQueue"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() =>\n                  setTickets((prev) => prev.map((x) => (x.id === t.id ? { ...x, assigned: !x.assigned } : x)))\n                }",
+        "VelocityWidgetAction onClick={() =>\n                  setTickets((prev) => prev.map((x) => (x.id === t.id ? { ...x, resolved: !x.resolved } : x)))\n                }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/support-ticket-queue/support-ticket-queue-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

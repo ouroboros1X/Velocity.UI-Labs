@@ -1,0 +1,150 @@
+{
+  "id": "contrast-checker-tile",
+  "name": "Contrast Checker Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/contrast-checker-tile",
+  "variants": [
+    {
+      "id": "contrast-checker-tile",
+      "route": "#ui/contrast-checker-tile",
+      "label": "Contrast Checker Tile",
+      "description": "WCAG contrast checker pair tile with AA/AAA pass badges and foreground/background swap.",
+      "source": "app/registry/contrast-checker-tile/contrast-checker-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ContrastCheckerTile"
+          ],
+          "file": "components/velocity/widgets/design-creator/contrast-checker-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/design-creator/contrast-checker-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/contrast-checker-tile",
+        "usage": "<ContrastCheckerTile />",
+        "version": "0.1.0",
+        "purpose": "WCAG contrast checker pair tile with AA/AAA pass badges and foreground/background swap.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/contrast-checker-tile/contrast-checker-tile-demo.tsx",
+          "url": "/examples/files/app/registry/contrast-checker-tile/contrast-checker-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/design-creator/contrast-checker-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/design-creator/contrast-checker-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/contrast-checker-tile/contrast-checker-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "ContrastCheckerTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/design-creator/contrast-checker-tile.tsx",
+          "exports": [
+            {
+              "name": "ContrastCheckerTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ContrastCheckerTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ContrastCheckerTileProps",
+              "kind": "type",
+              "signature": "export interface ContrastCheckerTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ContrastCheckerTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % PAIRS.length)}",
+        "VelocityWidgetAction onClick={() => setInverted((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/contrast-checker-tile/contrast-checker-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

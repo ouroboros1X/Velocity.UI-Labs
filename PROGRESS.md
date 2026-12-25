@@ -1,5 +1,11 @@
 # Progress Log
 
+## Velocity Widgets Suite (100 Clean-Room Bento Widgets Across 16 Categories) (Complete & Verified)
+
+- **Widgets (100)**: Expanded with 30 additional clean-room widgets across 5 more categories (`Smart Home & IoT Controls` 6, `Travel, Flight & Maps` 6, `Design, Color & Creator Tools` 6, `Sports, Gaming & Esports` 6, `SaaS Operations & Support` 6) for 100 widgets total across all 16 categories.
+- **Website, Registry & Package**: Updated `/widgets` showcase with 16-category sidebar, `sm`/`md`/`lg` filters, `obsidian`/`glass`/`elevated` surfaces, Saved bookmarks, and interactive Preview/Code/Install modal; generated all 100 `public/r/<slug>.json` + `public/r/velocity-widget.json` resources and exported all 100 `velocity-ui-labs/widgets/<slug>` subpaths (`709` total package entries).
+- **Verified Totals**: `1069` website components (`912` catalog components), `538` legitimate website blocks (`512` catalog blocks), `1628` registry entries, `1697` JSON resources, `1692` MCP entries (`53` categories).
+
 ## Velocity Widgets Suite (70 Clean-Room Bento Widgets Across 11 Categories) (Complete & Verified)
 
 - **Widgets (70)**: Expanded to all 70 canonical widgets across 11 categories (`Productivity & Scheduling` 10, `Clocks, Timers & Time Pickers` 8, `Calendars & Date Pickers` 7, `Analytics, Traffic & Charts` 8, `Developer, Git & Deployment` 7, `Finance, Crypto & Commerce` 7, `Weather & Environment` 5, `Media, Audio & Music` 5, `Health, Fitness & Wellness` 5, `Social, Team & Communication` 4, `AI & System Telemetry` 4).

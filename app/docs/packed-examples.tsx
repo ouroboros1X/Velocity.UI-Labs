@@ -679,6 +679,36 @@ import { AiTokenUsage } from "../../packages/velocity-ui-labs/dist/widget-ai-tok
 import { QuickAiPromptTile } from "../../packages/velocity-ui-labs/dist/widget-quick-ai-prompt-tile.js"
 import { SystemResourcesGauges } from "../../packages/velocity-ui-labs/dist/widget-system-resources-gauges.js"
 import { BatteryDevicesTile } from "../../packages/velocity-ui-labs/dist/widget-battery-devices-tile.js"
+import { ThermostatDial } from "../../packages/velocity-ui-labs/dist/widget-thermostat-dial.js"
+import { SmartLightDimmer } from "../../packages/velocity-ui-labs/dist/widget-smart-light-dimmer.js"
+import { HomeSecurityTile } from "../../packages/velocity-ui-labs/dist/widget-home-security-tile.js"
+import { EnergyConsumptionCard } from "../../packages/velocity-ui-labs/dist/widget-energy-consumption-card.js"
+import { RoomClimateGrid } from "../../packages/velocity-ui-labs/dist/widget-room-climate-grid.js"
+import { SmartPlugScenes } from "../../packages/velocity-ui-labs/dist/widget-smart-plug-scenes.js"
+import { FlightBoardingTile } from "../../packages/velocity-ui-labs/dist/widget-flight-boarding-tile.js"
+import { CommuteEtaCard } from "../../packages/velocity-ui-labs/dist/widget-commute-eta-card.js"
+import { TripCountdownBanner } from "../../packages/velocity-ui-labs/dist/widget-trip-countdown-banner.js"
+import { CurrencyTravelWallet } from "../../packages/velocity-ui-labs/dist/widget-currency-travel-wallet.js"
+import { HotelCheckinCard } from "../../packages/velocity-ui-labs/dist/widget-hotel-checkin-card.js"
+import { DistanceCompassTile } from "../../packages/velocity-ui-labs/dist/widget-distance-compass-tile.js"
+import { ColorPaletteWidget } from "../../packages/velocity-ui-labs/dist/widget-color-palette-widget.js"
+import { ContrastCheckerTile } from "../../packages/velocity-ui-labs/dist/widget-contrast-checker-tile.js"
+import { TypographyScaleCard } from "../../packages/velocity-ui-labs/dist/widget-typography-scale-card.js"
+import { CssShadowLab } from "../../packages/velocity-ui-labs/dist/widget-css-shadow-lab.js"
+import { AspectRatioCalc } from "../../packages/velocity-ui-labs/dist/widget-aspect-ratio-calc.js"
+import { CreatorRevenueCard } from "../../packages/velocity-ui-labs/dist/widget-creator-revenue-card.js"
+import { LiveMatchScoreboard } from "../../packages/velocity-ui-labs/dist/widget-live-match-scoreboard.js"
+import { EsportsSeriesTracker } from "../../packages/velocity-ui-labs/dist/widget-esports-series-tracker.js"
+import { PlayerKdStats } from "../../packages/velocity-ui-labs/dist/widget-player-kd-stats.js"
+import { ServerPingGrid } from "../../packages/velocity-ui-labs/dist/widget-server-ping-grid.js"
+import { XpLevelProgress } from "../../packages/velocity-ui-labs/dist/widget-xp-level-progress.js"
+import { TournamentBracketMini } from "../../packages/velocity-ui-labs/dist/widget-tournament-bracket-mini.js"
+import { SupportTicketQueue } from "../../packages/velocity-ui-labs/dist/widget-support-ticket-queue.js"
+import { NpsScoreGauge } from "../../packages/velocity-ui-labs/dist/widget-nps-score-gauge.js"
+import { FeatureFlagToggles } from "../../packages/velocity-ui-labs/dist/widget-feature-flag-toggles.js"
+import { WebhookDeliveryLog } from "../../packages/velocity-ui-labs/dist/widget-webhook-delivery-log.js"
+import { ActiveSessionsMap } from "../../packages/velocity-ui-labs/dist/widget-active-sessions-map.js"
+import { ChangelogReleaseTile } from "../../packages/velocity-ui-labs/dist/widget-changelog-release-tile.js"
 export const packedExamples:Record<string,()=>ReactNode>={
 "3d-letter-swap":()=>(<ThreeDLetterSwap text="Turn each letter" direction="top" />),
 "3d-text-reveal":()=>(<ThreeDTextReveal items={["Explore", "The Future"]} scrollDistance="300vh" />),
@@ -1358,5 +1388,35 @@ export const packedExamples:Record<string,()=>ReactNode>={
 "ai-token-usage":()=>(<AiTokenUsage />),
 "quick-ai-prompt-tile":()=>(<QuickAiPromptTile />),
 "system-resources-gauges":()=>(<SystemResourcesGauges />),
-"battery-devices-tile":()=>(<BatteryDevicesTile />)
+"battery-devices-tile":()=>(<BatteryDevicesTile />),
+"thermostat-dial":()=>(<ThermostatDial />),
+"smart-light-dimmer":()=>(<SmartLightDimmer />),
+"home-security-tile":()=>(<HomeSecurityTile />),
+"energy-consumption-card":()=>(<EnergyConsumptionCard />),
+"room-climate-grid":()=>(<RoomClimateGrid />),
+"smart-plug-scenes":()=>(<SmartPlugScenes />),
+"flight-boarding-tile":()=>(<FlightBoardingTile />),
+"commute-eta-card":()=>(<CommuteEtaCard />),
+"trip-countdown-banner":()=>(<TripCountdownBanner />),
+"currency-travel-wallet":()=>(<CurrencyTravelWallet />),
+"hotel-checkin-card":()=>(<HotelCheckinCard />),
+"distance-compass-tile":()=>(<DistanceCompassTile />),
+"color-palette-widget":()=>(<ColorPaletteWidget />),
+"contrast-checker-tile":()=>(<ContrastCheckerTile />),
+"typography-scale-card":()=>(<TypographyScaleCard />),
+"css-shadow-lab":()=>(<CssShadowLab />),
+"aspect-ratio-calc":()=>(<AspectRatioCalc />),
+"creator-revenue-card":()=>(<CreatorRevenueCard />),
+"live-match-scoreboard":()=>(<LiveMatchScoreboard />),
+"esports-series-tracker":()=>(<EsportsSeriesTracker />),
+"player-kd-stats":()=>(<PlayerKdStats />),
+"server-ping-grid":()=>(<ServerPingGrid />),
+"xp-level-progress":()=>(<XpLevelProgress />),
+"tournament-bracket-mini":()=>(<TournamentBracketMini />),
+"support-ticket-queue":()=>(<SupportTicketQueue />),
+"nps-score-gauge":()=>(<NpsScoreGauge />),
+"feature-flag-toggles":()=>(<FeatureFlagToggles />),
+"webhook-delivery-log":()=>(<WebhookDeliveryLog />),
+"active-sessions-map":()=>(<ActiveSessionsMap />),
+"changelog-release-tile":()=>(<ChangelogReleaseTile />)
 }

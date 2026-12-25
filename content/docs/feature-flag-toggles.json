@@ -1,0 +1,149 @@
+{
+  "id": "feature-flag-toggles",
+  "name": "Feature Flag Toggles",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/feature-flag-toggles",
+  "variants": [
+    {
+      "id": "feature-flag-toggles",
+      "route": "#ui/feature-flag-toggles",
+      "label": "Feature Flag Toggles",
+      "description": "Three live feature flag switches displaying per-flag rollout percentages.",
+      "source": "app/registry/feature-flag-toggles/feature-flag-toggles-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FeatureFlagToggles"
+          ],
+          "file": "components/velocity/widgets/saas-ops/feature-flag-toggles.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/saas-ops/feature-flag-toggles.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/feature-flag-toggles",
+        "usage": "<FeatureFlagToggles />",
+        "version": "0.1.0",
+        "purpose": "Three live feature flag switches displaying per-flag rollout percentages.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/feature-flag-toggles/feature-flag-toggles-demo.tsx",
+          "url": "/examples/files/app/registry/feature-flag-toggles/feature-flag-toggles-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/saas-ops/feature-flag-toggles.tsx",
+          "url": "/examples/files/components/velocity/widgets/saas-ops/feature-flag-toggles.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/feature-flag-toggles/feature-flag-toggles-demo.tsx",
+          "exports": [
+            {
+              "name": "FeatureFlagTogglesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/saas-ops/feature-flag-toggles.tsx",
+          "exports": [
+            {
+              "name": "FeatureFlagToggles",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: FeatureFlagTogglesProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FeatureFlagTogglesProps",
+              "kind": "type",
+              "signature": "export interface FeatureFlagTogglesProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FeatureFlagToggles"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() =>\n                setFlags((prev) => prev.map((x) => (x.id === flag.id ? { ...x, on: !x.on } : x)))\n              }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/feature-flag-toggles/feature-flag-toggles-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

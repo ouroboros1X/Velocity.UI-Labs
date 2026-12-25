@@ -100,6 +100,41 @@ import {
   QuickAiPromptTile,
   SystemResourcesGauges,
   BatteryDevicesTile,
+  // 12. Smart Home & IoT Controls (6)
+  ThermostatDial,
+  SmartLightDimmer,
+  HomeSecurityTile,
+  EnergyConsumptionCard,
+  RoomClimateGrid,
+  SmartPlugScenes,
+  // 13. Travel, Flight & Maps (6)
+  FlightBoardingTile,
+  CommuteEtaCard,
+  TripCountdownBanner,
+  CurrencyTravelWallet,
+  HotelCheckinCard,
+  DistanceCompassTile,
+  // 14. Design, Color & Creator Tools (6)
+  ColorPaletteWidget,
+  ContrastCheckerTile,
+  TypographyScaleCard,
+  CssShadowLab,
+  AspectRatioCalc,
+  CreatorRevenueCard,
+  // 15. Sports, Gaming & Esports (6)
+  LiveMatchScoreboard,
+  EsportsSeriesTracker,
+  PlayerKdStats,
+  ServerPingGrid,
+  XpLevelProgress,
+  TournamentBracketMini,
+  // 16. SaaS Operations & Support (6)
+  SupportTicketQueue,
+  NpsScoreGauge,
+  FeatureFlagToggles,
+  WebhookDeliveryLog,
+  ActiveSessionsMap,
+  ChangelogReleaseTile,
 } from "@/components/velocity/widgets"
 import { cn } from "@/lib/utils"
 
@@ -124,6 +159,11 @@ const CATEGORIES = [
   "Health, Fitness & Wellness",
   "Social, Team & Communication",
   "AI & System Telemetry",
+  "Smart Home & IoT Controls",
+  "Travel, Flight & Maps",
+  "Design, Color & Creator Tools",
+  "Sports, Gaming & Esports",
+  "SaaS Operations & Support",
 ] as const
 
 const WIDGETS: WidgetEntry[] = [
@@ -218,6 +258,46 @@ const WIDGETS: WidgetEntry[] = [
   { slug: "quick-ai-prompt-tile", name: "Quick AI Prompt Tile", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "md", render: (s) => <QuickAiPromptTile surface={s} /> },
   { slug: "system-resources-gauges", name: "System Resources Gauges", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "md", render: (s) => <SystemResourcesGauges surface={s} /> },
   { slug: "battery-devices-tile", name: "Battery Devices Tile", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "sm", render: (s) => <BatteryDevicesTile surface={s} /> },
+
+  // 12. Smart Home & IoT Controls (6)
+  { slug: "thermostat-dial", name: "Thermostat Dial", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "sm", render: (s) => <ThermostatDial surface={s} /> },
+  { slug: "smart-light-dimmer", name: "Smart Light Dimmer", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "sm", render: (s) => <SmartLightDimmer surface={s} /> },
+  { slug: "home-security-tile", name: "Home Security Tile", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "md", render: (s) => <HomeSecurityTile surface={s} /> },
+  { slug: "energy-consumption-card", name: "Energy Consumption Card", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "md", render: (s) => <EnergyConsumptionCard surface={s} /> },
+  { slug: "room-climate-grid", name: "Room Climate Grid", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "lg", render: (s) => <RoomClimateGrid surface={s} /> },
+  { slug: "smart-plug-scenes", name: "Smart Plug Scenes", catDir: "smart-home", category: "Smart Home & IoT Controls", span: "sm", render: (s) => <SmartPlugScenes surface={s} /> },
+
+  // 13. Travel, Flight & Maps (6)
+  { slug: "flight-boarding-tile", name: "Flight Boarding Tile", catDir: "travel", category: "Travel, Flight & Maps", span: "md", render: (s) => <FlightBoardingTile surface={s} /> },
+  { slug: "commute-eta-card", name: "Commute ETA Card", catDir: "travel", category: "Travel, Flight & Maps", span: "sm", render: (s) => <CommuteEtaCard surface={s} /> },
+  { slug: "trip-countdown-banner", name: "Trip Countdown Banner", catDir: "travel", category: "Travel, Flight & Maps", span: "md", render: (s) => <TripCountdownBanner surface={s} /> },
+  { slug: "currency-travel-wallet", name: "Currency Travel Wallet", catDir: "travel", category: "Travel, Flight & Maps", span: "sm", render: (s) => <CurrencyTravelWallet surface={s} /> },
+  { slug: "hotel-checkin-card", name: "Hotel Checkin Card", catDir: "travel", category: "Travel, Flight & Maps", span: "md", render: (s) => <HotelCheckinCard surface={s} /> },
+  { slug: "distance-compass-tile", name: "Distance Compass Tile", catDir: "travel", category: "Travel, Flight & Maps", span: "sm", render: (s) => <DistanceCompassTile surface={s} /> },
+
+  // 14. Design, Color & Creator Tools (6)
+  { slug: "color-palette-widget", name: "Color Palette Widget", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "md", render: (s) => <ColorPaletteWidget surface={s} /> },
+  { slug: "contrast-checker-tile", name: "Contrast Checker Tile", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "sm", render: (s) => <ContrastCheckerTile surface={s} /> },
+  { slug: "typography-scale-card", name: "Typography Scale Card", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "md", render: (s) => <TypographyScaleCard surface={s} /> },
+  { slug: "css-shadow-lab", name: "CSS Shadow Lab", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "sm", render: (s) => <CssShadowLab surface={s} /> },
+  { slug: "aspect-ratio-calc", name: "Aspect Ratio Calc", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "sm", render: (s) => <AspectRatioCalc surface={s} /> },
+  { slug: "creator-revenue-card", name: "Creator Revenue Card", catDir: "design-creator", category: "Design, Color & Creator Tools", span: "md", render: (s) => <CreatorRevenueCard surface={s} /> },
+
+  // 15. Sports, Gaming & Esports (6)
+  { slug: "live-match-scoreboard", name: "Live Match Scoreboard", catDir: "esports", category: "Sports, Gaming & Esports", span: "md", render: (s) => <LiveMatchScoreboard surface={s} /> },
+  { slug: "esports-series-tracker", name: "Esports Series Tracker", catDir: "esports", category: "Sports, Gaming & Esports", span: "md", render: (s) => <EsportsSeriesTracker surface={s} /> },
+  { slug: "player-kd-stats", name: "Player K/D Stats", catDir: "esports", category: "Sports, Gaming & Esports", span: "sm", render: (s) => <PlayerKdStats surface={s} /> },
+  { slug: "server-ping-grid", name: "Server Ping Grid", catDir: "esports", category: "Sports, Gaming & Esports", span: "sm", render: (s) => <ServerPingGrid surface={s} /> },
+  { slug: "xp-level-progress", name: "XP Level Progress", catDir: "esports", category: "Sports, Gaming & Esports", span: "md", render: (s) => <XpLevelProgress surface={s} /> },
+  { slug: "tournament-bracket-mini", name: "Tournament Bracket Mini", catDir: "esports", category: "Sports, Gaming & Esports", span: "lg", render: (s) => <TournamentBracketMini surface={s} /> },
+
+  // 16. SaaS Operations & Support (6)
+  { slug: "support-ticket-queue", name: "Support Ticket Queue", catDir: "saas-ops", category: "SaaS Operations & Support", span: "lg", render: (s) => <SupportTicketQueue surface={s} /> },
+  { slug: "nps-score-gauge", name: "NPS Score Gauge", catDir: "saas-ops", category: "SaaS Operations & Support", span: "sm", render: (s) => <NpsScoreGauge surface={s} /> },
+  { slug: "feature-flag-toggles", name: "Feature Flag Toggles", catDir: "saas-ops", category: "SaaS Operations & Support", span: "md", render: (s) => <FeatureFlagToggles surface={s} /> },
+  { slug: "webhook-delivery-log", name: "Webhook Delivery Log", catDir: "saas-ops", category: "SaaS Operations & Support", span: "md", render: (s) => <WebhookDeliveryLog surface={s} /> },
+  { slug: "active-sessions-map", name: "Active Sessions Map", catDir: "saas-ops", category: "SaaS Operations & Support", span: "sm", render: (s) => <ActiveSessionsMap surface={s} /> },
+  { slug: "changelog-release-tile", name: "Changelog Release Tile", catDir: "saas-ops", category: "SaaS Operations & Support", span: "md", render: (s) => <ChangelogReleaseTile surface={s} /> },
 ]
 
 function CopyLine({ command }: { command: string }) {
@@ -330,7 +410,7 @@ export function WidgetsShowcase() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 70 widgets..."
+                placeholder="Filter 100 widgets..."
                 className="h-8 w-48 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-zinc-100/80 dark:bg-white/[0.04] pl-8 pr-3 text-xs outline-none focus:border-emerald-500"
               />
             </div>
@@ -383,7 +463,7 @@ export function WidgetsShowcase() {
 
           <div className="space-y-1">
             <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              11 Widget Categories
+              16 Widget Categories
             </div>
             {CATEGORIES.map((cat) => {
               const count = WIDGETS.filter((w) => w.category === cat).length
@@ -412,7 +492,7 @@ export function WidgetsShowcase() {
             <div className="space-y-2 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-500">
                 <LayoutGrid className="h-3.5 w-3.5" />
-                Velocity Widgets · 70 Interactive Tiles
+                Velocity Widgets · 100 Interactive Tiles
               </span>
               <h1 className="text-3xl font-bold tracking-tight">
                 {showSavedOnly ? "Saved Widgets" : category === "All" ? "Bento Widgets Showcase" : category}

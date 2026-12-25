@@ -1,91 +1,103 @@
 {
   "id": "webhook-delivery-log",
   "name": "Webhook Delivery Log",
-  "category": "Tables-directories",
-  "block": true,
-  "route": "#block/webhook-delivery-log",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/webhook-delivery-log",
   "variants": [
     {
       "id": "webhook-delivery-log",
-      "route": "#block/webhook-delivery-log",
+      "route": "#ui/webhook-delivery-log",
       "label": "Webhook Delivery Log",
-      "description": "Interactive Webhook Delivery Log block across Default, Split and Compact variants.",
-      "source": "components/blocks/examples/webhook-delivery-log.tsx",
+      "description": "Outbound webhook delivery log with HTTP status badges and live Retry trigger on failures.",
+      "source": "app/registry/webhook-delivery-log/webhook-delivery-log-demo.tsx",
       "entry": "default",
       "dependencies": [
-        "lucide-react"
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
       ],
-      "install": "npm install lucide-react@^0.511.0",
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
       "parts": [
         {
           "names": [
             "WebhookDeliveryLog"
           ],
-          "file": "components/spectrumui/blocks/tables-directories/webhook-delivery-log.tsx"
+          "file": "components/velocity/widgets/saas-ops/webhook-delivery-log.tsx"
         }
       ],
       "sourceFacts": [
         {
-          "file": "components/spectrumui/blocks/tables-directories/webhook-delivery-log.tsx",
+          "file": "components/velocity/widgets/saas-ops/webhook-delivery-log.tsx",
           "facts": [
             "Local React state"
           ]
         }
       ],
       "packageInfo": {
-        "importPath": "velocity-ui-labs/blocks/webhook-delivery-log",
+        "importPath": "velocity-ui-labs/widgets/webhook-delivery-log",
         "usage": "<WebhookDeliveryLog />",
         "version": "0.1.0",
-        "purpose": "Interactive Webhook Delivery Log block.",
+        "purpose": "Outbound webhook delivery log with HTTP status badges and live Retry trigger on failures.",
         "guidance": [
-          "Supports keyboard navigation and dark/light themes.",
-          "Pass variant prop to switch layouts."
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
         ]
       },
       "files": [
         {
-          "path": "components/blocks/examples/webhook-delivery-log.tsx",
-          "url": "/examples/files/components/blocks/examples/webhook-delivery-log.tsx.txt"
+          "path": "app/registry/webhook-delivery-log/webhook-delivery-log-demo.tsx",
+          "url": "/examples/files/app/registry/webhook-delivery-log/webhook-delivery-log-demo.tsx.txt"
         },
         {
-          "path": "components/spectrumui/blocks/tables-directories/webhook-delivery-log.tsx",
-          "url": "/examples/files/components/spectrumui/blocks/tables-directories/webhook-delivery-log.tsx.txt"
+          "path": "components/velocity/widgets/saas-ops/webhook-delivery-log.tsx",
+          "url": "/examples/files/components/velocity/widgets/saas-ops/webhook-delivery-log.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
         }
       ],
       "interfaces": [
         {
-          "file": "components/blocks/examples/webhook-delivery-log.tsx",
+          "file": "app/registry/webhook-delivery-log/webhook-delivery-log-demo.tsx",
           "exports": [
             {
-              "name": "Demo",
+              "name": "WebhookDeliveryLogDemo",
               "defaultExport": true,
               "kind": "function",
-              "signature": "({ variant = \"Default\" }: { variant?: string })",
-              "fields": [
-                {
-                  "name": "variant",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"Default\""
-                }
-              ]
+              "signature": "()",
+              "fields": []
             }
           ]
         },
         {
-          "file": "components/spectrumui/blocks/tables-directories/webhook-delivery-log.tsx",
+          "file": "components/velocity/widgets/saas-ops/webhook-delivery-log.tsx",
           "exports": [
             {
               "name": "WebhookDeliveryLog",
               "defaultExport": false,
               "kind": "function",
-              "signature": "({ variant = \"Default\", className }: WebhookDeliveryLogProps)",
+              "signature": "({ surface = \"obsidian\", className }: WebhookDeliveryLogProps)",
               "fields": [
                 {
-                  "name": "variant",
-                  "type": "WebhookDeliveryLogVariant",
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
                   "required": false,
-                  "default": "\"Default\""
+                  "default": "\"obsidian\""
                 },
                 {
                   "name": "className",
@@ -98,13 +110,13 @@
             {
               "name": "WebhookDeliveryLogProps",
               "kind": "type",
-              "signature": "export interface WebhookDeliveryLogProps {\n  variant?: WebhookDeliveryLogVariant\n  className?: string\n}",
+              "signature": "export interface WebhookDeliveryLogProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
               "fields": [
                 {
-                  "name": "variant",
-                  "type": "WebhookDeliveryLogVariant",
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
                   "required": false,
-                  "default": "\"Default\""
+                  "default": "\"obsidian\""
                 },
                 {
                   "name": "className",
@@ -121,26 +133,16 @@
         "WebhookDeliveryLog"
       ],
       "sampleText": [],
-      "attributes": [
-        "WebhookDeliveryLog variant={variant as 'Default' | 'Split' | 'Compact'}"
-      ],
+      "attributes": [],
       "events": [
-        "button onClick={() => setConfirmed((c) => !c)}",
-        "button onClick={() => setSelected(idx)}"
+        "VelocityWidgetAction onClick={() => retry(row.id)}"
       ],
-      "responsive": [
-        "sm:grid-cols-2",
-        "sm:grid-cols-3"
-      ],
+      "responsive": [],
       "tokens": [],
-      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-delivery-log\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
-      "url": "https://ui.spectrumhq.in/blocks/tables-directories",
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/webhook-delivery-log/webhook-delivery-log-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
       "external": false,
-      "options": [
-        "Default",
-        "Split",
-        "Compact"
-      ],
+      "options": [],
       "control": null
     }
   ]

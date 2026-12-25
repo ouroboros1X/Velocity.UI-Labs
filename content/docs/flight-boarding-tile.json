@@ -1,0 +1,185 @@
+{
+  "id": "flight-boarding-tile",
+  "name": "Flight Boarding Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/flight-boarding-tile",
+  "variants": [
+    {
+      "id": "flight-boarding-tile",
+      "route": "#ui/flight-boarding-tile",
+      "label": "Flight Boarding Tile",
+      "description": "Flight boarding tile with NAG->DEL progress track, gate, seat, and On Time status.",
+      "source": "app/registry/flight-boarding-tile/flight-boarding-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FlightBoardingTile"
+          ],
+          "file": "components/velocity/widgets/travel/flight-boarding-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/travel/flight-boarding-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/flight-boarding-tile",
+        "usage": "<FlightBoardingTile />",
+        "version": "0.1.0",
+        "purpose": "Flight boarding tile with NAG->DEL progress track, gate, seat, and On Time status.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/flight-boarding-tile/flight-boarding-tile-demo.tsx",
+          "url": "/examples/files/app/registry/flight-boarding-tile/flight-boarding-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/travel/flight-boarding-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/travel/flight-boarding-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/flight-boarding-tile/flight-boarding-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "FlightBoardingTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/travel/flight-boarding-tile.tsx",
+          "exports": [
+            {
+              "name": "FlightBoardingTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  flight = \"VL 408\",\n  gate = \"B12\",\n  seat = \"14A\",\n  className,\n}: FlightBoardingTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "flight",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VL 408\""
+                },
+                {
+                  "name": "gate",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"B12\""
+                },
+                {
+                  "name": "seat",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"14A\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FlightBoardingTileProps",
+              "kind": "type",
+              "signature": "export interface FlightBoardingTileProps {\n  surface?: VelocityWidgetSurface\n  flight?: string\n  gate?: string\n  seat?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "flight",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"VL 408\""
+                },
+                {
+                  "name": "gate",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"B12\""
+                },
+                {
+                  "name": "seat",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"14A\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FlightBoardingTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setProgress((p) => (p >= 92 ? 25 : p + 12))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/flight-boarding-tile/flight-boarding-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
