@@ -1,5 +1,10 @@
 # Progress Log
 
+## Cleanup: Removed 480 Templated Filler Blocks (Complete & Verified)
+
+- **Removed (480)**: Removed all 480 templated `OPTIONS` shell blocks across Batches 18–26 (`components/blocks/examples/*.tsx`, `content/block-catalog.json`, `app/block-imports.ts`, `content/docs/*.json`, `public/examples/*`, `public/r/*`, `registry.json`, `packages/velocity-ui-labs/block-resources/*`).
+- **Verified Totals**: `969` website components (`812` catalog components), `538` legitimate website blocks (`512` catalog blocks), `1527` registry entries, `1596` JSON resources.
+
 ## Batch 25 (50 Bespoke Blocks) (Complete & Verified)
 
 - **Blocks (50)**: 5 new blocks across each of the 10 block categories (`Marketing`, `Pricing`, `Tables`, `Charts`, `AI assistants`, `Workspace`, `Accounts`, `Empty states`, `Commerce`, `Footers`).
