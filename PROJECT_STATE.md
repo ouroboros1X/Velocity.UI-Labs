@@ -5,7 +5,7 @@
 - **Active Goal**: Build genuine, original, non-templated components and blocks from the 10 reference ecosystems (`HeroUI`, `shadcn/ui`, `Aceternity UI`, `Magic UI`, `React Bits`, `21st.dev`, `Material UI`, `Ant Design`, `Mantine`, `Tailwind Plus`) until reaching the library target, pushing each verified batch to GitHub.
 - **Verified Website Totals**:
   - `969` website component families (`812` catalog components + `66` shadcn previews + `114` Aceternity references, minus shared overlap).
-  - `818` website block families (`792` catalog blocks + extensions).
-  - `1807` registry entries in `registry.json` (`1876` resource files in `public/r/`).
-- **Verified Package & MCP Status**: `1748` example bundles (`2875` source files) validated via `package:prepare` and `1871` entries verified via `npm run mcp:smoke`.
-- **Next Action**: Build **Batch 23** (31 components to cross the `1,000+` components milestone).
+  - `868` website block families (`842` catalog blocks + extensions).
+  - `1857` registry entries in `registry.json` (`1926` resource files in `public/r/`).
+- **Verified Package & MCP Status**: `1798` example bundles (`2925` source files) validated via `package:prepare` and `1921` entries verified via `npm run mcp:smoke`.
+- **Next Action**: Build **Batch 24** (31 components to cross the `1,000+` components milestone).
