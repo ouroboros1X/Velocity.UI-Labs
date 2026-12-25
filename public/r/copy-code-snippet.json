@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-code-snippet",
+  "type": "registry:component",
+  "title": "Copy Code Snippet",
+  "description": "Inline CLI command pill with package-manager switcher and copy state.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/copy-code-snippet/copy-code-snippet.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/copy-code-snippet.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy } from \"lucide-react\"\n\nconst COMMANDS = {\n  npm: \"npx velocity-ui@latest add button\",\n  pnpm: \"pnpm dlx velocity-ui@latest add button\",\n  bun: \"bunx velocity-ui@latest add button\",\n} as const\n\nexport function CopyCodeSnippet() {\n  const [pm, setPm] = React.useState<keyof typeof COMMANDS>(\"npm\")\n  const [copied, setCopied] = React.useState(false)\n\n  return (\n    <div className=\"w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 text-zinc-950 dark:text-zinc-50 space-y-2\">\n      <div className=\"flex gap-1\">\n        {(Object.keys(COMMANDS) as Array<keyof typeof COMMANDS>).map((k) => (\n          <button\n            key={k}\n            type=\"button\"\n            onClick={() => setPm(k)}\n            className={`rounded-md px-2 py-0.5 font-mono text-[11px] ${pm === k ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"text-zinc-500\"}`}\n          >\n            {k}\n          </button>\n        ))}\n      </div>\n      <div className=\"flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-xs\">\n        <span className=\"truncate\">{COMMANDS[pm]}</span>\n        <button\n          type=\"button\"\n          aria-label=\"Copy CLI command\"\n          onClick={() => {\n            navigator.clipboard?.writeText(COMMANDS[pm])\n            setCopied(true)\n            setTimeout(() => setCopied(false), 1200)\n          }}\n          className=\"ml-2 shrink-0\"\n        >\n          {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-500\" /> : <Copy className=\"h-3.5 w-3.5 text-zinc-400\" />}\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/copy-code-snippet/copy-code-snippet-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/copy-code-snippet-demo.tsx",
+      "content": "\"use client\"\n\nimport { CopyCodeSnippet } from \"./copy-code-snippet\"\n\nexport default function CopyCodeSnippetDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><CopyCodeSnippet /></div>\n}\n"
+    }
+  ]
+}

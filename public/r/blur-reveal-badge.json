@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-reveal-badge",
+  "type": "registry:component",
+  "title": "Blur Reveal Badge",
+  "description": "Smooth blur-to-crisp interactive reveal badge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/blur-reveal-badge/blur-reveal-badge.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/blur-reveal-badge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function BlurRevealBadge() {\n  const [clear, setClear] = React.useState(true)\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setClear((c) => !c)}\n      className=\"rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-5 py-3 text-xs font-semibold text-zinc-950 dark:text-zinc-50\"\n    >\n      <span className={`inline-block transition-all duration-500 ${clear ? \"blur-0 opacity-100\" : \"blur-sm opacity-50\"}`}>\n        Velocity UI · Click to toggle focus\n      </span>\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/blur-reveal-badge/blur-reveal-badge-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/blur-reveal-badge-demo.tsx",
+      "content": "\"use client\"\n\nimport { BlurRevealBadge } from \"./blur-reveal-badge\"\n\nexport default function BlurRevealBadgeDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><BlurRevealBadge /></div>\n}\n"
+    }
+  ]
+}

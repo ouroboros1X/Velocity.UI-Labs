@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-metric-card",
+  "type": "registry:component",
+  "title": "Hover Metric Card",
+  "description": "Metric card with pointer-tracking radial highlight.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/hover-metric-card/hover-metric-card.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/hover-metric-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowUpRight } from \"lucide-react\"\n\nexport function HoverMetricCard() {\n  const [pos, setPos] = React.useState({ x: 50, y: 50 })\n\n  return (\n    <div\n      onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 })\n      }}\n      className=\"relative w-full max-w-xs overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50\"\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0\"\n        style={{ background: `radial-gradient(180px circle at ${pos.x}% ${pos.y}%, rgba(16,185,129,0.14), transparent 70%)` }}\n      />\n      <div className=\"relative z-10 flex items-center justify-between text-xs text-zinc-500\">\n        <span>Active Edge POPs</span>\n        <ArrowUpRight className=\"h-3.5 w-3.5\" />\n      </div>\n      <div className=\"relative z-10 mt-2 text-2xl font-bold tabular-nums\">38 / 38</div>\n      <div className=\"relative z-10 mt-1 text-[11px] text-emerald-600 dark:text-emerald-400\">100% healthy</div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/hover-metric-card/hover-metric-card-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/hover-metric-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { HoverMetricCard } from \"./hover-metric-card\"\n\nexport default function HoverMetricCardDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><HoverMetricCard /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-slider-marks",
+  "type": "registry:component",
+  "title": "Range Slider Marks",
+  "description": "Range slider with labeled tick marks and quick percentage jumps.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/range-slider-marks/range-slider-marks.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/range-slider-marks.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst MARKS = [0, 25, 50, 75, 100]\n\nexport function RangeSliderMarks() {\n  const [val, setVal] = React.useState(50)\n\n  return (\n    <div className=\"w-full max-w-sm space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between text-xs\">\n        <span className=\"font-medium text-zinc-500\">Traffic Allocation</span>\n        <span className=\"font-mono font-semibold\">{val}%</span>\n      </div>\n      <input\n        type=\"range\"\n        min={0}\n        max={100}\n        step={5}\n        value={val}\n        aria-label=\"Traffic allocation percentage\"\n        onChange={(e) => setVal(Number(e.target.value))}\n        className=\"w-full accent-zinc-900 dark:accent-zinc-100\"\n      />\n      <div className=\"flex justify-between\">\n        {MARKS.map((m) => (\n          <button\n            key={m}\n            type=\"button\"\n            onClick={() => setVal(m)}\n            className={`font-mono text-[11px] transition ${val === m ? \"font-bold text-emerald-500\" : \"text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100\"}`}\n          >\n            {m}%\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/range-slider-marks/range-slider-marks-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/range-slider-marks-demo.tsx",
+      "content": "\"use client\"\n\nimport { RangeSliderMarks } from \"./range-slider-marks\"\n\nexport default function RangeSliderMarksDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><RangeSliderMarks /></div>\n}\n"
+    }
+  ]
+}

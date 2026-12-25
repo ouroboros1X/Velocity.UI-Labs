@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-3d-badge",
+  "type": "registry:component",
+  "title": "Tilt 3D Badge",
+  "description": "3D perspective tilting pass badge with pointer-driven depth.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/tilt-3d-badge/tilt-3d-badge.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/tilt-3d-badge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function Tilt3DBadge() {\n  const [rot, setRot] = React.useState({ rx: 0, ry: 0 })\n\n  return (\n    <div style={{ perspective: \"600px\" }} className=\"p-4\">\n      <div\n        onMouseMove={(e) => {\n          const r = e.currentTarget.getBoundingClientRect()\n          const ry = ((e.clientX - r.left) / r.width - 0.5) * 24\n          const rx = -((e.clientY - r.top) / r.height - 0.5) * 24\n          setRot({ rx, ry })\n        }}\n        onMouseLeave={() => setRot({ rx: 0, ry: 0 })}\n        style={{ transform: `rotateX(${rot.rx}deg) rotateY(${rot.ry}deg)` }}\n        className=\"w-56 rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-zinc-900 to-zinc-800 p-4 text-white shadow-xl transition-transform duration-150\"\n      >\n        <div className=\"text-[10px] font-mono uppercase tracking-widest text-emerald-400\">Velocity Pass</div>\n        <div className=\"mt-2 text-sm font-bold\">Core Contributor</div>\n        <div className=\"mt-3 font-mono text-[11px] text-zinc-400\">#001 · 2026</div>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/tilt-3d-badge/tilt-3d-badge-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/tilt-3d-badge-demo.tsx",
+      "content": "\"use client\"\n\nimport { Tilt3DBadge } from \"./tilt-3d-badge\"\n\nexport default function Tilt3DBadgeDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><Tilt3DBadge /></div>\n}\n"
+    }
+  ]
+}

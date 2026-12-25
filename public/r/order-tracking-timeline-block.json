@@ -1,0 +1,16 @@
+{
+  "name": "order-tracking-timeline-block",
+  "title": "Order Tracking Timeline Block",
+  "description": "Interactive 4-stage order fulfillment progress tracker.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/order-tracking-timeline-block.tsx",
+      "target": "components/blocks/examples/order-tracking-timeline-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst STAGES = [\"Order Placed\", \"Packed\", \"In Transit\", \"Delivered\"]\n\nexport default function OrderTrackingTimelineBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [step, setStep] = React.useState(2)\n\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-2xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-4\">\n      <div className=\"flex items-center justify-between\">\n        <h2 className=\"text-base font-semibold\">Order #VEL-9041</h2>\n        <span className=\"text-xs font-medium text-emerald-500\">{STAGES[step]}</span>\n      </div>\n      <div className=\"grid grid-cols-4 gap-2 text-center text-[11px]\">\n        {STAGES.map((label, idx) => (\n          <button key={label} type=\"button\" onClick={() => setStep(idx)} className=\"space-y-2\">\n            <div className={`h-1.5 rounded-full ${idx <= step ? \"bg-emerald-500\" : \"bg-zinc-200 dark:bg-zinc-800\"}`} />\n            <span className={idx <= step ? \"font-semibold\" : \"text-zinc-500\"}>{label}</span>\n          </button>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,5 +1,21 @@
 # Progress Log
 
+## Batch 16 — 15 Bespoke Components + 30 Bespoke Blocks (Complete & Verified — 500+ Blocks Milestone!)
+
+- **Components (15)**: `range-slider-marks`, `action-command-bar`, `status-timeline-rail`, `password-visibility-input`, `copy-code-snippet`, `popover-quick-actions`, `hover-metric-card`, `pulse-status-pill`, `magnetic-pill-button`, `blur-reveal-badge`, `tilt-3d-badge`, `split-panel-resizer`, `ai-streaming-bubble`, `swatch-contrast-chip`, `avatar-presence-stack`
+- **Blocks (30)**:
+  - **Marketing**: `hero-split-metrics-block`, `social-proof-logos-block`, `product-tour-tabs-block`
+  - **Pricing**: `pricing-billing-faq-block`, `annual-savings-matrix-block`, `startup-credit-banner-block`
+  - **Tables**: `deployments-history-table-block`, `billing-invoices-table-block`, `api-endpoints-latency-block`
+  - **Charts**: `mrr-growth-waterfall-block`, `error-budget-burn-block`, `traffic-geo-distribution-block`
+  - **AI assistants**: `ai-system-prompts-block`, `rag-chunk-inspector-block`, `model-routing-rules-block`
+  - **Workspace**: `domain-dns-records-block`, `webhook-signing-config-block`, `build-cache-analytics-block`
+  - **Accounts**: `sso-saml-config-block`, `active-sessions-list-block`, `notification-channels-block`
+  - **Empty states**: `empty-webhooks-setup-block`, `empty-deployments-cta-block`, `empty-api-keys-cta-block`
+  - **Commerce**: `order-tracking-timeline-block`, `coupon-promo-manager-block`, `plan-upgrade-modal-block`
+  - **Footers**: `minimal-brand-footer-block`, `multi-region-footer-block`, `community-links-footer-block`
+- **Verified Totals**: `939` website components (`782` catalog components), `508` website blocks (`482` catalog blocks), `1467` registry entries, `1536` JSON resources.
+
 ## Batch 15 — 15 Bespoke Components + 10 Bespoke Blocks (Complete & Verified)
 
 - **Components (15)**:

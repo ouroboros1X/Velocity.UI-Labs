@@ -1,0 +1,16 @@
+{
+  "name": "model-routing-rules-block",
+  "title": "Model Routing Rules Block",
+  "description": "Per-task LLM model routing policy configurator.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/model-routing-rules-block.tsx",
+      "target": "components/blocks/examples/model-routing-rules-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst RULES = [\n  { task: \"Code Generation\", model: \"Velocity-Pro-1\" },\n  { task: \"Autocomplete\", model: \"Velocity-Fast-1\" },\n  { task: \"Architecture Review\", model: \"Velocity-Reasoner\" },\n]\n\nexport default function ModelRoutingRulesBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [routes, setRoutes] = React.useState(RULES)\n\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-3xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-4\">\n      <h2 className=\"text-base font-semibold\">Model Routing Rules</h2>\n      <div className=\"space-y-2 text-xs\">\n        {routes.map((r, i) => (\n          <div key={r.task} className=\"flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-2.5\">\n            <span className=\"font-medium\">{r.task}</span>\n            <select\n              value={r.model}\n              aria-label={`Model for ${r.task}`}\n              onChange={(e) => setRoutes((p) => p.map((item, idx) => (idx === i ? { ...item, model: e.target.value } : item)))}\n              className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-2.5 py-1 font-mono\"\n            >\n              <option>Velocity-Pro-1</option>\n              <option>Velocity-Fast-1</option>\n              <option>Velocity-Reasoner</option>\n            </select>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "model-routing-rules-block",
+  "name": "Model Routing Rules Block",
+  "category": "AI assistants",
+  "block": true,
+  "route": "#block/model-routing-rules-block",
+  "variants": [
+    {
+      "id": "model-routing-rules-block",
+      "route": "#block/model-routing-rules-block",
+      "label": "Model Routing Rules Block",
+      "description": "Per-task LLM model routing policy configurator.",
+      "source": "components/blocks/examples/model-routing-rules-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/model-routing-rules-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/model-routing-rules-block.tsx",
+          "url": "/examples/files/components/blocks/examples/model-routing-rules-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/model-routing-rules-block.tsx",
+          "exports": [
+            {
+              "name": "ModelRoutingRulesBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Model Routing Rules",
+        "Velocity-Pro-1",
+        "Velocity-Fast-1",
+        "Velocity-Reasoner"
+      ],
+      "attributes": [
+        "select value={r.model}",
+        "select aria-label={`Model for ${r.task}`}"
+      ],
+      "events": [
+        "select onChange={(e) => setRoutes((p) => p.map((item, idx) => (idx === i ? { ...item, model: e.target.value } : item)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/model-routing-rules-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

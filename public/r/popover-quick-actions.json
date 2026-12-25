@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-quick-actions",
+  "type": "registry:component",
+  "title": "Popover Quick Actions",
+  "description": "Accessible popover menu with Escape support and quick toggles.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/popover-quick-actions/popover-quick-actions.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/popover-quick-actions.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { MoreVertical, Pin, Share2, Star } from \"lucide-react\"\n\nexport function PopoverQuickActions() {\n  const [open, setOpen] = React.useState(false)\n  const [pinned, setPinned] = React.useState(false)\n  const [starred, setStarred] = React.useState(true)\n\n  React.useEffect(() => {\n    if (!open) return\n    const onKey = (e: KeyboardEvent) => { if (e.key === \"Escape\") setOpen(false) }\n    window.addEventListener(\"keydown\", onKey)\n    return () => window.removeEventListener(\"keydown\", onKey)\n  }, [open])\n\n  return (\n    <div className=\"relative inline-flex flex-col items-center\">\n      <button\n        type=\"button\"\n        onClick={() => setOpen((o) => !o)}\n        aria-expanded={open}\n        className=\"inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 py-1.5 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n      >\n        <MoreVertical className=\"h-3.5 w-3.5\" />\n        Quick Actions\n      </button>\n      {open && (\n        <div className=\"mt-2 w-44 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-1.5 shadow-lg text-xs\">\n          <button type=\"button\" onClick={() => setPinned((p) => !p)} className=\"flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-900\">\n            <span className=\"flex items-center gap-2\"><Pin className=\"h-3.5 w-3.5\" /> Pin Item</span>\n            <span>{pinned ? \"On\" : \"Off\"}</span>\n          </button>\n          <button type=\"button\" onClick={() => setStarred((s) => !s)} className=\"flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-900\">\n            <span className=\"flex items-center gap-2\"><Star className=\"h-3.5 w-3.5\" /> Favorite</span>\n            <span>{starred ? \"On\" : \"Off\"}</span>\n          </button>\n          <button type=\"button\" onClick={() => setOpen(false)} className=\"flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-900\">\n            <Share2 className=\"h-3.5 w-3.5\" /> Share Link\n          </button>\n        </div>\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/popover-quick-actions/popover-quick-actions-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/popover-quick-actions-demo.tsx",
+      "content": "\"use client\"\n\nimport { PopoverQuickActions } from \"./popover-quick-actions\"\n\nexport default function PopoverQuickActionsDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><PopoverQuickActions /></div>\n}\n"
+    }
+  ]
+}

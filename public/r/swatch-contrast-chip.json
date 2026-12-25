@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch-contrast-chip",
+  "type": "registry:component",
+  "title": "Swatch Contrast Chip",
+  "description": "Color contrast checker chip showing WCAG AA/AAA pass status.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/swatch-contrast-chip/swatch-contrast-chip.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/swatch-contrast-chip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst PAIRS = [\n  { name: \"Emerald\", bg: \"#059669\", fg: \"#ffffff\", ratio: \"4.52:1\", level: \"AA\" },\n  { name: \"Obsidian\", bg: \"#09090b\", fg: \"#fafafa\", ratio: \"19.5:1\", level: \"AAA\" },\n  { name: \"Amber\", bg: \"#f59e0b\", fg: \"#09090b\", ratio: \"9.41:1\", level: \"AAA\" },\n]\n\nexport function SwatchContrastChip() {\n  const [idx, setIdx] = React.useState(1)\n  const active = PAIRS[idx]\n\n  return (\n    <div className=\"w-full max-w-xs space-y-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div style={{ backgroundColor: active.bg, color: active.fg }} className=\"flex items-center justify-between rounded-xl p-3 text-xs font-semibold\">\n        <span>{active.name} Surface</span>\n        <span className=\"font-mono\">{active.ratio} · {active.level}</span>\n      </div>\n      <div className=\"flex gap-1.5\">\n        {PAIRS.map((p, i) => (\n          <button\n            key={p.name}\n            type=\"button\"\n            onClick={() => setIdx(i)}\n            className={`flex-1 rounded-lg py-1 text-[11px] font-medium ${i === idx ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"border border-zinc-200 dark:border-zinc-800 text-zinc-500\"}`}\n          >\n            {p.name}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/swatch-contrast-chip/swatch-contrast-chip-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/swatch-contrast-chip-demo.tsx",
+      "content": "\"use client\"\n\nimport { SwatchContrastChip } from \"./swatch-contrast-chip\"\n\nexport default function SwatchContrastChipDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><SwatchContrastChip /></div>\n}\n"
+    }
+  ]
+}

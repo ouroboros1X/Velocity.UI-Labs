@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-timeline-rail",
+  "type": "registry:component",
+  "title": "Status Timeline Rail",
+  "description": "Vertical deployment timeline with live status dots and expandable details.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/status-timeline-rail/status-timeline-rail.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/status-timeline-rail.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst EVENTS = [\n  { id: \"1\", title: \"Production build verified\", detail: \"1,400+ registry assets compiled\", status: \"done\", time: \"1m ago\" },\n  { id: \"2\", title: \"Edge propagation\", detail: \"Synced across 32 global POPs\", status: \"done\", time: \"4m ago\" },\n  { id: \"3\", title: \"Canary health check\", detail: \"p95 latency 18ms · 0 errors\", status: \"active\", time: \"now\" },\n]\n\nexport function StatusTimelineRail() {\n  const [openId, setOpenId] = React.useState(\"3\")\n\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <ol className=\"relative space-y-3 border-l border-zinc-200 dark:border-zinc-800 pl-4\">\n        {EVENTS.map((ev) => (\n          <li key={ev.id} className=\"relative\">\n            <span className={`absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-zinc-950 ${ev.status === \"active\" ? \"bg-emerald-500 animate-pulse\" : \"bg-zinc-400\"}`} />\n            <button type=\"button\" onClick={() => setOpenId(ev.id)} className=\"flex w-full items-center justify-between text-left text-xs\">\n              <span className=\"font-semibold\">{ev.title}</span>\n              <span className=\"font-mono text-[10px] text-zinc-500\">{ev.time}</span>\n            </button>\n            {openId === ev.id && <p className=\"mt-1 text-[11px] text-zinc-500\">{ev.detail}</p>}\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/status-timeline-rail/status-timeline-rail-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/status-timeline-rail-demo.tsx",
+      "content": "\"use client\"\n\nimport { StatusTimelineRail } from \"./status-timeline-rail\"\n\nexport default function StatusTimelineRailDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><StatusTimelineRail /></div>\n}\n"
+    }
+  ]
+}

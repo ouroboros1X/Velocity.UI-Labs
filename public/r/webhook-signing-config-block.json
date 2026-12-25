@@ -1,0 +1,18 @@
+{
+  "name": "webhook-signing-config-block",
+  "title": "Webhook Signing Config Block",
+  "description": "HMAC webhook signing secret viewer with one-click rotation.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/webhook-signing-config-block.tsx",
+      "target": "components/blocks/examples/webhook-signing-config-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RefreshCw } from \"lucide-react\"\n\nexport default function WebhookSigningConfigBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [secret, setSecret] = React.useState(\"whsec_vel_991a04bc22\")\n\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-2xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <h2 className=\"text-base font-semibold\">Webhook Signing Secret</h2>\n      <p className=\"text-xs text-zinc-500\">Verify incoming HMAC-SHA256 webhook signatures in your backend.</p>\n      <div className=\"flex items-center gap-2\">\n        <code className=\"flex-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-xs\">{secret}</code>\n        <button\n          type=\"button\"\n          onClick={() => setSecret(`whsec_vel_${Math.random().toString(36).slice(2, 12)}`)}\n          className=\"inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          <RefreshCw className=\"h-3.5 w-3.5\" /> Rotate\n        </button>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

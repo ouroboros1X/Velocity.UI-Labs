@@ -1,0 +1,95 @@
+{
+  "id": "magnetic-pill-button",
+  "name": "Magnetic Pill Button",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/magnetic-pill-button",
+  "variants": [
+    {
+      "id": "magnetic-pill-button",
+      "route": "#ui/magnetic-pill-button",
+      "label": "Magnetic Pill Button",
+      "description": "Pointer-attracted magnetic pill button with spring return.",
+      "source": "app/registry/magnetic-pill-button/magnetic-pill-button-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "MagneticPillButton"
+          ],
+          "file": "app/registry/magnetic-pill-button/magnetic-pill-button.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/magnetic-pill-button/magnetic-pill-button.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/magnetic-pill-button/magnetic-pill-button-demo.tsx",
+          "url": "/examples/files/app/registry/magnetic-pill-button/magnetic-pill-button-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/magnetic-pill-button/magnetic-pill-button.tsx",
+          "url": "/examples/files/app/registry/magnetic-pill-button/magnetic-pill-button.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/magnetic-pill-button/magnetic-pill-button-demo.tsx",
+          "exports": [
+            {
+              "name": "MagneticPillButtonDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/magnetic-pill-button/magnetic-pill-button.tsx",
+          "exports": [
+            {
+              "name": "MagneticPillButton",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ label = \"Explore Velocity\" }: { label?: string })",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Explore Velocity\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MagneticPillButton"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setOffset({\n          x: ((e.clientX - r.left) / r.width - 0.5) * 14,\n          y: ((e.clientY - r.top) / r.height - 0.5) * 10,\n        })\n      }}",
+        "button onMouseLeave={() => setOffset({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/magnetic-pill-button/magnetic-pill-button-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "webhook-signing-config-block",
+  "name": "Webhook Signing Config Block",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/webhook-signing-config-block",
+  "variants": [
+    {
+      "id": "webhook-signing-config-block",
+      "route": "#block/webhook-signing-config-block",
+      "label": "Webhook Signing Config Block",
+      "description": "HMAC webhook signing secret viewer with one-click rotation.",
+      "source": "components/blocks/examples/webhook-signing-config-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/webhook-signing-config-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/webhook-signing-config-block.tsx",
+          "url": "/examples/files/components/blocks/examples/webhook-signing-config-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/webhook-signing-config-block.tsx",
+          "exports": [
+            {
+              "name": "WebhookSigningConfigBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "RefreshCw"
+      ],
+      "sampleText": [
+        "Webhook Signing Secret",
+        "Verify incoming HMAC-SHA256 webhook signatures in your backend.",
+        "Rotate"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setSecret(`whsec_vel_${Math.random().toString(36).slice(2, 12)}`)}"
+      ],
+      "events": [
+        "button onClick={() => setSecret(`whsec_vel_${Math.random().toString(36).slice(2, 12)}`)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/webhook-signing-config-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}
