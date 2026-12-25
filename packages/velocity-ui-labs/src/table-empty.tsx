@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/empty-states/table-empty.js"
+export * from "./upstream/components/velocity/library/blocks/empty-states/table-empty.js"

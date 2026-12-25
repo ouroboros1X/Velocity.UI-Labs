@@ -44,7 +44,7 @@ function Toggle({
   const id = useId();
   return (
     <div className="flex items-start gap-3 py-3">
-      {/* shadcn's Switch rather than a hand-rolled button with role="switch".
+      {/* Velocity's Switch rather than a hand-rolled button with role="switch".
           It animates the thumb with a transform instead of `left`, which the
           compositor can run, and it brings the disabled and focus states with
           it. */}

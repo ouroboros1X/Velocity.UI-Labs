@@ -5,7 +5,7 @@ import {execFileSync} from "node:child_process"
 import ts from "typescript"
 import {createHash} from "node:crypto"
 import {emitUpstreamGraph} from "./upstream-graph.mjs"
-import {blob,provenance} from "../../../scripts/check-provenance.mjs"
+import {blob,provenance,upstreamPath} from "../../../scripts/check-provenance.mjs"
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../../..")
 const pkg=path.join(root,"packages/velocity-ui-labs")
 const read=p=>fs.readFileSync(p,"utf8")
@@ -58,6 +58,7 @@ const check=process.argv.includes("--check")
 if(!check)for(const file of emitUpstreamGraph(root,pkg,entries,write))track(file)
 const seen=new Set(), exports=new Set()
 for(const entry of entries){
+ if(entry.source?.startsWith("components/spectrumui/blocks/"))throw Error("Legacy block source "+entry.id)
  if(seen.has(entry.path))throw Error("Duplicate path "+entry.path)
  seen.add(entry.path)
  if(entry.original){
@@ -70,7 +71,7 @@ for(const entry of entries){
  if(entry.license==="Apache-2.0"){
   const snapshot=JSON.parse(read(path.join(root,"content/upstream-source-snapshot.json")))
   const review=JSON.parse(read(path.join(pkg,"reviewed-modifications.json")))[relative]
-  const reviewed=review && review.upstreamBlob===snapshot.files[relative] && review.localBlob===blob(file)
+  const reviewed=review && review.upstreamBlob===snapshot.files[upstreamPath(relative)] && review.localBlob===blob(file)
   if((provenance(relative)!=="Exact upstream blob"&&!reviewed)||blob("LICENSE")!==snapshot.licenseBlob)throw Error("Unreviewed upstream change "+relative)
  }else {
   const reviewed=JSON.parse(read(path.join(pkg,"shadcn-provenance.json")))[relative]
@@ -104,7 +105,7 @@ for(const entry of entries){
 }
 if(check){console.log("Validated",entries.length,"attributed exports");process.exit(0)}
 for(const [file,target] of support){
- const relative="components/spectrumui/blocks/pricing/"+file
+ const relative="components/velocity/library/blocks/pricing/"+file
  if(provenance(relative)!=="Exact upstream blob")throw Error("Unreviewed support file "+relative)
  const source=read(path.join(root,relative)).replace(/(["'])@\/lib\/utils\1/g,'"./utils.js"')
  write(path.join(pkg,"src",target),"// Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.\n"+rewritePricing(source))

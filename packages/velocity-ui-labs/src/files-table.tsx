@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/tables/files-table.js"
+export * from "./upstream/components/velocity/library/blocks/tables/files-table.js"

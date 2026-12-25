@@ -1,6 +1,6 @@
 # Project State
 
-**Latest block checkpoint** — 458 blocks, 764 variants, 21 sidebar categories. Production build and exhaustive detail/preview crawls passed. Reachable block sources are clean; legacy upstream block paths still contain foreign identifiers. See `BLOCK_AUDIT.md` and the latest `PROGRESS.md` entry for the next action.
+**Latest block checkpoint** — 458 blocks, 764 variants, 21 sidebar categories. Production build and exhaustive detail/preview crawls passed. Package sources now use the current block tree. Historical upstream files remain for provenance. The latest package build and three preview spot checks passed. See `BLOCK_AUDIT.md` and the latest `PROGRESS.md` entry for the next action.
 
 - **Active Goal**: Build genuine, original, non-templated components and blocks from the 10 reference ecosystems (`HeroUI`, `shadcn/ui`, `Aceternity UI`, `Magic UI`, `React Bits`, `21st.dev`, `Material UI`, `Ant Design`, `Mantine`, `Tailwind Plus`) until reaching the library target, pushing each verified batch to GitHub.
 - **Verified Website Totals**:

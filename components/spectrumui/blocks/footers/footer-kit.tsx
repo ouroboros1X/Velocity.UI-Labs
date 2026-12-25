@@ -6,7 +6,7 @@
  * That stopped scaling once every footer needed the same wordmark, the same
  * three social marks and the same bottom bar — eighteen copies of the same
  * markup drift within a week. This ships alongside each block instead: the
- * registry item for `x-footer` lists this file too, so `npx shadcn add` writes
+ * registry item for `x-footer` lists this file too, so `npx velocity-ui@latest add` writes
  * both and the block still installs in one command.
  *
  * Two icon styles live here on purpose:
@@ -191,9 +191,6 @@ export function VelocityLogo(props: IconProps) {
     </svg>
   );
 }
-
-/** Compatibility export for existing consumers. */
-export const SpectrumLogo = VelocityLogo;
 
 export function IconGitHub(props: IconProps) {
   return (
@@ -434,5 +431,3 @@ export function FooterBar({
     </div>
   );
 }
-
-export { VELOCITY as SPECTRUM, VELOCITY_GROUPS as SPECTRUM_GROUPS, VELOCITY_SOCIALS as SPECTRUM_SOCIALS, VELOCITY_LEGAL as SPECTRUM_LEGAL };

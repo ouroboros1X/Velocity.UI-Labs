@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/footers/waitlist-footer.js"
+export * from "./upstream/components/velocity/library/blocks/footers/waitlist-footer.js"

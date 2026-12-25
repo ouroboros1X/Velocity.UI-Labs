@@ -10,7 +10,7 @@ export interface DiffInspectorBlockProps {
 }
 
 const LINES = [
-  { num: 14, kind: "ctx", text: 'import { Globe3D } from "@/components/spectrumui/globe-3d"' },
+  { num: 14, kind: "ctx", text: 'import { Globe3D } from "@/components/velocity/globe-3d"' },
   { num: 15, kind: "del", text: '<Globe3D size={240} speed={0.2} />' },
   { num: 16, kind: "add", text: '<Globe3D size={300} speed={0.45} dotColor="#38bdf8" />' },
   { num: 17, kind: "ctx", text: "export default Hero" },

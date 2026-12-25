@@ -2,7 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import ts from "typescript"
 import {createHash} from "node:crypto"
-import {provenance,blob} from "../../../scripts/check-provenance.mjs"
+import {provenance,blob,upstreamPath} from "../../../scripts/check-provenance.mjs"
 
 export function emitUpstreamGraph(root,pkg,entries,write){
  const output=path.join(pkg,"src/upstream")
@@ -12,6 +12,11 @@ export function emitUpstreamGraph(root,pkg,entries,write){
  const reviewed=JSON.parse(fs.readFileSync(path.join(pkg,"reviewed-modifications.json"),"utf8"))
  const snapshot=JSON.parse(fs.readFileSync(path.join(root,"content/upstream-source-snapshot.json"),"utf8"))
  function resolve(from,spec){
+  // Reuse the package's verified primitive and table implementations.
+  if(from.startsWith("components/velocity/library/blocks/")){
+   spec=spec.replace("@/components/velocity/primitives/","@/components/ui/")
+   if(spec==="@/components/velocity/library/data-table")spec="@/components/spectrumui/data-table"
+  }
   const base=spec.startsWith("@/")?spec.slice(2):spec.startsWith(".")?path.posix.normalize(path.posix.join(path.posix.dirname(from),spec)):null
   if(base===null)return null
   for(const candidate of [base,base+".ts",base+".tsx",base+"/index.ts",base+"/index.tsx"]){
@@ -24,7 +29,7 @@ export function emitUpstreamGraph(root,pkg,entries,write){
   if(seen.has(file))return
   const review=reviewed[file]
   const mit=!!shadcn[file]&&createHash("sha256").update(fs.readFileSync(path.join(root,file))).digest("hex")===shadcn[file].localSha256
-  const approved=mit||provenance(file)==="Exact upstream blob"||(review&&review.upstreamBlob===snapshot.files[file]&&review.localBlob===blob(path.join(root,file)))
+  const approved=mit||provenance(file)==="Exact upstream blob"||(review&&review.upstreamBlob===snapshot.files[upstreamPath(file)]&&review.localBlob===blob(path.join(root,file)))
   if(!approved||blob(path.join(root,"LICENSE"))!==snapshot.licenseBlob)throw Error("Unverified upstream dependency "+file)
   seen.add(file)
   edges.set(file,[]); imports.set(file,[])

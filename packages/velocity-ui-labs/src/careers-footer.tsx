@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/footers/careers-footer.js"
+export * from "./upstream/components/velocity/library/blocks/footers/careers-footer.js"

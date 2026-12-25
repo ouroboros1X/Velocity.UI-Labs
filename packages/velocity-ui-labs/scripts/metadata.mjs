@@ -29,7 +29,7 @@ for(const family of index){
    implementation:v.source,documentation:"/docs/"+v.id,referenceUrl:v.url,
    currentApi:v.interfaces.map(f=>({file:f.file,exports:f.exports.map(e=>({name:e.name,signature:e.signature}))})),
    targetApi:selected?{import:"velocity-ui-labs/"+(selected.publicPath??selected.path),exports:selected.exports}:null,
-   provenance:selected?(selected.replacement?"Independent replacement":selected.original?"Original implementation":selected.license==="Apache-2.0"?"Exact upstream blob verified":"Attributed shadcn/ui adaptation"):v.external?"External reference only":"See per-file upstream matches",
+   provenance:selected?(selected.replacement?"Independent replacement":selected.original?"Original implementation":selected.license==="Apache-2.0"?provenance(selected.source)+" verified":"Attributed shadcn/ui adaptation"):v.external?"External reference only":"See per-file upstream matches",
    license:selected?(selected.license??"MIT"):"Review root license and per-file notices before redistribution",
    dependencies:v.dependencies,sourceReview:sources,
    brandingChanges:selected?"Preserve attribution; package examples use neutral labels":"Review visible text, assets and links",
@@ -95,7 +95,7 @@ for(const e of entries){
   variants:authored.variants??variants,examples:[{usage:authored.usage}],guidance:authored.guidance,dependencies:[...dependencySet].sort(),
   styles:["velocity-ui-labs/styles.css","Tailwind CSS 4"],assets:[],client:/["']use client["']/.test(read(path.join(root,file)))?"client directive":"No client directive in source",
   related:entries.filter(x=>x.id!==e.id&&doc.category===index.find(f=>f.id===x.id)?.category).map(x=>x.id),
-  provenance:{source:file,notice:e.license==="Apache-2.0"?"licenses/NOTICE.txt":"licenses/shadcn.md",license:e.license??"MIT",status:e.replacement?"Independent replacement":e.original?"Original implementation":e.license==="Apache-2.0"?"Exact upstream blob":"Attributed adaptation"}})
+  provenance:{source:file,notice:e.license==="Apache-2.0"?"licenses/NOTICE.txt":"licenses/shadcn.md",license:e.license??"MIT",status:e.replacement?"Independent replacement":e.original?"Original implementation":e.license==="Apache-2.0"?source.upstream:"Attributed adaptation"}})
 }
 const registry={schemaVersion:1,package:{name:"velocity-ui-labs",version:manifest.version,status:"release"},entries:packageEntries}
 if(new Set(packageEntries.map(e=>e.id)).size!==entries.length)throw Error("Duplicate ID")

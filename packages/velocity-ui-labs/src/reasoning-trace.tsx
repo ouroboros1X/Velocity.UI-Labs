@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/ai-assistants/reasoning-trace.js"
+export * from "./upstream/components/velocity/library/blocks/ai-assistants/reasoning-trace.js"

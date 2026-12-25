@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/ai-assistants/message-actions.js"
+export * from "./upstream/components/velocity/library/blocks/ai-assistants/message-actions.js"

@@ -4,7 +4,7 @@
  * that make an empty panel read as part of a product rather than a poster.
  *
  * It ships as a second file inside every block's registry item, so
- * `npx shadcn add @spectrumui/inbox-empty` still writes one working block.
+ * `npx velocity-ui@latest add inbox-empty` still writes one working block.
  *
  * Two decisions worth knowing before you edit it:
  *
@@ -1779,7 +1779,7 @@ export interface EmptyActionProps extends Omit<
 /**
  * Every emphasis states its hover *text* colour as well as its hover fill.
  *
- * These ride on shadcn's `ghost` variant, which carries
+ * These ride on the `ghost` variant, which carries
  * `hover:text-accent-foreground`. tailwind-merge keeps that class, because a
  * plain `text-*` and a `hover:text-*` are not the same utility — so a button
  * that only set `text-neutral-50` kept its white label at rest and repainted it

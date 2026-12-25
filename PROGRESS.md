@@ -96,3 +96,9 @@ Next action: Implement and register Batch 11 of genuine missing components/block
 ## SEO verification
 
 Production build passed. Run node scripts/check-seo.mjs against the production server on port 3002. Verified 1,322 unique URLs including 1,311 local docs, seven metadata checks and three noindex checks. Search engine indexing remains unverified.
+
+## Block package source migration
+
+- Migrated 200 source references to components/velocity/library/blocks (92 attributed entries and 108 originals with dedicated package implementations). Preserved the original snapshot, license notices and reviewed hashes. The package build now rejects legacy block entry paths.
+- Package build, attribution and registry/export checks passed for 609 entries. No legacy block paths in the entry list, registry or generated file manifests. Source audit passed for 458 blocks and 1,161 reachable files. Chrome rendered access-empty, team-members-table and waitlist-footer on the existing production build. No new full crawl, MCP test or release.
+- Next action is to verify the fresh package tarball and reconcile the migration checklist before release. Historical files remain outside the clean source scan.

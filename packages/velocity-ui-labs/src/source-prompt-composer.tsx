@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/ai-assistants/prompt-composer.js"
+export * from "./upstream/components/velocity/library/blocks/ai-assistants/prompt-composer.js"

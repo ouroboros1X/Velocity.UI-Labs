@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/footers/region-picker-footer.js"
+export * from "./upstream/components/velocity/library/blocks/footers/region-picker-footer.js"

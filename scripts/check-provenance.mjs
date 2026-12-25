@@ -8,8 +8,10 @@ export const blob=file=>{
  const bytes=fs.readFileSync(path.isAbsolute(file)?file:path.join(root,file))
  return createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")
 }
+// Keep the immutable upstream snapshot keyed by the original repository paths.
+export const upstreamPath=file=>file.replace(/^components\/velocity\/library\/blocks\//,"components/spectrumui/blocks/")
 export function provenance(file){
- const upstream=snapshot.files[file]
+ const upstream=snapshot.files[upstreamPath(file)]
  return !upstream?"No matching upstream path":blob(file)===upstream?"Exact upstream blob":"Modified upstream blob"
 }
 if(process.argv[1]?.endsWith("check-provenance.mjs")){

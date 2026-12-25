@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/footers/release-feed-footer.js"
+export * from "./upstream/components/velocity/library/blocks/footers/release-feed-footer.js"

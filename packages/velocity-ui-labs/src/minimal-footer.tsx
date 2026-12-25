@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/footers/minimal-footer.js"
+export * from "./upstream/components/velocity/library/blocks/footers/minimal-footer.js"

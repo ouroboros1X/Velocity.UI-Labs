@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/tables/top-pages-table.js"
+export * from "./upstream/components/velocity/library/blocks/tables/top-pages-table.js"

@@ -44,7 +44,7 @@ export interface NewsletterFooterProps {
 }
 
 /**
- * react-hook-form + zod through the shadcn `Form`, rather than a `useState`
+ * react-hook-form + zod through the Velocity `Form`, rather than a `useState`
  * string and a regex.
  *
  * It is the same three fields of markup either way, but the resolver owns

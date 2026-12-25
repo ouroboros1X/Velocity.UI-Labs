@@ -1,1 +1,1 @@
-export * from "./upstream/components/spectrumui/blocks/empty-states/offline-empty.js"
+export * from "./upstream/components/velocity/library/blocks/empty-states/offline-empty.js"
