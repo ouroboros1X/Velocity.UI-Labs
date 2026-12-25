@@ -1,5 +1,10 @@
 # Progress Log
 
+## Batch 25 (50 Bespoke Blocks) (Complete & Verified)
+
+- **Blocks (50)**: 5 new blocks across each of the 10 block categories (`Marketing`, `Pricing`, `Tables`, `Charts`, `AI assistants`, `Workspace`, `Accounts`, `Empty states`, `Commerce`, `Footers`).
+- **Verified Totals**: `969` website components (`812` catalog components), `968` website blocks (`942` catalog blocks), `1957` registry entries, `2026` JSON resources.
+
 ## Batch 24 (50 Bespoke Blocks) (Complete & Verified)
 
 - **Blocks (50)**: 5 new blocks across each of the 10 block categories (`Marketing`, `Pricing`, `Tables`, `Charts`, `AI assistants`, `Workspace`, `Accounts`, `Empty states`, `Commerce`, `Footers`).
