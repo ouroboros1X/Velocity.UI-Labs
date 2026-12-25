@@ -1,0 +1,155 @@
+{
+  "id": "now-playing-compact",
+  "name": "Now Playing Compact",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/now-playing-compact",
+  "variants": [
+    {
+      "id": "now-playing-compact",
+      "route": "#ui/now-playing-compact",
+      "label": "Now Playing Compact",
+      "description": "Compact music player with animated equalizer bars, skip controls, and interactive scrub bar.",
+      "source": "app/registry/now-playing-compact/now-playing-compact-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "NowPlayingCompact"
+          ],
+          "file": "components/velocity/widgets/media/now-playing-compact.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/media/now-playing-compact.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/now-playing-compact",
+        "usage": "<NowPlayingCompact />",
+        "version": "0.1.0",
+        "purpose": "Compact music player with animated equalizer bars, skip controls, and interactive scrub bar.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/now-playing-compact/now-playing-compact-demo.tsx",
+          "url": "/examples/files/app/registry/now-playing-compact/now-playing-compact-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/media/now-playing-compact.tsx",
+          "url": "/examples/files/components/velocity/widgets/media/now-playing-compact.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/now-playing-compact/now-playing-compact-demo.tsx",
+          "exports": [
+            {
+              "name": "NowPlayingCompactDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/media/now-playing-compact.tsx",
+          "exports": [
+            {
+              "name": "NowPlayingCompact",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: NowPlayingCompactProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NowPlayingCompactProps",
+              "kind": "type",
+              "signature": "export interface NowPlayingCompactProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NowPlayingCompact"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setPos(Number(e.target.value))}",
+        "VelocityWidgetAction onClick={() => { setIdx((i) => (i + 2) % 3); setPos(0) }}",
+        "VelocityWidgetAction onClick={() => setPlaying((p) => !p)}",
+        "VelocityWidgetAction onClick={() => { setIdx((i) => (i + 1) % 3); setPos(0) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/now-playing-compact/now-playing-compact-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

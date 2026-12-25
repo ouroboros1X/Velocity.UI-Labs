@@ -1019,6 +1019,7 @@ export default function Gallery() {
               {x}
             </a>
           ))}
+          <a href="/widgets">Widgets</a>
           <a href="/docs/guide/introduction">Documentation</a>
           <a href="/mcp">MCP</a>
   

@@ -1,0 +1,149 @@
+{
+  "id": "server-uptime-bars",
+  "name": "Server Uptime Bars",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/server-uptime-bars",
+  "variants": [
+    {
+      "id": "server-uptime-bars",
+      "route": "#ui/server-uptime-bars",
+      "label": "Server Uptime Bars",
+      "description": "30-day rolling uptime bar strip with per-day hover inspection and operational availability readout.",
+      "source": "app/registry/server-uptime-bars/server-uptime-bars-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ServerUptimeBars"
+          ],
+          "file": "components/velocity/widgets/analytics/server-uptime-bars.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/analytics/server-uptime-bars.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/server-uptime-bars",
+        "usage": "<ServerUptimeBars />",
+        "version": "0.1.0",
+        "purpose": "30-day rolling uptime bar strip with per-day hover inspection and operational availability readout.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/server-uptime-bars/server-uptime-bars-demo.tsx",
+          "url": "/examples/files/app/registry/server-uptime-bars/server-uptime-bars-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/analytics/server-uptime-bars.tsx",
+          "url": "/examples/files/components/velocity/widgets/analytics/server-uptime-bars.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/server-uptime-bars/server-uptime-bars-demo.tsx",
+          "exports": [
+            {
+              "name": "ServerUptimeBarsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/analytics/server-uptime-bars.tsx",
+          "exports": [
+            {
+              "name": "ServerUptimeBars",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ServerUptimeBarsProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ServerUptimeBarsProps",
+              "kind": "type",
+              "signature": "export interface ServerUptimeBarsProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ServerUptimeBars"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onMouseEnter={() => setHovered(idx)}",
+        "button onMouseLeave={() => setHovered(null)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/server-uptime-bars/server-uptime-bars-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

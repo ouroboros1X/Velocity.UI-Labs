@@ -1,0 +1,152 @@
+{
+  "id": "audio-visualizer-tile",
+  "name": "Audio Visualizer Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/audio-visualizer-tile",
+  "variants": [
+    {
+      "id": "audio-visualizer-tile",
+      "route": "#ui/audio-visualizer-tile",
+      "label": "Audio Visualizer Tile",
+      "description": "Reactive 10-band audio spectrum visualizer tile with live Play/Pause toggle and glow.",
+      "source": "app/registry/audio-visualizer-tile/audio-visualizer-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AudioVisualizerTile"
+          ],
+          "file": "components/velocity/widgets/media/audio-visualizer-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/media/audio-visualizer-tile.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/audio-visualizer-tile",
+        "usage": "<AudioVisualizerTile />",
+        "version": "0.1.0",
+        "purpose": "Reactive 10-band audio spectrum visualizer tile with live Play/Pause toggle and glow.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/audio-visualizer-tile/audio-visualizer-tile-demo.tsx",
+          "url": "/examples/files/app/registry/audio-visualizer-tile/audio-visualizer-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/media/audio-visualizer-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/media/audio-visualizer-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/audio-visualizer-tile/audio-visualizer-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "AudioVisualizerTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/media/audio-visualizer-tile.tsx",
+          "exports": [
+            {
+              "name": "AudioVisualizerTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: AudioVisualizerTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AudioVisualizerTileProps",
+              "kind": "type",
+              "signature": "export interface AudioVisualizerTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AudioVisualizerTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setPlaying((p) => !p)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/audio-visualizer-tile/audio-visualizer-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

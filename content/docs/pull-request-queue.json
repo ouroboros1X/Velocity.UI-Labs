@@ -1,0 +1,149 @@
+{
+  "id": "pull-request-queue",
+  "name": "Pull Request Queue",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/pull-request-queue",
+  "variants": [
+    {
+      "id": "pull-request-queue",
+      "route": "#ui/pull-request-queue",
+      "label": "Pull Request Queue",
+      "description": "Filterable open pull request queue showing status badges, diff counts, and reviewer initials.",
+      "source": "app/registry/pull-request-queue/pull-request-queue-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PullRequestQueue"
+          ],
+          "file": "components/velocity/widgets/developer/pull-request-queue.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/developer/pull-request-queue.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/pull-request-queue",
+        "usage": "<PullRequestQueue />",
+        "version": "0.1.0",
+        "purpose": "Filterable open pull request queue showing status badges, diff counts, and reviewer initials.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/pull-request-queue/pull-request-queue-demo.tsx",
+          "url": "/examples/files/app/registry/pull-request-queue/pull-request-queue-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/developer/pull-request-queue.tsx",
+          "url": "/examples/files/components/velocity/widgets/developer/pull-request-queue.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/pull-request-queue/pull-request-queue-demo.tsx",
+          "exports": [
+            {
+              "name": "PullRequestQueueDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/developer/pull-request-queue.tsx",
+          "exports": [
+            {
+              "name": "PullRequestQueue",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: PullRequestQueueProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PullRequestQueueProps",
+              "kind": "type",
+              "signature": "export interface PullRequestQueueProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PullRequestQueue"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFilter(tab)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/pull-request-queue/pull-request-queue-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

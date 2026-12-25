@@ -1,0 +1,152 @@
+{
+  "id": "ci-pipeline-status",
+  "name": "Ci Pipeline Status",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/ci-pipeline-status",
+  "variants": [
+    {
+      "id": "ci-pipeline-status",
+      "route": "#ui/ci-pipeline-status",
+      "label": "Ci Pipeline Status",
+      "description": "Four-stage CI/CD pipeline status widget with step duration timers and interactive Re-run simulation.",
+      "source": "app/registry/ci-pipeline-status/ci-pipeline-status-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CiPipelineStatus"
+          ],
+          "file": "components/velocity/widgets/developer/ci-pipeline-status.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/developer/ci-pipeline-status.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/ci-pipeline-status",
+        "usage": "<CiPipelineStatus />",
+        "version": "0.1.0",
+        "purpose": "Four-stage CI/CD pipeline status widget with step duration timers and interactive Re-run simulation.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ci-pipeline-status/ci-pipeline-status-demo.tsx",
+          "url": "/examples/files/app/registry/ci-pipeline-status/ci-pipeline-status-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/developer/ci-pipeline-status.tsx",
+          "url": "/examples/files/components/velocity/widgets/developer/ci-pipeline-status.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ci-pipeline-status/ci-pipeline-status-demo.tsx",
+          "exports": [
+            {
+              "name": "CiPipelineStatusDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/developer/ci-pipeline-status.tsx",
+          "exports": [
+            {
+              "name": "CiPipelineStatus",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: CiPipelineStatusProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CiPipelineStatusProps",
+              "kind": "type",
+              "signature": "export interface CiPipelineStatusProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CiPipelineStatus"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={rerun}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ci-pipeline-status/ci-pipeline-status-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

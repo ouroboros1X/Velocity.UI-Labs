@@ -1,0 +1,149 @@
+{
+  "id": "battery-devices-tile",
+  "name": "Battery Devices Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/battery-devices-tile",
+  "variants": [
+    {
+      "id": "battery-devices-tile",
+      "route": "#ui/battery-devices-tile",
+      "label": "Battery Devices Tile",
+      "description": "Four-device battery charge grid with circular progress rings and interactive charging indicators.",
+      "source": "app/registry/battery-devices-tile/battery-devices-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BatteryDevicesTile"
+          ],
+          "file": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/battery-devices-tile",
+        "usage": "<BatteryDevicesTile />",
+        "version": "0.1.0",
+        "purpose": "Four-device battery charge grid with circular progress rings and interactive charging indicators.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/battery-devices-tile/battery-devices-tile-demo.tsx",
+          "url": "/examples/files/app/registry/battery-devices-tile/battery-devices-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/battery-devices-tile/battery-devices-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "BatteryDevicesTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx",
+          "exports": [
+            {
+              "name": "BatteryDevicesTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: BatteryDevicesTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BatteryDevicesTileProps",
+              "kind": "type",
+              "signature": "export interface BatteryDevicesTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BatteryDevicesTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() =>\n                setDevices((prev) => prev.map((x, i) => (i === idx ? { ...x, charging: !x.charging } : x)))\n              }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/battery-devices-tile/battery-devices-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

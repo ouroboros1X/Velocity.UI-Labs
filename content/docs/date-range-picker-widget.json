@@ -1,0 +1,154 @@
+{
+  "id": "date-range-picker-widget",
+  "name": "Date Range Picker Widget",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/date-range-picker-widget",
+  "variants": [
+    {
+      "id": "date-range-picker-widget",
+      "route": "#ui/date-range-picker-widget",
+      "label": "Date Range Picker Widget",
+      "description": "Start-and-end date range picker with quick presets (7D, 30D, This Quarter) and Apply/Reset actions.",
+      "source": "app/registry/date-range-picker-widget/date-range-picker-widget-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DateRangePickerWidget"
+          ],
+          "file": "components/velocity/widgets/calendars/date-range-picker-widget.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/calendars/date-range-picker-widget.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/date-range-picker-widget",
+        "usage": "<DateRangePickerWidget />",
+        "version": "0.1.0",
+        "purpose": "Start-and-end date range picker with quick presets (7D, 30D, This Quarter) and Apply/Reset actions.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/date-range-picker-widget/date-range-picker-widget-demo.tsx",
+          "url": "/examples/files/app/registry/date-range-picker-widget/date-range-picker-widget-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/date-range-picker-widget.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/date-range-picker-widget.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/date-range-picker-widget/date-range-picker-widget-demo.tsx",
+          "exports": [
+            {
+              "name": "DateRangePickerWidgetDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/date-range-picker-widget.tsx",
+          "exports": [
+            {
+              "name": "DateRangePickerWidget",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: DateRangePickerWidgetProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DateRangePickerWidgetProps",
+              "kind": "type",
+              "signature": "export interface DateRangePickerWidgetProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DateRangePickerWidget"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={cal.prevMonth}",
+        "VelocityWidgetAction onClick={cal.nextMonth}",
+        "button onClick={() => applyPreset(p.days)}",
+        "button onClick={() => pick(c.key)}",
+        "button onClick={() => {\n            setStartKey(`${cal.year}-${String(cal.month + 1).padStart(2, \"0\")}-01`)\n            setEndKey(null)\n            setApplied(false)\n          }}",
+        "button onClick={() => setApplied(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/date-range-picker-widget/date-range-picker-widget-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

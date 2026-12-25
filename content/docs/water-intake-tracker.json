@@ -1,0 +1,162 @@
+{
+  "id": "water-intake-tracker",
+  "name": "Water Intake Tracker",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/water-intake-tracker",
+  "variants": [
+    {
+      "id": "water-intake-tracker",
+      "route": "#ui/water-intake-tracker",
+      "label": "Water Intake Tracker",
+      "description": "Interactive +/- glass hydration widget featuring a rising liquid fill indicator.",
+      "source": "app/registry/water-intake-tracker/water-intake-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WaterIntakeTracker"
+          ],
+          "file": "components/velocity/widgets/wellness/water-intake-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/wellness/water-intake-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/water-intake-tracker",
+        "usage": "<WaterIntakeTracker />",
+        "version": "0.1.0",
+        "purpose": "Interactive +/- glass hydration widget featuring a rising liquid fill indicator.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/water-intake-tracker/water-intake-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/water-intake-tracker/water-intake-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/wellness/water-intake-tracker.tsx",
+          "url": "/examples/files/components/velocity/widgets/wellness/water-intake-tracker.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/water-intake-tracker/water-intake-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "WaterIntakeTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/wellness/water-intake-tracker.tsx",
+          "exports": [
+            {
+              "name": "WaterIntakeTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", goalGlasses = 8, className }: WaterIntakeTrackerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "goalGlasses",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WaterIntakeTrackerProps",
+              "kind": "type",
+              "signature": "export interface WaterIntakeTrackerProps {\n  surface?: VelocityWidgetSurface\n  goalGlasses?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "goalGlasses",
+                  "type": "number",
+                  "required": false,
+                  "default": "8"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WaterIntakeTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setGlasses((g) => Math.max(0, g - 1))}",
+        "VelocityWidgetAction onClick={() => setGlasses((g) => Math.min(12, g + 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/water-intake-tracker/water-intake-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

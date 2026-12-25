@@ -1,0 +1,149 @@
+{
+  "id": "invoice-summary-tile",
+  "name": "Invoice Summary Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/invoice-summary-tile",
+  "variants": [
+    {
+      "id": "invoice-summary-tile",
+      "route": "#ui/invoice-summary-tile",
+      "label": "Invoice Summary Tile",
+      "description": "Paid vs Pending invoice summary widget with clickable filter toggle and status indicator.",
+      "source": "app/registry/invoice-summary-tile/invoice-summary-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "InvoiceSummaryTile"
+          ],
+          "file": "components/velocity/widgets/finance/invoice-summary-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/invoice-summary-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/invoice-summary-tile",
+        "usage": "<InvoiceSummaryTile />",
+        "version": "0.1.0",
+        "purpose": "Paid vs Pending invoice summary widget with clickable filter toggle and status indicator.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/invoice-summary-tile/invoice-summary-tile-demo.tsx",
+          "url": "/examples/files/app/registry/invoice-summary-tile/invoice-summary-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/invoice-summary-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/invoice-summary-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/invoice-summary-tile/invoice-summary-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "InvoiceSummaryTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/invoice-summary-tile.tsx",
+          "exports": [
+            {
+              "name": "InvoiceSummaryTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: InvoiceSummaryTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "InvoiceSummaryTileProps",
+              "kind": "type",
+              "signature": "export interface InvoiceSummaryTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "InvoiceSummaryTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setView(k)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/invoice-summary-tile/invoice-summary-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

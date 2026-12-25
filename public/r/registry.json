@@ -794,46 +794,6 @@
       ]
     },
     {
-      "name": "ai-quick-prompt-widget",
-      "type": "registry:ui",
-      "title": "Ai Quick Prompt Widget",
-      "description": "Compact Velocity AI command bar with quick preset actions and simulated response preview.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "ai-rag-citations-block",
       "title": "AI RAG Citations Block",
       "description": "Grounded AI answer card with interactive inline source citations.",
@@ -1003,22 +963,24 @@
       ]
     },
     {
-      "name": "ai-token-budget-tile",
+      "name": "ai-token-usage",
       "type": "registry:ui",
-      "title": "Ai Token Budget Tile",
-      "description": "Context window consumption ring comparing utilization across Velocity model tiers.",
+      "title": "Ai Token Usage",
+      "description": "AI model quota card switching between Velocity Pro and Velocity Fast with monthly cost readout.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/ai/ai-token-budget-tile.tsx",
+          "path": "components/velocity/widgets/ai-telemetry/ai-token-usage.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/ai/ai-token-budget-tile.tsx"
+          "target": "components/velocity/widgets/ai-telemetry/ai-token-usage.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -1060,22 +1022,24 @@
       ]
     },
     {
-      "name": "air-quality-gauge",
+      "name": "air-quality-index",
       "type": "registry:ui",
-      "title": "Air Quality Gauge",
-      "description": "Semi-circular SVG air quality gauge switching across AQI, PM2.5, and Ozone metrics.",
+      "title": "Air Quality Index",
+      "description": "Color-coded semi-circular AQI gauge with PM2.5 and UV Index micro-metrics.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/weather/air-quality-gauge.tsx",
+          "path": "components/velocity/widgets/weather/air-quality-index.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/air-quality-gauge.tsx"
+          "target": "components/velocity/widgets/weather/air-quality-index.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -1244,46 +1208,6 @@
       ]
     },
     {
-      "name": "ambient-sound-mixer",
-      "type": "registry:ui",
-      "title": "Ambient Sound Mixer",
-      "description": "Multi-channel focus soundscape mixer with Rain, Pink Noise, Cafe, and Forest sliders.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/media/ambient-sound-mixer.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/media/ambient-sound-mixer.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "analog-stopwatch",
       "type": "registry:ui",
       "title": "Analog Stopwatch",
@@ -1294,7 +1218,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/analog-stopwatch.tsx",
@@ -1856,22 +1782,46 @@
       ]
     },
     {
-      "name": "api-latency-gauge",
+      "name": "api-latency-heatmap-block",
+      "title": "API Latency Heatmap Block",
+      "description": "7-day regional latency heatmap grid with cell inspection.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/blocks/examples/api-latency-heatmap-block.tsx",
+          "target": "components/blocks/examples/api-latency-heatmap-block.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/velocity/library/blocks/charts/api-latency-heatmap-block.tsx",
+          "target": "components/velocity/library/blocks/charts/api-latency-heatmap-block.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "api-latency-monitor",
       "type": "registry:ui",
-      "title": "Api Latency Gauge",
-      "description": "Edge latency tile comparing p50, p95, and p99 quantiles across global compute regions.",
+      "title": "Api Latency Monitor",
+      "description": "Real-time P95 edge latency monitor with regional PoP switcher and rolling mini waveform.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/system/api-latency-gauge.tsx",
+          "path": "components/velocity/widgets/developer/api-latency-monitor.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/system/api-latency-gauge.tsx"
+          "target": "components/velocity/widgets/developer/api-latency-monitor.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -1892,28 +1842,6 @@
           "path": "lib/utils.ts",
           "type": "registry:ui",
           "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
-      "name": "api-latency-heatmap-block",
-      "title": "API Latency Heatmap Block",
-      "description": "7-day regional latency heatmap grid with cell inspection.",
-      "type": "registry:block",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/blocks/examples/api-latency-heatmap-block.tsx",
-          "target": "components/blocks/examples/api-latency-heatmap-block.tsx",
-          "type": "registry:block"
-        },
-        {
-          "path": "components/velocity/library/blocks/charts/api-latency-heatmap-block.tsx",
-          "target": "components/velocity/library/blocks/charts/api-latency-heatmap-block.tsx",
-          "type": "registry:block"
         }
       ]
     },
@@ -2302,46 +2230,6 @@
       ]
     },
     {
-      "name": "audio-eq-visualizer",
-      "type": "registry:ui",
-      "title": "Audio Eq Visualizer",
-      "description": "5-band equalizer bar visualizer with Acoustic, Bass, and Vocal sound presets.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/media/audio-eq-visualizer.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/media/audio-eq-visualizer.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "audio-level-meter",
       "type": "registry:component",
       "title": "Audio Level Meter",
@@ -2390,6 +2278,48 @@
           "path": "components/blocks/examples/audio-trim.tsx",
           "target": "components/blocks/examples/audio-trim.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audio-visualizer-tile",
+      "type": "registry:ui",
+      "title": "Audio Visualizer Tile",
+      "description": "Reactive 10-band audio spectrum visualizer tile with live Play/Pause toggle and glow.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/media/audio-visualizer-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/media/audio-visualizer-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -3023,22 +2953,24 @@
       ]
     },
     {
-      "name": "battery-devices-stack",
+      "name": "battery-devices-tile",
       "type": "registry:ui",
-      "title": "Battery Devices Stack",
-      "description": "Multi-device battery charge grid with per-device charging indicator toggle.",
+      "title": "Battery Devices Tile",
+      "description": "Four-device battery charge grid with circular progress rings and interactive charging indicators.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/controls/battery-devices-stack.tsx",
+          "path": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/controls/battery-devices-stack.tsx"
+          "target": "components/velocity/widgets/ai-telemetry/battery-devices-tile.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -3417,46 +3349,6 @@
       ]
     },
     {
-      "name": "birthday-milestone-card",
-      "type": "registry:ui",
-      "title": "Birthday Milestone Card",
-      "description": "Upcoming birthday and anniversary countdown tile with reminder queue toggle.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/calendars/birthday-milestone-card.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/calendars/birthday-milestone-card.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "blob-cursor",
       "type": "registry:component",
       "title": "Blob Cursor",
@@ -3654,46 +3546,6 @@
           "path": "components/velocity/primitives/button.tsx",
           "target": "components/velocity/primitives/button.tsx",
           "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "booking-slot-picker",
-      "type": "registry:ui",
-      "title": "Booking Slot Picker",
-      "description": "Combined day-and-time appointment slot chooser with instant booking confirmation.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/calendars/booking-slot-picker.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/calendars/booking-slot-picker.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -3907,22 +3759,24 @@
       ]
     },
     {
-      "name": "breathing-pacer-widget",
+      "name": "breathing-pacer",
       "type": "registry:ui",
-      "title": "Breathing Pacer Widget",
-      "description": "Guided 4-4-4-4 box breathing animated halo pacer with start and pause controls.",
+      "title": "Breathing Pacer",
+      "description": "Guided 4-4-4-4 box-breathing animated orb alternating smoothly across Inhale, Hold, and Exhale.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/wellness/breathing-pacer-widget.tsx",
+          "path": "components/velocity/widgets/wellness/breathing-pacer.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/wellness/breathing-pacer-widget.tsx"
+          "target": "components/velocity/widgets/wellness/breathing-pacer.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -4928,6 +4782,48 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json"
     },
     {
+      "name": "ci-pipeline-status",
+      "type": "registry:ui",
+      "title": "Ci Pipeline Status",
+      "description": "Four-stage CI/CD pipeline status widget with step duration timers and interactive Re-run simulation.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/developer/ci-pipeline-status.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/developer/ci-pipeline-status.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "cipher-reveal",
       "type": "registry:component",
       "title": "Cipher Reveal",
@@ -5193,7 +5089,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/classic-analog-clock.tsx",
@@ -6211,6 +6109,48 @@
       ]
     },
     {
+      "name": "conversion-funnel-widget",
+      "type": "registry:ui",
+      "title": "Conversion Funnel Widget",
+      "description": "Four-stage conversion funnel showing drop-off percentages and stage hover details.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "cookie-consent-preferences-block",
       "title": "Cookie Consent Preferences Block",
       "description": "Granular cookie consent banner with Essential, Analytics, and Marketing toggles.",
@@ -6475,46 +6415,6 @@
       ]
     },
     {
-      "name": "cpu-ram-spark-tile",
-      "type": "registry:ui",
-      "title": "Cpu Ram Spark Tile",
-      "description": "Real-time simulated CPU and RAM telemetry ring with process telemetry counters.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/system/cpu-ram-spark-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/system/cpu-ram-spark-tile.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "creative-services",
       "title": "Creative Services",
       "description": "Assemble a project scope and calculate the minimum studio quote.",
@@ -6641,46 +6541,6 @@
       ]
     },
     {
-      "name": "crypto-watchlist-tile",
-      "type": "registry:ui",
-      "title": "Crypto Watchlist Tile",
-      "description": "Multi-asset digital watchlist with mini spark bars, gainer sort toggle, and live refresh.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/finance/crypto-watchlist-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/crypto-watchlist-tile.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "crystalized-ball",
       "type": "registry:component",
       "title": "Crystalized Ball",
@@ -6777,22 +6637,24 @@
       ]
     },
     {
-      "name": "currency-pair-converter",
+      "name": "current-weather-tile",
       "type": "registry:ui",
-      "title": "Currency Pair Converter",
-      "description": "Multi-currency FX converter tile with live swap action and tabular numeric readout.",
+      "title": "Current Weather Tile",
+      "description": "City weather tile displaying large temperature, condition icon, High/Low, and C/F unit toggle.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/finance/currency-pair-converter.tsx",
+          "path": "components/velocity/widgets/weather/current-weather-tile.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/currency-pair-converter.tsx"
+          "target": "components/velocity/widgets/weather/current-weather-tile.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -7001,7 +6863,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/daily-goals-rings.tsx",
@@ -7253,38 +7117,24 @@
       ]
     },
     {
-      "name": "date-range-presets",
-      "type": "registry:component",
-      "title": "Date Range Presets",
-      "description": "Quick analytics date range selector displaying computed date spans.",
-      "files": [
-        {
-          "path": "app/registry/date-range-presets/date-range-presets.tsx",
-          "type": "registry:component",
-          "target": "components/spectrumui/date-range-presets.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@spectrumui/date-range-presets"
-      ]
-    },
-    {
-      "name": "date-range-widget",
+      "name": "date-range-picker-widget",
       "type": "registry:ui",
-      "title": "Date Range Widget",
-      "description": "Interactive 2x2 start-and-end date range picker with live day-span calculation.",
+      "title": "Date Range Picker Widget",
+      "description": "Start-and-end date range picker with quick presets (7D, 30D, This Quarter) and Apply/Reset actions.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/calendars/date-range-widget.tsx",
+          "path": "components/velocity/widgets/calendars/date-range-picker-widget.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/calendars/date-range-widget.tsx"
+          "target": "components/velocity/widgets/calendars/date-range-picker-widget.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -7306,6 +7156,22 @@
           "type": "registry:ui",
           "target": "lib/utils.ts"
         }
+      ]
+    },
+    {
+      "name": "date-range-presets",
+      "type": "registry:component",
+      "title": "Date Range Presets",
+      "description": "Quick analytics date range selector displaying computed date spans.",
+      "files": [
+        {
+          "path": "app/registry/date-range-presets/date-range-presets.tsx",
+          "type": "registry:component",
+          "target": "components/spectrumui/date-range-presets.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@spectrumui/date-range-presets"
       ]
     },
     {
@@ -7511,7 +7377,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/day-agenda-compact.tsx",
@@ -7640,46 +7508,6 @@
       ]
     },
     {
-      "name": "deploy-status-feed",
-      "type": "registry:ui",
-      "title": "Deploy Status Feed",
-      "description": "Velocity Cloud deployment feed with branch filter toggle and instant redeploy trigger.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/system/deploy-status-feed.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/system/deploy-status-feed.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "deployment-logs-block",
       "title": "Deployment Logs Block",
       "description": "Streaming deployment log viewer with severity filtering, search, pause toggle, and clipboard copy.",
@@ -7715,6 +7543,48 @@
           "path": "components/blocks/examples/deployment-pipeline-status-block.tsx",
           "target": "components/blocks/examples/deployment-pipeline-status-block.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "deployment-status-card",
+      "type": "registry:ui",
+      "title": "Deployment Status Card",
+      "description": "Deployment card showing workspace domain, repo badge, latest merge commit, and branch indicator.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/developer/deployment-status-card.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/developer/deployment-status-card.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -8320,46 +8190,6 @@
       ]
     },
     {
-      "name": "docker-container-stats",
-      "type": "registry:ui",
-      "title": "Docker Container Stats",
-      "description": "Container runtime health dashboard with per-service CPU/RAM metrics and live restart trigger.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/system/docker-container-stats.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/system/docker-container-stats.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "document-folder",
       "type": "registry:component",
       "title": "Document Folder",
@@ -8595,6 +8425,48 @@
           "path": "components/spectrumui/dropzone-uploader.tsx",
           "type": "registry:component",
           "target": "components/spectrumui/dropzone-uploader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dual-line-traffic-card",
+      "type": "registry:ui",
+      "title": "Dual Line Traffic Card",
+      "description": "Dual-series SVG traffic chart tracking Desktop vs Mobile visits with interactive month hover.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/dual-line-traffic-card.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/dual-line-traffic-card.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -9278,6 +9150,48 @@
       ]
     },
     {
+      "name": "env-status-switcher",
+      "type": "registry:ui",
+      "title": "Env Status Switcher",
+      "description": "Interactive Production, Preview, and Staging toggle tile displaying active deploy hash and health.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/developer/env-status-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/developer/env-status-switcher.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "env-var-mask",
       "type": "registry:component",
       "title": "Env Var Mask",
@@ -9524,14 +9438,16 @@
       "name": "event-countdown-tile",
       "type": "registry:ui",
       "title": "Event Countdown Tile",
-      "description": "Product launch milestone tile with multi-unit days/hours/minutes/seconds live countdown.",
+      "description": "Live ticking DD:HH:MM countdown to a milestone with target date footer and pulsing status dot.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/event-countdown-tile.tsx",
@@ -10255,6 +10171,48 @@
       ]
     },
     {
+      "name": "five-day-forecast",
+      "type": "registry:ui",
+      "title": "Five Day Forecast",
+      "description": "5-day weather forecast with dynamic gradient min-to-max temperature range bars.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/weather/five-day-forecast.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/weather/five-day-forecast.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "flame-paths",
       "type": "registry:component",
       "title": "Flame Paths",
@@ -10335,7 +10293,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/flip-digital-clock.tsx",
@@ -10676,46 +10636,6 @@
           "path": "components/velocity/rb/focus-lens.tsx",
           "type": "registry:component",
           "target": "components/velocity/rb/focus-lens.tsx"
-        }
-      ]
-    },
-    {
-      "name": "focus-mode-switches",
-      "type": "registry:ui",
-      "title": "Focus Mode Switches",
-      "description": "2x2 environment toggle grid for Do Not Disturb, Dim Lights, Focus Lock, and Airplane Mode.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/controls/focus-mode-switches.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/controls/focus-mode-switches.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -11270,22 +11190,24 @@
       ]
     },
     {
-      "name": "github-commit-pulse",
+      "name": "github-contribution-mini",
       "type": "registry:ui",
-      "title": "Github Commit Pulse",
-      "description": "7-day repository commit bar chart with day selection and one-click JSON export.",
+      "title": "Github Contribution Mini",
+      "description": "16-week green intensity contribution grid with total commits counter and week hover readout.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/system/github-commit-pulse.tsx",
+          "path": "components/velocity/widgets/developer/github-contribution-mini.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/system/github-commit-pulse.tsx"
+          "target": "components/velocity/widgets/developer/github-contribution-mini.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -12015,7 +11937,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/habit-streak-matrix.tsx",
@@ -12115,6 +12039,48 @@
           "path": "components/spectrumui/heap-explorer.tsx",
           "type": "registry:component",
           "target": "components/spectrumui/heap-explorer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heart-rate-pulse",
+      "type": "registry:ui",
+      "title": "Heart Rate Pulse",
+      "description": "Live BPM telemetry tile with resting average and crisp ECG-style waveform.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/wellness/heart-rate-pulse.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/wellness/heart-rate-pulse.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -12499,22 +12465,24 @@
       ]
     },
     {
-      "name": "hourly-forecast-strip",
+      "name": "hourly-weather-strip",
       "type": "registry:ui",
-      "title": "Hourly Forecast Strip",
-      "description": "6-hour interactive forecast strip displaying hourly temperatures and rain probabilities.",
+      "title": "Hourly Weather Strip",
+      "description": "6-hour horizontal forecast strip with condition icons, rain probability, and temperature curve.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/weather/hourly-forecast-strip.tsx",
+          "path": "components/velocity/widgets/weather/hourly-weather-strip.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/hourly-forecast-strip.tsx"
+          "target": "components/velocity/widgets/weather/hourly-weather-strip.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -12620,46 +12588,6 @@
           "path": "components/spectrumui/hue-slider.tsx",
           "type": "registry:component",
           "target": "components/spectrumui/hue-slider.tsx"
-        }
-      ]
-    },
-    {
-      "name": "hydration-tracker-tile",
-      "type": "registry:ui",
-      "title": "Hydration Tracker Tile",
-      "description": "Interactive water intake tracker with rising fill level and 250ml stepper controls.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/wellness/hydration-tracker-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/wellness/hydration-tracker-tile.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -13234,7 +13162,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/interval-timer.tsx",
@@ -13414,6 +13344,48 @@
           "path": "components/blocks/examples/invoice-ledger-table-block.tsx",
           "target": "components/blocks/examples/invoice-ledger-table-block.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "invoice-summary-tile",
+      "type": "registry:ui",
+      "title": "Invoice Summary Tile",
+      "description": "Paid vs Pending invoice summary widget with clickable filter toggle and status indicator.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/finance/invoice-summary-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/finance/invoice-summary-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -15271,46 +15243,6 @@
       ]
     },
     {
-      "name": "mcp-server-health-tile",
-      "type": "registry:ui",
-      "title": "Mcp Server Health Tile",
-      "description": "Velocity MCP server status card with live stdio transport ping check and tool count.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/ai/mcp-server-health-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/ai/mcp-server-health-tile.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "meeting-cost",
       "title": "Meeting Cost",
       "description": "Estimate time and budget for recurring calls.",
@@ -15336,7 +15268,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/meeting-countdown.tsx",
@@ -15793,14 +15727,16 @@
       "name": "mini-month-calendar",
       "type": "registry:ui",
       "title": "Mini Month Calendar",
-      "description": "Compact 1x1 monthly calendar tile with month navigation, today indicator, and date selection.",
+      "description": "Interactive monthly calendar tile with month navigation, today highlight, and clickable date selection.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/calendars/mini-month-calendar.tsx",
@@ -15840,7 +15776,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/minimal-analog-clock.tsx",
@@ -15881,6 +15819,48 @@
           "path": "components/blocks/examples/minimal-brand-footer-block.tsx",
           "target": "components/blocks/examples/minimal-brand-footer-block.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "minimal-date-tile",
+      "type": "registry:ui",
+      "title": "Minimal Date Tile",
+      "description": "Minimal date widget with weekday/month header above an oversized centered tabular day number.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/calendars/minimal-date-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/calendars/minimal-date-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -15945,46 +15925,6 @@
           "path": "components/blocks/examples/mix-balance.tsx",
           "target": "components/blocks/examples/mix-balance.tsx",
           "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "model-benchmark-mini",
-      "type": "registry:ui",
-      "title": "Model Benchmark Mini",
-      "description": "Interactive tok/s throughput and TTFT latency comparison bars across Velocity models.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/ai/model-benchmark-mini.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/ai/model-benchmark-mini.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -16095,22 +16035,24 @@
       ]
     },
     {
-      "name": "moon-phase-card",
+      "name": "monthly-budget-donut",
       "type": "registry:ui",
-      "title": "Moon Phase Card",
-      "description": "SVG lunar illumination card showing current moon phase and countdown to the next full moon.",
+      "title": "Monthly Budget Donut",
+      "description": "Circular spend ring breaking down Cloud, Design, SaaS, and Team monthly budgets.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/weather/moon-phase-card.tsx",
+          "path": "components/velocity/widgets/finance/monthly-budget-donut.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/moon-phase-card.tsx"
+          "target": "components/velocity/widgets/finance/monthly-budget-donut.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -16260,7 +16202,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/multi-day-timeline.tsx",
@@ -17279,22 +17223,108 @@
       ]
     },
     {
-      "name": "now-playing-turntable",
+      "name": "notifications-digest",
       "type": "registry:ui",
-      "title": "Now Playing Turntable",
-      "description": "Vinyl turntable media player with spinning platter, track skipping, and interactive scrubber.",
+      "title": "Notifications Digest",
+      "description": "Categorized workspace notifications feed supporting Mark All Read and per-item dismissal.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/media/now-playing-turntable.tsx",
+          "path": "components/velocity/widgets/social/notifications-digest.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/media/now-playing-turntable.tsx"
+          "target": "components/velocity/widgets/social/notifications-digest.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "now-playing-compact",
+      "type": "registry:ui",
+      "title": "Now Playing Compact",
+      "description": "Compact music player with animated equalizer bars, skip controls, and interactive scrub bar.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/media/now-playing-compact.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/media/now-playing-compact.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "npm-downloads-tile",
+      "type": "registry:ui",
+      "title": "Npm Downloads Tile",
+      "description": "Weekly npm download telemetry tile with version badge and growth sparkline.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/developer/npm-downloads-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/developer/npm-downloads-tile.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -17797,6 +17827,48 @@
           "path": "components/velocity/charts/chart-engine.tsx",
           "target": "components/velocity/charts/chart-engine.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "order-tracker-mini",
+      "type": "registry:ui",
+      "title": "Order Tracker Mini",
+      "description": "Four-step live order delivery progress bar with interactive stage inspection and ETA badge.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/finance/order-tracker-mini.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/finance/order-tracker-mini.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -18771,22 +18843,66 @@
       ]
     },
     {
-      "name": "podcast-chapter-player",
+      "name": "playlist-queue-widget",
       "type": "registry:ui",
-      "title": "Podcast Chapter Player",
-      "description": "Segmented chapter podcast player with variable playback speed and +/-15s skip controls.",
+      "title": "Playlist Queue Widget",
+      "description": "Interactive track queue list supporting active track selection, duration readout, and Play/Pause.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/media/podcast-chapter-player.tsx",
+          "path": "components/velocity/widgets/media/playlist-queue-widget.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/media/podcast-chapter-player.tsx"
+          "target": "components/velocity/widgets/media/playlist-queue-widget.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player-card",
+      "type": "registry:ui",
+      "title": "Podcast Player Card",
+      "description": "Podcast episode player featuring -15s/+30s skip buttons, playback speed cycler, and progress bar.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/media/podcast-player-card.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/media/podcast-player-card.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -18892,7 +19008,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/pomodoro-focus.tsx",
@@ -19005,46 +19123,6 @@
       ]
     },
     {
-      "name": "portfolio-allocation-donut",
-      "type": "registry:ui",
-      "title": "Portfolio Allocation Donut",
-      "description": "Interactive SVG asset allocation donut chart with slice inspection and CSV export.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "portfolio-chart",
       "type": "registry:component",
       "title": "Portfolio Chart",
@@ -19069,6 +19147,48 @@
         "pnl",
         "drawdown",
         "cost-basis"
+      ]
+    },
+    {
+      "name": "portfolio-watchlist",
+      "type": "registry:ui",
+      "title": "Portfolio Watchlist",
+      "description": "Multi-asset watchlist with mini sparklines, 24h deltas, and Price / % Change display toggle.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/finance/portfolio-watchlist.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/finance/portfolio-watchlist.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
       ]
     },
     {
@@ -19155,6 +19275,48 @@
           "path": "components/velocity/charts/chart-kit.tsx",
           "target": "components/velocity/charts/chart-kit.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "price-availability-calendar",
+      "type": "registry:ui",
+      "title": "Price Availability Calendar",
+      "description": "Interactive availability calendar with daily dynamic pricing, lowest-price highlights, and range total.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/calendars/price-availability-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/calendars/price-availability-calendar.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -19584,6 +19746,48 @@
       ]
     },
     {
+      "name": "profile-stats-tile",
+      "type": "registry:ui",
+      "title": "Profile Stats Tile",
+      "description": "Creator profile card displaying handle, follower/star metrics, and interactive Follow toggle.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/social/profile-stats-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/social/profile-stats-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "progress-step-bar",
       "type": "registry:component",
       "title": "Progress Step Bar",
@@ -19782,6 +19986,48 @@
       ]
     },
     {
+      "name": "pull-request-queue",
+      "type": "registry:ui",
+      "title": "Pull Request Queue",
+      "description": "Filterable open pull request queue showing status badges, diff counts, and reviewer initials.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/developer/pull-request-queue.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/developer/pull-request-queue.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "pulsating-button",
       "type": "registry:component",
       "title": "Pulsating Button",
@@ -19910,6 +20156,90 @@
       ]
     },
     {
+      "name": "quick-ai-prompt-tile",
+      "type": "registry:ui",
+      "title": "Quick Ai Prompt Tile",
+      "description": "Compact AI prompt bar with quick action chips (Summarize, Generate SQL, Refactor) and reply preview.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/ai-telemetry/quick-ai-prompt-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/ai-telemetry/quick-ai-prompt-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "quick-currency-converter",
+      "type": "registry:ui",
+      "title": "Quick Currency Converter",
+      "description": "Instant interactive USD, INR, EUR, and GBP currency converter with swap action.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/finance/quick-currency-converter.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/finance/quick-currency-converter.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "quick-note-pad",
       "type": "registry:ui",
       "title": "Quick Note Pad",
@@ -19920,12 +20250,56 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/quick-note-pad.tsx",
           "type": "registry:ui",
           "target": "components/velocity/widgets/productivity/quick-note-pad.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "quick-poll-widget",
+      "type": "registry:ui",
+      "title": "Quick Poll Widget",
+      "description": "Interactive three-option team poll animating percentage bars as votes are cast.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/social/quick-poll-widget.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/social/quick-poll-widget.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -20467,6 +20841,48 @@
           "path": "components/velocity/library/blocks/charts/realtime-error-budget-block.tsx",
           "target": "components/velocity/library/blocks/charts/realtime-error-budget-block.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "realtime-visitors-counter",
+      "type": "registry:ui",
+      "title": "Realtime Visitors Counter",
+      "description": "Pulsing live visitor counter with animated active session count and 12-interval mini bar chart.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/realtime-visitors-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/realtime-visitors-counter.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -21185,6 +21601,48 @@
       ]
     },
     {
+      "name": "revenue-mrr-tile",
+      "type": "registry:ui",
+      "title": "Revenue Mrr Tile",
+      "description": "Monthly Recurring Revenue card with emerald growth badge, timeframe switcher, and gradient curve.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/revenue-mrr-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/revenue-mrr-tile.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "revision-compare",
       "title": "Revision Compare",
       "description": "Compare document revisions and restore prior copy.",
@@ -21648,7 +22106,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/schedule-board.tsx",
@@ -22002,7 +22462,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/scroll-wheel-time-picker.tsx",
@@ -22359,6 +22821,48 @@
           "path": "components/velocity/library/blocks/pricing/_fixtures/plans.ts",
           "target": "components/velocity/library/blocks/pricing/_fixtures/plans.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "server-uptime-bars",
+      "type": "registry:ui",
+      "title": "Server Uptime Bars",
+      "description": "30-day rolling uptime bar strip with per-day hover inspection and operational availability readout.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/server-uptime-bars.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/server-uptime-bars.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -22882,6 +23386,48 @@
       ]
     },
     {
+      "name": "site-metrics-sparkline",
+      "type": "registry:ui",
+      "title": "Site Metrics Sparkline",
+      "description": "Interactive project switcher with smooth area sparkline and live-updating bounce/pageview KPIs.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
@@ -23046,22 +23592,24 @@
       ]
     },
     {
-      "name": "sleep-stages-summary",
+      "name": "sleep-stages-bar",
       "type": "registry:ui",
-      "title": "Sleep Stages Summary",
-      "description": "Stacked Deep, REM, Light, and Awake sleep stage summary with interactive stage inspection.",
+      "title": "Sleep Stages Bar",
+      "description": "Sleep stages summary bar inspecting Deep, REM, Core, and Awake minutes with quality score.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/wellness/sleep-stages-summary.tsx",
+          "path": "components/velocity/widgets/wellness/sleep-stages-bar.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/wellness/sleep-stages-summary.tsx"
+          "target": "components/velocity/widgets/wellness/sleep-stages-bar.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -23185,46 +23733,6 @@
       ],
       "registryDependencies": [
         "@spectrumui/slug-sanitizer-input"
-      ]
-    },
-    {
-      "name": "smart-thermostat-dial",
-      "type": "registry:ui",
-      "title": "Smart Thermostat Dial",
-      "description": "Tactile room thermostat arc dial with Cool, Eco, and Heat mode cycling.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/controls/smart-thermostat-dial.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/controls/smart-thermostat-dial.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
       ]
     },
     {
@@ -23663,46 +24171,6 @@
       ]
     },
     {
-      "name": "spend-budget-meter",
-      "type": "registry:ui",
-      "title": "Spend Budget Meter",
-      "description": "Segmented monthly infrastructure spend bar with bucket selection and remaining cap badge.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/finance/spend-budget-meter.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/spend-budget-meter.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "spin-viewer-3d",
       "type": "registry:component",
       "title": "Spin Viewer 3D",
@@ -23858,6 +24326,48 @@
       ],
       "registryDependencies": [
         "@spectrumui/split-cta-button"
+      ]
+    },
+    {
+      "name": "split-date-calendar",
+      "type": "registry:ui",
+      "title": "Split Date Calendar",
+      "description": "Split calendar pairing bold day readout with a synced interactive mini-month grid.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/calendars/split-date-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/calendars/split-date-calendar.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
       ]
     },
     {
@@ -24848,22 +25358,24 @@
       ]
     },
     {
-      "name": "step-cadence-counter",
+      "name": "step-counter-ring",
       "type": "registry:ui",
-      "title": "Step Cadence Counter",
-      "description": "Daily step goal semi-circular meter with quick step increment action.",
+      "title": "Step Counter Ring",
+      "description": "Daily step goal progress arc tracking calories burned and distance walked.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/wellness/step-cadence-counter.tsx",
+          "path": "components/velocity/widgets/wellness/step-counter-ring.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/wellness/step-cadence-counter.tsx"
+          "target": "components/velocity/widgets/wellness/step-counter-ring.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -25050,22 +25562,24 @@
       ]
     },
     {
-      "name": "stock-ticker-spark",
+      "name": "stock-ticker-card",
       "type": "registry:ui",
-      "title": "Stock Ticker Spark",
-      "description": "Market ticker tile with gradient SVG sparkline and interactive 1D/1W/1M timeframe toggle.",
+      "title": "Stock Ticker Card",
+      "description": "Market ticker tile showing live price, percentage delta pill, and mini SVG sparkline.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/finance/stock-ticker-spark.tsx",
+          "path": "components/velocity/widgets/finance/stock-ticker-card.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/stock-ticker-spark.tsx"
+          "target": "components/velocity/widgets/finance/stock-ticker-card.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -25117,6 +25631,48 @@
           "path": "components/blocks/examples/storage-buckets-table-block.tsx",
           "target": "components/blocks/examples/storage-buckets-table-block.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "storage-quota-bar",
+      "type": "registry:ui",
+      "title": "Storage Quota Bar",
+      "description": "Multi-color segmented storage breakdown bar across Components, Assets, Builds, and Free space.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/storage-quota-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/storage-quota-bar.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -25311,22 +25867,24 @@
       ]
     },
     {
-      "name": "subscription-renewal-tile",
+      "name": "subscription-renewal-card",
       "type": "registry:ui",
-      "title": "Subscription Renewal Tile",
-      "description": "Billing renewal tile showing plan cost, card summary, and auto-renew toggle.",
+      "title": "Subscription Renewal Card",
+      "description": "Upcoming SaaS renewals sorted by days remaining alongside total monthly burn.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/finance/subscription-renewal-tile.tsx",
+          "path": "components/velocity/widgets/finance/subscription-renewal-card.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/finance/subscription-renewal-tile.tsx"
+          "target": "components/velocity/widgets/finance/subscription-renewal-card.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -25376,6 +25934,48 @@
           "path": "lib/utils.ts",
           "target": "lib/utils.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sun-arc-tracker",
+      "type": "registry:ui",
+      "title": "Sun Arc Tracker",
+      "description": "Interactive solar trajectory SVG arc showing sun position between Sunrise and Sunset.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/weather/sun-arc-tracker.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/weather/sun-arc-tracker.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -25519,6 +26119,48 @@
           "path": "components/velocity/rb/swipe-toast.tsx",
           "type": "registry:component",
           "target": "components/velocity/rb/swipe-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "system-resources-gauges",
+      "type": "registry:ui",
+      "title": "System Resources Gauges",
+      "description": "Live CPU, RAM, and GPU circular telemetry rings updating smoothly in real time.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/ai-telemetry/system-resources-gauges.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/ai-telemetry/system-resources-gauges.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -25686,7 +26328,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/task-checklist.tsx",
@@ -25876,6 +26520,48 @@
           "path": "lib/utils.ts",
           "target": "lib/utils.ts",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "team-presence-card",
+      "type": "registry:ui",
+      "title": "Team Presence Card",
+      "description": "Team availability card displaying live Online, Focus, and Meeting status dots with quick ping.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/social/team-presence-card.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/social/team-presence-card.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -26865,6 +27551,48 @@
       ]
     },
     {
+      "name": "traffic-source-pie",
+      "type": "registry:ui",
+      "title": "Traffic Source Pie",
+      "description": "Multi-segment traffic source donut with scope filters and one-click CSV data export.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/analytics/traffic-source-pie.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/analytics/traffic-source-pie.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "trail-difficulty-filter",
       "title": "Trail Difficulty Filter",
       "description": "Find hikes within a distance limit.",
@@ -27427,7 +28155,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/productivity/up-next-card.tsx",
@@ -27515,46 +28245,6 @@
           "path": "app/registry/uptime-bars-strip/uptime-bars-strip-demo.tsx",
           "type": "registry:example",
           "target": "components/velocity/uptime-bars-strip-demo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "uptime-sla-heatmap",
-      "type": "registry:ui",
-      "title": "Uptime Sla Heatmap",
-      "description": "30-day rolling availability status strip with per-day hover inspection and SLA badge.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/system/uptime-sla-heatmap.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/system/uptime-sla-heatmap.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -27776,46 +28466,6 @@
       ]
     },
     {
-      "name": "uv-sun-arc-widget",
-      "type": "registry:ui",
-      "title": "Uv Sun Arc Widget",
-      "description": "Interactive solar elevation arc and UV index estimator with daylight scrubber.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/weather/uv-sun-arc-widget.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/uv-sun-arc-widget.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "value-position",
       "type": "registry:component",
       "title": "Progress With Value Position",
@@ -27892,44 +28542,17 @@
       ]
     },
     {
-      "name": "video-chapter-bar",
-      "type": "registry:component",
-      "title": "Video Chapter Bar",
-      "description": "Interactive video chapter scrubber with timestamp markers.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "app/registry/video-chapter-bar/video-chapter-bar.tsx",
-          "type": "registry:component",
-          "target": "components/velocity/video-chapter-bar.tsx"
-        },
-        {
-          "path": "app/registry/video-chapter-bar/video-chapter-bar-demo.tsx",
-          "type": "registry:example",
-          "target": "components/velocity/video-chapter-bar-demo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "video-clip-preview",
+      "name": "velocity-widget",
       "type": "registry:ui",
-      "title": "Video Clip Preview",
-      "description": "Compact video clip trim scrubber with loop toggle, mute switch, and playhead preview.",
+      "title": "Velocity Widget Shell & Hooks",
+      "description": "Multi-size Bento container shell (sm, md, lg, wide) and SSR-safe timer, clock, calendar, and export hooks.",
       "dependencies": [
-        "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [],
       "files": [
-        {
-          "path": "components/velocity/widgets/media/video-clip-preview.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/media/video-clip-preview.tsx"
-        },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
           "type": "registry:ui",
@@ -27949,6 +28572,27 @@
           "path": "lib/utils.ts",
           "type": "registry:ui",
           "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "video-chapter-bar",
+      "type": "registry:component",
+      "title": "Video Chapter Bar",
+      "description": "Interactive video chapter scrubber with timestamp markers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "app/registry/video-chapter-bar/video-chapter-bar.tsx",
+          "type": "registry:component",
+          "target": "components/velocity/video-chapter-bar.tsx"
+        },
+        {
+          "path": "app/registry/video-chapter-bar/video-chapter-bar-demo.tsx",
+          "type": "registry:example",
+          "target": "components/velocity/video-chapter-bar-demo.tsx"
         }
       ]
     },
@@ -28015,46 +28659,6 @@
       ]
     },
     {
-      "name": "voice-memo-recorder",
-      "type": "registry:ui",
-      "title": "Voice Memo Recorder",
-      "description": "Live animated audio waveform recorder tile with start/stop timer and reset button.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/media/voice-memo-recorder.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/media/voice-memo-recorder.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
       "name": "voice-pill",
       "type": "registry:component",
       "title": "Voice Pill",
@@ -28091,6 +28695,48 @@
           "path": "components/spectrumui/voice-waveform-bar.tsx",
           "type": "registry:component",
           "target": "components/spectrumui/voice-waveform-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "volume-eq-control",
+      "type": "registry:ui",
+      "title": "Volume Eq Control",
+      "description": "Tactile click/step vertical volume level meter with percentage presets and mute toggle.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/media/volume-eq-control.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/media/volume-eq-control.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
         }
       ]
     },
@@ -28780,6 +29426,48 @@
       ]
     },
     {
+      "name": "water-intake-tracker",
+      "type": "registry:ui",
+      "title": "Water Intake Tracker",
+      "description": "Interactive +/- glass hydration widget featuring a rising liquid fill indicator.",
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
+      "files": [
+        {
+          "path": "components/velocity/widgets/wellness/water-intake-tracker.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/wellness/water-intake-tracker.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/hooks.ts"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/widget-shell.tsx"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "type": "registry:ui",
+          "target": "components/velocity/widgets/_core/index.ts"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:ui",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "watermark",
       "type": "registry:component",
       "title": "Watermark",
@@ -28853,46 +29541,6 @@
           "path": "components/velocity/rb/waves.tsx",
           "type": "registry:component",
           "target": "components/velocity/rb/waves.tsx"
-        }
-      ]
-    },
-    {
-      "name": "weather-current-tile",
-      "type": "registry:ui",
-      "title": "Weather Current Tile",
-      "description": "Current conditions weather tile with C/F toggle and interactive sky-state cycling.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/weather/weather-current-tile.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/weather-current-tile.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -29112,22 +29760,24 @@
       ]
     },
     {
-      "name": "week-strip-calendar",
+      "name": "week-strip-agenda",
       "type": "registry:ui",
-      "title": "Week Strip Calendar",
-      "description": "Horizontal 7-day calendar strip with week paging and quick return-to-today action.",
+      "title": "Week Strip Agenda",
+      "description": "Horizontal 7-day calendar strip with quick-add button and per-day featured event preview.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/calendars/week-strip-calendar.tsx",
+          "path": "components/velocity/widgets/calendars/week-strip-agenda.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/calendars/week-strip-calendar.tsx"
+          "target": "components/velocity/widgets/calendars/week-strip-agenda.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",
@@ -29178,86 +29828,6 @@
           "path": "components/blocks/examples/wholesale-breakpoints.tsx",
           "target": "components/blocks/examples/wholesale-breakpoints.tsx",
           "type": "registry:block"
-        }
-      ]
-    },
-    {
-      "name": "wifi-speed-meter",
-      "type": "registry:ui",
-      "title": "Wifi Speed Meter",
-      "description": "Interactive fiber speed test widget displaying download, upload, and ping latency.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/controls/wifi-speed-meter.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/controls/wifi-speed-meter.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
-        }
-      ]
-    },
-    {
-      "name": "wind-compass-dial",
-      "type": "registry:ui",
-      "title": "Wind Compass Dial",
-      "description": "Directional wind vector dial with live km/h or mph toggle and gust speed readout.",
-      "dependencies": [
-        "lucide-react",
-        "class-variance-authority",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/velocity/widgets/weather/wind-compass-dial.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/weather/wind-compass-dial.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/hooks.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/hooks.ts"
-        },
-        {
-          "path": "components/velocity/widgets/_core/widget-shell.tsx",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/widget-shell.tsx"
-        },
-        {
-          "path": "components/velocity/widgets/_core/index.ts",
-          "type": "registry:ui",
-          "target": "components/velocity/widgets/_core/index.ts"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:ui",
-          "target": "lib/utils.ts"
         }
       ]
     },
@@ -29391,7 +29961,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
           "path": "components/velocity/widgets/clocks/world-clock-strip.tsx",
@@ -29449,22 +30021,24 @@
       ]
     },
     {
-      "name": "year-progress-grid",
+      "name": "year-progress-tile",
       "type": "registry:ui",
-      "title": "Year Progress Grid",
-      "description": "Visual dot-matrix representation of elapsed days and percentage progress through the year.",
+      "title": "Year Progress Tile",
+      "description": "12-month dot matrix displaying exact percentage of the year elapsed and days remaining.",
       "dependencies": [
         "lucide-react",
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "velocity-widget"
+      ],
       "files": [
         {
-          "path": "components/velocity/widgets/calendars/year-progress-grid.tsx",
+          "path": "components/velocity/widgets/calendars/year-progress-tile.tsx",
           "type": "registry:ui",
-          "target": "components/velocity/widgets/calendars/year-progress-grid.tsx"
+          "target": "components/velocity/widgets/calendars/year-progress-tile.tsx"
         },
         {
           "path": "components/velocity/widgets/_core/hooks.ts",

@@ -1,0 +1,162 @@
+{
+  "id": "current-weather-tile",
+  "name": "Current Weather Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/current-weather-tile",
+  "variants": [
+    {
+      "id": "current-weather-tile",
+      "route": "#ui/current-weather-tile",
+      "label": "Current Weather Tile",
+      "description": "City weather tile displaying large temperature, condition icon, High/Low, and C/F unit toggle.",
+      "source": "app/registry/current-weather-tile/current-weather-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CurrentWeatherTile"
+          ],
+          "file": "components/velocity/widgets/weather/current-weather-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/weather/current-weather-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/current-weather-tile",
+        "usage": "<CurrentWeatherTile />",
+        "version": "0.1.0",
+        "purpose": "City weather tile displaying large temperature, condition icon, High/Low, and C/F unit toggle.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/current-weather-tile/current-weather-tile-demo.tsx",
+          "url": "/examples/files/app/registry/current-weather-tile/current-weather-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/weather/current-weather-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/weather/current-weather-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/current-weather-tile/current-weather-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "CurrentWeatherTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/weather/current-weather-tile.tsx",
+          "exports": [
+            {
+              "name": "CurrentWeatherTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", city = \"Nagpur\", className }: CurrentWeatherTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "city",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Nagpur\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CurrentWeatherTileProps",
+              "kind": "type",
+              "signature": "export interface CurrentWeatherTileProps {\n  surface?: VelocityWidgetSurface\n  city?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "city",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Nagpur\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CurrentWeatherTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % STATES.length)}",
+        "VelocityWidgetAction onClick={() => setUnit((u) => (u === \"C\" ? \"F\" : \"C\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/current-weather-tile/current-weather-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

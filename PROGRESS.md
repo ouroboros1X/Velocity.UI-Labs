@@ -1,5 +1,11 @@
 # Progress Log
 
+## Velocity Widgets Suite (70 Clean-Room Bento Widgets Across 11 Categories) (Complete & Verified)
+
+- **Widgets (70)**: Expanded to all 70 canonical widgets across 11 categories (`Productivity & Scheduling` 10, `Clocks, Timers & Time Pickers` 8, `Calendars & Date Pickers` 7, `Analytics, Traffic & Charts` 8, `Developer, Git & Deployment` 7, `Finance, Crypto & Commerce` 7, `Weather & Environment` 5, `Media, Audio & Music` 5, `Health, Fitness & Wellness` 5, `Social, Team & Communication` 4, `AI & System Telemetry` 4).
+- **Website, Registry & Package**: Added top-level `Widgets` navbar link, upgraded `/widgets` showcase with 11-category sidebar, `sm`/`md`/`lg` size filters, Saved bookmarks, and interactive Preview/Code/Install modal; added `public/r/velocity-widget.json` + all 70 `public/r/<slug>.json` resources; exported all 70 `velocity-ui-labs/widgets/<slug>` subpaths (`679` total package entries).
+- **Verified Totals**: `1039` website components (`882` catalog components), `538` legitimate website blocks (`512` catalog blocks), `1598` registry entries, `1667` JSON resources, `1662` MCP entries (`53` categories).
+
 ## Velocity Widgets Suite (60 Clean-Room Bento Widgets Across 10 Categories) (Complete & Verified — 1,000+ Components Milestone!)
 
 - **Core Engine**: Added `components/velocity/widgets/_core/` (`widget-shell.tsx` with `sm`/`md`/`lg`/`wide` sizes + `obsidian`/`glass`/`elevated` surfaces, and `hooks.ts` with `useMounted`, `useLiveClock`, `useStopwatch`, `useCountdown`, `useCalendarGrid`, `useExportData`).

@@ -1,0 +1,161 @@
+{
+  "id": "step-counter-ring",
+  "name": "Step Counter Ring",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/step-counter-ring",
+  "variants": [
+    {
+      "id": "step-counter-ring",
+      "route": "#ui/step-counter-ring",
+      "label": "Step Counter Ring",
+      "description": "Daily step goal progress arc tracking calories burned and distance walked.",
+      "source": "app/registry/step-counter-ring/step-counter-ring-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StepCounterRing"
+          ],
+          "file": "components/velocity/widgets/wellness/step-counter-ring.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/wellness/step-counter-ring.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/step-counter-ring",
+        "usage": "<StepCounterRing />",
+        "version": "0.1.0",
+        "purpose": "Daily step goal progress arc tracking calories burned and distance walked.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/step-counter-ring/step-counter-ring-demo.tsx",
+          "url": "/examples/files/app/registry/step-counter-ring/step-counter-ring-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/wellness/step-counter-ring.tsx",
+          "url": "/examples/files/components/velocity/widgets/wellness/step-counter-ring.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/step-counter-ring/step-counter-ring-demo.tsx",
+          "exports": [
+            {
+              "name": "StepCounterRingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/wellness/step-counter-ring.tsx",
+          "exports": [
+            {
+              "name": "StepCounterRing",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", goal = 10000, className }: StepCounterRingProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "goal",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StepCounterRingProps",
+              "kind": "type",
+              "signature": "export interface StepCounterRingProps {\n  surface?: VelocityWidgetSurface\n  goal?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "goal",
+                  "type": "number",
+                  "required": false,
+                  "default": "10000"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StepCounterRing"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSteps((s) => (s >= goal ? 7200 : Math.min(goal, s + 400)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/step-counter-ring/step-counter-ring-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,91 +1,103 @@
 {
   "id": "api-latency-monitor",
   "name": "Api Latency Monitor",
-  "category": "Dashboards-analytics",
-  "block": true,
-  "route": "#block/api-latency-monitor",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/api-latency-monitor",
   "variants": [
     {
       "id": "api-latency-monitor",
-      "route": "#block/api-latency-monitor",
+      "route": "#ui/api-latency-monitor",
       "label": "Api Latency Monitor",
-      "description": "Interactive Api Latency Monitor block across Default, Split and Compact variants.",
-      "source": "components/blocks/examples/api-latency-monitor.tsx",
+      "description": "Real-time P95 edge latency monitor with regional PoP switcher and rolling mini waveform.",
+      "source": "app/registry/api-latency-monitor/api-latency-monitor-demo.tsx",
       "entry": "default",
       "dependencies": [
-        "lucide-react"
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
       ],
-      "install": "npm install lucide-react@^0.511.0",
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
       "parts": [
         {
           "names": [
             "ApiLatencyMonitor"
           ],
-          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx"
+          "file": "components/velocity/widgets/developer/api-latency-monitor.tsx"
         }
       ],
       "sourceFacts": [
         {
-          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
+          "file": "components/velocity/widgets/developer/api-latency-monitor.tsx",
           "facts": [
             "Local React state"
           ]
         }
       ],
       "packageInfo": {
-        "importPath": "velocity-ui-labs/blocks/api-latency-monitor",
+        "importPath": "velocity-ui-labs/widgets/api-latency-monitor",
         "usage": "<ApiLatencyMonitor />",
         "version": "0.1.0",
-        "purpose": "Interactive Api Latency Monitor block.",
+        "purpose": "Real-time P95 edge latency monitor with regional PoP switcher and rolling mini waveform.",
         "guidance": [
-          "Supports keyboard navigation and dark/light themes.",
-          "Pass variant prop to switch layouts."
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
         ]
       },
       "files": [
         {
-          "path": "components/blocks/examples/api-latency-monitor.tsx",
-          "url": "/examples/files/components/blocks/examples/api-latency-monitor.tsx.txt"
+          "path": "app/registry/api-latency-monitor/api-latency-monitor-demo.tsx",
+          "url": "/examples/files/app/registry/api-latency-monitor/api-latency-monitor-demo.tsx.txt"
         },
         {
-          "path": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
-          "url": "/examples/files/components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx.txt"
+          "path": "components/velocity/widgets/developer/api-latency-monitor.tsx",
+          "url": "/examples/files/components/velocity/widgets/developer/api-latency-monitor.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
         }
       ],
       "interfaces": [
         {
-          "file": "components/blocks/examples/api-latency-monitor.tsx",
+          "file": "app/registry/api-latency-monitor/api-latency-monitor-demo.tsx",
           "exports": [
             {
-              "name": "Demo",
+              "name": "ApiLatencyMonitorDemo",
               "defaultExport": true,
               "kind": "function",
-              "signature": "({ variant = \"Default\" }: { variant?: string })",
-              "fields": [
-                {
-                  "name": "variant",
-                  "type": "string",
-                  "required": false,
-                  "default": "\"Default\""
-                }
-              ]
+              "signature": "()",
+              "fields": []
             }
           ]
         },
         {
-          "file": "components/spectrumui/blocks/dashboards-analytics/api-latency-monitor.tsx",
+          "file": "components/velocity/widgets/developer/api-latency-monitor.tsx",
           "exports": [
             {
               "name": "ApiLatencyMonitor",
               "defaultExport": false,
               "kind": "function",
-              "signature": "({ variant = \"Default\", className }: ApiLatencyMonitorProps)",
+              "signature": "({ surface = \"obsidian\", className }: ApiLatencyMonitorProps)",
               "fields": [
                 {
-                  "name": "variant",
-                  "type": "ApiLatencyMonitorVariant",
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
                   "required": false,
-                  "default": "\"Default\""
+                  "default": "\"obsidian\""
                 },
                 {
                   "name": "className",
@@ -98,13 +110,13 @@
             {
               "name": "ApiLatencyMonitorProps",
               "kind": "type",
-              "signature": "export interface ApiLatencyMonitorProps {\n  variant?: ApiLatencyMonitorVariant\n  className?: string\n}",
+              "signature": "export interface ApiLatencyMonitorProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
               "fields": [
                 {
-                  "name": "variant",
-                  "type": "ApiLatencyMonitorVariant",
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
                   "required": false,
-                  "default": "\"Default\""
+                  "default": "\"obsidian\""
                 },
                 {
                   "name": "className",
@@ -121,26 +133,16 @@
         "ApiLatencyMonitor"
       ],
       "sampleText": [],
-      "attributes": [
-        "ApiLatencyMonitor variant={variant as 'Default' | 'Split' | 'Compact'}"
-      ],
+      "attributes": [],
       "events": [
-        "button onClick={() => setConfirmed((c) => !c)}",
-        "button onClick={() => setSelected(idx)}"
+        "button onClick={() => setIdx((i) => (i + 1) % REGIONS.length)}"
       ],
-      "responsive": [
-        "sm:grid-cols-2",
-        "sm:grid-cols-3"
-      ],
+      "responsive": [],
       "tokens": [],
-      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-latency-monitor\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
-      "url": "https://ui.spectrumhq.in/blocks/dashboards-analytics",
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/api-latency-monitor/api-latency-monitor-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
       "external": false,
-      "options": [
-        "Default",
-        "Split",
-        "Compact"
-      ],
+      "options": [],
       "control": null
     }
   ]

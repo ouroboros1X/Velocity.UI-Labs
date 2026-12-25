@@ -1,0 +1,152 @@
+{
+  "id": "quick-currency-converter",
+  "name": "Quick Currency Converter",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/quick-currency-converter",
+  "variants": [
+    {
+      "id": "quick-currency-converter",
+      "route": "#ui/quick-currency-converter",
+      "label": "Quick Currency Converter",
+      "description": "Instant interactive USD, INR, EUR, and GBP currency converter with swap action.",
+      "source": "app/registry/quick-currency-converter/quick-currency-converter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QuickCurrencyConverter"
+          ],
+          "file": "components/velocity/widgets/finance/quick-currency-converter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/quick-currency-converter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/quick-currency-converter",
+        "usage": "<QuickCurrencyConverter />",
+        "version": "0.1.0",
+        "purpose": "Instant interactive USD, INR, EUR, and GBP currency converter with swap action.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/quick-currency-converter/quick-currency-converter-demo.tsx",
+          "url": "/examples/files/app/registry/quick-currency-converter/quick-currency-converter-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/quick-currency-converter.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/quick-currency-converter.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/quick-currency-converter/quick-currency-converter-demo.tsx",
+          "exports": [
+            {
+              "name": "QuickCurrencyConverterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/quick-currency-converter.tsx",
+          "exports": [
+            {
+              "name": "QuickCurrencyConverter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: QuickCurrencyConverterProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuickCurrencyConverterProps",
+              "kind": "type",
+              "signature": "export interface QuickCurrencyConverterProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QuickCurrencyConverter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => setFrom(e.target.value)}",
+        "input onChange={(e) => setAmount(e.target.value)}",
+        "VelocityWidgetAction onClick={() => { setFrom(to); setTo(from) }}",
+        "select onChange={(e) => setTo(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/quick-currency-converter/quick-currency-converter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

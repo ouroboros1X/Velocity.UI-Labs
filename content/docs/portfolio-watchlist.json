@@ -1,0 +1,150 @@
+{
+  "id": "portfolio-watchlist",
+  "name": "Portfolio Watchlist",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/portfolio-watchlist",
+  "variants": [
+    {
+      "id": "portfolio-watchlist",
+      "route": "#ui/portfolio-watchlist",
+      "label": "Portfolio Watchlist",
+      "description": "Multi-asset watchlist with mini sparklines, 24h deltas, and Price / % Change display toggle.",
+      "source": "app/registry/portfolio-watchlist/portfolio-watchlist-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PortfolioWatchlist"
+          ],
+          "file": "components/velocity/widgets/finance/portfolio-watchlist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/portfolio-watchlist.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/portfolio-watchlist",
+        "usage": "<PortfolioWatchlist />",
+        "version": "0.1.0",
+        "purpose": "Multi-asset watchlist with mini sparklines, 24h deltas, and Price / % Change display toggle.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/portfolio-watchlist/portfolio-watchlist-demo.tsx",
+          "url": "/examples/files/app/registry/portfolio-watchlist/portfolio-watchlist-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/portfolio-watchlist.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/portfolio-watchlist.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/portfolio-watchlist/portfolio-watchlist-demo.tsx",
+          "exports": [
+            {
+              "name": "PortfolioWatchlistDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/portfolio-watchlist.tsx",
+          "exports": [
+            {
+              "name": "PortfolioWatchlist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: PortfolioWatchlistProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PortfolioWatchlistProps",
+              "kind": "type",
+              "signature": "export interface PortfolioWatchlistProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PortfolioWatchlist"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setMode(\"price\")}",
+        "button onClick={() => setMode(\"pct\")}",
+        "button onClick={() => setMode((m) => (m === \"price\" ? \"pct\" : \"price\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/portfolio-watchlist/portfolio-watchlist-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

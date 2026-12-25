@@ -2,11 +2,24 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
-import { BookOpen, Code2, Moon, Sun, LayoutGrid } from "lucide-react"
+import {
+  Bookmark,
+  BookOpen,
+  Check,
+  Code2,
+  Copy,
+  Eye,
+  LayoutGrid,
+  Moon,
+  Search,
+  Sun,
+  Terminal,
+  X,
+} from "lucide-react"
 import { Logo } from "../brand"
 import {
   type VelocityWidgetSurface,
-  // 1. Productivity
+  // 1. Productivity (10)
   DayAgendaCompact,
   UpNextCard,
   ScheduleBoard,
@@ -17,7 +30,7 @@ import {
   QuickNotePad,
   MeetingCountdown,
   DailyGoalsRings,
-  // 2. Clocks
+  // 2. Clocks (8)
   AnalogStopwatch,
   ScrollWheelTimePicker,
   MinimalAnalogClock,
@@ -26,169 +39,275 @@ import {
   FlipDigitalClock,
   IntervalTimer,
   EventCountdownTile,
-  // 3. Calendars
+  // 3. Calendars (7)
+  MinimalDateTile,
   MiniMonthCalendar,
-  WeekStripCalendar,
-  DateRangeWidget,
-  BirthdayMilestoneCard,
-  BookingSlotPicker,
-  YearProgressGrid,
-  // 4. Weather
-  WeatherCurrentTile,
-  HourlyForecastStrip,
-  AirQualityGauge,
-  UvSunArcWidget,
-  WindCompassDial,
-  MoonPhaseCard,
-  // 5. Finance
-  StockTickerSpark,
-  PortfolioAllocationDonut,
-  CurrencyPairConverter,
-  SpendBudgetMeter,
-  CryptoWatchlistTile,
-  SubscriptionRenewalTile,
-  // 6. Media
-  NowPlayingTurntable,
-  AudioEqVisualizer,
-  PodcastChapterPlayer,
-  AmbientSoundMixer,
-  VoiceMemoRecorder,
-  VideoClipPreview,
-  // 7. System
-  CpuRamSparkTile,
-  DeployStatusFeed,
-  UptimeSlaHeatmap,
-  ApiLatencyGauge,
-  GithubCommitPulse,
-  DockerContainerStats,
-  // 8. AI
-  AiTokenBudgetTile,
-  AiQuickPromptWidget,
-  McpServerHealthTile,
-  ModelBenchmarkMini,
-  // 9. Wellness
-  HydrationTrackerTile,
-  SleepStagesSummary,
-  StepCadenceCounter,
-  BreathingPacerWidget,
-  // 10. Controls
-  SmartThermostatDial,
-  BatteryDevicesStack,
-  FocusModeSwitches,
-  WifiSpeedMeter,
+  SplitDateCalendar,
+  WeekStripAgenda,
+  PriceAvailabilityCalendar,
+  DateRangePickerWidget,
+  YearProgressTile,
+  // 4. Analytics (8)
+  DualLineTrafficCard,
+  TrafficSourcePie,
+  SiteMetricsSparkline,
+  RealtimeVisitorsCounter,
+  ConversionFunnelWidget,
+  RevenueMrrTile,
+  ServerUptimeBars,
+  StorageQuotaBar,
+  // 5. Developer (7)
+  DeploymentStatusCard,
+  GithubContributionMini,
+  CiPipelineStatus,
+  ApiLatencyMonitor,
+  NpmDownloadsTile,
+  PullRequestQueue,
+  EnvStatusSwitcher,
+  // 6. Finance (7)
+  StockTickerCard,
+  PortfolioWatchlist,
+  MonthlyBudgetDonut,
+  QuickCurrencyConverter,
+  InvoiceSummaryTile,
+  SubscriptionRenewalCard,
+  OrderTrackerMini,
+  // 7. Weather (5)
+  CurrentWeatherTile,
+  HourlyWeatherStrip,
+  FiveDayForecast,
+  AirQualityIndex,
+  SunArcTracker,
+  // 8. Media (5)
+  NowPlayingCompact,
+  AudioVisualizerTile,
+  PodcastPlayerCard,
+  VolumeEqControl,
+  PlaylistQueueWidget,
+  // 9. Wellness (5)
+  StepCounterRing,
+  SleepStagesBar,
+  WaterIntakeTracker,
+  HeartRatePulse,
+  BreathingPacer,
+  // 10. Social (4)
+  TeamPresenceCard,
+  NotificationsDigest,
+  QuickPollWidget,
+  ProfileStatsTile,
+  // 11. AI & System Telemetry (4)
+  AiTokenUsage,
+  QuickAiPromptTile,
+  SystemResourcesGauges,
+  BatteryDevicesTile,
 } from "@/components/velocity/widgets"
 import { cn } from "@/lib/utils"
 
 interface WidgetEntry {
   slug: string
   name: string
+  catDir: string
   category: string
   span: "sm" | "md" | "lg"
   render: (surface: VelocityWidgetSurface) => React.ReactNode
 }
 
 const CATEGORIES = [
-  "All",
   "Productivity & Scheduling",
   "Clocks, Timers & Time Pickers",
   "Calendars & Date Pickers",
+  "Analytics, Traffic & Charts",
+  "Developer, Git & Deployment",
+  "Finance, Crypto & Commerce",
   "Weather & Environment",
-  "Finance, Markets & Billing",
-  "Media, Audio & Controls",
-  "System, DevOps & Telemetry",
-  "AI, Agents & Prompt Utilities",
+  "Media, Audio & Music",
   "Health, Fitness & Wellness",
-  "Quick Controls, Appearance & Devices",
+  "Social, Team & Communication",
+  "AI & System Telemetry",
 ] as const
 
 const WIDGETS: WidgetEntry[] = [
-  // Productivity (10)
-  { slug: "day-agenda-compact", name: "Day Agenda Compact", category: "Productivity & Scheduling", span: "sm", render: (s) => <DayAgendaCompact surface={s} /> },
-  { slug: "up-next-card", name: "Up Next Card", category: "Productivity & Scheduling", span: "sm", render: (s) => <UpNextCard surface={s} /> },
-  { slug: "schedule-board", name: "Schedule Board", category: "Productivity & Scheduling", span: "lg", render: (s) => <ScheduleBoard surface={s} /> },
-  { slug: "multi-day-timeline", name: "Multi Day Timeline", category: "Productivity & Scheduling", span: "lg", render: (s) => <MultiDayTimeline surface={s} /> },
-  { slug: "pomodoro-focus", name: "Pomodoro Focus", category: "Productivity & Scheduling", span: "md", render: (s) => <PomodoroFocus surface={s} /> },
-  { slug: "task-checklist", name: "Task Checklist", category: "Productivity & Scheduling", span: "md", render: (s) => <TaskChecklist surface={s} /> },
-  { slug: "habit-streak-matrix", name: "Habit Streak Matrix", category: "Productivity & Scheduling", span: "md", render: (s) => <HabitStreakMatrix surface={s} /> },
-  { slug: "quick-note-pad", name: "Quick Note Pad", category: "Productivity & Scheduling", span: "sm", render: (s) => <QuickNotePad surface={s} /> },
-  { slug: "meeting-countdown", name: "Meeting Countdown", category: "Productivity & Scheduling", span: "md", render: (s) => <MeetingCountdown surface={s} /> },
-  { slug: "daily-goals-rings", name: "Daily Goals Rings", category: "Productivity & Scheduling", span: "sm", render: (s) => <DailyGoalsRings surface={s} /> },
+  // 1. Productivity & Scheduling (10)
+  { slug: "day-agenda-compact", name: "Day Agenda Compact", catDir: "productivity", category: "Productivity & Scheduling", span: "sm", render: (s) => <DayAgendaCompact surface={s} /> },
+  { slug: "up-next-card", name: "Up Next Card", catDir: "productivity", category: "Productivity & Scheduling", span: "sm", render: (s) => <UpNextCard surface={s} /> },
+  { slug: "schedule-board", name: "Schedule Board", catDir: "productivity", category: "Productivity & Scheduling", span: "lg", render: (s) => <ScheduleBoard surface={s} /> },
+  { slug: "multi-day-timeline", name: "Multi Day Timeline", catDir: "productivity", category: "Productivity & Scheduling", span: "lg", render: (s) => <MultiDayTimeline surface={s} /> },
+  { slug: "pomodoro-focus", name: "Pomodoro Focus", catDir: "productivity", category: "Productivity & Scheduling", span: "md", render: (s) => <PomodoroFocus surface={s} /> },
+  { slug: "task-checklist", name: "Task Checklist", catDir: "productivity", category: "Productivity & Scheduling", span: "md", render: (s) => <TaskChecklist surface={s} /> },
+  { slug: "habit-streak-matrix", name: "Habit Streak Matrix", catDir: "productivity", category: "Productivity & Scheduling", span: "md", render: (s) => <HabitStreakMatrix surface={s} /> },
+  { slug: "quick-note-pad", name: "Quick Note Pad", catDir: "productivity", category: "Productivity & Scheduling", span: "sm", render: (s) => <QuickNotePad surface={s} /> },
+  { slug: "meeting-countdown", name: "Meeting Countdown", catDir: "productivity", category: "Productivity & Scheduling", span: "md", render: (s) => <MeetingCountdown surface={s} /> },
+  { slug: "daily-goals-rings", name: "Daily Goals Rings", catDir: "productivity", category: "Productivity & Scheduling", span: "sm", render: (s) => <DailyGoalsRings surface={s} /> },
 
-  // Clocks (8)
-  { slug: "analog-stopwatch", name: "Analog Stopwatch", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <AnalogStopwatch surface={s} /> },
-  { slug: "scroll-wheel-time-picker", name: "Scroll Wheel Time Picker", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <ScrollWheelTimePicker surface={s} /> },
-  { slug: "minimal-analog-clock", name: "Minimal Analog Clock", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <MinimalAnalogClock surface={s} /> },
-  { slug: "classic-analog-clock", name: "Classic Analog Clock", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <ClassicAnalogClock surface={s} /> },
-  { slug: "world-clock-strip", name: "World Clock Strip", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <WorldClockStrip surface={s} /> },
-  { slug: "flip-digital-clock", name: "Flip Digital Clock", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <FlipDigitalClock surface={s} /> },
-  { slug: "interval-timer", name: "Interval Timer", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <IntervalTimer surface={s} /> },
-  { slug: "event-countdown-tile", name: "Event Countdown Tile", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <EventCountdownTile surface={s} /> },
+  // 2. Clocks, Timers & Time Pickers (8)
+  { slug: "analog-stopwatch", name: "Analog Stopwatch", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <AnalogStopwatch surface={s} /> },
+  { slug: "scroll-wheel-time-picker", name: "Scroll Wheel Time Picker", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <ScrollWheelTimePicker surface={s} /> },
+  { slug: "minimal-analog-clock", name: "Minimal Analog Clock", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <MinimalAnalogClock surface={s} /> },
+  { slug: "classic-analog-clock", name: "Classic Analog Clock", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <ClassicAnalogClock surface={s} /> },
+  { slug: "world-clock-strip", name: "World Clock Strip", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <WorldClockStrip surface={s} /> },
+  { slug: "flip-digital-clock", name: "Flip Digital Clock", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <FlipDigitalClock surface={s} /> },
+  { slug: "interval-timer", name: "Interval Timer", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "md", render: (s) => <IntervalTimer surface={s} /> },
+  { slug: "event-countdown-tile", name: "Event Countdown Tile", catDir: "clocks", category: "Clocks, Timers & Time Pickers", span: "sm", render: (s) => <EventCountdownTile surface={s} /> },
 
-  // Calendars (6)
-  { slug: "mini-month-calendar", name: "Mini Month Calendar", category: "Calendars & Date Pickers", span: "sm", render: (s) => <MiniMonthCalendar surface={s} /> },
-  { slug: "week-strip-calendar", name: "Week Strip Calendar", category: "Calendars & Date Pickers", span: "md", render: (s) => <WeekStripCalendar surface={s} /> },
-  { slug: "date-range-widget", name: "Date Range Widget", category: "Calendars & Date Pickers", span: "lg", render: (s) => <DateRangeWidget surface={s} /> },
-  { slug: "birthday-milestone-card", name: "Birthday Milestone Card", category: "Calendars & Date Pickers", span: "sm", render: (s) => <BirthdayMilestoneCard surface={s} /> },
-  { slug: "booking-slot-picker", name: "Booking Slot Picker", category: "Calendars & Date Pickers", span: "md", render: (s) => <BookingSlotPicker surface={s} /> },
-  { slug: "year-progress-grid", name: "Year Progress Grid", category: "Calendars & Date Pickers", span: "md", render: (s) => <YearProgressGrid surface={s} /> },
+  // 3. Calendars & Date Pickers (7)
+  { slug: "minimal-date-tile", name: "Minimal Date Tile", catDir: "calendars", category: "Calendars & Date Pickers", span: "sm", render: (s) => <MinimalDateTile surface={s} /> },
+  { slug: "mini-month-calendar", name: "Mini Month Calendar", catDir: "calendars", category: "Calendars & Date Pickers", span: "sm", render: (s) => <MiniMonthCalendar surface={s} /> },
+  { slug: "split-date-calendar", name: "Split Date Calendar", catDir: "calendars", category: "Calendars & Date Pickers", span: "md", render: (s) => <SplitDateCalendar surface={s} /> },
+  { slug: "week-strip-agenda", name: "Week Strip Agenda", catDir: "calendars", category: "Calendars & Date Pickers", span: "md", render: (s) => <WeekStripAgenda surface={s} /> },
+  { slug: "price-availability-calendar", name: "Price Availability Calendar", catDir: "calendars", category: "Calendars & Date Pickers", span: "lg", render: (s) => <PriceAvailabilityCalendar surface={s} /> },
+  { slug: "date-range-picker-widget", name: "Date Range Picker Widget", catDir: "calendars", category: "Calendars & Date Pickers", span: "lg", render: (s) => <DateRangePickerWidget surface={s} /> },
+  { slug: "year-progress-tile", name: "Year Progress Tile", catDir: "calendars", category: "Calendars & Date Pickers", span: "sm", render: (s) => <YearProgressTile surface={s} /> },
 
-  // Weather (6)
-  { slug: "weather-current-tile", name: "Weather Current Tile", category: "Weather & Environment", span: "sm", render: (s) => <WeatherCurrentTile surface={s} /> },
-  { slug: "hourly-forecast-strip", name: "Hourly Forecast Strip", category: "Weather & Environment", span: "md", render: (s) => <HourlyForecastStrip surface={s} /> },
-  { slug: "air-quality-gauge", name: "Air Quality Gauge", category: "Weather & Environment", span: "sm", render: (s) => <AirQualityGauge surface={s} /> },
-  { slug: "uv-sun-arc-widget", name: "UV Sun Arc Widget", category: "Weather & Environment", span: "md", render: (s) => <UvSunArcWidget surface={s} /> },
-  { slug: "wind-compass-dial", name: "Wind Compass Dial", category: "Weather & Environment", span: "sm", render: (s) => <WindCompassDial surface={s} /> },
-  { slug: "moon-phase-card", name: "Moon Phase Card", category: "Weather & Environment", span: "sm", render: (s) => <MoonPhaseCard surface={s} /> },
+  // 4. Analytics, Traffic & Charts (8)
+  { slug: "dual-line-traffic-card", name: "Dual Line Traffic Card", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "sm", render: (s) => <DualLineTrafficCard surface={s} /> },
+  { slug: "traffic-source-pie", name: "Traffic Source Pie", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "lg", render: (s) => <TrafficSourcePie surface={s} /> },
+  { slug: "site-metrics-sparkline", name: "Site Metrics Sparkline", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "lg", render: (s) => <SiteMetricsSparkline surface={s} /> },
+  { slug: "realtime-visitors-counter", name: "Realtime Visitors Counter", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "sm", render: (s) => <RealtimeVisitorsCounter surface={s} /> },
+  { slug: "conversion-funnel-widget", name: "Conversion Funnel Widget", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "md", render: (s) => <ConversionFunnelWidget surface={s} /> },
+  { slug: "revenue-mrr-tile", name: "Revenue MRR Tile", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "md", render: (s) => <RevenueMrrTile surface={s} /> },
+  { slug: "server-uptime-bars", name: "Server Uptime Bars", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "md", render: (s) => <ServerUptimeBars surface={s} /> },
+  { slug: "storage-quota-bar", name: "Storage Quota Bar", catDir: "analytics", category: "Analytics, Traffic & Charts", span: "md", render: (s) => <StorageQuotaBar surface={s} /> },
 
-  // Finance (6)
-  { slug: "stock-ticker-spark", name: "Stock Ticker Spark", category: "Finance, Markets & Billing", span: "sm", render: (s) => <StockTickerSpark surface={s} /> },
-  { slug: "portfolio-allocation-donut", name: "Portfolio Allocation Donut", category: "Finance, Markets & Billing", span: "lg", render: (s) => <PortfolioAllocationDonut surface={s} /> },
-  { slug: "currency-pair-converter", name: "Currency Pair Converter", category: "Finance, Markets & Billing", span: "md", render: (s) => <CurrencyPairConverter surface={s} /> },
-  { slug: "spend-budget-meter", name: "Spend Budget Meter", category: "Finance, Markets & Billing", span: "md", render: (s) => <SpendBudgetMeter surface={s} /> },
-  { slug: "crypto-watchlist-tile", name: "Crypto Watchlist Tile", category: "Finance, Markets & Billing", span: "lg", render: (s) => <CryptoWatchlistTile surface={s} /> },
-  { slug: "subscription-renewal-tile", name: "Subscription Renewal Tile", category: "Finance, Markets & Billing", span: "sm", render: (s) => <SubscriptionRenewalTile surface={s} /> },
+  // 5. Developer, Git & Deployment (7)
+  { slug: "deployment-status-card", name: "Deployment Status Card", catDir: "developer", category: "Developer, Git & Deployment", span: "md", render: (s) => <DeploymentStatusCard surface={s} /> },
+  { slug: "github-contribution-mini", name: "GitHub Contribution Mini", catDir: "developer", category: "Developer, Git & Deployment", span: "md", render: (s) => <GithubContributionMini surface={s} /> },
+  { slug: "ci-pipeline-status", name: "CI Pipeline Status", catDir: "developer", category: "Developer, Git & Deployment", span: "md", render: (s) => <CiPipelineStatus surface={s} /> },
+  { slug: "api-latency-monitor", name: "API Latency Monitor", catDir: "developer", category: "Developer, Git & Deployment", span: "sm", render: (s) => <ApiLatencyMonitor surface={s} /> },
+  { slug: "npm-downloads-tile", name: "NPM Downloads Tile", catDir: "developer", category: "Developer, Git & Deployment", span: "sm", render: (s) => <NpmDownloadsTile surface={s} /> },
+  { slug: "pull-request-queue", name: "Pull Request Queue", catDir: "developer", category: "Developer, Git & Deployment", span: "lg", render: (s) => <PullRequestQueue surface={s} /> },
+  { slug: "env-status-switcher", name: "Env Status Switcher", catDir: "developer", category: "Developer, Git & Deployment", span: "sm", render: (s) => <EnvStatusSwitcher surface={s} /> },
 
-  // Media (6)
-  { slug: "now-playing-turntable", name: "Now Playing Turntable", category: "Media, Audio & Controls", span: "md", render: (s) => <NowPlayingTurntable surface={s} /> },
-  { slug: "audio-eq-visualizer", name: "Audio EQ Visualizer", category: "Media, Audio & Controls", span: "sm", render: (s) => <AudioEqVisualizer surface={s} /> },
-  { slug: "podcast-chapter-player", name: "Podcast Chapter Player", category: "Media, Audio & Controls", span: "md", render: (s) => <PodcastChapterPlayer surface={s} /> },
-  { slug: "ambient-sound-mixer", name: "Ambient Sound Mixer", category: "Media, Audio & Controls", span: "lg", render: (s) => <AmbientSoundMixer surface={s} /> },
-  { slug: "voice-memo-recorder", name: "Voice Memo Recorder", category: "Media, Audio & Controls", span: "sm", render: (s) => <VoiceMemoRecorder surface={s} /> },
-  { slug: "video-clip-preview", name: "Video Clip Preview", category: "Media, Audio & Controls", span: "md", render: (s) => <VideoClipPreview surface={s} /> },
+  // 6. Finance, Crypto & Commerce (7)
+  { slug: "stock-ticker-card", name: "Stock Ticker Card", catDir: "finance", category: "Finance, Crypto & Commerce", span: "sm", render: (s) => <StockTickerCard surface={s} /> },
+  { slug: "portfolio-watchlist", name: "Portfolio Watchlist", catDir: "finance", category: "Finance, Crypto & Commerce", span: "lg", render: (s) => <PortfolioWatchlist surface={s} /> },
+  { slug: "monthly-budget-donut", name: "Monthly Budget Donut", catDir: "finance", category: "Finance, Crypto & Commerce", span: "md", render: (s) => <MonthlyBudgetDonut surface={s} /> },
+  { slug: "quick-currency-converter", name: "Quick Currency Converter", catDir: "finance", category: "Finance, Crypto & Commerce", span: "md", render: (s) => <QuickCurrencyConverter surface={s} /> },
+  { slug: "invoice-summary-tile", name: "Invoice Summary Tile", catDir: "finance", category: "Finance, Crypto & Commerce", span: "sm", render: (s) => <InvoiceSummaryTile surface={s} /> },
+  { slug: "subscription-renewal-card", name: "Subscription Renewal Card", catDir: "finance", category: "Finance, Crypto & Commerce", span: "md", render: (s) => <SubscriptionRenewalCard surface={s} /> },
+  { slug: "order-tracker-mini", name: "Order Tracker Mini", catDir: "finance", category: "Finance, Crypto & Commerce", span: "md", render: (s) => <OrderTrackerMini surface={s} /> },
 
-  // System (6)
-  { slug: "cpu-ram-spark-tile", name: "CPU RAM Spark Tile", category: "System, DevOps & Telemetry", span: "sm", render: (s) => <CpuRamSparkTile surface={s} /> },
-  { slug: "deploy-status-feed", name: "Deploy Status Feed", category: "System, DevOps & Telemetry", span: "md", render: (s) => <DeployStatusFeed surface={s} /> },
-  { slug: "uptime-sla-heatmap", name: "Uptime SLA Heatmap", category: "System, DevOps & Telemetry", span: "md", render: (s) => <UptimeSlaHeatmap surface={s} /> },
-  { slug: "api-latency-gauge", name: "API Latency Gauge", category: "System, DevOps & Telemetry", span: "sm", render: (s) => <ApiLatencyGauge surface={s} /> },
-  { slug: "github-commit-pulse", name: "GitHub Commit Pulse", category: "System, DevOps & Telemetry", span: "md", render: (s) => <GithubCommitPulse surface={s} /> },
-  { slug: "docker-container-stats", name: "Docker Container Stats", category: "System, DevOps & Telemetry", span: "lg", render: (s) => <DockerContainerStats surface={s} /> },
+  // 7. Weather & Environment (5)
+  { slug: "current-weather-tile", name: "Current Weather Tile", catDir: "weather", category: "Weather & Environment", span: "sm", render: (s) => <CurrentWeatherTile surface={s} /> },
+  { slug: "hourly-weather-strip", name: "Hourly Weather Strip", catDir: "weather", category: "Weather & Environment", span: "md", render: (s) => <HourlyWeatherStrip surface={s} /> },
+  { slug: "five-day-forecast", name: "Five Day Forecast", catDir: "weather", category: "Weather & Environment", span: "lg", render: (s) => <FiveDayForecast surface={s} /> },
+  { slug: "air-quality-index", name: "Air Quality Index", catDir: "weather", category: "Weather & Environment", span: "sm", render: (s) => <AirQualityIndex surface={s} /> },
+  { slug: "sun-arc-tracker", name: "Sun Arc Tracker", catDir: "weather", category: "Weather & Environment", span: "md", render: (s) => <SunArcTracker surface={s} /> },
 
-  // AI (4)
-  { slug: "ai-token-budget-tile", name: "AI Token Budget Tile", category: "AI, Agents & Prompt Utilities", span: "sm", render: (s) => <AiTokenBudgetTile surface={s} /> },
-  { slug: "ai-quick-prompt-widget", name: "AI Quick Prompt Widget", category: "AI, Agents & Prompt Utilities", span: "md", render: (s) => <AiQuickPromptWidget surface={s} /> },
-  { slug: "mcp-server-health-tile", name: "MCP Server Health Tile", category: "AI, Agents & Prompt Utilities", span: "sm", render: (s) => <McpServerHealthTile surface={s} /> },
-  { slug: "model-benchmark-mini", name: "Model Benchmark Mini", category: "AI, Agents & Prompt Utilities", span: "md", render: (s) => <ModelBenchmarkMini surface={s} /> },
+  // 8. Media, Audio & Music (5)
+  { slug: "now-playing-compact", name: "Now Playing Compact", catDir: "media", category: "Media, Audio & Music", span: "md", render: (s) => <NowPlayingCompact surface={s} /> },
+  { slug: "audio-visualizer-tile", name: "Audio Visualizer Tile", catDir: "media", category: "Media, Audio & Music", span: "sm", render: (s) => <AudioVisualizerTile surface={s} /> },
+  { slug: "podcast-player-card", name: "Podcast Player Card", catDir: "media", category: "Media, Audio & Music", span: "md", render: (s) => <PodcastPlayerCard surface={s} /> },
+  { slug: "volume-eq-control", name: "Volume EQ Control", catDir: "media", category: "Media, Audio & Music", span: "sm", render: (s) => <VolumeEqControl surface={s} /> },
+  { slug: "playlist-queue-widget", name: "Playlist Queue Widget", catDir: "media", category: "Media, Audio & Music", span: "lg", render: (s) => <PlaylistQueueWidget surface={s} /> },
 
-  // Wellness (4)
-  { slug: "hydration-tracker-tile", name: "Hydration Tracker Tile", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <HydrationTrackerTile surface={s} /> },
-  { slug: "sleep-stages-summary", name: "Sleep Stages Summary", category: "Health, Fitness & Wellness", span: "md", render: (s) => <SleepStagesSummary surface={s} /> },
-  { slug: "step-cadence-counter", name: "Step Cadence Counter", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <StepCadenceCounter surface={s} /> },
-  { slug: "breathing-pacer-widget", name: "Breathing Pacer Widget", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <BreathingPacerWidget surface={s} /> },
+  // 9. Health, Fitness & Wellness (5)
+  { slug: "step-counter-ring", name: "Step Counter Ring", catDir: "wellness", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <StepCounterRing surface={s} /> },
+  { slug: "sleep-stages-bar", name: "Sleep Stages Bar", catDir: "wellness", category: "Health, Fitness & Wellness", span: "md", render: (s) => <SleepStagesBar surface={s} /> },
+  { slug: "water-intake-tracker", name: "Water Intake Tracker", catDir: "wellness", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <WaterIntakeTracker surface={s} /> },
+  { slug: "heart-rate-pulse", name: "Heart Rate Pulse", catDir: "wellness", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <HeartRatePulse surface={s} /> },
+  { slug: "breathing-pacer", name: "Breathing Pacer", catDir: "wellness", category: "Health, Fitness & Wellness", span: "sm", render: (s) => <BreathingPacer surface={s} /> },
 
-  // Controls (4)
-  { slug: "smart-thermostat-dial", name: "Smart Thermostat Dial", category: "Quick Controls, Appearance & Devices", span: "sm", render: (s) => <SmartThermostatDial surface={s} /> },
-  { slug: "battery-devices-stack", name: "Battery Devices Stack", category: "Quick Controls, Appearance & Devices", span: "md", render: (s) => <BatteryDevicesStack surface={s} /> },
-  { slug: "focus-mode-switches", name: "Focus Mode Switches", category: "Quick Controls, Appearance & Devices", span: "md", render: (s) => <FocusModeSwitches surface={s} /> },
-  { slug: "wifi-speed-meter", name: "Wi-Fi Speed Meter", category: "Quick Controls, Appearance & Devices", span: "sm", render: (s) => <WifiSpeedMeter surface={s} /> },
+  // 10. Social, Team & Communication (4)
+  { slug: "team-presence-card", name: "Team Presence Card", catDir: "social", category: "Social, Team & Communication", span: "md", render: (s) => <TeamPresenceCard surface={s} /> },
+  { slug: "notifications-digest", name: "Notifications Digest", catDir: "social", category: "Social, Team & Communication", span: "lg", render: (s) => <NotificationsDigest surface={s} /> },
+  { slug: "quick-poll-widget", name: "Quick Poll Widget", catDir: "social", category: "Social, Team & Communication", span: "md", render: (s) => <QuickPollWidget surface={s} /> },
+  { slug: "profile-stats-tile", name: "Profile Stats Tile", catDir: "social", category: "Social, Team & Communication", span: "sm", render: (s) => <ProfileStatsTile surface={s} /> },
+
+  // 11. AI & System Telemetry (4)
+  { slug: "ai-token-usage", name: "AI Token Usage", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "md", render: (s) => <AiTokenUsage surface={s} /> },
+  { slug: "quick-ai-prompt-tile", name: "Quick AI Prompt Tile", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "md", render: (s) => <QuickAiPromptTile surface={s} /> },
+  { slug: "system-resources-gauges", name: "System Resources Gauges", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "md", render: (s) => <SystemResourcesGauges surface={s} /> },
+  { slug: "battery-devices-tile", name: "Battery Devices Tile", catDir: "ai-telemetry", category: "AI & System Telemetry", span: "sm", render: (s) => <BatteryDevicesTile surface={s} /> },
 ]
+
+function CopyLine({ command }: { command: string }) {
+  const [copied, setCopied] = React.useState(false)
+  const copy = () => {
+    navigator.clipboard?.writeText(command).catch(() => {})
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1200)
+  }
+  return (
+    <div className="flex items-center justify-between gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-zinc-100/70 dark:bg-white/[0.04] px-3 py-2 font-mono text-xs">
+      <span className="truncate">{command}</span>
+      <button type="button" onClick={copy} aria-label={`Copy ${command}`} className="shrink-0 text-zinc-500 hover:text-emerald-500">
+        {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+      </button>
+    </div>
+  )
+}
 
 export function WidgetsShowcase() {
   const { resolvedTheme, setTheme } = useTheme()
   const [surface, setSurface] = React.useState<VelocityWidgetSurface>("obsidian")
   const [category, setCategory] = React.useState<string>("All")
+  const [sizeFilter, setSizeFilter] = React.useState<"all" | "sm" | "md" | "lg">("all")
+  const [query, setQuery] = React.useState("")
+  const [savedSlugs, setSavedSlugs] = React.useState<string[]>([])
+  const [showSavedOnly, setShowSavedOnly] = React.useState(false)
+  const [activeWidget, setActiveWidget] = React.useState<WidgetEntry | null>(null)
+  const [modalTab, setModalTab] = React.useState<"preview" | "code" | "install">("preview")
+  const [modalTheme, setModalTheme] = React.useState<"site" | "dark" | "light">("site")
+  const [pm, setPm] = React.useState<"npm" | "pnpm" | "yarn" | "bun">("npm")
+  const [codeSource, setCodeSource] = React.useState<string>("")
 
-  const filtered = category === "All" ? WIDGETS : WIDGETS.filter((w) => w.category === category)
+  React.useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("velocity-widgets-saved")
+      if (raw) setSavedSlugs(JSON.parse(raw))
+    } catch {
+      // ignore
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (!activeWidget || modalTab !== "code") return
+    let cancelled = false
+    setCodeSource("Loading widget source...")
+    fetch(`/examples/files/components/velocity/widgets/${activeWidget.catDir}/${activeWidget.slug}.tsx.txt`)
+      .then((r) => (r.ok ? r.text() : "Source unavailable"))
+      .then((txt) => {
+        if (!cancelled) setCodeSource(txt)
+      })
+      .catch(() => {
+        if (!cancelled) setCodeSource("Source unavailable")
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [activeWidget, modalTab])
+
+  const toggleSave = (slug: string) => {
+    setSavedSlugs((prev) => {
+      const next = prev.includes(slug) ? prev.filter((x) => x !== slug) : [...prev, slug]
+      try {
+        window.localStorage.setItem("velocity-widgets-saved", JSON.stringify(next))
+      } catch {
+        // ignore
+      }
+      return next
+    })
+  }
+
+  const filtered = WIDGETS.filter((w) => {
+    if (showSavedOnly && !savedSlugs.includes(w.slug)) return false
+    if (category !== "All" && w.category !== category) return false
+    if (sizeFilter !== "all" && w.span !== sizeFilter) return false
+    if (query.trim()) {
+      const q = query.trim().toLowerCase()
+      return w.name.toLowerCase().includes(q) || w.slug.includes(q) || w.category.toLowerCase().includes(q)
+    }
+    return true
+  })
+
+  const cliMap = activeWidget
+    ? {
+        npm: `npx velocity-ui@latest add ${activeWidget.slug}`,
+        pnpm: `pnpm dlx velocity-ui@latest add ${activeWidget.slug}`,
+        yarn: `yarn dlx velocity-ui@latest add ${activeWidget.slug}`,
+        bun: `bunx --bun velocity-ui@latest add ${activeWidget.slug}`,
+      }
+    : null
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-[#050507] text-zinc-950 dark:text-zinc-50">
@@ -206,6 +325,15 @@ export function WidgetsShowcase() {
             </nav>
           </div>
           <div className="flex items-center gap-2">
+            <div className="relative hidden sm:block">
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter 70 widgets..."
+                className="h-8 w-48 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-zinc-100/80 dark:bg-white/[0.04] pl-8 pr-3 text-xs outline-none focus:border-emerald-500"
+              />
+            </div>
             <button
               type="button"
               aria-label="Toggle theme"
@@ -219,78 +347,293 @@ export function WidgetsShowcase() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-500">
-              <LayoutGrid className="h-3.5 w-3.5" />
-              60 Original Bento Widgets · 10 Categories
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Velocity Widgets</h1>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Clean-room React &amp; Tailwind Bento widgets built on Velocity&apos;s multi-size container grid engine (sm 1×1, md 2×1, lg 2×2) with tabular numerals and live interactive controls.
-            </p>
+      <div className="mx-auto flex max-w-7xl flex-col lg:flex-row gap-8 px-4 sm:px-6 py-8">
+        <aside className="w-full lg:w-64 shrink-0 space-y-5">
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => { setCategory("All"); setShowSavedOnly(false) }}
+              className={cn(
+                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition",
+                category === "All" && !showSavedOnly
+                  ? "bg-emerald-500/15 text-emerald-500 font-semibold"
+                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
+              )}
+            >
+              <span>All Widgets</span>
+              <span className="font-mono text-[10px]">{WIDGETS.length}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowSavedOnly((s) => !s)}
+              className={cn(
+                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition",
+                showSavedOnly
+                  ? "bg-amber-500/15 text-amber-500 font-semibold"
+                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
+              )}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Bookmark className="h-3.5 w-3.5" />
+                Saved
+              </span>
+              <span className="font-mono text-[10px]">{savedSlugs.length}</span>
+            </button>
           </div>
 
-          <div className="flex items-center gap-1 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0B0B0D] p-1 text-xs">
-            {(["obsidian", "glass", "elevated"] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSurface(s)}
-                className={cn(
-                  "rounded-full px-3 py-1 font-medium capitalize transition",
-                  surface === s
-                    ? "bg-emerald-500 text-zinc-950 font-semibold"
-                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white",
-                )}
-              >
-                {s}
-              </button>
-            ))}
+          <div className="space-y-1">
+            <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              11 Widget Categories
+            </div>
+            {CATEGORIES.map((cat) => {
+              const count = WIDGETS.filter((w) => w.category === cat).length
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => { setCategory(cat); setShowSavedOnly(false) }}
+                  className={cn(
+                    "flex w-full items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-left text-xs transition",
+                    category === cat && !showSavedOnly
+                      ? "bg-emerald-500/15 text-emerald-500 font-semibold"
+                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
+                  )}
+                >
+                  <span className="truncate">{cat}</span>
+                  <span className="font-mono text-[10px] opacity-70">{count}</span>
+                </button>
+              )
+            })}
           </div>
-        </div>
+        </aside>
 
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((cat) => {
-            const count = cat === "All" ? WIDGETS.length : WIDGETS.filter((w) => w.category === cat).length
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
-                  category === cat
-                    ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                    : "border-black/[0.08] dark:border-white/[0.08] bg-white/70 dark:bg-white/[0.02] text-zinc-600 dark:text-zinc-400 hover:border-black/20 dark:hover:border-white/20",
-                )}
-              >
-                {cat} <span className="ml-1 font-mono text-[10px] opacity-70">{count}</span>
-              </button>
-            )
-          })}
-        </div>
+        <main className="min-w-0 flex-1 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-500">
+                <LayoutGrid className="h-3.5 w-3.5" />
+                Velocity Widgets · 70 Interactive Tiles
+              </span>
+              <h1 className="text-3xl font-bold tracking-tight">
+                {showSavedOnly ? "Saved Widgets" : category === "All" ? "Bento Widgets Showcase" : category}
+              </h1>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Clean-room React &amp; Tailwind widgets featuring multi-size Bento geometry (1×1, 2×1, 2×2), live interactive controls, and tabular numerals.
+              </p>
+            </div>
 
-        <div className="flex flex-wrap items-start gap-4">
-          {filtered.map((w) => (
-            <div key={w.slug} className="group flex flex-col gap-2">
-              {w.render(surface)}
-              <div className="flex items-center justify-between px-2 text-[11px] text-zinc-500">
-                <span className="font-medium text-zinc-800 dark:text-zinc-200">{w.name}</span>
-                <div className="flex items-center gap-2">
-                  <a href={`/#components/widgets`} onClick={(e) => { e.preventDefault(); window.location.href = `/#ui/${w.slug}` }} className="inline-flex items-center gap-1 hover:text-emerald-500 transition">
-                    <Code2 className="h-3 w-3" /> Code
-                  </a>
-                  <a href={`/docs/${w.slug}`} className="inline-flex items-center gap-1 hover:text-emerald-500 transition">
-                    <BookOpen className="h-3 w-3" /> Docs
-                  </a>
-                </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0B0B0D] p-1 text-[11px]">
+                {([
+                  { id: "all", label: "All" },
+                  { id: "sm", label: "Small 1×1" },
+                  { id: "md", label: "Medium 2×1" },
+                  { id: "lg", label: "Large 2×2" },
+                ] as const).map((sz) => (
+                  <button
+                    key={sz.id}
+                    type="button"
+                    onClick={() => setSizeFilter(sz.id)}
+                    className={cn(
+                      "rounded-full px-2.5 py-1 font-medium transition",
+                      sizeFilter === sz.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold" : "text-zinc-500",
+                    )}
+                  >
+                    {sz.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0B0B0D] p-1 text-[11px]">
+                {(["obsidian", "glass", "elevated"] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSurface(s)}
+                    className={cn(
+                      "rounded-full px-2.5 py-1 font-medium capitalize transition",
+                      surface === s ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500",
+                    )}
+                  >
+                    {s}
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
+
+          <div className="flex flex-wrap items-start gap-4">
+            {filtered.map((w) => {
+              const isSaved = savedSlugs.includes(w.slug)
+              return (
+                <div key={w.slug} className="group flex flex-col gap-2">
+                  {w.render(surface)}
+                  <div className="flex items-center justify-between px-2 text-[11px] text-zinc-500">
+                    <button
+                      type="button"
+                      onClick={() => { setActiveWidget(w); setModalTab("preview") }}
+                      className="font-medium text-zinc-800 dark:text-zinc-200 hover:text-emerald-500 transition text-left"
+                    >
+                      {w.name}
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={`Bookmark ${w.name}`}
+                        onClick={() => toggleSave(w.slug)}
+                        className={cn("hover:text-amber-500 transition", isSaved && "text-amber-500")}
+                      >
+                        <Bookmark className={cn("h-3.5 w-3.5", isSaved && "fill-current")} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setActiveWidget(w); setModalTab("code") }}
+                        className="inline-flex items-center gap-1 hover:text-emerald-500 transition"
+                      >
+                        <Code2 className="h-3.5 w-3.5" /> Code
+                      </button>
+                      <a href={`/docs/${w.slug}`} className="inline-flex items-center gap-1 hover:text-emerald-500 transition">
+                        <BookOpen className="h-3.5 w-3.5" /> Docs
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </main>
+      </div>
+
+      {activeWidget && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeWidget.name}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+        >
+          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#0B0B0D] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] px-6 py-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">
+                  {activeWidget.category} · {activeWidget.span}
+                </div>
+                <h2 className="text-lg font-bold">{activeWidget.name}</h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Close widget modal"
+                onClick={() => setActiveWidget(null)}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] dark:border-white/[0.1] hover:bg-zinc-100 dark:hover:bg-white/10"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] px-6 py-2.5 text-xs">
+              <div className="flex items-center gap-1">
+                {([
+                  { id: "preview", label: "Preview", Icon: Eye },
+                  { id: "code", label: "Code", Icon: Code2 },
+                  { id: "install", label: "Install", Icon: Terminal },
+                ] as const).map(({ id, label, Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setModalTab(id)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition",
+                      modalTab === id ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white",
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <a href={`/docs/${activeWidget.slug}`} className="inline-flex items-center gap-1 text-emerald-500 font-medium hover:underline">
+                <BookOpen className="h-3.5 w-3.5" /> Full Documentation
+              </a>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6">
+              {modalTab === "preview" && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-zinc-500">Interactive Live Preview</span>
+                    <div className="flex gap-1 rounded-full border border-black/[0.08] dark:border-white/[0.1] p-0.5 text-[10px]">
+                      {(["site", "dark", "light"] as const).map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setModalTheme(t)}
+                          className={cn("rounded-full px-2.5 py-0.5 capitalize font-medium", modalTheme === t ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500")}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div
+                    className={cn(
+                      "flex min-h-[280px] items-center justify-center rounded-2xl border border-black/[0.06] dark:border-white/[0.07] p-6",
+                      modalTheme === "dark" && "dark bg-[#050507]",
+                      modalTheme === "light" && "bg-zinc-100 text-zinc-950",
+                      modalTheme === "site" && "bg-zinc-100/70 dark:bg-[#050507]",
+                    )}
+                  >
+                    {activeWidget.render(surface)}
+                  </div>
+                </div>
+              )}
+
+              {modalTab === "code" && (
+                <pre className="overflow-x-auto rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-zinc-950 p-4 font-mono text-xs text-zinc-100 leading-relaxed">
+                  <code>{codeSource}</code>
+                </pre>
+              )}
+
+              {modalTab === "install" && cliMap && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold">Velocity CLI</span>
+                      <div className="flex gap-1 text-[10px]">
+                        {(["npm", "pnpm", "yarn", "bun"] as const).map((k) => (
+                          <button
+                            key={k}
+                            type="button"
+                            onClick={() => setPm(k)}
+                            className={cn("rounded-full px-2.5 py-0.5 font-mono font-semibold", pm === k ? "bg-emerald-500 text-zinc-950" : "text-zinc-500")}
+                          >
+                            {k}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <CopyLine command={cliMap[pm]} />
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold">Package Install</div>
+                    <CopyLine command="npm install velocity-ui-labs" />
+                    <CopyLine
+                      command={`import { ${activeWidget.slug.split("-").map((s) => s[0].toUpperCase() + s.slice(1)).join("")} } from "velocity-ui-labs/widgets/${activeWidget.slug}"`}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold">Manual Import Path</div>
+                    <CopyLine command={`npm install lucide-react class-variance-authority clsx tailwind-merge`} />
+                    <CopyLine
+                      command={`@/components/velocity/widgets/${activeWidget.catDir}/${activeWidget.slug}`}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      </main>
+      )}
     </div>
   )
 }

@@ -1,0 +1,172 @@
+{
+  "id": "profile-stats-tile",
+  "name": "Profile Stats Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/profile-stats-tile",
+  "variants": [
+    {
+      "id": "profile-stats-tile",
+      "route": "#ui/profile-stats-tile",
+      "label": "Profile Stats Tile",
+      "description": "Creator profile card displaying handle, follower/star metrics, and interactive Follow toggle.",
+      "source": "app/registry/profile-stats-tile/profile-stats-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ProfileStatsTile"
+          ],
+          "file": "components/velocity/widgets/social/profile-stats-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/social/profile-stats-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/profile-stats-tile",
+        "usage": "<ProfileStatsTile />",
+        "version": "0.1.0",
+        "purpose": "Creator profile card displaying handle, follower/star metrics, and interactive Follow toggle.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/profile-stats-tile/profile-stats-tile-demo.tsx",
+          "url": "/examples/files/app/registry/profile-stats-tile/profile-stats-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/social/profile-stats-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/social/profile-stats-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/profile-stats-tile/profile-stats-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "ProfileStatsTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/social/profile-stats-tile.tsx",
+          "exports": [
+            {
+              "name": "ProfileStatsTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  name = \"Velocity UI\",\n  handle = \"@velocityui\",\n  className,\n}: ProfileStatsTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity UI\""
+                },
+                {
+                  "name": "handle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"@velocityui\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ProfileStatsTileProps",
+              "kind": "type",
+              "signature": "export interface ProfileStatsTileProps {\n  surface?: VelocityWidgetSurface\n  name?: string\n  handle?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity UI\""
+                },
+                {
+                  "name": "handle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"@velocityui\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ProfileStatsTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFollowing((f) => !f)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/profile-stats-tile/profile-stats-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "air-quality-index",
+  "name": "Air Quality Index",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/air-quality-index",
+  "variants": [
+    {
+      "id": "air-quality-index",
+      "route": "#ui/air-quality-index",
+      "label": "Air Quality Index",
+      "description": "Color-coded semi-circular AQI gauge with PM2.5 and UV Index micro-metrics.",
+      "source": "app/registry/air-quality-index/air-quality-index-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AirQualityIndex"
+          ],
+          "file": "components/velocity/widgets/weather/air-quality-index.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/weather/air-quality-index.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/air-quality-index",
+        "usage": "<AirQualityIndex />",
+        "version": "0.1.0",
+        "purpose": "Color-coded semi-circular AQI gauge with PM2.5 and UV Index micro-metrics.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/air-quality-index/air-quality-index-demo.tsx",
+          "url": "/examples/files/app/registry/air-quality-index/air-quality-index-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/weather/air-quality-index.tsx",
+          "url": "/examples/files/components/velocity/widgets/weather/air-quality-index.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/air-quality-index/air-quality-index-demo.tsx",
+          "exports": [
+            {
+              "name": "AirQualityIndexDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/weather/air-quality-index.tsx",
+          "exports": [
+            {
+              "name": "AirQualityIndex",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: AirQualityIndexProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AirQualityIndexProps",
+              "kind": "type",
+              "signature": "export interface AirQualityIndexProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AirQualityIndex"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % PROFILES.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/air-quality-index/air-quality-index-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

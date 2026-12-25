@@ -1,0 +1,149 @@
+{
+  "id": "sun-arc-tracker",
+  "name": "Sun Arc Tracker",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/sun-arc-tracker",
+  "variants": [
+    {
+      "id": "sun-arc-tracker",
+      "route": "#ui/sun-arc-tracker",
+      "label": "Sun Arc Tracker",
+      "description": "Interactive solar trajectory SVG arc showing sun position between Sunrise and Sunset.",
+      "source": "app/registry/sun-arc-tracker/sun-arc-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SunArcTracker"
+          ],
+          "file": "components/velocity/widgets/weather/sun-arc-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/weather/sun-arc-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/sun-arc-tracker",
+        "usage": "<SunArcTracker />",
+        "version": "0.1.0",
+        "purpose": "Interactive solar trajectory SVG arc showing sun position between Sunrise and Sunset.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/sun-arc-tracker/sun-arc-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/sun-arc-tracker/sun-arc-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/weather/sun-arc-tracker.tsx",
+          "url": "/examples/files/components/velocity/widgets/weather/sun-arc-tracker.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/sun-arc-tracker/sun-arc-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "SunArcTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/weather/sun-arc-tracker.tsx",
+          "exports": [
+            {
+              "name": "SunArcTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SunArcTrackerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SunArcTrackerProps",
+              "kind": "type",
+              "signature": "export interface SunArcTrackerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SunArcTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setProgress(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/sun-arc-tracker/sun-arc-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

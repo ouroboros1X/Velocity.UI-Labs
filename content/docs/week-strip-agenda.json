@@ -1,0 +1,153 @@
+{
+  "id": "week-strip-agenda",
+  "name": "Week Strip Agenda",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/week-strip-agenda",
+  "variants": [
+    {
+      "id": "week-strip-agenda",
+      "route": "#ui/week-strip-agenda",
+      "label": "Week Strip Agenda",
+      "description": "Horizontal 7-day calendar strip with quick-add button and per-day featured event preview.",
+      "source": "app/registry/week-strip-agenda/week-strip-agenda-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WeekStripAgenda"
+          ],
+          "file": "components/velocity/widgets/calendars/week-strip-agenda.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/calendars/week-strip-agenda.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/week-strip-agenda",
+        "usage": "<WeekStripAgenda />",
+        "version": "0.1.0",
+        "purpose": "Horizontal 7-day calendar strip with quick-add button and per-day featured event preview.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/week-strip-agenda/week-strip-agenda-demo.tsx",
+          "url": "/examples/files/app/registry/week-strip-agenda/week-strip-agenda-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/week-strip-agenda.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/week-strip-agenda.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/week-strip-agenda/week-strip-agenda-demo.tsx",
+          "exports": [
+            {
+              "name": "WeekStripAgendaDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/week-strip-agenda.tsx",
+          "exports": [
+            {
+              "name": "WeekStripAgenda",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: WeekStripAgendaProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WeekStripAgendaProps",
+              "kind": "type",
+              "signature": "export interface WeekStripAgendaProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WeekStripAgenda"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setAdding((v) => !v)}",
+        "button onClick={() => cal.selectDate(d.date)}",
+        "form onSubmit={save}",
+        "input onChange={(e) => setDraft(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/week-strip-agenda/week-strip-agenda-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

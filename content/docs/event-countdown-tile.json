@@ -9,7 +9,7 @@
       "id": "event-countdown-tile",
       "route": "#ui/event-countdown-tile",
       "label": "Event Countdown Tile",
-      "description": "Product launch milestone tile with multi-unit days/hours/minutes/seconds live countdown.",
+      "description": "Live ticking DD:HH:MM countdown to a milestone with target date footer and pulsing status dot.",
       "source": "app/registry/event-countdown-tile/event-countdown-tile-demo.tsx",
       "entry": "default",
       "dependencies": [
@@ -40,7 +40,7 @@
         "importPath": "velocity-ui-labs/widgets/event-countdown-tile",
         "usage": "<EventCountdownTile />",
         "version": "0.1.0",
-        "purpose": "Product launch milestone tile with multi-unit days/hours/minutes/seconds live countdown.",
+        "purpose": "Live ticking DD:HH:MM countdown to a milestone with target date footer and pulsing status dot.",
         "guidance": [
           "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
           "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
@@ -92,7 +92,7 @@
               "name": "EventCountdownTile",
               "defaultExport": false,
               "kind": "function",
-              "signature": "({\n  surface = \"obsidian\",\n  eventName = \"Velocity v5.0\",\n  initialDays = 12,\n  className,\n}: EventCountdownTileProps)",
+              "signature": "({\n  surface = \"obsidian\",\n  eventName = \"Velocity v2.0 Launch\",\n  targetDateLabel = \"Jan 08, 2027 · 09:00 UTC\",\n  initialDays = 14,\n  className,\n}: EventCountdownTileProps)",
               "fields": [
                 {
                   "name": "surface",
@@ -104,13 +104,19 @@
                   "name": "eventName",
                   "type": "string",
                   "required": false,
-                  "default": "\"Velocity v5.0\""
+                  "default": "\"Velocity v2.0 Launch\""
+                },
+                {
+                  "name": "targetDateLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Jan 08, 2027 · 09:00 UTC\""
                 },
                 {
                   "name": "initialDays",
                   "type": "number",
                   "required": false,
-                  "default": "12"
+                  "default": "14"
                 },
                 {
                   "name": "className",
@@ -123,7 +129,7 @@
             {
               "name": "EventCountdownTileProps",
               "kind": "type",
-              "signature": "export interface EventCountdownTileProps {\n  surface?: VelocityWidgetSurface\n  eventName?: string\n  initialDays?: number\n  className?: string\n}",
+              "signature": "export interface EventCountdownTileProps {\n  surface?: VelocityWidgetSurface\n  eventName?: string\n  targetDateLabel?: string\n  initialDays?: number\n  className?: string\n}",
               "fields": [
                 {
                   "name": "surface",
@@ -135,13 +141,19 @@
                   "name": "eventName",
                   "type": "string",
                   "required": false,
-                  "default": "\"Velocity v5.0\""
+                  "default": "\"Velocity v2.0 Launch\""
+                },
+                {
+                  "name": "targetDateLabel",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Jan 08, 2027 · 09:00 UTC\""
                 },
                 {
                   "name": "initialDays",
                   "type": "number",
                   "required": false,
-                  "default": "12"
+                  "default": "14"
                 },
                 {
                   "name": "className",
@@ -160,7 +172,7 @@
       "sampleText": [],
       "attributes": [],
       "events": [
-        "VelocityWidgetAction onClick={() => {\n            setDays((d) => (d === initialDays ? initialDays + 5 : initialDays))\n            timer.reset()\n            timer.start()\n          }}"
+        "VelocityWidgetAction onClick={() => {\n            setDays((d) => (d === initialDays ? initialDays + 4 : initialDays))\n            timer.reset()\n            timer.start()\n          }}"
       ],
       "responsive": [],
       "tokens": [],

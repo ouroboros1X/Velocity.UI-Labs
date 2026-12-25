@@ -1,0 +1,149 @@
+{
+  "id": "stock-ticker-card",
+  "name": "Stock Ticker Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/stock-ticker-card",
+  "variants": [
+    {
+      "id": "stock-ticker-card",
+      "route": "#ui/stock-ticker-card",
+      "label": "Stock Ticker Card",
+      "description": "Market ticker tile showing live price, percentage delta pill, and mini SVG sparkline.",
+      "source": "app/registry/stock-ticker-card/stock-ticker-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StockTickerCard"
+          ],
+          "file": "components/velocity/widgets/finance/stock-ticker-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/stock-ticker-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/stock-ticker-card",
+        "usage": "<StockTickerCard />",
+        "version": "0.1.0",
+        "purpose": "Market ticker tile showing live price, percentage delta pill, and mini SVG sparkline.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/stock-ticker-card/stock-ticker-card-demo.tsx",
+          "url": "/examples/files/app/registry/stock-ticker-card/stock-ticker-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/stock-ticker-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/stock-ticker-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/stock-ticker-card/stock-ticker-card-demo.tsx",
+          "exports": [
+            {
+              "name": "StockTickerCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/stock-ticker-card.tsx",
+          "exports": [
+            {
+              "name": "StockTickerCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: StockTickerCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StockTickerCardProps",
+              "kind": "type",
+              "signature": "export interface StockTickerCardProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StockTickerCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % TICKERS.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/stock-ticker-card/stock-ticker-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "conversion-funnel-widget",
+  "name": "Conversion Funnel Widget",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/conversion-funnel-widget",
+  "variants": [
+    {
+      "id": "conversion-funnel-widget",
+      "route": "#ui/conversion-funnel-widget",
+      "label": "Conversion Funnel Widget",
+      "description": "Four-stage conversion funnel showing drop-off percentages and stage hover details.",
+      "source": "app/registry/conversion-funnel-widget/conversion-funnel-widget-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ConversionFunnelWidget"
+          ],
+          "file": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/conversion-funnel-widget",
+        "usage": "<ConversionFunnelWidget />",
+        "version": "0.1.0",
+        "purpose": "Four-stage conversion funnel showing drop-off percentages and stage hover details.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/conversion-funnel-widget/conversion-funnel-widget-demo.tsx",
+          "url": "/examples/files/app/registry/conversion-funnel-widget/conversion-funnel-widget-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx",
+          "url": "/examples/files/components/velocity/widgets/analytics/conversion-funnel-widget.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/conversion-funnel-widget/conversion-funnel-widget-demo.tsx",
+          "exports": [
+            {
+              "name": "ConversionFunnelWidgetDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/analytics/conversion-funnel-widget.tsx",
+          "exports": [
+            {
+              "name": "ConversionFunnelWidget",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ConversionFunnelWidgetProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ConversionFunnelWidgetProps",
+              "kind": "type",
+              "signature": "export interface ConversionFunnelWidgetProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConversionFunnelWidget"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onMouseEnter={() => setHovered(idx)}",
+        "button onClick={() => setHovered(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/conversion-funnel-widget/conversion-funnel-widget-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

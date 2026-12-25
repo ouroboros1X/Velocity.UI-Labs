@@ -1,0 +1,148 @@
+{
+  "id": "site-metrics-sparkline",
+  "name": "Site Metrics Sparkline",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/site-metrics-sparkline",
+  "variants": [
+    {
+      "id": "site-metrics-sparkline",
+      "route": "#ui/site-metrics-sparkline",
+      "label": "Site Metrics Sparkline",
+      "description": "Interactive project switcher with smooth area sparkline and live-updating bounce/pageview KPIs.",
+      "source": "app/registry/site-metrics-sparkline/site-metrics-sparkline-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SiteMetricsSparkline"
+          ],
+          "file": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/site-metrics-sparkline",
+        "usage": "<SiteMetricsSparkline />",
+        "version": "0.1.0",
+        "purpose": "Interactive project switcher with smooth area sparkline and live-updating bounce/pageview KPIs.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/site-metrics-sparkline/site-metrics-sparkline-demo.tsx",
+          "url": "/examples/files/app/registry/site-metrics-sparkline/site-metrics-sparkline-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx",
+          "url": "/examples/files/components/velocity/widgets/analytics/site-metrics-sparkline.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/site-metrics-sparkline/site-metrics-sparkline-demo.tsx",
+          "exports": [
+            {
+              "name": "SiteMetricsSparklineDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/analytics/site-metrics-sparkline.tsx",
+          "exports": [
+            {
+              "name": "SiteMetricsSparkline",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SiteMetricsSparklineProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SiteMetricsSparklineProps",
+              "kind": "type",
+              "signature": "export interface SiteMetricsSparklineProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SiteMetricsSparkline"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "select onChange={(e) => setProject(e.target.value as keyof typeof PROJECTS)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/site-metrics-sparkline/site-metrics-sparkline-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

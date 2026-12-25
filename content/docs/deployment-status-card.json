@@ -1,0 +1,199 @@
+{
+  "id": "deployment-status-card",
+  "name": "Deployment Status Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/deployment-status-card",
+  "variants": [
+    {
+      "id": "deployment-status-card",
+      "route": "#ui/deployment-status-card",
+      "label": "Deployment Status Card",
+      "description": "Deployment card showing workspace domain, repo badge, latest merge commit, and branch indicator.",
+      "source": "app/registry/deployment-status-card/deployment-status-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DeploymentStatusCard"
+          ],
+          "file": "components/velocity/widgets/developer/deployment-status-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/developer/deployment-status-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/deployment-status-card",
+        "usage": "<DeploymentStatusCard />",
+        "version": "0.1.0",
+        "purpose": "Deployment card showing workspace domain, repo badge, latest merge commit, and branch indicator.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/deployment-status-card/deployment-status-card-demo.tsx",
+          "url": "/examples/files/app/registry/deployment-status-card/deployment-status-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/developer/deployment-status-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/developer/deployment-status-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/deployment-status-card/deployment-status-card-demo.tsx",
+          "exports": [
+            {
+              "name": "DeploymentStatusCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/developer/deployment-status-card.tsx",
+          "exports": [
+            {
+              "name": "DeploymentStatusCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  workspace = \"velocity-ui\",\n  domain = \"velocity-ui-labs.vercel.app\",\n  repo = \"velocity-ui/ui\",\n  commitMessage = \"Merge pull request #42 from velocity-ui/v2-widgets\",\n  className,\n}: DeploymentStatusCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "workspace",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui\""
+                },
+                {
+                  "name": "domain",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui-labs.vercel.app\""
+                },
+                {
+                  "name": "repo",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui/ui\""
+                },
+                {
+                  "name": "commitMessage",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Merge pull request #42 from velocity-ui/v2-widgets\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DeploymentStatusCardProps",
+              "kind": "type",
+              "signature": "export interface DeploymentStatusCardProps {\n  surface?: VelocityWidgetSurface\n  workspace?: string\n  domain?: string\n  repo?: string\n  commitMessage?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "workspace",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui\""
+                },
+                {
+                  "name": "domain",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui-labs.vercel.app\""
+                },
+                {
+                  "name": "repo",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui/ui\""
+                },
+                {
+                  "name": "commitMessage",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Merge pull request #42 from velocity-ui/v2-widgets\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DeploymentStatusCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setMenuOpen((o) => !o)}",
+        "button onClick={() => { setEnv(\"Production\"); setMenuOpen(false) }}",
+        "button onClick={() => { setEnv(\"Preview\"); setMenuOpen(false) }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/deployment-status-card/deployment-status-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

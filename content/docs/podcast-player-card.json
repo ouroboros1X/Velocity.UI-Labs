@@ -1,0 +1,179 @@
+{
+  "id": "podcast-player-card",
+  "name": "Podcast Player Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/podcast-player-card",
+  "variants": [
+    {
+      "id": "podcast-player-card",
+      "route": "#ui/podcast-player-card",
+      "label": "Podcast Player Card",
+      "description": "Podcast episode player featuring -15s/+30s skip buttons, playback speed cycler, and progress bar.",
+      "source": "app/registry/podcast-player-card/podcast-player-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PodcastPlayerCard"
+          ],
+          "file": "components/velocity/widgets/media/podcast-player-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/media/podcast-player-card.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/podcast-player-card",
+        "usage": "<PodcastPlayerCard />",
+        "version": "0.1.0",
+        "purpose": "Podcast episode player featuring -15s/+30s skip buttons, playback speed cycler, and progress bar.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/podcast-player-card/podcast-player-card-demo.tsx",
+          "url": "/examples/files/app/registry/podcast-player-card/podcast-player-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/media/podcast-player-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/media/podcast-player-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/podcast-player-card/podcast-player-card-demo.tsx",
+          "exports": [
+            {
+              "name": "PodcastPlayerCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/media/podcast-player-card.tsx",
+          "exports": [
+            {
+              "name": "PodcastPlayerCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  episode = \"Ep. 48 — Clean-Room Component Architecture\",\n  show = \"Velocity Engineering Podcast\",\n  className,\n}: PodcastPlayerCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "episode",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ep. 48 — Clean-Room Component Architecture\""
+                },
+                {
+                  "name": "show",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Engineering Podcast\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PodcastPlayerCardProps",
+              "kind": "type",
+              "signature": "export interface PodcastPlayerCardProps {\n  surface?: VelocityWidgetSurface\n  episode?: string\n  show?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "episode",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ep. 48 — Clean-Room Component Architecture\""
+                },
+                {
+                  "name": "show",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Engineering Podcast\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PodcastPlayerCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSpeedIdx((i) => (i + 1) % SPEEDS.length)}",
+        "VelocityWidgetAction onClick={() => setPos((p) => Math.max(0, p - 15))}",
+        "VelocityWidgetAction onClick={() => setPlaying((p) => !p)}",
+        "VelocityWidgetAction onClick={() => setPos((p) => Math.min(duration, p + 30))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/podcast-player-card/podcast-player-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

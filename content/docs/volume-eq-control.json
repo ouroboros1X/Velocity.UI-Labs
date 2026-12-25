@@ -1,0 +1,151 @@
+{
+  "id": "volume-eq-control",
+  "name": "Volume Eq Control",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/volume-eq-control",
+  "variants": [
+    {
+      "id": "volume-eq-control",
+      "route": "#ui/volume-eq-control",
+      "label": "Volume Eq Control",
+      "description": "Tactile click/step vertical volume level meter with percentage presets and mute toggle.",
+      "source": "app/registry/volume-eq-control/volume-eq-control-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "VolumeEqControl"
+          ],
+          "file": "components/velocity/widgets/media/volume-eq-control.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/media/volume-eq-control.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/volume-eq-control",
+        "usage": "<VolumeEqControl />",
+        "version": "0.1.0",
+        "purpose": "Tactile click/step vertical volume level meter with percentage presets and mute toggle.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/volume-eq-control/volume-eq-control-demo.tsx",
+          "url": "/examples/files/app/registry/volume-eq-control/volume-eq-control-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/media/volume-eq-control.tsx",
+          "url": "/examples/files/components/velocity/widgets/media/volume-eq-control.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/volume-eq-control/volume-eq-control-demo.tsx",
+          "exports": [
+            {
+              "name": "VolumeEqControlDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/media/volume-eq-control.tsx",
+          "exports": [
+            {
+              "name": "VolumeEqControl",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: VolumeEqControlProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "VolumeEqControlProps",
+              "kind": "type",
+              "signature": "export interface VolumeEqControlProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VolumeEqControl"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onClick={(e) => {\n            const rect = e.currentTarget.getBoundingClientRect()\n            const pct = Math.max(0, Math.min(100, Math.round(((rect.bottom - e.clientY) / rect.height) * 100)))\n            setMuted(false)\n            setVolume(pct)\n          }}",
+        "button onClick={() => { setMuted(false); setVolume(preset) }}",
+        "VelocityWidgetAction onClick={() => setMuted((m) => !m)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/volume-eq-control/volume-eq-control-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
