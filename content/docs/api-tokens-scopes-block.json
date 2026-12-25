@@ -1,0 +1,90 @@
+{
+  "id": "api-tokens-scopes-block",
+  "name": "API Tokens Scopes Block",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/api-tokens-scopes-block",
+  "variants": [
+    {
+      "id": "api-tokens-scopes-block",
+      "route": "#block/api-tokens-scopes-block",
+      "label": "API Tokens Scopes Block",
+      "description": "Scoped personal access token generator and revocation list.",
+      "source": "components/blocks/examples/api-tokens-scopes-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/api-tokens-scopes-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/api-tokens-scopes-block.tsx",
+          "url": "/examples/files/components/blocks/examples/api-tokens-scopes-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/api-tokens-scopes-block.tsx",
+          "exports": [
+            {
+              "name": "ApiTokensScopesBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "KeyRound"
+      ],
+      "sampleText": [
+        "API Access Tokens",
+        "Create scoped personal tokens for CLI and Velocity MCP automation.",
+        "Generate Token",
+        "· expires in",
+        "Revoke"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => toggleScope(s)}",
+        "button type=\"button\"",
+        "button type=\"button\"",
+        "button onClick={() => setTokens((prev) => prev.filter((x) => x.id !== t.id))}"
+      ],
+      "events": [
+        "button onClick={() => toggleScope(s)}",
+        "button onClick={() =>\n            setTokens((t) => [\n              { id: `tok_${Date.now()}`, name: `Token #${t.length + 1}`, scopes: selected.length ? selected : [\"registry:read\"], expires: \"30d\" },\n              ...t,\n            ])\n          }",
+        "button onClick={() => setTokens((prev) => prev.filter((x) => x.id !== t.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/api-tokens-scopes-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

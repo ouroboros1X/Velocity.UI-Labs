@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-formatter-field",
+  "type": "registry:component",
+  "title": "Number Formatter Field",
+  "description": "Locale-aware currency and unit number input with stepper controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/number-formatter-field/number-formatter-field.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/number-formatter-field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Minus, Plus } from \"lucide-react\"\n\nexport interface NumberFormatterFieldProps {\n  label?: string\n  defaultValue?: number\n  min?: number\n  max?: number\n  step?: number\n  prefix?: string\n  suffix?: string\n  onValueChange?: (value: number) => void\n}\n\nexport function NumberFormatterField({\n  label = \"Monthly Compute Budget\",\n  defaultValue = 1250,\n  min = 0,\n  max = 50000,\n  step = 50,\n  prefix = \"$\",\n  suffix = \" USD\",\n  onValueChange,\n}: NumberFormatterFieldProps) {\n  const [value, setValue] = React.useState(defaultValue)\n  const [focused, setFocused] = React.useState(false)\n  const [draft, setDraft] = React.useState(String(defaultValue))\n\n  const clamp = (n: number) => Math.min(max, Math.max(min, n))\n\n  const commit = (next: number) => {\n    const clamped = clamp(Number.isFinite(next) ? next : min)\n    setValue(clamped)\n    setDraft(String(clamped))\n    onValueChange?.(clamped)\n  }\n\n  const formatted = `${prefix}${value.toLocaleString(\"en-US\")}${suffix}`\n\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50 shadow-sm\">\n      <div className=\"flex items-center justify-between mb-2\">\n        <label className=\"text-xs font-medium text-zinc-600 dark:text-zinc-400\">{label}</label>\n        <span className=\"font-mono text-[11px] text-zinc-500\">raw: {value}</span>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <button\n          type=\"button\"\n          aria-label=\"Decrease value\"\n          onClick={() => commit(value - step)}\n          className=\"inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition\"\n        >\n          <Minus className=\"h-3.5 w-3.5\" />\n        </button>\n        <input\n          type=\"text\"\n          inputMode=\"numeric\"\n          aria-label={label}\n          value={focused ? draft : formatted}\n          onFocus={() => {\n            setFocused(true)\n            setDraft(String(value))\n          }}\n          onChange={(e) => setDraft(e.target.value.replace(/[^0-9.-]/g, \"\"))}\n          onBlur={() => {\n            setFocused(false)\n            commit(Number(draft))\n          }}\n          onKeyDown={(e) => {\n            if (e.key === \"ArrowUp\") {\n              e.preventDefault()\n              commit(value + step)\n            } else if (e.key === \"ArrowDown\") {\n              e.preventDefault()\n              commit(value - step)\n            } else if (e.key === \"Enter\") {\n              ;(e.target as HTMLInputElement).blur()\n            }\n          }}\n          className=\"h-9 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 text-center font-mono text-sm outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-600\"\n        />\n        <button\n          type=\"button\"\n          aria-label=\"Increase value\"\n          onClick={() => commit(value + step)}\n          className=\"inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition\"\n        >\n          <Plus className=\"h-3.5 w-3.5\" />\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/number-formatter-field/number-formatter-field-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/number-formatter-field-demo.tsx",
+      "content": "\"use client\"\n\nimport { NumberFormatterField } from \"./number-formatter-field\"\n\nexport default function NumberFormatterFieldDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <NumberFormatterField />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

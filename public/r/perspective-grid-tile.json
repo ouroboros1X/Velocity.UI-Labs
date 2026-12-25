@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "perspective-grid-tile",
+  "type": "registry:component",
+  "title": "Perspective Grid Tile",
+  "description": "Isometric 3D perspective tile grid with pointer-driven elevation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/perspective-grid-tile/perspective-grid-tile.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/perspective-grid-tile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function PerspectiveGridTile() {\n  const [active, setActive] = React.useState<number | null>(null)\n\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\" style={{ perspective: \"700px\" }}>\n      <div\n        className=\"grid grid-cols-3 gap-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-3 shadow-lg\"\n        style={{ transform: \"rotateX(22deg) rotateZ(-10deg)\", transformStyle: \"preserve-3d\" }}\n      >\n        {Array.from({ length: 9 }).map((_, idx) => (\n          <button\n            key={idx}\n            type=\"button\"\n            aria-label={`Grid tile ${idx + 1}`}\n            onMouseEnter={() => setActive(idx)}\n            onMouseLeave={() => setActive(null)}\n            onClick={() => setActive(idx)}\n            style={{\n              transform: active === idx ? \"translateZ(18px)\" : \"translateZ(0px)\",\n            }}\n            className={`h-12 w-12 rounded-lg border transition-all duration-200 ${\n              active === idx\n                ? \"border-emerald-500 bg-emerald-500/20 shadow-md\"\n                : \"border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900\"\n            }`}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/perspective-grid-tile/perspective-grid-tile-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/perspective-grid-tile-demo.tsx",
+      "content": "\"use client\"\n\nimport { PerspectiveGridTile } from \"./perspective-grid-tile\"\n\nexport default function PerspectiveGridTileDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <PerspectiveGridTile />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

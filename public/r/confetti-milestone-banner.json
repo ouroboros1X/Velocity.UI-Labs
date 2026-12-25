@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confetti-milestone-banner",
+  "type": "registry:component",
+  "title": "Confetti Milestone Banner",
+  "description": "Interactive release milestone banner with multi-particle burst.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/confetti-milestone-banner/confetti-milestone-banner.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/confetti-milestone-banner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { PartyPopper } from \"lucide-react\"\n\ninterface Particle {\n  id: number\n  x: number\n  y: number\n  color: string\n}\n\nconst COLORS = [\"#10b981\", \"#38bdf8\", \"#f59e0b\", \"#ec4899\", \"#a855f7\"]\n\nexport function ConfettiMilestoneBanner() {\n  const [particles, setParticles] = React.useState<Particle[]>([])\n  const [count, setCount] = React.useState(0)\n\n  const celebrate = () => {\n    setCount((c) => c + 1)\n    const next: Particle[] = Array.from({ length: 16 }).map((_, i) => ({\n      id: Date.now() + i,\n      x: (Math.random() - 0.5) * 180,\n      y: -(Math.random() * 80 + 20),\n      color: COLORS[i % COLORS.length],\n    }))\n    setParticles(next)\n    setTimeout(() => setParticles([]), 700)\n  }\n\n  return (\n    <div className=\"relative flex w-full max-w-md items-center justify-between overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div>\n        <div className=\"text-xs font-semibold\">Production Release v2.4</div>\n        <div className=\"text-[11px] text-zinc-500\">Celebrated {count} times</div>\n      </div>\n      <div className=\"relative\">\n        {particles.map((p) => (\n          <span\n            key={p.id}\n            aria-hidden=\"true\"\n            style={{\n              backgroundColor: p.color,\n              transform: `translate(${p.x}px, ${p.y}px)`,\n            }}\n            className=\"pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 rounded-full transition-all duration-700 opacity-0\"\n          />\n        ))}\n        <button\n          type=\"button\"\n          onClick={celebrate}\n          className=\"inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-medium text-white dark:text-zinc-900\"\n        >\n          <PartyPopper className=\"h-3.5 w-3.5\" />\n          Celebrate\n        </button>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/confetti-milestone-banner/confetti-milestone-banner-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/confetti-milestone-banner-demo.tsx",
+      "content": "\"use client\"\n\nimport { ConfettiMilestoneBanner } from \"./confetti-milestone-banner\"\n\nexport default function ConfettiMilestoneBannerDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <ConfettiMilestoneBanner />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

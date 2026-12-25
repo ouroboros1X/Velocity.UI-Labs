@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-filter-panel",
+  "type": "registry:component",
+  "title": "Sheet Filter Panel",
+  "description": "Slide-in multi-facet filter panel with active count and Escape support.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/sheet-filter-panel/sheet-filter-panel.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/sheet-filter-panel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { SlidersHorizontal, X } from \"lucide-react\"\n\nconst FACETS = {\n  Status: [\"Active\", \"Pending\", \"Archived\"],\n  Region: [\"us-east-1\", \"eu-west-1\", \"ap-south-1\"],\n}\n\nexport function SheetFilterPanel() {\n  const [open, setOpen] = React.useState(false)\n  const [selected, setSelected] = React.useState<string[]>([\"Active\"])\n\n  const toggle = (v: string) =>\n    setSelected((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))\n\n  React.useEffect(() => {\n    if (!open) return\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key === \"Escape\") setOpen(false)\n    }\n    window.addEventListener(\"keydown\", onKey)\n    return () => window.removeEventListener(\"keydown\", onKey)\n  }, [open])\n\n  return (\n    <div className=\"relative w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between\">\n        <button\n          type=\"button\"\n          onClick={() => setOpen((o) => !o)}\n          className=\"inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          <SlidersHorizontal className=\"h-3.5 w-3.5\" />\n          Filters\n          <span className=\"rounded-full bg-zinc-900 dark:bg-zinc-100 px-1.5 py-0.5 text-[10px] text-white dark:text-zinc-900\">\n            {selected.length}\n          </span>\n        </button>\n        {selected.length > 0 && (\n          <button type=\"button\" onClick={() => setSelected([])} className=\"text-xs text-zinc-500 hover:underline\">\n            Clear all\n          </button>\n        )}\n      </div>\n\n      {open && (\n        <div className=\"mt-3 space-y-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3\">\n          <div className=\"flex items-center justify-between\">\n            <span className=\"text-xs font-semibold\">Refine Results</span>\n            <button type=\"button\" aria-label=\"Close filter panel\" onClick={() => setOpen(false)}>\n              <X className=\"h-3.5 w-3.5 text-zinc-500\" />\n            </button>\n          </div>\n          {Object.entries(FACETS).map(([group, opts]) => (\n            <div key={group} className=\"space-y-1.5\">\n              <div className=\"text-[11px] font-medium text-zinc-500\">{group}</div>\n              <div className=\"flex flex-wrap gap-1.5\">\n                {opts.map((opt) => (\n                  <button\n                    key={opt}\n                    type=\"button\"\n                    onClick={() => toggle(opt)}\n                    className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${\n                      selected.includes(opt)\n                        ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\"\n                        : \"border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300\"\n                    }`}\n                  >\n                    {opt}\n                  </button>\n                ))}\n              </div>\n            </div>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/sheet-filter-panel/sheet-filter-panel-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/sheet-filter-panel-demo.tsx",
+      "content": "\"use client\"\n\nimport { SheetFilterPanel } from \"./sheet-filter-panel\"\n\nexport default function SheetFilterPanelDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SheetFilterPanel />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

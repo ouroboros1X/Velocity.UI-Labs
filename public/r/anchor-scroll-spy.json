@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anchor-scroll-spy",
+  "type": "registry:component",
+  "title": "Anchor Scroll Spy",
+  "description": "Sticky section-jump rail with active indicator and smooth scroll.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/anchor-scroll-spy/anchor-scroll-spy.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/anchor-scroll-spy.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst SECTIONS = [\n  { id: \"overview\", title: \"Overview\", body: \"Velocity UI ships modular React primitives with predictable keyboard navigation.\" },\n  { id: \"tokens\", title: \"Design Tokens\", body: \"Semantic surface, border, and contrast tokens adapt seamlessly across light and dark modes.\" },\n  { id: \"cli\", title: \"CLI & Registry\", body: \"Install any component directly with npx velocity-ui@latest add.\" },\n  { id: \"mcp\", title: \"Velocity MCP\", body: \"Expose live component metadata, props, and install plans to AI coding agents.\" },\n]\n\nexport function AnchorScrollSpy() {\n  const [active, setActive] = React.useState(SECTIONS[0].id)\n  const containerRef = React.useRef<HTMLDivElement>(null)\n\n  const jumpTo = (id: string) => {\n    setActive(id)\n    const el = containerRef.current?.querySelector(`[data-section=\"${id}\"]`)\n    el?.scrollIntoView({ behavior: \"smooth\", block: \"start\" })\n  }\n\n  return (\n    <div className=\"grid w-full max-w-lg grid-cols-3 gap-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <nav aria-label=\"Section anchor navigation\" className=\"space-y-1 border-r border-zinc-200 dark:border-zinc-800 pr-3\">\n        {SECTIONS.map((s) => (\n          <button\n            key={s.id}\n            type=\"button\"\n            onClick={() => jumpTo(s.id)}\n            className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${\n              active === s.id\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium\"\n                : \"text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n            }`}\n          >\n            <span className={`h-1.5 w-1.5 rounded-full ${active === s.id ? \"bg-emerald-400\" : \"bg-zinc-400/50\"}`} />\n            {s.title}\n          </button>\n        ))}\n      </nav>\n      <div ref={containerRef} className=\"col-span-2 max-h-44 space-y-4 overflow-y-auto pr-1\">\n        {SECTIONS.map((s) => (\n          <section key={s.id} data-section={s.id} className=\"space-y-1\">\n            <h4 className=\"text-xs font-semibold\">{s.title}</h4>\n            <p className=\"text-xs leading-relaxed text-zinc-600 dark:text-zinc-400\">{s.body}</p>\n          </section>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/anchor-scroll-spy/anchor-scroll-spy-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/anchor-scroll-spy-demo.tsx",
+      "content": "\"use client\"\n\nimport { AnchorScrollSpy } from \"./anchor-scroll-spy\"\n\nexport default function AnchorScrollSpyDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <AnchorScrollSpy />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

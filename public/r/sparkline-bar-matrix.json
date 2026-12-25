@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-bar-matrix",
+  "type": "registry:component",
+  "title": "Sparkline Bar Matrix",
+  "description": "Interactive bar sparkline with hover inspection and period switching.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/sparkline-bar-matrix/sparkline-bar-matrix.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/sparkline-bar-matrix.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst SERIES: Record<\"7D\" | \"30D\" | \"90D\", number[]> = {\n  \"7D\": [42, 68, 55, 81, 74, 93, 88],\n  \"30D\": [38, 44, 51, 49, 63, 72, 68, 79, 84, 91, 86, 95],\n  \"90D\": [25, 31, 45, 52, 48, 66, 71, 64, 78, 82, 90, 97],\n}\n\nexport function SparklineBarMatrix() {\n  const [period, setPeriod] = React.useState<\"7D\" | \"30D\" | \"90D\">(\"7D\")\n  const [hovered, setHovered] = React.useState<number | null>(null)\n  const values = SERIES[period]\n  const activeVal = hovered !== null ? values[hovered] : values[values.length - 1]\n\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between mb-3\">\n        <div>\n          <p className=\"text-[11px] uppercase tracking-wider text-zinc-500\">Edge Requests / s</p>\n          <p className=\"text-xl font-bold tabular-nums\">{activeVal}k</p>\n        </div>\n        <div className=\"flex gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 p-0.5\">\n          {([\"7D\", \"30D\", \"90D\"] as const).map((p) => (\n            <button\n              key={p}\n              type=\"button\"\n              onClick={() => setPeriod(p)}\n              className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition ${\n                period === p\n                  ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\"\n                  : \"text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\"\n              }`}\n            >\n              {p}\n            </button>\n          ))}\n        </div>\n      </div>\n      <div className=\"flex h-24 items-end gap-1.5\" role=\"img\" aria-label=\"Request throughput sparkline\">\n        {values.map((v, i) => (\n          <button\n            key={i}\n            type=\"button\"\n            onMouseEnter={() => setHovered(i)}\n            onMouseLeave={() => setHovered(null)}\n            aria-label={`Point ${i + 1}: ${v}k`}\n            style={{ height: `${v}%` }}\n            className={`flex-1 rounded-t-md transition-all ${\n              hovered === i\n                ? \"bg-emerald-500\"\n                : \"bg-zinc-900/80 dark:bg-zinc-100/80 hover:bg-emerald-500\"\n            }`}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/sparkline-bar-matrix/sparkline-bar-matrix-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/sparkline-bar-matrix-demo.tsx",
+      "content": "\"use client\"\n\nimport { SparklineBarMatrix } from \"./sparkline-bar-matrix\"\n\nexport default function SparklineBarMatrixDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SparklineBarMatrix />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

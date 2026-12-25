@@ -1,0 +1,132 @@
+{
+  "id": "spotlight-action-drawer",
+  "name": "Spotlight Action Drawer",
+  "category": "Overlays",
+  "block": false,
+  "route": "#ui/spotlight-action-drawer",
+  "variants": [
+    {
+      "id": "spotlight-action-drawer",
+      "route": "#ui/spotlight-action-drawer",
+      "label": "Spotlight Action Drawer",
+      "description": "Keyboard-navigable command and action drawer with category filters.",
+      "source": "app/registry/spotlight-action-drawer/spotlight-action-drawer-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SpotlightActionDrawer"
+          ],
+          "file": "app/registry/spotlight-action-drawer/spotlight-action-drawer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spotlight-action-drawer/spotlight-action-drawer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/spotlight-action-drawer/spotlight-action-drawer-demo.tsx",
+          "url": "/examples/files/app/registry/spotlight-action-drawer/spotlight-action-drawer-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/spotlight-action-drawer/spotlight-action-drawer.tsx",
+          "url": "/examples/files/app/registry/spotlight-action-drawer/spotlight-action-drawer.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spotlight-action-drawer/spotlight-action-drawer-demo.tsx",
+          "exports": [
+            {
+              "name": "SpotlightActionDrawerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/spotlight-action-drawer/spotlight-action-drawer.tsx",
+          "exports": [
+            {
+              "name": "SpotlightActionDrawer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ items = DEFAULT_ITEMS }: { items?: SpotlightActionItem[] })",
+              "fields": [
+                {
+                  "name": "items",
+                  "type": "SpotlightActionItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                }
+              ]
+            },
+            {
+              "name": "SpotlightActionItem",
+              "kind": "type",
+              "signature": "export interface SpotlightActionItem {\n  id: string\n  label: string\n  category: \"Navigation\" | \"Actions\" | \"Docs\"\n  shortcut?: string\n}",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "category",
+                  "type": "\"Navigation\" | \"Actions\" | \"Docs\"",
+                  "required": true,
+                  "default": "—"
+                },
+                {
+                  "name": "shortcut",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpotlightActionDrawer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "input onKeyDown={(e) => {\n            if (e.key === \"ArrowDown\") {\n              e.preventDefault()\n              setSelectedIdx((i) => Math.min(filtered.length - 1, i + 1))\n            } else if (e.key === \"ArrowUp\") {\n              e.preventDefault()\n              setSelectedIdx((i) => Math.max(0, i - 1))\n            } else if (e.key === \"Enter\" && filtered[selectedIdx]) {\n              setLastRun(filtered[selectedIdx].label)\n            }\n          }}",
+        "button onClick={() => setActiveCat(cat)}",
+        "button onMouseEnter={() => setSelectedIdx(idx)}",
+        "button onClick={() => setLastRun(item.label)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spotlight-action-drawer/spotlight-action-drawer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

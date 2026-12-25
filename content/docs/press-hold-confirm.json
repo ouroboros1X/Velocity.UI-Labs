@@ -1,0 +1,101 @@
+{
+  "id": "press-hold-confirm",
+  "name": "Press Hold Confirm",
+  "category": "Buttons",
+  "block": false,
+  "route": "#ui/press-hold-confirm",
+  "variants": [
+    {
+      "id": "press-hold-confirm",
+      "route": "#ui/press-hold-confirm",
+      "label": "Press Hold Confirm",
+      "description": "Press-and-hold destructive action button with live progress fill.",
+      "source": "app/registry/press-hold-confirm/press-hold-confirm-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "PressHoldConfirm"
+          ],
+          "file": "app/registry/press-hold-confirm/press-hold-confirm.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/press-hold-confirm/press-hold-confirm.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/press-hold-confirm/press-hold-confirm-demo.tsx",
+          "url": "/examples/files/app/registry/press-hold-confirm/press-hold-confirm-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/press-hold-confirm/press-hold-confirm.tsx",
+          "url": "/examples/files/app/registry/press-hold-confirm/press-hold-confirm.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/press-hold-confirm/press-hold-confirm-demo.tsx",
+          "exports": [
+            {
+              "name": "PressHoldConfirmDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/press-hold-confirm/press-hold-confirm.tsx",
+          "exports": [
+            {
+              "name": "PressHoldConfirm",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ label = \"Hold to Revoke Key\" }: { label?: string })",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Hold to Revoke Key\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PressHoldConfirm"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onPointerDown={start}",
+        "button onPointerUp={stop}",
+        "button onPointerLeave={stop}",
+        "button onKeyDown={(e) => {\n        if (e.key === \" \" || e.key === \"Enter\") {\n          e.preventDefault()\n          setConfirmed((c) => !c)\n          setProgress(confirmed ? 0 : 100)\n        }\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/press-hold-confirm/press-hold-confirm-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "time-range-scrubber",
+  "name": "Time Range Scrubber",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/time-range-scrubber",
+  "variants": [
+    {
+      "id": "time-range-scrubber",
+      "route": "#ui/time-range-scrubber",
+      "label": "Time Range Scrubber",
+      "description": "Dual-handle deployment time-window selector with quick presets.",
+      "source": "app/registry/time-range-scrubber/time-range-scrubber-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "TimeRangeScrubber"
+          ],
+          "file": "app/registry/time-range-scrubber/time-range-scrubber.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/time-range-scrubber/time-range-scrubber.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/time-range-scrubber/time-range-scrubber-demo.tsx",
+          "url": "/examples/files/app/registry/time-range-scrubber/time-range-scrubber-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/time-range-scrubber/time-range-scrubber.tsx",
+          "url": "/examples/files/app/registry/time-range-scrubber/time-range-scrubber.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/time-range-scrubber/time-range-scrubber-demo.tsx",
+          "exports": [
+            {
+              "name": "TimeRangeScrubberDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/time-range-scrubber/time-range-scrubber.tsx",
+          "exports": [
+            {
+              "name": "TimeRangeScrubber",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TimeRangeScrubber"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setStart(Math.min(Number(e.target.value), end - 30))}",
+        "input onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 30))}",
+        "button onClick={() => {\n              setStart(preset.s)\n              setEnd(preset.e)\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/time-range-scrubber/time-range-scrubber-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

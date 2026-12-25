@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watermark-stamp-card",
+  "type": "registry:component",
+  "title": "Watermark Stamp Card",
+  "description": "Interactive document preview card with live SVG watermark controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/watermark-stamp-card/watermark-stamp-card.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/watermark-stamp-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ShieldCheck } from \"lucide-react\"\n\nexport interface WatermarkStampCardProps {\n  defaultText?: string\n  defaultAngle?: number\n  defaultOpacity?: number\n}\n\nexport function WatermarkStampCard({\n  defaultText = \"VELOCITY CONFIDENTIAL\",\n  defaultAngle = -24,\n  defaultOpacity = 0.14,\n}: WatermarkStampCardProps) {\n  const [text, setText] = React.useState(defaultText)\n  const [angle, setAngle] = React.useState(defaultAngle)\n  const [opacity, setOpacity] = React.useState(defaultOpacity)\n\n  const svgDataUri = React.useMemo(() => {\n    const safe = text.replace(/[<>&\"']/g, \"\")\n    const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"140\"><text x=\"110\" y=\"75\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"2\" text-anchor=\"middle\" transform=\"rotate(${angle} 110 75)\">${safe}</text></svg>`\n    return `url(\"data:image/svg+xml;utf8,${encodeURIComponent(svg)}\")`\n  }, [text, angle])\n\n  return (\n    <div className=\"w-full max-w-md space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-5\">\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 text-zinc-900 dark:text-zinc-100\"\n          style={{ backgroundImage: svgDataUri, opacity }}\n        />\n        <div className=\"relative z-10 space-y-2\">\n          <div className=\"flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400\">\n            <ShieldCheck className=\"h-4 w-4\" />\n            SOC2 Audit Artifact #4092\n          </div>\n          <p className=\"text-sm font-semibold\">Q4 Infrastructure Security Attestation</p>\n          <p className=\"text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed\">\n            All production clusters enforce TLS 1.3, hardware-backed key rotation, and zero-trust service meshes.\n          </p>\n        </div>\n      </div>\n      <div className=\"grid grid-cols-3 gap-2 text-xs\">\n        <input\n          value={text}\n          onChange={(e) => setText(e.target.value)}\n          aria-label=\"Watermark text\"\n          className=\"col-span-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-2.5 py-1.5 text-xs outline-none\"\n        />\n        <label className=\"col-span-2 flex items-center gap-2 text-[11px] text-zinc-500\">\n          Angle {angle}°\n          <input\n            type=\"range\"\n            min={-45}\n            max={45}\n            value={angle}\n            onChange={(e) => setAngle(Number(e.target.value))}\n            className=\"w-full accent-zinc-900 dark:accent-zinc-100\"\n          />\n        </label>\n        <label className=\"flex items-center gap-1.5 text-[11px] text-zinc-500\">\n          {Math.round(opacity * 100)}%\n          <input\n            type=\"range\"\n            min={0.05}\n            max={0.4}\n            step={0.01}\n            value={opacity}\n            onChange={(e) => setOpacity(Number(e.target.value))}\n            className=\"w-full accent-zinc-900 dark:accent-zinc-100\"\n          />\n        </label>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/watermark-stamp-card/watermark-stamp-card-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/watermark-stamp-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { WatermarkStampCard } from \"./watermark-stamp-card\"\n\nexport default function WatermarkStampCardDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <WatermarkStampCard />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

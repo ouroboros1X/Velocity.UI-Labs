@@ -1,0 +1,18 @@
+{
+  "name": "onboarding-checklist-empty-block",
+  "title": "Onboarding Checklist Empty Block",
+  "description": "Interactive workspace onboarding checklist with live progress bar.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/onboarding-checklist-empty-block.tsx",
+      "target": "components/blocks/examples/onboarding-checklist-empty-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CheckCircle2, Circle } from \"lucide-react\"\n\nconst TASKS = [\n  { id: \"cli\", title: \"Initialize Velocity CLI\", desc: \"Run npx velocity-ui@latest init in your project.\" },\n  { id: \"theme\", title: \"Configure dark/light tokens\", desc: \"Verify CSS variables in app/globals.css.\" },\n  { id: \"mcp\", title: \"Connect Velocity MCP\", desc: \"Attach @velocity-ui-labs/mcp to your IDE assistant.\" },\n]\n\nexport default function OnboardingChecklistEmptyBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [done, setDone] = React.useState<string[]>([\"cli\"])\n  const toggle = (id: string) => setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]))\n  const pct = Math.round((done.length / TASKS.length) * 100)\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-xl rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-4\"\n    >\n      <div className=\"flex items-center justify-between\">\n        <div>\n          <h2 className=\"text-base font-semibold\">Workspace Setup</h2>\n          <p className=\"text-xs text-zinc-500\">Complete these steps before your first deployment.</p>\n        </div>\n        <span className=\"font-mono text-xs font-semibold\">{pct}%</span>\n      </div>\n      <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n        <div className=\"h-full bg-emerald-500 transition-all\" style={{ width: `${pct}%` }} />\n      </div>\n      <div className=\"space-y-2\">\n        {TASKS.map((t) => {\n          const isDone = done.includes(t.id)\n          return (\n            <button\n              key={t.id}\n              type=\"button\"\n              onClick={() => toggle(t.id)}\n              className=\"flex w-full items-start gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 p-3 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900 transition\"\n            >\n              {isDone ? (\n                <CheckCircle2 className=\"mt-0.5 h-4 w-4 shrink-0 text-emerald-500\" />\n              ) : (\n                <Circle className=\"mt-0.5 h-4 w-4 shrink-0 text-zinc-400\" />\n              )}\n              <div>\n                <div className={`text-xs font-semibold ${isDone ? \"line-through text-zinc-400\" : \"\"}`}>{t.title}</div>\n                <div className=\"text-[11px] text-zinc-500\">{t.desc}</div>\n              </div>\n            </button>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

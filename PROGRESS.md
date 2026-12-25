@@ -1,5 +1,31 @@
 # Progress Log
 
+## Batch 14 — 15 Bespoke Components + 10 Bespoke Blocks (Complete & Verified)
+
+- **Components (15)**:
+  - **Mantine**: `number-formatter-field`, `spotlight-action-drawer`
+  - **Ant Design**: `watermark-stamp-card`, `anchor-scroll-spy`
+  - **MUI / MUI X**: `sparkline-bar-matrix`, `time-range-scrubber`
+  - **HeroUI**: `circular-countdown-ring`, `press-hold-confirm`
+  - **shadcn/ui**: `sheet-filter-panel`
+  - **Aceternity UI**: `spotlight-tilt-showcase`
+  - **Magic UI**: `confetti-milestone-banner`
+  - **React Bits**: `scramble-headline`, `perspective-grid-tile`
+  - **Tailwind Plus**: `stacked-activity-feed`
+  - **21st.dev**: `ai-prompt-presets-bar`
+- **Blocks (10)**:
+  - **Marketing**: `release-highlights-bento-block`
+  - **Pricing**: `usage-tier-calculator-block`
+  - **Tables**: `webhook-deliveries-table-block`
+  - **Charts**: `cohort-retention-heatmap-block`
+  - **AI assistants**: `ai-eval-benchmark-block`
+  - **Workspace**: `env-secrets-manager-block`
+  - **Accounts**: `api-tokens-scopes-block`
+  - **Empty states**: `onboarding-checklist-empty-block`
+  - **Commerce**: `subscription-checkout-block`
+  - **Footers**: `changelog-status-footer-block`
+- **Verified Totals**: `909` website components (`752` catalog components), `468` website blocks (`442` catalog blocks), `1397` registry entries, `1466` JSON resources.
+
 ## 2026-12-19 — Full React Bits ts-tailwind & 3D/WebGL Migration (Complete, Verified & Built)
 
 - Migrated all `206` missing `ts-tailwind` components (Text Animations, Animations, Components, Backgrounds, and 3D/WebGL scenes) into `components/velocity/rb/<slug>.tsx` and `app/registry/<slug>/`, plus 4 `.glb` 3D assets (`sneaker.glb`, `sofa.glb`, `sunglasses.glb`, `watch.glb`) into `public/assets/velocity/3d/`.

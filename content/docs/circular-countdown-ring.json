@@ -1,0 +1,99 @@
+{
+  "id": "circular-countdown-ring",
+  "name": "Circular Countdown Ring",
+  "category": "Feedback",
+  "block": false,
+  "route": "#ui/circular-countdown-ring",
+  "variants": [
+    {
+      "id": "circular-countdown-ring",
+      "route": "#ui/circular-countdown-ring",
+      "label": "Circular Countdown Ring",
+      "description": "Animated SVG countdown ring with pause, resume, and reset controls.",
+      "source": "app/registry/circular-countdown-ring/circular-countdown-ring-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "CircularCountdownRing"
+          ],
+          "file": "app/registry/circular-countdown-ring/circular-countdown-ring.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/circular-countdown-ring/circular-countdown-ring.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/circular-countdown-ring/circular-countdown-ring-demo.tsx",
+          "url": "/examples/files/app/registry/circular-countdown-ring/circular-countdown-ring-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/circular-countdown-ring/circular-countdown-ring.tsx",
+          "url": "/examples/files/app/registry/circular-countdown-ring/circular-countdown-ring.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/circular-countdown-ring/circular-countdown-ring-demo.tsx",
+          "exports": [
+            {
+              "name": "CircularCountdownRingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/circular-countdown-ring/circular-countdown-ring.tsx",
+          "exports": [
+            {
+              "name": "CircularCountdownRing",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ duration = 30 }: { duration?: number })",
+              "fields": [
+                {
+                  "name": "duration",
+                  "type": "number",
+                  "required": false,
+                  "default": "30"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CircularCountdownRing"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setRunning((r) => !r)}",
+        "button onClick={() => {\n            setRunning(false)\n            setRemaining(duration)\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/circular-countdown-ring/circular-countdown-ring-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

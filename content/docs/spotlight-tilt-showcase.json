@@ -1,0 +1,90 @@
+{
+  "id": "spotlight-tilt-showcase",
+  "name": "Spotlight Tilt Showcase",
+  "category": "Cards",
+  "block": false,
+  "route": "#ui/spotlight-tilt-showcase",
+  "variants": [
+    {
+      "id": "spotlight-tilt-showcase",
+      "route": "#ui/spotlight-tilt-showcase",
+      "label": "Spotlight Tilt Showcase",
+      "description": "Pointer-tracking radial spotlight card with 3D perspective tilt.",
+      "source": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "SpotlightTiltShowcase"
+          ],
+          "file": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo.tsx",
+          "url": "/examples/files/app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx",
+          "url": "/examples/files/app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo.tsx",
+          "exports": [
+            {
+              "name": "SpotlightTiltShowcaseDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx",
+          "exports": [
+            {
+              "name": "SpotlightTiltShowcase",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpotlightTiltShowcase"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "div onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const x = ((e.clientX - r.left) / r.width) * 100\n        const y = ((e.clientY - r.top) / r.height) * 100\n        const ry = ((x - 50) / 50) * 8\n        const rx = -((y - 50) / 50) * 8\n        setCoords({ x, y, rx, ry })\n      }}",
+        "div onMouseLeave={() => setCoords({ x: 50, y: 50, rx: 0, ry: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

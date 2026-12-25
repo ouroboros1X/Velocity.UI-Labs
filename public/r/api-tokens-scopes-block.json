@@ -1,0 +1,18 @@
+{
+  "name": "api-tokens-scopes-block",
+  "title": "API Tokens Scopes Block",
+  "description": "Scoped personal access token generator and revocation list.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/api-tokens-scopes-block.tsx",
+      "target": "components/blocks/examples/api-tokens-scopes-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { KeyRound } from \"lucide-react\"\n\nconst SCOPES = [\"registry:read\", \"registry:write\", \"mcp:connect\", \"billing:read\"]\n\nexport default function ApiTokensScopesBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [selected, setSelected] = React.useState<string[]>([\"registry:read\", \"mcp:connect\"])\n  const [tokens, setTokens] = React.useState([\n    { id: \"tok_1\", name: \"CI Build Runner\", scopes: [\"registry:read\"], expires: \"30d\" },\n    { id: \"tok_2\", name: \"Local Agent MCP\", scopes: [\"registry:read\", \"mcp:connect\"], expires: \"90d\" },\n  ])\n\n  const toggleScope = (s: string) =>\n    setSelected((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]))\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-3xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-5\"\n    >\n      <div>\n        <h2 className=\"text-base font-semibold\">API Access Tokens</h2>\n        <p className=\"text-xs text-zinc-500\">Create scoped personal tokens for CLI and Velocity MCP automation.</p>\n      </div>\n      <div className=\"flex flex-wrap gap-2\">\n        {SCOPES.map((s) => (\n          <button\n            key={s}\n            type=\"button\"\n            onClick={() => toggleScope(s)}\n            className={`rounded-lg px-2.5 py-1 font-mono text-xs transition ${\n              selected.includes(s)\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\"\n                : \"border border-zinc-200 dark:border-zinc-800 text-zinc-500\"\n            }`}\n          >\n            {s}\n          </button>\n        ))}\n        <button\n          type=\"button\"\n          onClick={() =>\n            setTokens((t) => [\n              { id: `tok_${Date.now()}`, name: `Token #${t.length + 1}`, scopes: selected.length ? selected : [\"registry:read\"], expires: \"30d\" },\n              ...t,\n            ])\n          }\n          className=\"ml-auto rounded-lg bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-500\"\n        >\n          Generate Token\n        </button>\n      </div>\n      <div className=\"divide-y divide-zinc-200 dark:divide-zinc-800\">\n        {tokens.map((t) => (\n          <div key={t.id} className=\"flex items-center justify-between py-3 text-xs\">\n            <div className=\"flex items-center gap-2.5\">\n              <KeyRound className=\"h-4 w-4 text-zinc-400\" />\n              <div>\n                <div className=\"font-semibold\">{t.name}</div>\n                <div className=\"font-mono text-[11px] text-zinc-500\">{t.scopes.join(\", \")} · expires in {t.expires}</div>\n              </div>\n            </div>\n            <button\n              type=\"button\"\n              onClick={() => setTokens((prev) => prev.filter((x) => x.id !== t.id))}\n              className=\"rounded-lg border border-rose-500/30 px-2.5 py-1 text-[11px] text-rose-500 hover:bg-rose-500/10\"\n            >\n              Revoke\n            </button>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

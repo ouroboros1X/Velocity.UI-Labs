@@ -1,0 +1,198 @@
+{
+  "id": "number-formatter-field",
+  "name": "Number Formatter Field",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/number-formatter-field",
+  "variants": [
+    {
+      "id": "number-formatter-field",
+      "route": "#ui/number-formatter-field",
+      "label": "Number Formatter Field",
+      "description": "Locale-aware currency and unit number input with stepper controls.",
+      "source": "app/registry/number-formatter-field/number-formatter-field-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "NumberFormatterField"
+          ],
+          "file": "app/registry/number-formatter-field/number-formatter-field.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/number-formatter-field/number-formatter-field.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/number-formatter-field/number-formatter-field-demo.tsx",
+          "url": "/examples/files/app/registry/number-formatter-field/number-formatter-field-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/number-formatter-field/number-formatter-field.tsx",
+          "url": "/examples/files/app/registry/number-formatter-field/number-formatter-field.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/number-formatter-field/number-formatter-field-demo.tsx",
+          "exports": [
+            {
+              "name": "NumberFormatterFieldDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/number-formatter-field/number-formatter-field.tsx",
+          "exports": [
+            {
+              "name": "NumberFormatterField",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  label = \"Monthly Compute Budget\",\n  defaultValue = 1250,\n  min = 0,\n  max = 50000,\n  step = 50,\n  prefix = \"$\",\n  suffix = \" USD\",\n  onValueChange,\n}: NumberFormatterFieldProps)",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Monthly Compute Budget\""
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "1250"
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "50000"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$\""
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" USD\""
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "NumberFormatterFieldProps",
+              "kind": "type",
+              "signature": "export interface NumberFormatterFieldProps {\n  label?: string\n  defaultValue?: number\n  min?: number\n  max?: number\n  step?: number\n  prefix?: string\n  suffix?: string\n  onValueChange?: (value: number) => void\n}",
+              "fields": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Monthly Compute Budget\""
+                },
+                {
+                  "name": "defaultValue",
+                  "type": "number",
+                  "required": false,
+                  "default": "1250"
+                },
+                {
+                  "name": "min",
+                  "type": "number",
+                  "required": false,
+                  "default": "0"
+                },
+                {
+                  "name": "max",
+                  "type": "number",
+                  "required": false,
+                  "default": "50000"
+                },
+                {
+                  "name": "step",
+                  "type": "number",
+                  "required": false,
+                  "default": "50"
+                },
+                {
+                  "name": "prefix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$\""
+                },
+                {
+                  "name": "suffix",
+                  "type": "string",
+                  "required": false,
+                  "default": "\" USD\""
+                },
+                {
+                  "name": "onValueChange",
+                  "type": "(value: number) => void",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "NumberFormatterField"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => commit(value - step)}",
+        "input onFocus={() => {\n            setFocused(true)\n            setDraft(String(value))\n          }}",
+        "input onChange={(e) => setDraft(e.target.value.replace(/[^0-9.-]/g, \"\"))}",
+        "input onBlur={() => {\n            setFocused(false)\n            commit(Number(draft))\n          }}",
+        "input onKeyDown={(e) => {\n            if (e.key === \"ArrowUp\") {\n              e.preventDefault()\n              commit(value + step)\n            } else if (e.key === \"ArrowDown\") {\n              e.preventDefault()\n              commit(value - step)\n            } else if (e.key === \"Enter\") {\n              ;(e.target as HTMLInputElement).blur()\n            }\n          }}",
+        "button onClick={() => commit(value + step)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/number-formatter-field/number-formatter-field-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

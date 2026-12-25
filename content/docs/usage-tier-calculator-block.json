@@ -1,0 +1,104 @@
+{
+  "id": "usage-tier-calculator-block",
+  "name": "Usage Tier Calculator Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/usage-tier-calculator-block",
+  "variants": [
+    {
+      "id": "usage-tier-calculator-block",
+      "route": "#block/usage-tier-calculator-block",
+      "label": "Usage Tier Calculator Block",
+      "description": "Interactive seat and edge-volume pricing calculator with billing toggle.",
+      "source": "components/blocks/examples/usage-tier-calculator-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/usage-tier-calculator-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/usage-tier-calculator-block.tsx",
+          "url": "/examples/files/components/blocks/examples/usage-tier-calculator-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/usage-tier-calculator-block.tsx",
+          "exports": [
+            {
+              "name": "UsageTierCalculatorBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Check"
+      ],
+      "sampleText": [
+        "Estimate Your Velocity Plan",
+        "Scale team seats and monthly edge invocations transparently.",
+        "Billing:",
+        "Team Seats",
+        "seats",
+        "Monthly Edge Requests",
+        "M",
+        "Estimated Total",
+        "$",
+        "per month",
+        "Start Workspace"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setAnnual((a) => !a)}",
+        "input type=\"range\"",
+        "input value={seats}",
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "input type=\"range\"",
+        "input value={requestsM}",
+        "input onChange={(e) => setRequestsM(Number(e.target.value))}",
+        "button type=\"button\""
+      ],
+      "events": [
+        "button onClick={() => setAnnual((a) => !a)}",
+        "input onChange={(e) => setSeats(Number(e.target.value))}",
+        "input onChange={(e) => setRequestsM(Number(e.target.value))}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "md:grid-cols-3",
+        "md:col-span-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/usage-tier-calculator-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

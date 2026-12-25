@@ -1,0 +1,101 @@
+{
+  "id": "subscription-checkout-block",
+  "name": "Subscription Checkout Block",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/subscription-checkout-block",
+  "variants": [
+    {
+      "id": "subscription-checkout-block",
+      "route": "#block/subscription-checkout-block",
+      "label": "Subscription Checkout Block",
+      "description": "Two-column subscription upgrade checkout with promo code support.",
+      "source": "components/blocks/examples/subscription-checkout-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/subscription-checkout-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/subscription-checkout-block.tsx",
+          "url": "/examples/files/components/blocks/examples/subscription-checkout-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/subscription-checkout-block.tsx",
+          "exports": [
+            {
+              "name": "SubscriptionCheckoutBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "Lock"
+      ],
+      "sampleText": [
+        "Upgrade to Velocity Pro",
+        "Apply",
+        "Order Summary",
+        "Velocity Pro (2 seats)",
+        "$48.00",
+        "Promo discount",
+        "-$",
+        ".00",
+        "Total due today",
+        "$"
+      ],
+      "attributes": [
+        "input aria-label=\"Billing email\"",
+        "input value={promo}",
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "input aria-label=\"Promo code\"",
+        "button type=\"button\"",
+        "button onClick={() => setDiscount(promo.trim().toUpperCase() === \"VELOCITY20\" ? 10 : 0)}",
+        "button type=\"button\"",
+        "button onClick={() => setPaid(true)}"
+      ],
+      "events": [
+        "input onChange={(e) => setPromo(e.target.value)}",
+        "button onClick={() => setDiscount(promo.trim().toUpperCase() === \"VELOCITY20\" ? 10 : 0)}",
+        "button onClick={() => setPaid(true)}"
+      ],
+      "responsive": [
+        "sm:p-8",
+        "md:grid-cols-2"
+      ],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/subscription-checkout-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

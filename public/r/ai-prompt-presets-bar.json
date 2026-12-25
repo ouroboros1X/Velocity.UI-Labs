@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-prompt-presets-bar",
+  "type": "registry:component",
+  "title": "AI Prompt Presets Bar",
+  "description": "Interactive AI prompt composer with starter chips and token estimate.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/ai-prompt-presets-bar/ai-prompt-presets-bar.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/ai-prompt-presets-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowUp, Sparkles } from \"lucide-react\"\n\nconst PRESETS = [\n  \"Generate a responsive pricing table\",\n  \"Audit accessibility & ARIA labels\",\n  \"Scaffold a 3D hero section\",\n]\n\nexport function AiPromptPresetsBar() {\n  const [prompt, setPrompt] = React.useState(\"\")\n  const [model, setModel] = React.useState(\"Velocity-Pro\")\n  const [submitted, setSubmitted] = React.useState<string | null>(null)\n\n  const estTokens = Math.max(1, Math.ceil(prompt.length / 4))\n\n  return (\n    <div className=\"w-full max-w-md space-y-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3.5 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex flex-wrap gap-1.5\">\n        {PRESETS.map((p) => (\n          <button\n            key={p}\n            type=\"button\"\n            onClick={() => setPrompt(p)}\n            className=\"inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-800 px-2.5 py-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition\"\n          >\n            <Sparkles className=\"h-3 w-3 text-emerald-500\" />\n            {p}\n          </button>\n        ))}\n      </div>\n      <div className=\"flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-2\">\n        <input\n          value={prompt}\n          onChange={(e) => setPrompt(e.target.value)}\n          placeholder=\"Ask Velocity AI to build a UI...\"\n          aria-label=\"AI prompt input\"\n          className=\"w-full bg-transparent text-xs outline-none placeholder:text-zinc-400\"\n        />\n        <button\n          type=\"button\"\n          onClick={() => setSubmitted(prompt || PRESETS[0])}\n          aria-label=\"Send prompt\"\n          className=\"inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900\"\n        >\n          <ArrowUp className=\"h-3.5 w-3.5\" />\n        </button>\n      </div>\n      <div className=\"flex items-center justify-between text-[11px] text-zinc-500\">\n        <button\n          type=\"button\"\n          onClick={() => setModel((m) => (m === \"Velocity-Pro\" ? \"Velocity-Fast\" : \"Velocity-Pro\"))}\n          className=\"rounded border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 font-mono text-[10px]\"\n        >\n          {model}\n        </button>\n        <span>{submitted ? `Queued: ${submitted.slice(0, 26)}...` : `~${estTokens} tokens`}</span>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/ai-prompt-presets-bar/ai-prompt-presets-bar-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/ai-prompt-presets-bar-demo.tsx",
+      "content": "\"use client\"\n\nimport { AiPromptPresetsBar } from \"./ai-prompt-presets-bar\"\n\nexport default function AiPromptPresetsBarDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <AiPromptPresetsBar />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

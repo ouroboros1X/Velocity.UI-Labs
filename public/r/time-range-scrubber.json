@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-range-scrubber",
+  "type": "registry:component",
+  "title": "Time Range Scrubber",
+  "description": "Dual-handle deployment time-window selector with quick presets.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/time-range-scrubber/time-range-scrubber.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/time-range-scrubber.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Clock } from \"lucide-react\"\n\nfunction formatMinutes(mins: number) {\n  const h = Math.floor(mins / 60)\n  const m = mins % 60\n  return `${String(h).padStart(2, \"0\")}:${String(m).padStart(2, \"0\")}`\n}\n\nexport function TimeRangeScrubber() {\n  const [start, setStart] = React.useState(540) // 09:00\n  const [end, setEnd] = React.useState(1020) // 17:00\n\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400\">\n          <Clock className=\"h-3.5 w-3.5\" />\n          Deployment Window\n        </span>\n        <span className=\"font-mono text-xs font-semibold tabular-nums\">\n          {formatMinutes(start)} – {formatMinutes(end)}\n        </span>\n      </div>\n      <div className=\"space-y-2\">\n        <input\n          type=\"range\"\n          min={0}\n          max={1425}\n          step={15}\n          value={start}\n          aria-label=\"Start time\"\n          onChange={(e) => setStart(Math.min(Number(e.target.value), end - 30))}\n          className=\"w-full accent-zinc-900 dark:accent-zinc-100\"\n        />\n        <input\n          type=\"range\"\n          min={30}\n          max={1440}\n          step={15}\n          value={end}\n          aria-label=\"End time\"\n          onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 30))}\n          className=\"w-full accent-zinc-900 dark:accent-zinc-100\"\n        />\n      </div>\n      <div className=\"flex gap-1.5\">\n        {[\n          { label: \"Business\", s: 540, e: 1020 },\n          { label: \"Off-Peak\", s: 120, e: 360 },\n          { label: \"All Day\", s: 0, e: 1440 },\n        ].map((preset) => (\n          <button\n            key={preset.label}\n            type=\"button\"\n            onClick={() => {\n              setStart(preset.s)\n              setEnd(preset.e)\n            }}\n            className=\"flex-1 rounded-lg border border-zinc-200 dark:border-zinc-800 py-1 text-[11px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition\"\n          >\n            {preset.label}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/time-range-scrubber/time-range-scrubber-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/time-range-scrubber-demo.tsx",
+      "content": "\"use client\"\n\nimport { TimeRangeScrubber } from \"./time-range-scrubber\"\n\nexport default function TimeRangeScrubberDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <TimeRangeScrubber />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

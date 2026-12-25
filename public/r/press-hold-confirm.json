@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "press-hold-confirm",
+  "type": "registry:component",
+  "title": "Press Hold Confirm",
+  "description": "Press-and-hold destructive action button with live progress fill.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/press-hold-confirm/press-hold-confirm.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/press-hold-confirm.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Trash2 } from \"lucide-react\"\n\nexport function PressHoldConfirm({ label = \"Hold to Revoke Key\" }: { label?: string }) {\n  const [progress, setProgress] = React.useState(0)\n  const [confirmed, setConfirmed] = React.useState(false)\n  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null)\n\n  const stop = () => {\n    if (intervalRef.current) {\n      clearInterval(intervalRef.current)\n      intervalRef.current = null\n    }\n    setProgress((p) => (p >= 100 ? 100 : 0))\n  }\n\n  const start = () => {\n    if (confirmed) {\n      setConfirmed(false)\n      setProgress(0)\n      return\n    }\n    if (intervalRef.current) clearInterval(intervalRef.current)\n    intervalRef.current = setInterval(() => {\n      setProgress((p) => {\n        if (p + 5 >= 100) {\n          if (intervalRef.current) clearInterval(intervalRef.current)\n          setConfirmed(true)\n          return 100\n        }\n        return p + 5\n      })\n    }, 35)\n  }\n\n  React.useEffect(() => () => stop(), [])\n\n  return (\n    <button\n      type=\"button\"\n      onPointerDown={start}\n      onPointerUp={stop}\n      onPointerLeave={stop}\n      onKeyDown={(e) => {\n        if (e.key === \" \" || e.key === \"Enter\") {\n          e.preventDefault()\n          setConfirmed((c) => !c)\n          setProgress(confirmed ? 0 : 100)\n        }\n      }}\n      className=\"relative overflow-hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-5 py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 select-none transition active:scale-[0.98]\"\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute inset-y-0 left-0 bg-rose-500/25 transition-all duration-75\"\n        style={{ width: `${progress}%` }}\n      />\n      <span className=\"relative z-10 inline-flex items-center gap-2\">\n        {confirmed ? <Check className=\"h-3.5 w-3.5\" /> : <Trash2 className=\"h-3.5 w-3.5\" />}\n        {confirmed ? \"Revoked (Click to Reset)\" : label}\n      </span>\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/press-hold-confirm/press-hold-confirm-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/press-hold-confirm-demo.tsx",
+      "content": "\"use client\"\n\nimport { PressHoldConfirm } from \"./press-hold-confirm\"\n\nexport default function PressHoldConfirmDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <PressHoldConfirm />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-headline",
+  "type": "registry:component",
+  "title": "Scramble Headline",
+  "description": "Interactive character-scrambling headline triggered on hover or click.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/scramble-headline/scramble-headline.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/scramble-headline.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst CHARS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%\"\n\nexport function ScrambleHeadline({ text = \"SHIP FASTER WITH VELOCITY\" }: { text?: string }) {\n  const [display, setDisplay] = React.useState(text)\n\n  const trigger = () => {\n    let iter = 0\n    const id = setInterval(() => {\n      setDisplay(\n        text\n          .split(\"\")\n          .map((ch, i) => {\n            if (ch === \" \") return \" \"\n            if (i < iter) return text[i]\n            return CHARS[Math.floor(Math.random() * CHARS.length)]\n          })\n          .join(\"\")\n      )\n      iter += 0.6\n      if (iter >= text.length) {\n        clearInterval(id)\n        setDisplay(text)\n      }\n    }, 28)\n  }\n\n  return (\n    <button\n      type=\"button\"\n      onMouseEnter={trigger}\n      onClick={trigger}\n      className=\"rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-6 py-4 font-mono text-base font-bold tracking-wider text-zinc-950 dark:text-zinc-50 hover:border-emerald-500/50 transition\"\n    >\n      {display}\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/scramble-headline/scramble-headline-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/scramble-headline-demo.tsx",
+      "content": "\"use client\"\n\nimport { ScrambleHeadline } from \"./scramble-headline\"\n\nexport default function ScrambleHeadlineDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <ScrambleHeadline />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

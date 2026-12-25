@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-tilt-showcase",
+  "type": "registry:component",
+  "title": "Spotlight Tilt Showcase",
+  "description": "Pointer-tracking radial spotlight card with 3D perspective tilt.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/spotlight-tilt-showcase.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Layers } from \"lucide-react\"\n\nexport function SpotlightTiltShowcase() {\n  const [coords, setCoords] = React.useState({ x: 50, y: 50, rx: 0, ry: 0 })\n\n  return (\n    <div\n      onMouseMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const x = ((e.clientX - r.left) / r.width) * 100\n        const y = ((e.clientY - r.top) / r.height) * 100\n        const ry = ((x - 50) / 50) * 8\n        const rx = -((y - 50) / 50) * 8\n        setCoords({ x, y, rx, ry })\n      }}\n      onMouseLeave={() => setCoords({ x: 50, y: 50, rx: 0, ry: 0 })}\n      style={{\n        transform: `perspective(800px) rotateX(${coords.rx}deg) rotateY(${coords.ry}deg)`,\n      }}\n      className=\"relative w-full max-w-sm overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 transition-transform duration-150\"\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 opacity-60\"\n        style={{\n          background: `radial-gradient(240px circle at ${coords.x}% ${coords.y}%, rgba(56,189,248,0.18), transparent 70%)`,\n        }}\n      />\n      <div className=\"relative z-10 space-y-2\">\n        <span className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500\">\n          <Layers className=\"h-4 w-4\" />\n        </span>\n        <h3 className=\"text-sm font-semibold\">Velocity Spatial Surface</h3>\n        <p className=\"text-xs leading-relaxed text-zinc-600 dark:text-zinc-400\">\n          Pointer-reactive spotlight paired with hardware-accelerated 3D perspective tilt.\n        </p>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/spotlight-tilt-showcase/spotlight-tilt-showcase-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/spotlight-tilt-showcase-demo.tsx",
+      "content": "\"use client\"\n\nimport { SpotlightTiltShowcase } from \"./spotlight-tilt-showcase\"\n\nexport default function SpotlightTiltShowcaseDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SpotlightTiltShowcase />\n    </div>\n  )\n}\n"
+    }
+  ]
+}
