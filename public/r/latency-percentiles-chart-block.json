@@ -1,0 +1,16 @@
+{
+  "name": "latency-percentiles-chart-block",
+  "title": "Latency Percentiles Chart Block",
+  "description": "Interactive p50/p95/p99 latency breakdown chart by edge region.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/latency-percentiles-chart-block.tsx",
+      "target": "components/blocks/examples/latency-percentiles-chart-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst REGIONS = {\n  \"us-east-1\": { p50: 14, p95: 38, p99: 64 },\n  \"eu-west-1\": { p50: 19, p95: 46, p99: 79 },\n  \"ap-south-1\": { p50: 24, p95: 55, p99: 92 },\n} as const\n\nexport default function LatencyPercentilesChartBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [region, setRegion] = React.useState<keyof typeof REGIONS>(\"us-east-1\")\n  const data = REGIONS[region]\n\n  return (\n    <section\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-3xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-5\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div>\n          <h2 className=\"text-base font-semibold\">Edge Latency Percentiles</h2>\n          <p className=\"text-xs text-zinc-500\">Real-time p50, p95, and p99 response times in milliseconds.</p>\n        </div>\n        <div className=\"flex gap-1\">\n          {(Object.keys(REGIONS) as Array<keyof typeof REGIONS>).map((r) => (\n            <button\n              key={r}\n              type=\"button\"\n              onClick={() => setRegion(r)}\n              className={`rounded-lg px-2.5 py-1 font-mono text-[11px] ${\n                region === r ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"border border-zinc-200 dark:border-zinc-800 text-zinc-500\"\n              }`}\n            >\n              {r}\n            </button>\n          ))}\n        </div>\n      </div>\n      <div className=\"space-y-3 text-xs\">\n        {([\"p50\", \"p95\", \"p99\"] as const).map((pct) => (\n          <div key={pct} className=\"space-y-1\">\n            <div className=\"flex justify-between font-mono\">\n              <span>{pct}</span>\n              <span>{data[pct]}ms</span>\n            </div>\n            <div className=\"h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n              <div\n                className={`h-full rounded-full transition-all duration-300 ${pct === \"p99\" ? \"bg-amber-500\" : pct === \"p95\" ? \"bg-sky-500\" : \"bg-emerald-500\"}`}\n                style={{ width: `${Math.min(100, data[pct])}%` }}\n              />\n            </div>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

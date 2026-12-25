@@ -1,0 +1,92 @@
+{
+  "id": "autocomplete-tag-field",
+  "name": "Autocomplete Tag Field",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/autocomplete-tag-field",
+  "variants": [
+    {
+      "id": "autocomplete-tag-field",
+      "route": "#ui/autocomplete-tag-field",
+      "label": "Autocomplete Tag Field",
+      "description": "Multi-value autocomplete input with keyboard tag addition and removal.",
+      "source": "app/registry/autocomplete-tag-field/autocomplete-tag-field-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "AutocompleteTagField"
+          ],
+          "file": "app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/autocomplete-tag-field/autocomplete-tag-field-demo.tsx",
+          "url": "/examples/files/app/registry/autocomplete-tag-field/autocomplete-tag-field-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx",
+          "url": "/examples/files/app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/autocomplete-tag-field/autocomplete-tag-field-demo.tsx",
+          "exports": [
+            {
+              "name": "AutocompleteTagFieldDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx",
+          "exports": [
+            {
+              "name": "AutocompleteTagField",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AutocompleteTagField"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setTags((p) => p.filter((x) => x !== t))}",
+        "input onChange={(e) => setQuery(e.target.value)}",
+        "input onKeyDown={(e) => {\n            if (e.key === \"Enter\" && (query.trim() || options[0])) {\n              e.preventDefault()\n              add(query.trim() || options[0])\n            } else if (e.key === \"Backspace\" && !query && tags.length) {\n              setTags((p) => p.slice(0, -1))\n            }\n          }}",
+        "button onClick={() => add(opt)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/autocomplete-tag-field/autocomplete-tag-field-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

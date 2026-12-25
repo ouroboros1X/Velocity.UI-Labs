@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state-action-grid",
+  "type": "registry:component",
+  "title": "Empty State Action Grid",
+  "description": "Empty state container with selectable starter template cards.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/empty-state-action-grid/empty-state-action-grid.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/empty-state-action-grid.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Box, FileCode2, Sparkles } from \"lucide-react\"\n\nconst TEMPLATES = [\n  { id: \"dash\", title: \"Analytics Dashboard\", desc: \"KPIs, charts, and tables\", icon: Box },\n  { id: \"ai\", title: \"AI Agent Workspace\", desc: \"Prompt bar and tool traces\", icon: Sparkles },\n  { id: \"docs\", title: \"Docs Portal\", desc: \"Sidebar and live previews\", icon: FileCode2 },\n]\n\nexport function EmptyStateActionGrid() {\n  const [selected, setSelected] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"w-full max-w-lg rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50 space-y-4\">\n      <div className=\"text-center\">\n        <h3 className=\"text-sm font-semibold\">No active projects yet</h3>\n        <p className=\"text-xs text-zinc-500\">Pick a Velocity starter template to scaffold your workspace.</p>\n      </div>\n      <div className=\"grid gap-2.5 sm:grid-cols-3\">\n        {TEMPLATES.map((t) => {\n          const Icon = t.icon\n          const active = selected === t.id\n          return (\n            <button\n              key={t.id}\n              type=\"button\"\n              onClick={() => setSelected(t.id)}\n              className={`rounded-xl border p-3 text-left transition ${\n                active\n                  ? \"border-emerald-500 bg-emerald-500/5\"\n                  : \"border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900\"\n              }`}\n            >\n              <Icon className=\"h-4 w-4 text-emerald-500 mb-2\" />\n              <div className=\"text-xs font-semibold\">{t.title}</div>\n              <div className=\"text-[11px] text-zinc-500\">{t.desc}</div>\n            </button>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/empty-state-action-grid/empty-state-action-grid-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/empty-state-action-grid-demo.tsx",
+      "content": "\"use client\"\n\nimport { EmptyStateActionGrid } from \"./empty-state-action-grid\"\n\nexport default function EmptyStateActionGridDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <EmptyStateActionGrid />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

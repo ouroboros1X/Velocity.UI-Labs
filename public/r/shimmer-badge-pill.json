@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-badge-pill",
+  "type": "registry:component",
+  "title": "Shimmer Badge Pill",
+  "description": "Animated announcement pill with live status dot and click counter.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/shimmer-badge-pill/shimmer-badge-pill.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/shimmer-badge-pill.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowRight, Sparkles } from \"lucide-react\"\n\nexport function ShimmerBadgePill() {\n  const [clicks, setClicks] = React.useState(0)\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setClicks((c) => c + 1)}\n      className=\"group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-1.5 text-xs font-medium text-zinc-950 dark:text-zinc-50 shadow-sm transition hover:border-emerald-500/50\"\n    >\n      <span className=\"h-2 w-2 rounded-full bg-emerald-500 animate-pulse\" />\n      <Sparkles className=\"h-3.5 w-3.5 text-emerald-500\" />\n      <span>Velocity UI 2.5 Released {clicks > 0 ? `(${clicks})` : \"\"}</span>\n      <ArrowRight className=\"h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5\" />\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/shimmer-badge-pill/shimmer-badge-pill-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/shimmer-badge-pill-demo.tsx",
+      "content": "\"use client\"\n\nimport { ShimmerBadgePill } from \"./shimmer-badge-pill\"\n\nexport default function ShimmerBadgePillDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <ShimmerBadgePill />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

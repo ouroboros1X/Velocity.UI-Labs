@@ -1,0 +1,97 @@
+{
+  "id": "confirm-destructive-dialog",
+  "name": "Confirm Destructive Dialog",
+  "category": "Overlays",
+  "block": false,
+  "route": "#ui/confirm-destructive-dialog",
+  "variants": [
+    {
+      "id": "confirm-destructive-dialog",
+      "route": "#ui/confirm-destructive-dialog",
+      "label": "Confirm Destructive Dialog",
+      "description": "Confirmation dialog requiring exact resource-name typing before delete.",
+      "source": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [
+        {
+          "names": [
+            "ConfirmDestructiveDialog"
+          ],
+          "file": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog-demo.tsx",
+          "url": "/examples/files/app/registry/confirm-destructive-dialog/confirm-destructive-dialog-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog.tsx",
+          "url": "/examples/files/app/registry/confirm-destructive-dialog/confirm-destructive-dialog.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog-demo.tsx",
+          "exports": [
+            {
+              "name": "ConfirmDestructiveDialogDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/confirm-destructive-dialog/confirm-destructive-dialog.tsx",
+          "exports": [
+            {
+              "name": "ConfirmDestructiveDialog",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ target = \"velocity-prod\" }: { target?: string })",
+              "fields": [
+                {
+                  "name": "target",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-prod\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ConfirmDestructiveDialog"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => {\n          setTyped(e.target.value)\n          setDeleted(false)\n        }}",
+        "button onClick={() => setDeleted(true)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/confirm-destructive-dialog/confirm-destructive-dialog-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

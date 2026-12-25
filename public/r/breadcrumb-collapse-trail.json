@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-collapse-trail",
+  "type": "registry:component",
+  "title": "Breadcrumb Collapse Trail",
+  "description": "Responsive breadcrumb trail that collapses middle segments into a menu.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/breadcrumb-collapse-trail/breadcrumb-collapse-trail.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/breadcrumb-collapse-trail.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronRight, MoreHorizontal } from \"lucide-react\"\n\nconst SEGMENTS = [\"Workspace\", \"Velocity UI\", \"Registry\", \"Components\", \"3D & WebGL\", \"Model Viewer\"]\n\nexport function BreadcrumbCollapseTrail() {\n  const [expanded, setExpanded] = React.useState(false)\n  const [active, setActive] = React.useState(\"Model Viewer\")\n\n  const hidden = SEGMENTS.slice(1, -2)\n\n  return (\n    <nav aria-label=\"Breadcrumb\" className=\"relative w-full max-w-md rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 text-xs text-zinc-950 dark:text-zinc-50\">\n      <ol className=\"flex flex-wrap items-center gap-1.5\">\n        <li>\n          <button type=\"button\" onClick={() => setActive(SEGMENTS[0])} className=\"text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\">\n            {SEGMENTS[0]}\n          </button>\n        </li>\n        <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n        <li className=\"relative\">\n          <button\n            type=\"button\"\n            aria-label=\"Show collapsed path segments\"\n            onClick={() => setExpanded((e) => !e)}\n            className=\"inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n          >\n            <MoreHorizontal className=\"h-3.5 w-3.5\" />\n          </button>\n          {expanded && (\n            <div className=\"absolute left-0 top-7 z-20 w-40 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-1 shadow-lg\">\n              {hidden.map((seg) => (\n                <button\n                  key={seg}\n                  type=\"button\"\n                  onClick={() => {\n                    setActive(seg)\n                    setExpanded(false)\n                  }}\n                  className=\"block w-full rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n                >\n                  {seg}\n                </button>\n              ))}\n            </div>\n          )}\n        </li>\n        {SEGMENTS.slice(-2).map((seg) => (\n          <React.Fragment key={seg}>\n            <ChevronRight className=\"h-3.5 w-3.5 text-zinc-400\" />\n            <li>\n              <button\n                type=\"button\"\n                onClick={() => setActive(seg)}\n                className={active === seg ? \"font-semibold\" : \"text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\"}\n              >\n                {seg}\n              </button>\n            </li>\n          </React.Fragment>\n        ))}\n      </ol>\n    </nav>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/breadcrumb-collapse-trail/breadcrumb-collapse-trail-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/breadcrumb-collapse-trail-demo.tsx",
+      "content": "\"use client\"\n\nimport { BreadcrumbCollapseTrail } from \"./breadcrumb-collapse-trail\"\n\nexport default function BreadcrumbCollapseTrailDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <BreadcrumbCollapseTrail />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "feature-flags-rollout-block",
+  "name": "Feature Flags Rollout Block",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/feature-flags-rollout-block",
+  "variants": [
+    {
+      "id": "feature-flags-rollout-block",
+      "route": "#block/feature-flags-rollout-block",
+      "label": "Feature Flags Rollout Block",
+      "description": "Feature flag rollout console with percentage slider and kill switches.",
+      "source": "components/blocks/examples/feature-flags-rollout-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/feature-flags-rollout-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/feature-flags-rollout-block.tsx",
+          "url": "/examples/files/components/blocks/examples/feature-flags-rollout-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/feature-flags-rollout-block.tsx",
+          "exports": [
+            {
+              "name": "FeatureFlagsRolloutBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Feature Flag Rollouts",
+        "Adjust progressive traffic percentages and toggle kill switches.",
+        "%"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "input type=\"range\"",
+        "input value={f.pct}",
+        "input aria-label={`${f.key} rollout percentage`}"
+      ],
+      "events": [
+        "button onClick={() => setFlags((p) => p.map((item, i) => (i === idx ? { ...item, enabled: !item.enabled } : item)))}",
+        "input onChange={(e) => setFlags((p) => p.map((item, i) => (i === idx ? { ...item, pct: Number(e.target.value) } : item)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/feature-flags-rollout-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

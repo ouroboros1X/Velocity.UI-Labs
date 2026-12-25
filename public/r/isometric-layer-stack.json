@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "isometric-layer-stack",
+  "type": "registry:component",
+  "title": "Isometric Layer Stack",
+  "description": "3D isometric architecture layer stack that fans apart on hover.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/isometric-layer-stack/isometric-layer-stack.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/isometric-layer-stack.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst LAYERS = [\n  { id: \"ui\", label: \"Velocity UI Primitives\", color: \"border-emerald-500/50 bg-emerald-500/10\" },\n  { id: \"mcp\", label: \"Velocity MCP Protocol\", color: \"border-sky-500/50 bg-sky-500/10\" },\n  { id: \"tokens\", label: \"Design Token Engine\", color: \"border-amber-500/50 bg-amber-500/10\" },\n]\n\nexport function IsometricLayerStack() {\n  const [expanded, setExpanded] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-4 p-4\">\n      <div\n        onMouseEnter={() => setExpanded(true)}\n        onMouseLeave={() => setExpanded(false)}\n        onClick={() => setExpanded((e) => !e)}\n        role=\"button\"\n        tabIndex={0}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\" || e.key === \" \") setExpanded((v) => !v)\n        }}\n        className=\"relative h-36 w-56 cursor-pointer\"\n        style={{ perspective: \"800px\" }}\n      >\n        {LAYERS.map((layer, idx) => (\n          <div\n            key={layer.id}\n            style={{\n              transform: `rotateX(52deg) rotateZ(-24deg) translateZ(${idx * (expanded ? 28 : 12)}px)`,\n              zIndex: idx,\n            }}\n            className={`absolute inset-x-4 top-8 rounded-xl border px-4 py-3 text-center text-xs font-semibold backdrop-blur-sm transition-all duration-300 ${layer.color}`}\n          >\n            {layer.label}\n          </div>\n        ))}\n      </div>\n      <span className=\"text-[11px] text-zinc-500\">Hover or click to expand 3D layers</span>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/isometric-layer-stack/isometric-layer-stack-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/isometric-layer-stack-demo.tsx",
+      "content": "\"use client\"\n\nimport { IsometricLayerStack } from \"./isometric-layer-stack\"\n\nexport default function IsometricLayerStackDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <IsometricLayerStack />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

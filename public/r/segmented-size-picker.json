@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-size-picker",
+  "type": "registry:component",
+  "title": "Segmented Size Picker",
+  "description": "Interactive segmented control for responsive size and density presets.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/segmented-size-picker/segmented-size-picker.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/segmented-size-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst SIZES = [\n  { id: \"xs\", label: \"XS\", pad: \"p-2\", text: \"text-[11px]\" },\n  { id: \"sm\", label: \"SM\", pad: \"p-3\", text: \"text-xs\" },\n  { id: \"md\", label: \"MD\", pad: \"p-4\", text: \"text-sm\" },\n  { id: \"lg\", label: \"LG\", pad: \"p-5\", text: \"text-base\" },\n  { id: \"xl\", label: \"XL\", pad: \"p-6\", text: \"text-lg\" },\n] as const\n\nexport function SegmentedSizePicker() {\n  const [size, setSize] = React.useState<(typeof SIZES)[number][\"id\"]>(\"md\")\n  const active = SIZES.find((s) => s.id === size) ?? SIZES[2]\n\n  return (\n    <div className=\"w-full max-w-sm space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-xs font-medium text-zinc-500\">Density Scale</span>\n        <span className=\"font-mono text-xs font-semibold\">{active.label}</span>\n      </div>\n      <div role=\"radiogroup\" aria-label=\"Component size\" className=\"grid grid-cols-5 gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-1\">\n        {SIZES.map((s) => (\n          <button\n            key={s.id}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={size === s.id}\n            onClick={() => setSize(s.id)}\n            className={`rounded-lg py-1.5 text-xs font-medium transition ${\n              size === s.id\n                ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm\"\n                : \"text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\"\n            }`}\n          >\n            {s.label}\n          </button>\n        ))}\n      </div>\n      <div className={`rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 text-center font-medium transition-all ${active.pad} ${active.text}`}>\n        Preview Surface ({active.label})\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/segmented-size-picker/segmented-size-picker-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/segmented-size-picker-demo.tsx",
+      "content": "\"use client\"\n\nimport { SegmentedSizePicker } from \"./segmented-size-picker\"\n\nexport default function SegmentedSizePickerDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SegmentedSizePicker />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "cart-upsell-drawer-block",
+  "name": "Cart Upsell Drawer Block",
+  "category": "Commerce",
+  "block": true,
+  "route": "#block/cart-upsell-drawer-block",
+  "variants": [
+    {
+      "id": "cart-upsell-drawer-block",
+      "route": "#block/cart-upsell-drawer-block",
+      "label": "Cart Upsell Drawer Block",
+      "description": "Shopping cart summary with quantity steppers and add-on upsell.",
+      "source": "components/blocks/examples/cart-upsell-drawer-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/cart-upsell-drawer-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/cart-upsell-drawer-block.tsx",
+          "url": "/examples/files/components/blocks/examples/cart-upsell-drawer-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/cart-upsell-drawer-block.tsx",
+          "exports": [
+            {
+              "name": "CartUpsellDrawerBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ShoppingBag",
+        "Minus",
+        "Plus"
+      ],
+      "sampleText": [
+        "Your Cart",
+        "items",
+        "Velocity Pro License",
+        "$49.00 each",
+        "+ Figma Design Token Sync",
+        "One-click variable export",
+        "Subtotal",
+        "$",
+        ".00"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button aria-label=\"Decrease quantity\"",
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button type=\"button\"",
+        "button aria-label=\"Increase quantity\"",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "button type=\"button\"",
+        "button onClick={() => setUpsell((u) => !u)}"
+      ],
+      "events": [
+        "button onClick={() => setQty((q) => Math.max(1, q - 1))}",
+        "button onClick={() => setQty((q) => q + 1)}",
+        "button onClick={() => setUpsell((u) => !u)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/cart-upsell-drawer-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autocomplete-tag-field",
+  "type": "registry:component",
+  "title": "Autocomplete Tag Field",
+  "description": "Multi-value autocomplete input with keyboard tag addition and removal.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/autocomplete-tag-field/autocomplete-tag-field.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/autocomplete-tag-field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\n\nconst SUGGESTIONS = [\"react\", \"typescript\", \"tailwindcss\", \"webgl\", \"threejs\", \"accessibility\", \"mcp\"]\n\nexport function AutocompleteTagField() {\n  const [tags, setTags] = React.useState<string[]>([\"react\", \"typescript\"])\n  const [query, setQuery] = React.useState(\"\")\n\n  const options = SUGGESTIONS.filter((s) => !tags.includes(s) && s.toLowerCase().includes(query.toLowerCase()))\n\n  const add = (tag: string) => {\n    const clean = tag.trim()\n    if (clean && !tags.includes(clean)) setTags((t) => [...t, clean])\n    setQuery(\"\")\n  }\n\n  return (\n    <div className=\"w-full max-w-sm space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex flex-wrap items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-2\">\n        {tags.map((t) => (\n          <span key={t} className=\"inline-flex items-center gap-1 rounded-md bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-white dark:text-zinc-900\">\n            {t}\n            <button type=\"button\" aria-label={`Remove ${t}`} onClick={() => setTags((p) => p.filter((x) => x !== t))}>\n              <X className=\"h-3 w-3\" />\n            </button>\n          </span>\n        ))}\n        <input\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n          onKeyDown={(e) => {\n            if (e.key === \"Enter\" && (query.trim() || options[0])) {\n              e.preventDefault()\n              add(query.trim() || options[0])\n            } else if (e.key === \"Backspace\" && !query && tags.length) {\n              setTags((p) => p.slice(0, -1))\n            }\n          }}\n          placeholder=\"Add tag...\"\n          aria-label=\"Add tag\"\n          className=\"min-w-[80px] flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400\"\n        />\n      </div>\n      {options.length > 0 && (\n        <div className=\"flex flex-wrap gap-1.5\">\n          {options.map((opt) => (\n            <button\n              key={opt}\n              type=\"button\"\n              onClick={() => add(opt)}\n              className=\"rounded-full border border-zinc-200 dark:border-zinc-800 px-2.5 py-0.5 text-[11px] text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n            >\n              + {opt}\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/autocomplete-tag-field/autocomplete-tag-field-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/autocomplete-tag-field-demo.tsx",
+      "content": "\"use client\"\n\nimport { AutocompleteTagField } from \"./autocomplete-tag-field\"\n\nexport default function AutocompleteTagFieldDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <AutocompleteTagField />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

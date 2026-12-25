@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-profile-card",
+  "type": "registry:component",
+  "title": "Skeleton Profile Card",
+  "description": "Toggleable loading skeleton and hydrated profile card.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/skeleton-profile-card/skeleton-profile-card.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/skeleton-profile-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function SkeletonProfileCard() {\n  const [loading, setLoading] = React.useState(true)\n\n  return (\n    <div className=\"w-full max-w-xs space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-[11px] font-medium text-zinc-500\">{loading ? \"Hydrating...\" : \"Loaded\"}</span>\n        <button\n          type=\"button\"\n          onClick={() => setLoading((l) => !l)}\n          className=\"rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 py-1 text-[11px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n        >\n          {loading ? \"Show Data\" : \"Show Skeleton\"}\n        </button>\n      </div>\n      {loading ? (\n        <div className=\"flex items-center gap-3 animate-pulse\">\n          <div className=\"h-10 w-10 rounded-full bg-zinc-200 dark:bg-zinc-800\" />\n          <div className=\"flex-1 space-y-2\">\n            <div className=\"h-3 w-2/3 rounded bg-zinc-200 dark:bg-zinc-800\" />\n            <div className=\"h-2.5 w-1/2 rounded bg-zinc-200 dark:bg-zinc-800\" />\n          </div>\n        </div>\n      ) : (\n        <div className=\"flex items-center gap-3\">\n          <div className=\"flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-bold text-emerald-600 dark:text-emerald-400\">\n            VD\n          </div>\n          <div>\n            <div className=\"text-xs font-semibold\">Vinayak Dhemare</div>\n            <div className=\"text-[11px] text-zinc-500\">Design Systems Architect</div>\n          </div>\n        </div>\n      )}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/skeleton-profile-card/skeleton-profile-card-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/skeleton-profile-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { SkeletonProfileCard } from \"./skeleton-profile-card\"\n\nexport default function SkeletonProfileCardDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SkeletonProfileCard />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

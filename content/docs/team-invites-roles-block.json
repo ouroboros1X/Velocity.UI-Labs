@@ -1,0 +1,96 @@
+{
+  "id": "team-invites-roles-block",
+  "name": "Team Invites Roles Block",
+  "category": "Accounts",
+  "block": true,
+  "route": "#block/team-invites-roles-block",
+  "variants": [
+    {
+      "id": "team-invites-roles-block",
+      "route": "#block/team-invites-roles-block",
+      "label": "Team Invites Roles Block",
+      "description": "Team member invitation and RBAC role management block.",
+      "source": "components/blocks/examples/team-invites-roles-block.tsx",
+      "entry": "default",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "install": "npm install lucide-react@^0.511.0",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/team-invites-roles-block.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/team-invites-roles-block.tsx",
+          "url": "/examples/files/components/blocks/examples/team-invites-roles-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/team-invites-roles-block.tsx",
+          "exports": [
+            {
+              "name": "TeamInvitesRolesBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "UserPlus"
+      ],
+      "sampleText": [
+        "Team Members & Roles",
+        "Invite collaborators and assign role-based permissions.",
+        "Developer",
+        "Maintainer",
+        "Viewer",
+        "Invite"
+      ],
+      "attributes": [
+        "form onSubmit={invite}",
+        "input type=\"email\"",
+        "input value={email}",
+        "input onChange={(e) => setEmail(e.target.value)}",
+        "input aria-label=\"Invite email\"",
+        "select value={role}",
+        "select onChange={(e) => setRole(e.target.value)}",
+        "select aria-label=\"Role\"",
+        "button type=\"submit\""
+      ],
+      "events": [
+        "form onSubmit={invite}",
+        "input onChange={(e) => setEmail(e.target.value)}",
+        "select onChange={(e) => setRole(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/team-invites-roles-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

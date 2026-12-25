@@ -1,0 +1,18 @@
+{
+  "name": "developer-docs-footer-block",
+  "title": "Developer Docs Footer Block",
+  "description": "Developer footer with one-click CLI copy pill and Velocity links.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/developer-docs-footer-block.tsx",
+      "target": "components/blocks/examples/developer-docs-footer-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check, Copy, Terminal } from \"lucide-react\"\n\nexport default function DeveloperDocsFooterBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [copied, setCopied] = React.useState(false)\n  const cmd = \"npx velocity-ui@latest init\"\n\n  return (\n    <footer\n      data-variant={variant}\n      className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 text-zinc-950 dark:text-zinc-50 space-y-6\"\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-4\">\n        <div>\n          <div className=\"text-sm font-bold\">Velocity UI</div>\n          <p className=\"text-xs text-zinc-500\">Production-grade React components, 3D shaders, and MCP tooling.</p>\n        </div>\n        <button\n          type=\"button\"\n          onClick={() => {\n            navigator.clipboard?.writeText(cmd)\n            setCopied(true)\n            setTimeout(() => setCopied(false), 1200)\n          }}\n          className=\"inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 font-mono text-xs\"\n        >\n          <Terminal className=\"h-3.5 w-3.5 text-emerald-500\" />\n          {cmd}\n          {copied ? <Check className=\"h-3.5 w-3.5 text-emerald-500\" /> : <Copy className=\"h-3.5 w-3.5 text-zinc-400\" />}\n        </button>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-between border-t border-zinc-200 dark:border-zinc-800 pt-4 text-[11px] text-zinc-500\">\n        <span>© 2026 Velocity UI. Designed and developed by Vinayak Dhemare.</span>\n        <div className=\"flex gap-4\">\n          <span>Components</span>\n          <span>Blocks</span>\n          <span>Documentation</span>\n          <span>Velocity MCP</span>\n        </div>\n      </div>\n    </footer>\n  )\n}\n"
+    }
+  ]
+}

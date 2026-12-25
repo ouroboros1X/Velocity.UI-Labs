@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-glow-pricing-tile",
+  "type": "registry:component",
+  "title": "Border Glow Pricing Tile",
+  "description": "Pricing card with gradient border glow and billing cadence toggle.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/border-glow-pricing-tile/border-glow-pricing-tile.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/border-glow-pricing-tile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check } from \"lucide-react\"\n\nexport function BorderGlowPricingTile() {\n  const [annual, setAnnual] = React.useState(true)\n\n  return (\n    <div className=\"group relative w-full max-w-xs rounded-2xl p-[1px] bg-gradient-to-br from-emerald-500/60 via-sky-500/40 to-zinc-300 dark:to-zinc-800\">\n      <div className=\"rounded-[15px] bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50 space-y-4\">\n        <div className=\"flex items-center justify-between\">\n          <span className=\"text-xs font-semibold uppercase tracking-wider text-emerald-500\">Velocity Pro</span>\n          <button\n            type=\"button\"\n            onClick={() => setAnnual((a) => !a)}\n            className=\"rounded-full border border-zinc-200 dark:border-zinc-800 px-2.5 py-0.5 text-[11px]\"\n          >\n            {annual ? \"Annual\" : \"Monthly\"}\n          </button>\n        </div>\n        <div className=\"text-3xl font-bold tabular-nums\">\n          ${annual ? 19 : 24}\n          <span className=\"text-xs font-normal text-zinc-500\">/mo</span>\n        </div>\n        <ul className=\"space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400\">\n          {[\"900+ Velocity components\", \"450+ production blocks\", \"Velocity MCP server\"].map((f) => (\n            <li key={f} className=\"flex items-center gap-2\">\n              <Check className=\"h-3.5 w-3.5 text-emerald-500\" />\n              {f}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/border-glow-pricing-tile/border-glow-pricing-tile-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/border-glow-pricing-tile-demo.tsx",
+      "content": "\"use client\"\n\nimport { BorderGlowPricingTile } from \"./border-glow-pricing-tile\"\n\nexport default function BorderGlowPricingTileDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <BorderGlowPricingTile />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

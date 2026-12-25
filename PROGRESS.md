@@ -1,5 +1,31 @@
 # Progress Log
 
+## Batch 15 — 15 Bespoke Components + 10 Bespoke Blocks (Complete & Verified)
+
+- **Components (15)**:
+  - **Mantine**: `segmented-size-picker`, `notification-toast-tray`
+  - **Ant Design**: `statistic-delta-card`, `breadcrumb-collapse-trail`
+  - **MUI / MUI X**: `gauge-arc-meter`, `autocomplete-tag-field`
+  - **HeroUI**: `skeleton-profile-card`, `split-dropdown-cta`
+  - **shadcn/ui**: `confirm-destructive-dialog`
+  - **Aceternity UI**: `border-glow-pricing-tile`
+  - **Magic UI**: `shimmer-badge-pill`
+  - **React Bits**: `split-word-reveal`, `isometric-layer-stack`
+  - **Tailwind Plus**: `empty-state-action-grid`
+  - **21st.dev**: `ai-context-chip-bar`
+- **Blocks (10)**:
+  - **Marketing**: `customer-stories-grid-block`
+  - **Pricing**: `enterprise-quote-builder-block`
+  - **Tables**: `security-audit-log-block`
+  - **Charts**: `latency-percentiles-chart-block`
+  - **AI assistants**: `agent-tool-trace-block`
+  - **Workspace**: `feature-flags-rollout-block`
+  - **Accounts**: `team-invites-roles-block`
+  - **Empty states**: `search-no-results-block`
+  - **Commerce**: `cart-upsell-drawer-block`
+  - **Footers**: `developer-docs-footer-block`
+- **Verified Totals**: `924` website components (`767` catalog components), `478` website blocks (`452` catalog blocks), `1422` registry entries, `1491` JSON resources.
+
 ## Batch 14 — 15 Bespoke Components + 10 Bespoke Blocks (Complete & Verified)
 
 - **Components (15)**:

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "statistic-delta-card",
+  "type": "registry:component",
+  "title": "Statistic Delta Card",
+  "description": "Metric card with MoM/YoY period toggle and target progress bar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/statistic-delta-card/statistic-delta-card.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/statistic-delta-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { TrendingUp } from \"lucide-react\"\n\nconst DATA = {\n  MoM: { value: \"$84,920\", delta: \"+14.2%\", targetPct: 86 },\n  YoY: { value: \"$912,400\", delta: \"+118.4%\", targetPct: 94 },\n} as const\n\nexport function StatisticDeltaCard() {\n  const [period, setPeriod] = React.useState<\"MoM\" | \"YoY\">(\"MoM\")\n  const current = DATA[period]\n\n  return (\n    <div className=\"w-full max-w-xs rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <div className=\"flex items-center justify-between\">\n        <span className=\"text-xs font-medium text-zinc-500\">Net Recurring Revenue</span>\n        <div className=\"flex rounded-lg border border-zinc-200 dark:border-zinc-800 p-0.5 text-[11px]\">\n          {([\"MoM\", \"YoY\"] as const).map((p) => (\n            <button\n              key={p}\n              type=\"button\"\n              onClick={() => setPeriod(p)}\n              className={`rounded-md px-2 py-0.5 font-medium ${\n                period === p ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"text-zinc-500\"\n              }`}\n            >\n              {p}\n            </button>\n          ))}\n        </div>\n      </div>\n      <div className=\"flex items-baseline gap-2.5\">\n        <span className=\"text-2xl font-bold tabular-nums\">{current.value}</span>\n        <span className=\"inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400\">\n          <TrendingUp className=\"h-3 w-3\" />\n          {current.delta}\n        </span>\n      </div>\n      <div className=\"space-y-1\">\n        <div className=\"flex justify-between text-[11px] text-zinc-500\">\n          <span>Target attainment</span>\n          <span className=\"font-mono\">{current.targetPct}%</span>\n        </div>\n        <div className=\"h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800\">\n          <div className=\"h-full bg-emerald-500 transition-all duration-300\" style={{ width: `${current.targetPct}%` }} />\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/statistic-delta-card/statistic-delta-card-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/statistic-delta-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { StatisticDeltaCard } from \"./statistic-delta-card\"\n\nexport default function StatisticDeltaCardDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <StatisticDeltaCard />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

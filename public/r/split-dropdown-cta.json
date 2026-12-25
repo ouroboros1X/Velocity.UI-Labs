@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-dropdown-cta",
+  "type": "registry:component",
+  "title": "Split Dropdown CTA",
+  "description": "Split primary action button with attached deployment mode menu.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/split-dropdown-cta/split-dropdown-cta.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/split-dropdown-cta.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown, Rocket } from \"lucide-react\"\n\nconst MODES = [\"Deploy Production\", \"Deploy Preview\", \"Dry Run Build\"]\n\nexport function SplitDropdownCta() {\n  const [open, setOpen] = React.useState(false)\n  const [mode, setMode] = React.useState(MODES[0])\n  const [ran, setRan] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"relative inline-flex flex-col items-center gap-2\">\n      <div className=\"inline-flex rounded-xl shadow-sm\">\n        <button\n          type=\"button\"\n          onClick={() => setRan(mode)}\n          className=\"inline-flex items-center gap-2 rounded-l-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:opacity-90\"\n        >\n          <Rocket className=\"h-3.5 w-3.5\" />\n          {mode}\n        </button>\n        <button\n          type=\"button\"\n          aria-label=\"Choose deployment mode\"\n          onClick={() => setOpen((o) => !o)}\n          className=\"inline-flex items-center rounded-r-xl border-l border-white/20 dark:border-zinc-900/20 bg-zinc-900 dark:bg-zinc-100 px-2.5 text-white dark:text-zinc-900 hover:opacity-90\"\n        >\n          <ChevronDown className=\"h-3.5 w-3.5\" />\n        </button>\n      </div>\n      {open && (\n        <div className=\"w-48 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-1 shadow-lg\">\n          {MODES.map((m) => (\n            <button\n              key={m}\n              type=\"button\"\n              onClick={() => {\n                setMode(m)\n                setOpen(false)\n              }}\n              className=\"block w-full rounded-lg px-3 py-1.5 text-left text-xs hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n            >\n              {m}\n            </button>\n          ))}\n        </div>\n      )}\n      {ran && <span className=\"text-[11px] text-zinc-500\">Triggered: {ran}</span>}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/split-dropdown-cta/split-dropdown-cta-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/split-dropdown-cta-demo.tsx",
+      "content": "\"use client\"\n\nimport { SplitDropdownCta } from \"./split-dropdown-cta\"\n\nexport default function SplitDropdownCtaDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SplitDropdownCta />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

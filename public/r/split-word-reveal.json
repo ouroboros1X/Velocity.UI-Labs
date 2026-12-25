@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-word-reveal",
+  "type": "registry:component",
+  "title": "Split Word Reveal",
+  "description": "Word-by-word staggered reveal headline with replay trigger.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/split-word-reveal/split-word-reveal.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/split-word-reveal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RotateCcw } from \"lucide-react\"\n\nexport function SplitWordReveal({ text = \"Craft interfaces at full velocity\" }: { text?: string }) {\n  const [run, setRun] = React.useState(0)\n  const words = text.split(\" \")\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-zinc-950 dark:text-zinc-50\">\n      <div key={run} className=\"flex flex-wrap justify-center gap-x-2 gap-y-1 text-lg font-bold tracking-tight\">\n        {words.map((word, idx) => (\n          <span\n            key={idx}\n            style={{ animationDelay: `${idx * 90}ms` }}\n            className=\"inline-block animate-[fadeIn_350ms_ease-out_both]\"\n          >\n            {word}\n          </span>\n        ))}\n      </div>\n      <button\n        type=\"button\"\n        onClick={() => setRun((r) => r + 1)}\n        className=\"inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-900\"\n      >\n        <RotateCcw className=\"h-3 w-3\" />\n        Replay\n      </button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/split-word-reveal/split-word-reveal-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/split-word-reveal-demo.tsx",
+      "content": "\"use client\"\n\nimport { SplitWordReveal } from \"./split-word-reveal\"\n\nexport default function SplitWordRevealDemo() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-4\">\n      <SplitWordReveal />\n    </div>\n  )\n}\n"
+    }
+  ]
+}
