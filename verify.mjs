@@ -13,14 +13,14 @@ for (const block of originals) {
   assert.equal(resource.type, "registry:block")
   assert.equal(resource.files[0].content, read("components/blocks/examples/" + block.slug + ".tsx"))
 }
-assert.equal(names.size, 1242 + originals.length)
+assert.equal(names.size, 1257 + originals.length)
 assert.deepEqual([...names].sort(), json("public/r/registry.json").items.map(x => x.name).sort())
 for (const item of items) {
   assert.equal(json("public/r/" + item.name + ".json").name, item.name)
   for (const file of item.files) assert(statSync(file.path === "app/registry/icon.tsx" ? "components/legacy-icons.tsx" : file.path).size, file.path)
 }
 const resources = readdirSync("public/r").filter(f => f.endsWith(".json") && f !== "registry.json")
-assert.equal(resources.length, 1311 + originals.length)
+assert.equal(resources.length, 1326 + originals.length)
 for (const name of resources) {
   const { files } = json("public/r/" + name)
   assert(files.length, name)
@@ -31,9 +31,9 @@ for (const name of resources) {
 }
 const components = json("content/component-catalog.json")
 
-assert.equal(components.length, 797)
+assert.equal(components.length, 812)
 assert.equal(blocks.length, 242 + originals.length)
-assert.equal(new Set([...components, ...blocks].map(x => x.slug)).size, 1039 + originals.length)
+assert.equal(new Set([...components, ...blocks].map(x => x.slug)).size, 1054 + originals.length)
 const previews = read("app/previews.ts")
 for (const {slug} of components) assert(previews.includes('"' + slug + '": lazy('), slug)
 for (const block of blocks) assert(block.variants.length, block.slug)
@@ -44,7 +44,7 @@ const ace = json("content/aceternity.json")
 const shadcnMap = read("app/shadcn.ts")
 assert.equal(shadcn.length, 66)
 assert.equal(ace.length, 114)
-assert.equal(new Set([...components,...blocks,...shadcn,...ace].map(x=>x.slug)).size, 1219 + originals.length)
+assert.equal(new Set([...components,...blocks,...shadcn,...ace].map(x=>x.slug)).size, 1234 + originals.length)
 for (const entry of shadcn) {
   assert(shadcnMap.includes('"'+entry.key+'": lazy('), entry.slug)
   assert.equal(new URL(entry.url).hostname, "ui.shadcn.com")

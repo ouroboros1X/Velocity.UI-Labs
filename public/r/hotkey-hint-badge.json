@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hotkey-hint-badge",
+  "type": "registry:component",
+  "title": "Hotkey Hint Badge",
+  "description": "Keyboard shortcut keycap combination badge.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/hotkey-hint-badge/hotkey-hint-badge.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/hotkey-hint-badge.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport function HotkeyHintBadge({ keys = [\"⌘\", \"⇧\", \"P\"] }: { keys?: string[] }) {\n  return (\n    <span className=\"inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 py-1.5 font-mono text-xs text-zinc-950 dark:text-zinc-50\">\n      {keys.map((k) => <kbd key={k} className=\"rounded bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[11px]\">{k}</kbd>)}\n    </span>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/hotkey-hint-badge/hotkey-hint-badge-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/hotkey-hint-badge-demo.tsx",
+      "content": "\"use client\"\nimport { HotkeyHintBadge } from \"./hotkey-hint-badge\"\nexport default function HotkeyHintBadgeDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><HotkeyHintBadge /></div>\n}\n"
+    }
+  ]
+}

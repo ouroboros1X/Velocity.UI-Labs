@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-ramp-strip",
+  "type": "registry:component",
+  "title": "Color Ramp Strip",
+  "description": "Interactive 5-stop color ramp with click selection.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/color-ramp-strip/color-ramp-strip.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/color-ramp-strip.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nconst RAMP = [\"#ecfdf5\", \"#a7f3d0\", \"#34d399\", \"#059669\", \"#065f46\"]\nexport function ColorRampStrip() {\n  const [picked, setPicked] = React.useState(RAMP[3])\n  return (\n    <div className=\"w-full max-w-xs space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs\">\n      <div className=\"flex h-8 overflow-hidden rounded-xl\">\n        {RAMP.map((hex) => <button key={hex} type=\"button\" aria-label={hex} onClick={() => setPicked(hex)} style={{ backgroundColor: hex }} className=\"flex-1\" />)}\n      </div>\n      <div className=\"text-center font-mono text-[11px] text-zinc-500\">Selected: {picked}</div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/color-ramp-strip/color-ramp-strip-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/color-ramp-strip-demo.tsx",
+      "content": "\"use client\"\nimport { ColorRampStrip } from \"./color-ramp-strip\"\nexport default function ColorRampStripDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><ColorRampStrip /></div>\n}\n"
+    }
+  ]
+}

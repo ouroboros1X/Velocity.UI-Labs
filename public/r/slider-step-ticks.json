@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-step-ticks",
+  "type": "registry:component",
+  "title": "Slider Step Ticks",
+  "description": "Stepped concurrency slider with clickable tick labels.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/slider-step-ticks/slider-step-ticks.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/slider-step-ticks.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nexport function SliderStepTicks() {\n  const [step, setStep] = React.useState(2)\n  const steps = [\"1x\", \"2x\", \"4x\", \"8x\", \"16x\"]\n  return (\n    <div className=\"w-full max-w-xs space-y-2.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex justify-between\"><span className=\"text-zinc-500\">Concurrency</span><span className=\"font-mono font-bold\">{steps[step]}</span></div>\n      <input type=\"range\" min={0} max={4} step={1} value={step} aria-label=\"Concurrency step\" onChange={(e) => setStep(Number(e.target.value))} className=\"w-full accent-zinc-900 dark:accent-zinc-100\" />\n      <div className=\"flex justify-between font-mono text-[10px] text-zinc-400\">\n        {steps.map((s, i) => <button key={s} type=\"button\" onClick={() => setStep(i)} className={step === i ? \"font-bold text-emerald-500\" : \"\"}>{s}</button>)}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/slider-step-ticks/slider-step-ticks-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/slider-step-ticks-demo.tsx",
+      "content": "\"use client\"\nimport { SliderStepTicks } from \"./slider-step-ticks\"\nexport default function SliderStepTicksDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><SliderStepTicks /></div>\n}\n"
+    }
+  ]
+}

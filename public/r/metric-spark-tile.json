@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-spark-tile",
+  "type": "registry:component",
+  "title": "Metric Spark Tile",
+  "description": "Compact KPI tile with inline bar sparkline.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/metric-spark-tile/metric-spark-tile.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/metric-spark-tile.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nexport function MetricSparkTile() {\n  const pts = [30, 48, 42, 66, 61, 84, 92]\n  return (\n    <div className=\"w-full max-w-xs rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <div className=\"flex justify-between text-xs\"><span className=\"text-zinc-500\">Weekly Installs</span><span className=\"font-mono text-emerald-500\">+24%</span></div>\n      <div className=\"text-2xl font-bold tabular-nums\">18,420</div>\n      <div className=\"flex h-10 items-end gap-1\">\n        {pts.map((v, i) => <div key={i} className=\"flex-1 rounded-t bg-emerald-500/80\" style={{ height: `${v}%` }} />)}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/metric-spark-tile/metric-spark-tile-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/metric-spark-tile-demo.tsx",
+      "content": "\"use client\"\nimport { MetricSparkTile } from \"./metric-spark-tile\"\nexport default function MetricSparkTileDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><MetricSparkTile /></div>\n}\n"
+    }
+  ]
+}

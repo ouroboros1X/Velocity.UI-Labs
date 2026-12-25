@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-tab-viewer",
+  "type": "registry:component",
+  "title": "Code Tab Viewer",
+  "description": "Multi-file code viewer with file tab switching.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/code-tab-viewer/code-tab-viewer.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/code-tab-viewer.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nconst FILES = {\n  \"app.tsx\": `import { Button } from \"@/components/velocity/button\"\\nexport default () => <Button>Ship</Button>`,\n  \"cli.sh\": `npx velocity-ui@latest add button`,\n}\n\nexport function CodeTabViewer() {\n  const [tab, setTab] = React.useState<keyof typeof FILES>(\"app.tsx\")\n  return (\n    <div className=\"w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex border-b border-zinc-200 dark:border-zinc-800 px-3 pt-2 gap-2\">\n        {(Object.keys(FILES) as Array<keyof typeof FILES>).map((k) => (\n          <button key={k} type=\"button\" onClick={() => setTab(k)} className={`border-b-2 pb-2 font-mono ${tab === k ? \"border-emerald-500 font-semibold\" : \"border-transparent text-zinc-500\"}`}>{k}</button>\n        ))}\n      </div>\n      <pre className=\"p-4 font-mono text-[11px] text-zinc-600 dark:text-zinc-300 overflow-x-auto\">{FILES[tab]}</pre>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/code-tab-viewer/code-tab-viewer-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/code-tab-viewer-demo.tsx",
+      "content": "\"use client\"\nimport { CodeTabViewer } from \"./code-tab-viewer\"\nexport default function CodeTabViewerDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><CodeTabViewer /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-column-shell",
+  "type": "registry:component",
+  "title": "Split Column Shell",
+  "description": "Collapsible sidebar and main canvas split shell.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/split-column-shell/split-column-shell.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/split-column-shell.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport function SplitColumnShell() {\n  const [collapsed, setCollapsed] = React.useState(false)\n  return (\n    <div className=\"flex w-full max-w-md overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs\">\n      <div className={`border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 transition-all ${collapsed ? \"w-12\" : \"w-36\"}`}>\n        <button type=\"button\" onClick={() => setCollapsed((c) => !c)} className=\"font-mono text-[11px] text-zinc-500\">{collapsed ? \"→\" : \"← Nav\"}</button>\n      </div>\n      <div className=\"flex-1 p-4 text-zinc-500\">Main workspace canvas</div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/split-column-shell/split-column-shell-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/split-column-shell-demo.tsx",
+      "content": "\"use client\"\nimport { SplitColumnShell } from \"./split-column-shell\"\nexport default function SplitColumnShellDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><SplitColumnShell /></div>\n}\n"
+    }
+  ]
+}

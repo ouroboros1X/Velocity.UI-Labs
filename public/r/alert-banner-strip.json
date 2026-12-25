@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-banner-strip",
+  "type": "registry:component",
+  "title": "Alert Banner Strip",
+  "description": "Dismissible warning banner strip with restore toggle.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/alert-banner-strip/alert-banner-strip.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/alert-banner-strip.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\nexport function AlertBannerStrip() {\n  const [visible, setVisible] = React.useState(true)\n  if (!visible) return <button type=\"button\" onClick={() => setVisible(true)} className=\"text-xs text-zinc-500 underline\">Show Banner</button>\n  return (\n    <div className=\"flex w-full max-w-md items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-700 dark:text-amber-300\">\n      <span>Scheduled maintenance window: Sunday 02:00 UTC</span>\n      <button type=\"button\" aria-label=\"Dismiss alert\" onClick={() => setVisible(false)}><X className=\"h-3.5 w-3.5\" /></button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/alert-banner-strip/alert-banner-strip-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/alert-banner-strip-demo.tsx",
+      "content": "\"use client\"\nimport { AlertBannerStrip } from \"./alert-banner-strip\"\nexport default function AlertBannerStripDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AlertBannerStrip /></div>\n}\n"
+    }
+  ]
+}

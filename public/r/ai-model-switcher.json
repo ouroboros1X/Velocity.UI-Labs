@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-model-switcher",
+  "type": "registry:component",
+  "title": "AI Model Switcher",
+  "description": "Compact segmented switcher for Velocity AI models.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/ai-model-switcher/ai-model-switcher.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/ai-model-switcher.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nconst MODELS = [\"Velocity-Pro\", \"Velocity-Fast\", \"Velocity-Reasoner\"]\nexport function AiModelSwitcher() {\n  const [active, setActive] = React.useState(MODELS[0])\n  return (\n    <div className=\"inline-flex gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-1 text-xs\">\n      {MODELS.map((m) => (\n        <button key={m} type=\"button\" onClick={() => setActive(m)} className={`rounded-lg px-3 py-1.5 font-medium ${active === m ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"text-zinc-500\"}`}>{m}</button>\n      ))}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/ai-model-switcher/ai-model-switcher-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/ai-model-switcher-demo.tsx",
+      "content": "\"use client\"\nimport { AiModelSwitcher } from \"./ai-model-switcher\"\nexport default function AiModelSwitcherDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AiModelSwitcher /></div>\n}\n"
+    }
+  ]
+}

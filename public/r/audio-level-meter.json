@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-level-meter",
+  "type": "registry:component",
+  "title": "Audio Level Meter",
+  "description": "12-bar audio level meter with live level slider.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/audio-level-meter/audio-level-meter.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/audio-level-meter.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport function AudioLevelMeter() {\n  const [level, setLevel] = React.useState(7)\n  return (\n    <div className=\"w-full max-w-xs space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs\">\n      <div className=\"flex h-6 items-end gap-1\">\n        {Array.from({ length: 12 }, (_, i) => (\n          <div key={i} className={`flex-1 rounded-sm ${i < level ? (i > 9 ? \"bg-rose-500\" : \"bg-emerald-500\") : \"bg-zinc-200 dark:bg-zinc-800\"}`} style={{ height: `${30 + i * 6}%` }} />\n        ))}\n      </div>\n      <input type=\"range\" min={1} max={12} value={level} aria-label=\"Audio level\" onChange={(e) => setLevel(Number(e.target.value))} className=\"w-full accent-zinc-900 dark:accent-zinc-100\" />\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/audio-level-meter/audio-level-meter-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/audio-level-meter-demo.tsx",
+      "content": "\"use client\"\nimport { AudioLevelMeter } from \"./audio-level-meter\"\nexport default function AudioLevelMeterDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AudioLevelMeter /></div>\n}\n"
+    }
+  ]
+}

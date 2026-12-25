@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-3d-flip-tile",
+  "type": "registry:component",
+  "title": "Card 3D Flip Tile",
+  "description": "Interactive CSS 3D flip card toggling front and back.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/card-3d-flip-tile/card-3d-flip-tile.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/card-3d-flip-tile.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nexport function Card3DFlipTile() {\n  const [flipped, setFlipped] = React.useState(false)\n  return (\n    <div style={{ perspective: \"700px\" }} className=\"p-4\">\n      <button\n        type=\"button\"\n        onClick={() => setFlipped((f) => !f)}\n        style={{ transform: flipped ? \"rotateY(180deg)\" : \"rotateY(0deg)\", transformStyle: \"preserve-3d\" }}\n        className=\"relative h-28 w-48 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs font-semibold transition-transform duration-500 shadow-md\"\n      >\n        {flipped ? \"Back: API Key Ready\" : \"Front: Click to Flip\"}\n      </button>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/card-3d-flip-tile/card-3d-flip-tile-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/card-3d-flip-tile-demo.tsx",
+      "content": "\"use client\"\nimport { Card3DFlipTile } from \"./card-3d-flip-tile\"\nexport default function Card3DFlipTileDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><Card3DFlipTile /></div>\n}\n"
+    }
+  ]
+}

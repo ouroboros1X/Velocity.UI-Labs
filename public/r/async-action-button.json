@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "async-action-button",
+  "type": "registry:component",
+  "title": "Async Action Button",
+  "description": "Action button with loading spinner and saved confirmation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/async-action-button/async-action-button.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/async-action-button.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport { Check, Loader2 } from \"lucide-react\"\nexport function AsyncActionButton() {\n  const [state, setState] = React.useState<\"idle\" | \"loading\" | \"done\">(\"idle\")\n  const run = () => {\n    setState(\"loading\")\n    setTimeout(() => setState(\"done\"), 800)\n  }\n  return (\n    <button type=\"button\" onClick={run} className=\"inline-flex items-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900\">\n      {state === \"loading\" && <Loader2 className=\"h-3.5 w-3.5 animate-spin\" />}\n      {state === \"done\" && <Check className=\"h-3.5 w-3.5 text-emerald-400 dark:text-emerald-600\" />}\n      {state === \"idle\" ? \"Save Changes\" : state === \"loading\" ? \"Saving...\" : \"Saved\"}\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/async-action-button/async-action-button-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/async-action-button-demo.tsx",
+      "content": "\"use client\"\nimport { AsyncActionButton } from \"./async-action-button\"\nexport default function AsyncActionButtonDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AsyncActionButton /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-quick-create",
+  "type": "registry:component",
+  "title": "Dialog Quick Create",
+  "description": "Inline quick-create dialog for new workspace projects.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/dialog-quick-create/dialog-quick-create.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/dialog-quick-create.tsx",
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport { Plus, X } from \"lucide-react\"\n\nexport function DialogQuickCreate() {\n  const [open, setOpen] = React.useState(false)\n  const [name, setName] = React.useState(\"\")\n  const [created, setCreated] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"w-full max-w-xs text-xs\">\n      <button type=\"button\" onClick={() => setOpen(true)} className=\"inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 font-semibold text-white dark:text-zinc-900\">\n        <Plus className=\"h-3.5 w-3.5\" /> New Project\n      </button>\n      {open && (\n        <div className=\"mt-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 space-y-3 shadow-lg\">\n          <div className=\"flex justify-between font-semibold\"><span>Create Project</span><button type=\"button\" aria-label=\"Close\" onClick={() => setOpen(false)}><X className=\"h-3.5 w-3.5\" /></button></div>\n          <input value={name} onChange={(e) => setName(e.target.value)} placeholder=\"velocity-app\" aria-label=\"Project name\" className=\"w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-1.5 outline-none\" />\n          <button type=\"button\" onClick={() => { setCreated(name || \"velocity-app\"); setOpen(false) }} className=\"w-full rounded-lg bg-emerald-600 py-1.5 font-semibold text-white\">Create</button>\n        </div>\n      )}\n      {created && <div className=\"mt-2 text-[11px] text-emerald-500\">Created {created}</div>}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/dialog-quick-create/dialog-quick-create-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/dialog-quick-create-demo.tsx",
+      "content": "\"use client\"\nimport { DialogQuickCreate } from \"./dialog-quick-create\"\nexport default function DialogQuickCreateDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><DialogQuickCreate /></div>\n}\n"
+    }
+  ]
+}
