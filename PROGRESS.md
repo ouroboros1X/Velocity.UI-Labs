@@ -1,5 +1,11 @@
 # Progress Log
 
+## Velocity Widgets Suite (60 Clean-Room Bento Widgets Across 10 Categories) (Complete & Verified — 1,000+ Components Milestone!)
+
+- **Core Engine**: Added `components/velocity/widgets/_core/` (`widget-shell.tsx` with `sm`/`md`/`lg`/`wide` sizes + `obsidian`/`glass`/`elevated` surfaces, and `hooks.ts` with `useMounted`, `useLiveClock`, `useStopwatch`, `useCountdown`, `useCalendarGrid`, `useExportData`).
+- **Widgets (60)**: 100% original TypeScript + Tailwind Bento widgets across 10 categories (`Productivity & Scheduling` 10, `Clocks, Timers & Time Pickers` 8, `Calendars & Date Pickers` 6, `Weather & Environment` 6, `Finance, Markets & Billing` 6, `Media, Audio & Controls` 6, `System, DevOps & Telemetry` 6, `AI, Agents & Prompt Utilities` 4, `Health, Fitness & Wellness` 4, `Quick Controls, Appearance & Devices` 4), plus `/widgets` Bento showcase page, 60 interactive demos, 60 registry JSONs, and 60 `velocity-ui-labs/widgets/<slug>` npm package exports (`669` total package entries).
+- **Verified Totals**: `1029` website components (`872` catalog components), `538` legitimate website blocks (`512` catalog blocks), `1587` registry entries, `1656` JSON resources, `1651` MCP entries (`53` categories).
+
 ## Cleanup: Removed 480 Templated Filler Blocks (Complete & Verified)
 
 - **Removed (480)**: Removed all 480 templated `OPTIONS` shell blocks across Batches 18–26 (`components/blocks/examples/*.tsx`, `content/block-catalog.json`, `app/block-imports.ts`, `content/docs/*.json`, `public/examples/*`, `public/r/*`, `registry.json`, `packages/velocity-ui-labs/block-resources/*`).

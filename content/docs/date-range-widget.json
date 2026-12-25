@@ -1,0 +1,151 @@
+{
+  "id": "date-range-widget",
+  "name": "Date Range Widget",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/date-range-widget",
+  "variants": [
+    {
+      "id": "date-range-widget",
+      "route": "#ui/date-range-widget",
+      "label": "Date Range Widget",
+      "description": "Interactive 2x2 start-and-end date range picker with live day-span calculation.",
+      "source": "app/registry/date-range-widget/date-range-widget-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DateRangeWidget"
+          ],
+          "file": "components/velocity/widgets/calendars/date-range-widget.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/calendars/date-range-widget.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/date-range-widget",
+        "usage": "<DateRangeWidget />",
+        "version": "0.1.0",
+        "purpose": "Interactive 2x2 start-and-end date range picker with live day-span calculation.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/date-range-widget/date-range-widget-demo.tsx",
+          "url": "/examples/files/app/registry/date-range-widget/date-range-widget-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/date-range-widget.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/date-range-widget.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/date-range-widget/date-range-widget-demo.tsx",
+          "exports": [
+            {
+              "name": "DateRangeWidgetDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/date-range-widget.tsx",
+          "exports": [
+            {
+              "name": "DateRangeWidget",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: DateRangeWidgetProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DateRangeWidgetProps",
+              "kind": "type",
+              "signature": "export interface DateRangeWidgetProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DateRangeWidget"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={cal.prevMonth}",
+        "VelocityWidgetAction onClick={cal.nextMonth}",
+        "button onClick={() => pick(c.key)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/date-range-widget/date-range-widget-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "task-checklist",
+  "name": "Task Checklist",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/task-checklist",
+  "variants": [
+    {
+      "id": "task-checklist",
+      "route": "#ui/task-checklist",
+      "label": "Task Checklist",
+      "description": "Interactive daily task checklist with live completion progress bar and inline quick add.",
+      "source": "app/registry/task-checklist/task-checklist-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "TaskChecklist"
+          ],
+          "file": "components/velocity/widgets/productivity/task-checklist.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/task-checklist.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/task-checklist",
+        "usage": "<TaskChecklist />",
+        "version": "0.1.0",
+        "purpose": "Interactive daily task checklist with live completion progress bar and inline quick add.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/task-checklist/task-checklist-demo.tsx",
+          "url": "/examples/files/app/registry/task-checklist/task-checklist-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/task-checklist.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/task-checklist.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/task-checklist/task-checklist-demo.tsx",
+          "exports": [
+            {
+              "name": "TaskChecklistDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/task-checklist.tsx",
+          "exports": [
+            {
+              "name": "TaskChecklist",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  size = \"md\",\n  surface = \"obsidian\",\n  initialTasks = DEFAULT_TASKS,\n  className,\n}: TaskChecklistProps)",
+              "fields": [
+                {
+                  "name": "size",
+                  "type": "\"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "initialTasks",
+                  "type": "TaskRow[]",
+                  "required": false,
+                  "default": "DEFAULT_TASKS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "TaskChecklistProps",
+              "kind": "type",
+              "signature": "export interface TaskChecklistProps {\n  size?: \"md\" | \"lg\"\n  surface?: VelocityWidgetSurface\n  initialTasks?: TaskRow[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "size",
+                  "type": "\"md\" | \"lg\"",
+                  "required": false,
+                  "default": "\"md\""
+                },
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "initialTasks",
+                  "type": "TaskRow[]",
+                  "required": false,
+                  "default": "DEFAULT_TASKS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "TaskChecklist"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setTasks((prev) => prev.map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)))}",
+        "form onSubmit={addTask}",
+        "input onChange={(e) => setDraft(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/task-checklist/task-checklist-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

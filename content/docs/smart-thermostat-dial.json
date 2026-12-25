@@ -1,0 +1,151 @@
+{
+  "id": "smart-thermostat-dial",
+  "name": "Smart Thermostat Dial",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/smart-thermostat-dial",
+  "variants": [
+    {
+      "id": "smart-thermostat-dial",
+      "route": "#ui/smart-thermostat-dial",
+      "label": "Smart Thermostat Dial",
+      "description": "Tactile room thermostat arc dial with Cool, Eco, and Heat mode cycling.",
+      "source": "app/registry/smart-thermostat-dial/smart-thermostat-dial-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SmartThermostatDial"
+          ],
+          "file": "components/velocity/widgets/controls/smart-thermostat-dial.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/controls/smart-thermostat-dial.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/smart-thermostat-dial",
+        "usage": "<SmartThermostatDial />",
+        "version": "0.1.0",
+        "purpose": "Tactile room thermostat arc dial with Cool, Eco, and Heat mode cycling.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/smart-thermostat-dial/smart-thermostat-dial-demo.tsx",
+          "url": "/examples/files/app/registry/smart-thermostat-dial/smart-thermostat-dial-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/controls/smart-thermostat-dial.tsx",
+          "url": "/examples/files/components/velocity/widgets/controls/smart-thermostat-dial.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/smart-thermostat-dial/smart-thermostat-dial-demo.tsx",
+          "exports": [
+            {
+              "name": "SmartThermostatDialDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/controls/smart-thermostat-dial.tsx",
+          "exports": [
+            {
+              "name": "SmartThermostatDial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SmartThermostatDialProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SmartThermostatDialProps",
+              "kind": "type",
+              "signature": "export interface SmartThermostatDialProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SmartThermostatDial"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setModeIdx((m) => (m + 1) % MODES.length)}",
+        "VelocityWidgetAction onClick={() => setTarget((t) => Math.max(14, t - 1))}",
+        "VelocityWidgetAction onClick={() => setTarget((t) => Math.min(32, t + 1))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/smart-thermostat-dial/smart-thermostat-dial-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

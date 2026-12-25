@@ -1,0 +1,172 @@
+{
+  "id": "minimal-analog-clock",
+  "name": "Minimal Analog Clock",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/minimal-analog-clock",
+  "variants": [
+    {
+      "id": "minimal-analog-clock",
+      "route": "#ui/minimal-analog-clock",
+      "label": "Minimal Analog Clock",
+      "description": "Numberless minimal analog clock with toggleable 60fps sweep or quartz tick second hand.",
+      "source": "app/registry/minimal-analog-clock/minimal-analog-clock-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MinimalAnalogClock"
+          ],
+          "file": "components/velocity/widgets/clocks/minimal-analog-clock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/clocks/minimal-analog-clock.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/minimal-analog-clock",
+        "usage": "<MinimalAnalogClock />",
+        "version": "0.1.0",
+        "purpose": "Numberless minimal analog clock with toggleable 60fps sweep or quartz tick second hand.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/minimal-analog-clock/minimal-analog-clock-demo.tsx",
+          "url": "/examples/files/app/registry/minimal-analog-clock/minimal-analog-clock-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/minimal-analog-clock.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/minimal-analog-clock.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/minimal-analog-clock/minimal-analog-clock-demo.tsx",
+          "exports": [
+            {
+              "name": "MinimalAnalogClockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/minimal-analog-clock.tsx",
+          "exports": [
+            {
+              "name": "MinimalAnalogClock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  timezone,\n  smoothSeconds = true,\n  className,\n}: MinimalAnalogClockProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "smoothSeconds",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MinimalAnalogClockProps",
+              "kind": "type",
+              "signature": "export interface MinimalAnalogClockProps {\n  surface?: VelocityWidgetSurface\n  timezone?: string\n  smoothSeconds?: boolean\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "smoothSeconds",
+                  "type": "boolean",
+                  "required": false,
+                  "default": "true"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MinimalAnalogClock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSmooth((s) => !s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/minimal-analog-clock/minimal-analog-clock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

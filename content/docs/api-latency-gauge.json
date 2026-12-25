@@ -1,0 +1,150 @@
+{
+  "id": "api-latency-gauge",
+  "name": "Api Latency Gauge",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/api-latency-gauge",
+  "variants": [
+    {
+      "id": "api-latency-gauge",
+      "route": "#ui/api-latency-gauge",
+      "label": "Api Latency Gauge",
+      "description": "Edge latency tile comparing p50, p95, and p99 quantiles across global compute regions.",
+      "source": "app/registry/api-latency-gauge/api-latency-gauge-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ApiLatencyGauge"
+          ],
+          "file": "components/velocity/widgets/system/api-latency-gauge.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/system/api-latency-gauge.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/api-latency-gauge",
+        "usage": "<ApiLatencyGauge />",
+        "version": "0.1.0",
+        "purpose": "Edge latency tile comparing p50, p95, and p99 quantiles across global compute regions.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/api-latency-gauge/api-latency-gauge-demo.tsx",
+          "url": "/examples/files/app/registry/api-latency-gauge/api-latency-gauge-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/system/api-latency-gauge.tsx",
+          "url": "/examples/files/components/velocity/widgets/system/api-latency-gauge.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/api-latency-gauge/api-latency-gauge-demo.tsx",
+          "exports": [
+            {
+              "name": "ApiLatencyGaugeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/system/api-latency-gauge.tsx",
+          "exports": [
+            {
+              "name": "ApiLatencyGauge",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ApiLatencyGaugeProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ApiLatencyGaugeProps",
+              "kind": "type",
+              "signature": "export interface ApiLatencyGaugeProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ApiLatencyGauge"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n            const keys = Object.keys(REGIONS) as (keyof typeof REGIONS)[]\n            setRegion(keys[(keys.indexOf(region) + 1) % keys.length])\n          }}",
+        "button onClick={() => setQuantile(q)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/api-latency-gauge/api-latency-gauge-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

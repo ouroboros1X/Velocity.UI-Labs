@@ -5,7 +5,7 @@ import { guides } from "./docs/guides"
 import { siteUrl } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/mcp", ...guides.map(g => "/docs/guide/" + g.id),
+  const paths = ["/", "/mcp", "/widgets", ...guides.map(g => "/docs/guide/" + g.id),
     ...index.flatMap(f => readFamily(f.id).variants.filter(searchable).map(v => "/docs/" + v.id))]
   return [...new Set(paths)].map(path => ({ url: siteUrl + path }))
 }

@@ -1,0 +1,160 @@
+{
+  "id": "flip-digital-clock",
+  "name": "Flip Digital Clock",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/flip-digital-clock",
+  "variants": [
+    {
+      "id": "flip-digital-clock",
+      "route": "#ui/flip-digital-clock",
+      "label": "Flip Digital Clock",
+      "description": "Split-flap digital clock tile displaying live HH:MM:SS with tabular alignment and 12h/24h switch.",
+      "source": "app/registry/flip-digital-clock/flip-digital-clock-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FlipDigitalClock"
+          ],
+          "file": "components/velocity/widgets/clocks/flip-digital-clock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/clocks/flip-digital-clock.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/flip-digital-clock",
+        "usage": "<FlipDigitalClock />",
+        "version": "0.1.0",
+        "purpose": "Split-flap digital clock tile displaying live HH:MM:SS with tabular alignment and 12h/24h switch.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/flip-digital-clock/flip-digital-clock-demo.tsx",
+          "url": "/examples/files/app/registry/flip-digital-clock/flip-digital-clock-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/flip-digital-clock.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/flip-digital-clock.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/flip-digital-clock/flip-digital-clock-demo.tsx",
+          "exports": [
+            {
+              "name": "FlipDigitalClockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/flip-digital-clock.tsx",
+          "exports": [
+            {
+              "name": "FlipDigitalClock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", timezone, className }: FlipDigitalClockProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FlipDigitalClockProps",
+              "kind": "type",
+              "signature": "export interface FlipDigitalClockProps {\n  surface?: VelocityWidgetSurface\n  timezone?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FlipDigitalClock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setUse24h((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/flip-digital-clock/flip-digital-clock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

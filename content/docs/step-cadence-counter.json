@@ -1,0 +1,149 @@
+{
+  "id": "step-cadence-counter",
+  "name": "Step Cadence Counter",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/step-cadence-counter",
+  "variants": [
+    {
+      "id": "step-cadence-counter",
+      "route": "#ui/step-cadence-counter",
+      "label": "Step Cadence Counter",
+      "description": "Daily step goal semi-circular meter with quick step increment action.",
+      "source": "app/registry/step-cadence-counter/step-cadence-counter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "StepCadenceCounter"
+          ],
+          "file": "components/velocity/widgets/wellness/step-cadence-counter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/wellness/step-cadence-counter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/step-cadence-counter",
+        "usage": "<StepCadenceCounter />",
+        "version": "0.1.0",
+        "purpose": "Daily step goal semi-circular meter with quick step increment action.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/step-cadence-counter/step-cadence-counter-demo.tsx",
+          "url": "/examples/files/app/registry/step-cadence-counter/step-cadence-counter-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/wellness/step-cadence-counter.tsx",
+          "url": "/examples/files/components/velocity/widgets/wellness/step-cadence-counter.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/step-cadence-counter/step-cadence-counter-demo.tsx",
+          "exports": [
+            {
+              "name": "StepCadenceCounterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/wellness/step-cadence-counter.tsx",
+          "exports": [
+            {
+              "name": "StepCadenceCounter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: StepCadenceCounterProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "StepCadenceCounterProps",
+              "kind": "type",
+              "signature": "export interface StepCadenceCounterProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "StepCadenceCounter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSteps((s) => (s >= 10000 ? 6400 : Math.min(10000, s + 500)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/step-cadence-counter/step-cadence-counter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

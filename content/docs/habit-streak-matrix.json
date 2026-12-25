@@ -1,0 +1,164 @@
+{
+  "id": "habit-streak-matrix",
+  "name": "Habit Streak Matrix",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/habit-streak-matrix",
+  "variants": [
+    {
+      "id": "habit-streak-matrix",
+      "route": "#ui/habit-streak-matrix",
+      "label": "Habit Streak Matrix",
+      "description": "35-day habit consistency heatmap with interactive cell toggles and live streak badge.",
+      "source": "app/registry/habit-streak-matrix/habit-streak-matrix-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "HabitStreakMatrix"
+          ],
+          "file": "components/velocity/widgets/productivity/habit-streak-matrix.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/habit-streak-matrix.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/habit-streak-matrix",
+        "usage": "<HabitStreakMatrix />",
+        "version": "0.1.0",
+        "purpose": "35-day habit consistency heatmap with interactive cell toggles and live streak badge.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/habit-streak-matrix/habit-streak-matrix-demo.tsx",
+          "url": "/examples/files/app/registry/habit-streak-matrix/habit-streak-matrix-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/habit-streak-matrix.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/habit-streak-matrix.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/habit-streak-matrix/habit-streak-matrix-demo.tsx",
+          "exports": [
+            {
+              "name": "HabitStreakMatrixDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/habit-streak-matrix.tsx",
+          "exports": [
+            {
+              "name": "HabitStreakMatrix",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  habitName = \"Ship Deep Work\",\n  className,\n}: HabitStreakMatrixProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "habitName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ship Deep Work\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "HabitStreakMatrixProps",
+              "kind": "type",
+              "signature": "export interface HabitStreakMatrixProps {\n  surface?: VelocityWidgetSurface\n  habitName?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "habitName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Ship Deep Work\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "HabitStreakMatrix"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={toggleToday}",
+        "button onMouseEnter={() => setHovered(idx)}",
+        "button onMouseLeave={() => setHovered(null)}",
+        "button onClick={() =>\n              setDays((prev) => prev.map((v, i) => (i === idx ? (v + 1) % 4 : v)))\n            }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/habit-streak-matrix/habit-streak-matrix-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

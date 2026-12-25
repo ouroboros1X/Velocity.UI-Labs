@@ -1,0 +1,172 @@
+{
+  "id": "classic-analog-clock",
+  "name": "Classic Analog Clock",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/classic-analog-clock",
+  "variants": [
+    {
+      "id": "classic-analog-clock",
+      "route": "#ui/classic-analog-clock",
+      "label": "Classic Analog Clock",
+      "description": "Full 12-hour numbered watch face with timezone cycling and sweeping crimson second hand.",
+      "source": "app/registry/classic-analog-clock/classic-analog-clock-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ClassicAnalogClock"
+          ],
+          "file": "components/velocity/widgets/clocks/classic-analog-clock.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/clocks/classic-analog-clock.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/classic-analog-clock",
+        "usage": "<ClassicAnalogClock />",
+        "version": "0.1.0",
+        "purpose": "Full 12-hour numbered watch face with timezone cycling and sweeping crimson second hand.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/classic-analog-clock/classic-analog-clock-demo.tsx",
+          "url": "/examples/files/app/registry/classic-analog-clock/classic-analog-clock-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/classic-analog-clock.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/classic-analog-clock.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/classic-analog-clock/classic-analog-clock-demo.tsx",
+          "exports": [
+            {
+              "name": "ClassicAnalogClockDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/classic-analog-clock.tsx",
+          "exports": [
+            {
+              "name": "ClassicAnalogClock",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", timezone, label, className }: ClassicAnalogClockProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ClassicAnalogClockProps",
+              "kind": "type",
+              "signature": "export interface ClassicAnalogClockProps {\n  surface?: VelocityWidgetSurface\n  timezone?: string\n  label?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "timezone",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ClassicAnalogClock"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setZoneIdx((i) => (i + 1) % ZONES.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/classic-analog-clock/classic-analog-clock-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "ai-quick-prompt-widget",
+  "name": "Ai Quick Prompt Widget",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/ai-quick-prompt-widget",
+  "variants": [
+    {
+      "id": "ai-quick-prompt-widget",
+      "route": "#ui/ai-quick-prompt-widget",
+      "label": "Ai Quick Prompt Widget",
+      "description": "Compact Velocity AI command bar with quick preset actions and simulated response preview.",
+      "source": "app/registry/ai-quick-prompt-widget/ai-quick-prompt-widget-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AiQuickPromptWidget"
+          ],
+          "file": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/ai-quick-prompt-widget",
+        "usage": "<AiQuickPromptWidget />",
+        "version": "0.1.0",
+        "purpose": "Compact Velocity AI command bar with quick preset actions and simulated response preview.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ai-quick-prompt-widget/ai-quick-prompt-widget-demo.tsx",
+          "url": "/examples/files/app/registry/ai-quick-prompt-widget/ai-quick-prompt-widget-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx",
+          "url": "/examples/files/components/velocity/widgets/ai/ai-quick-prompt-widget.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ai-quick-prompt-widget/ai-quick-prompt-widget-demo.tsx",
+          "exports": [
+            {
+              "name": "AiQuickPromptWidgetDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/ai/ai-quick-prompt-widget.tsx",
+          "exports": [
+            {
+              "name": "AiQuickPromptWidget",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: AiQuickPromptWidgetProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AiQuickPromptWidgetProps",
+              "kind": "type",
+              "signature": "export interface AiQuickPromptWidgetProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AiQuickPromptWidget"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => runPrompt(p)}",
+        "form onSubmit={(e) => {\n          e.preventDefault()\n          runPrompt(prompt)\n        }}",
+        "input onChange={(e) => setPrompt(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ai-quick-prompt-widget/ai-quick-prompt-widget-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

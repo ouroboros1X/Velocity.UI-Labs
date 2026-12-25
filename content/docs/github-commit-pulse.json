@@ -1,0 +1,162 @@
+{
+  "id": "github-commit-pulse",
+  "name": "Github Commit Pulse",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/github-commit-pulse",
+  "variants": [
+    {
+      "id": "github-commit-pulse",
+      "route": "#ui/github-commit-pulse",
+      "label": "Github Commit Pulse",
+      "description": "7-day repository commit bar chart with day selection and one-click JSON export.",
+      "source": "app/registry/github-commit-pulse/github-commit-pulse-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "GithubCommitPulse"
+          ],
+          "file": "components/velocity/widgets/system/github-commit-pulse.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/system/github-commit-pulse.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/github-commit-pulse",
+        "usage": "<GithubCommitPulse />",
+        "version": "0.1.0",
+        "purpose": "7-day repository commit bar chart with day selection and one-click JSON export.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/github-commit-pulse/github-commit-pulse-demo.tsx",
+          "url": "/examples/files/app/registry/github-commit-pulse/github-commit-pulse-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/system/github-commit-pulse.tsx",
+          "url": "/examples/files/components/velocity/widgets/system/github-commit-pulse.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/github-commit-pulse/github-commit-pulse-demo.tsx",
+          "exports": [
+            {
+              "name": "GithubCommitPulseDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/system/github-commit-pulse.tsx",
+          "exports": [
+            {
+              "name": "GithubCommitPulse",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  repo = \"velocity-ui-labs\",\n  className,\n}: GithubCommitPulseProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "repo",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui-labs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "GithubCommitPulseProps",
+              "kind": "type",
+              "signature": "export interface GithubCommitPulseProps {\n  surface?: VelocityWidgetSurface\n  repo?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "repo",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocity-ui-labs\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "GithubCommitPulse"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => exportJson(\"velocity-commits\", COMMIT_DAYS)}",
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/github-commit-pulse/github-commit-pulse-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

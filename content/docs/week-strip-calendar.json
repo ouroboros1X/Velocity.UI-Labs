@@ -1,0 +1,145 @@
+{
+  "id": "week-strip-calendar",
+  "name": "Week Strip Calendar",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/week-strip-calendar",
+  "variants": [
+    {
+      "id": "week-strip-calendar",
+      "route": "#ui/week-strip-calendar",
+      "label": "Week Strip Calendar",
+      "description": "Horizontal 7-day calendar strip with week paging and quick return-to-today action.",
+      "source": "app/registry/week-strip-calendar/week-strip-calendar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WeekStripCalendar"
+          ],
+          "file": "components/velocity/widgets/calendars/week-strip-calendar.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/week-strip-calendar",
+        "usage": "<WeekStripCalendar />",
+        "version": "0.1.0",
+        "purpose": "Horizontal 7-day calendar strip with week paging and quick return-to-today action.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/week-strip-calendar/week-strip-calendar-demo.tsx",
+          "url": "/examples/files/app/registry/week-strip-calendar/week-strip-calendar-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/week-strip-calendar.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/week-strip-calendar.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/week-strip-calendar/week-strip-calendar-demo.tsx",
+          "exports": [
+            {
+              "name": "WeekStripCalendarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/week-strip-calendar.tsx",
+          "exports": [
+            {
+              "name": "WeekStripCalendar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: WeekStripCalendarProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WeekStripCalendarProps",
+              "kind": "type",
+              "signature": "export interface WeekStripCalendarProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WeekStripCalendar"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={cal.goToday}",
+        "VelocityWidgetAction onClick={() => shiftWeek(-1)}",
+        "VelocityWidgetAction onClick={() => shiftWeek(1)}",
+        "button onClick={() => cal.selectDate(c.date)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/week-strip-calendar/week-strip-calendar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

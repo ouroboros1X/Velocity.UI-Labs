@@ -1,0 +1,148 @@
+{
+  "id": "moon-phase-card",
+  "name": "Moon Phase Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/moon-phase-card",
+  "variants": [
+    {
+      "id": "moon-phase-card",
+      "route": "#ui/moon-phase-card",
+      "label": "Moon Phase Card",
+      "description": "SVG lunar illumination card showing current moon phase and countdown to the next full moon.",
+      "source": "app/registry/moon-phase-card/moon-phase-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MoonPhaseCard"
+          ],
+          "file": "components/velocity/widgets/weather/moon-phase-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/weather/moon-phase-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/moon-phase-card",
+        "usage": "<MoonPhaseCard />",
+        "version": "0.1.0",
+        "purpose": "SVG lunar illumination card showing current moon phase and countdown to the next full moon.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/moon-phase-card/moon-phase-card-demo.tsx",
+          "url": "/examples/files/app/registry/moon-phase-card/moon-phase-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/weather/moon-phase-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/weather/moon-phase-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/moon-phase-card/moon-phase-card-demo.tsx",
+          "exports": [
+            {
+              "name": "MoonPhaseCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/weather/moon-phase-card.tsx",
+          "exports": [
+            {
+              "name": "MoonPhaseCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: MoonPhaseCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MoonPhaseCardProps",
+              "kind": "type",
+              "signature": "export interface MoonPhaseCardProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MoonPhaseCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % PHASES.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/moon-phase-card/moon-phase-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

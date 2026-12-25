@@ -1,0 +1,148 @@
+{
+  "id": "year-progress-grid",
+  "name": "Year Progress Grid",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/year-progress-grid",
+  "variants": [
+    {
+      "id": "year-progress-grid",
+      "route": "#ui/year-progress-grid",
+      "label": "Year Progress Grid",
+      "description": "Visual dot-matrix representation of elapsed days and percentage progress through the year.",
+      "source": "app/registry/year-progress-grid/year-progress-grid-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "YearProgressGrid"
+          ],
+          "file": "components/velocity/widgets/calendars/year-progress-grid.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/calendars/year-progress-grid.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/year-progress-grid",
+        "usage": "<YearProgressGrid />",
+        "version": "0.1.0",
+        "purpose": "Visual dot-matrix representation of elapsed days and percentage progress through the year.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/year-progress-grid/year-progress-grid-demo.tsx",
+          "url": "/examples/files/app/registry/year-progress-grid/year-progress-grid-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/year-progress-grid.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/year-progress-grid.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/year-progress-grid/year-progress-grid-demo.tsx",
+          "exports": [
+            {
+              "name": "YearProgressGridDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/year-progress-grid.tsx",
+          "exports": [
+            {
+              "name": "YearProgressGrid",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: YearProgressGridProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "YearProgressGridProps",
+              "kind": "type",
+              "signature": "export interface YearProgressGridProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "YearProgressGrid"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setUnit((u) => (u === \"pct\" ? \"days\" : \"pct\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/year-progress-grid/year-progress-grid-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

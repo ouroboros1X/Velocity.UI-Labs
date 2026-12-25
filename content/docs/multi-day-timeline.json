@@ -1,0 +1,161 @@
+{
+  "id": "multi-day-timeline",
+  "name": "Multi Day Timeline",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/multi-day-timeline",
+  "variants": [
+    {
+      "id": "multi-day-timeline",
+      "route": "#ui/multi-day-timeline",
+      "label": "Multi Day Timeline",
+      "description": "Chronological multi-day agenda grouped by Today and Tomorrow with filter tabs.",
+      "source": "app/registry/multi-day-timeline/multi-day-timeline-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MultiDayTimeline"
+          ],
+          "file": "components/velocity/widgets/productivity/multi-day-timeline.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/multi-day-timeline.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/multi-day-timeline",
+        "usage": "<MultiDayTimeline />",
+        "version": "0.1.0",
+        "purpose": "Chronological multi-day agenda grouped by Today and Tomorrow with filter tabs.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/multi-day-timeline/multi-day-timeline-demo.tsx",
+          "url": "/examples/files/app/registry/multi-day-timeline/multi-day-timeline-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/multi-day-timeline.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/multi-day-timeline.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/multi-day-timeline/multi-day-timeline-demo.tsx",
+          "exports": [
+            {
+              "name": "MultiDayTimelineDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/multi-day-timeline.tsx",
+          "exports": [
+            {
+              "name": "MultiDayTimeline",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", entries = DEFAULT_TIMELINE, className }: MultiDayTimelineProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "entries",
+                  "type": "TimelineEntry[]",
+                  "required": false,
+                  "default": "DEFAULT_TIMELINE"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MultiDayTimelineProps",
+              "kind": "type",
+              "signature": "export interface MultiDayTimelineProps {\n  surface?: VelocityWidgetSurface\n  entries?: TimelineEntry[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "entries",
+                  "type": "TimelineEntry[]",
+                  "required": false,
+                  "default": "DEFAULT_TIMELINE"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MultiDayTimeline"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setDayFilter(tab)}",
+        "button onClick={() => setSelectedId(row.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/multi-day-timeline/multi-day-timeline-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "spend-budget-meter",
+  "name": "Spend Budget Meter",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/spend-budget-meter",
+  "variants": [
+    {
+      "id": "spend-budget-meter",
+      "route": "#ui/spend-budget-meter",
+      "label": "Spend Budget Meter",
+      "description": "Segmented monthly infrastructure spend bar with bucket selection and remaining cap badge.",
+      "source": "app/registry/spend-budget-meter/spend-budget-meter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SpendBudgetMeter"
+          ],
+          "file": "components/velocity/widgets/finance/spend-budget-meter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/spend-budget-meter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/spend-budget-meter",
+        "usage": "<SpendBudgetMeter />",
+        "version": "0.1.0",
+        "purpose": "Segmented monthly infrastructure spend bar with bucket selection and remaining cap badge.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/spend-budget-meter/spend-budget-meter-demo.tsx",
+          "url": "/examples/files/app/registry/spend-budget-meter/spend-budget-meter-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/spend-budget-meter.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/spend-budget-meter.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/spend-budget-meter/spend-budget-meter-demo.tsx",
+          "exports": [
+            {
+              "name": "SpendBudgetMeterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/spend-budget-meter.tsx",
+          "exports": [
+            {
+              "name": "SpendBudgetMeter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SpendBudgetMeterProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpendBudgetMeterProps",
+              "kind": "type",
+              "signature": "export interface SpendBudgetMeterProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpendBudgetMeter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSelected(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/spend-budget-meter/spend-budget-meter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

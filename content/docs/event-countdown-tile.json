@@ -1,0 +1,174 @@
+{
+  "id": "event-countdown-tile",
+  "name": "Event Countdown Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/event-countdown-tile",
+  "variants": [
+    {
+      "id": "event-countdown-tile",
+      "route": "#ui/event-countdown-tile",
+      "label": "Event Countdown Tile",
+      "description": "Product launch milestone tile with multi-unit days/hours/minutes/seconds live countdown.",
+      "source": "app/registry/event-countdown-tile/event-countdown-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "EventCountdownTile"
+          ],
+          "file": "components/velocity/widgets/clocks/event-countdown-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/clocks/event-countdown-tile.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/event-countdown-tile",
+        "usage": "<EventCountdownTile />",
+        "version": "0.1.0",
+        "purpose": "Product launch milestone tile with multi-unit days/hours/minutes/seconds live countdown.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/event-countdown-tile/event-countdown-tile-demo.tsx",
+          "url": "/examples/files/app/registry/event-countdown-tile/event-countdown-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/event-countdown-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/event-countdown-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/event-countdown-tile/event-countdown-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "EventCountdownTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/event-countdown-tile.tsx",
+          "exports": [
+            {
+              "name": "EventCountdownTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  eventName = \"Velocity v5.0\",\n  initialDays = 12,\n  className,\n}: EventCountdownTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "eventName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity v5.0\""
+                },
+                {
+                  "name": "initialDays",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EventCountdownTileProps",
+              "kind": "type",
+              "signature": "export interface EventCountdownTileProps {\n  surface?: VelocityWidgetSurface\n  eventName?: string\n  initialDays?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "eventName",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity v5.0\""
+                },
+                {
+                  "name": "initialDays",
+                  "type": "number",
+                  "required": false,
+                  "default": "12"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EventCountdownTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => {\n            setDays((d) => (d === initialDays ? initialDays + 5 : initialDays))\n            timer.reset()\n            timer.start()\n          }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/event-countdown-tile/event-countdown-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

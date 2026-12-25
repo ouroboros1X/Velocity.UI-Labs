@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { dirname, posix } from "node:path"
 
 const read = (p) => readFileSync(p, "utf8")
@@ -22,7 +22,7 @@ function resolveImport(fromFile, spec) {
   else if (spec.startsWith(".")) base = posix.normalize(posix.join(dirname(fromFile), spec))
   else return null
   for (const cand of [base, `${base}.tsx`, `${base}.ts`, `${base}.css`, `${base}/index.tsx`, `${base}/index.ts`]) {
-    if (existsSync(cand) && !cand.endsWith("/")) return cand
+    if (existsSync(cand) && statSync(cand).isFile()) return cand
   }
   return null
 }
@@ -53,7 +53,7 @@ const nonExt = new Map([
   ["studio-pass", { file: "components/velocity/pass.tsx", namedEntry: "Pass" }],
 ])
 
-assert.equal(nonExt.size, 884 + JSON.parse(read("content/block-catalog.json")).blocks.length)
+assert.equal(nonExt.size, 944 + JSON.parse(read("content/block-catalog.json")).blocks.length)
 
 const all = new Map([
   ...nonExt,

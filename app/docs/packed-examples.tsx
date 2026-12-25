@@ -609,6 +609,66 @@ import { EmptyIntegrationsHubBlock } from "../../packages/velocity-ui-labs/dist/
 import { ConversionCohortBarsBlock } from "../../packages/velocity-ui-labs/dist/conversion-cohort-bars-block.js"
 import { EnterpriseQuoteRequestBlock } from "../../packages/velocity-ui-labs/dist/enterprise-quote-request-block.js"
 import { ReleaseCanaryTrafficBlock } from "../../packages/velocity-ui-labs/dist/release-canary-traffic-block.js"
+import { DayAgendaCompact } from "../../packages/velocity-ui-labs/dist/widget-day-agenda-compact.js"
+import { UpNextCard } from "../../packages/velocity-ui-labs/dist/widget-up-next-card.js"
+import { ScheduleBoard } from "../../packages/velocity-ui-labs/dist/widget-schedule-board.js"
+import { MultiDayTimeline } from "../../packages/velocity-ui-labs/dist/widget-multi-day-timeline.js"
+import { PomodoroFocus } from "../../packages/velocity-ui-labs/dist/widget-pomodoro-focus.js"
+import { TaskChecklist } from "../../packages/velocity-ui-labs/dist/widget-task-checklist.js"
+import { HabitStreakMatrix } from "../../packages/velocity-ui-labs/dist/widget-habit-streak-matrix.js"
+import { QuickNotePad } from "../../packages/velocity-ui-labs/dist/widget-quick-note-pad.js"
+import { MeetingCountdown } from "../../packages/velocity-ui-labs/dist/widget-meeting-countdown.js"
+import { DailyGoalsRings } from "../../packages/velocity-ui-labs/dist/widget-daily-goals-rings.js"
+import { AnalogStopwatch } from "../../packages/velocity-ui-labs/dist/widget-analog-stopwatch.js"
+import { ScrollWheelTimePicker } from "../../packages/velocity-ui-labs/dist/widget-scroll-wheel-time-picker.js"
+import { MinimalAnalogClock } from "../../packages/velocity-ui-labs/dist/widget-minimal-analog-clock.js"
+import { ClassicAnalogClock } from "../../packages/velocity-ui-labs/dist/widget-classic-analog-clock.js"
+import { WorldClockStrip } from "../../packages/velocity-ui-labs/dist/widget-world-clock-strip.js"
+import { FlipDigitalClock } from "../../packages/velocity-ui-labs/dist/widget-flip-digital-clock.js"
+import { IntervalTimer } from "../../packages/velocity-ui-labs/dist/widget-interval-timer.js"
+import { EventCountdownTile } from "../../packages/velocity-ui-labs/dist/widget-event-countdown-tile.js"
+import { MiniMonthCalendar } from "../../packages/velocity-ui-labs/dist/widget-mini-month-calendar.js"
+import { WeekStripCalendar } from "../../packages/velocity-ui-labs/dist/widget-week-strip-calendar.js"
+import { DateRangeWidget } from "../../packages/velocity-ui-labs/dist/widget-date-range-widget.js"
+import { BirthdayMilestoneCard } from "../../packages/velocity-ui-labs/dist/widget-birthday-milestone-card.js"
+import { BookingSlotPicker } from "../../packages/velocity-ui-labs/dist/widget-booking-slot-picker.js"
+import { YearProgressGrid } from "../../packages/velocity-ui-labs/dist/widget-year-progress-grid.js"
+import { WeatherCurrentTile } from "../../packages/velocity-ui-labs/dist/widget-weather-current-tile.js"
+import { HourlyForecastStrip } from "../../packages/velocity-ui-labs/dist/widget-hourly-forecast-strip.js"
+import { AirQualityGauge } from "../../packages/velocity-ui-labs/dist/widget-air-quality-gauge.js"
+import { UvSunArcWidget } from "../../packages/velocity-ui-labs/dist/widget-uv-sun-arc-widget.js"
+import { WindCompassDial } from "../../packages/velocity-ui-labs/dist/widget-wind-compass-dial.js"
+import { MoonPhaseCard } from "../../packages/velocity-ui-labs/dist/widget-moon-phase-card.js"
+import { StockTickerSpark } from "../../packages/velocity-ui-labs/dist/widget-stock-ticker-spark.js"
+import { PortfolioAllocationDonut } from "../../packages/velocity-ui-labs/dist/widget-portfolio-allocation-donut.js"
+import { CurrencyPairConverter } from "../../packages/velocity-ui-labs/dist/widget-currency-pair-converter.js"
+import { SpendBudgetMeter } from "../../packages/velocity-ui-labs/dist/widget-spend-budget-meter.js"
+import { CryptoWatchlistTile } from "../../packages/velocity-ui-labs/dist/widget-crypto-watchlist-tile.js"
+import { SubscriptionRenewalTile } from "../../packages/velocity-ui-labs/dist/widget-subscription-renewal-tile.js"
+import { NowPlayingTurntable } from "../../packages/velocity-ui-labs/dist/widget-now-playing-turntable.js"
+import { AudioEqVisualizer } from "../../packages/velocity-ui-labs/dist/widget-audio-eq-visualizer.js"
+import { PodcastChapterPlayer } from "../../packages/velocity-ui-labs/dist/widget-podcast-chapter-player.js"
+import { AmbientSoundMixer } from "../../packages/velocity-ui-labs/dist/widget-ambient-sound-mixer.js"
+import { VoiceMemoRecorder } from "../../packages/velocity-ui-labs/dist/widget-voice-memo-recorder.js"
+import { VideoClipPreview } from "../../packages/velocity-ui-labs/dist/widget-video-clip-preview.js"
+import { CpuRamSparkTile } from "../../packages/velocity-ui-labs/dist/widget-cpu-ram-spark-tile.js"
+import { DeployStatusFeed } from "../../packages/velocity-ui-labs/dist/widget-deploy-status-feed.js"
+import { UptimeSlaHeatmap } from "../../packages/velocity-ui-labs/dist/widget-uptime-sla-heatmap.js"
+import { ApiLatencyGauge } from "../../packages/velocity-ui-labs/dist/widget-api-latency-gauge.js"
+import { GithubCommitPulse } from "../../packages/velocity-ui-labs/dist/widget-github-commit-pulse.js"
+import { DockerContainerStats } from "../../packages/velocity-ui-labs/dist/widget-docker-container-stats.js"
+import { AiTokenBudgetTile } from "../../packages/velocity-ui-labs/dist/widget-ai-token-budget-tile.js"
+import { AiQuickPromptWidget } from "../../packages/velocity-ui-labs/dist/widget-ai-quick-prompt-widget.js"
+import { McpServerHealthTile } from "../../packages/velocity-ui-labs/dist/widget-mcp-server-health-tile.js"
+import { ModelBenchmarkMini } from "../../packages/velocity-ui-labs/dist/widget-model-benchmark-mini.js"
+import { HydrationTrackerTile } from "../../packages/velocity-ui-labs/dist/widget-hydration-tracker-tile.js"
+import { SleepStagesSummary } from "../../packages/velocity-ui-labs/dist/widget-sleep-stages-summary.js"
+import { StepCadenceCounter } from "../../packages/velocity-ui-labs/dist/widget-step-cadence-counter.js"
+import { BreathingPacerWidget } from "../../packages/velocity-ui-labs/dist/widget-breathing-pacer-widget.js"
+import { SmartThermostatDial } from "../../packages/velocity-ui-labs/dist/widget-smart-thermostat-dial.js"
+import { BatteryDevicesStack } from "../../packages/velocity-ui-labs/dist/widget-battery-devices-stack.js"
+import { FocusModeSwitches } from "../../packages/velocity-ui-labs/dist/widget-focus-mode-switches.js"
+import { WifiSpeedMeter } from "../../packages/velocity-ui-labs/dist/widget-wifi-speed-meter.js"
 export const packedExamples:Record<string,()=>ReactNode>={
 "3d-letter-swap":()=>(<ThreeDLetterSwap text="Turn each letter" direction="top" />),
 "3d-text-reveal":()=>(<ThreeDTextReveal items={["Explore", "The Future"]} scrollDistance="300vh" />),
@@ -1218,5 +1278,65 @@ export const packedExamples:Record<string,()=>ReactNode>={
 "empty-integrations-hub-block":()=>(<EmptyIntegrationsHubBlock />),
 "conversion-cohort-bars-block":()=>(<ConversionCohortBarsBlock />),
 "enterprise-quote-request-block":()=>(<EnterpriseQuoteRequestBlock />),
-"release-canary-traffic-block":()=>(<ReleaseCanaryTrafficBlock />)
+"release-canary-traffic-block":()=>(<ReleaseCanaryTrafficBlock />),
+"day-agenda-compact":()=>(<DayAgendaCompact />),
+"up-next-card":()=>(<UpNextCard />),
+"schedule-board":()=>(<ScheduleBoard />),
+"multi-day-timeline":()=>(<MultiDayTimeline />),
+"pomodoro-focus":()=>(<PomodoroFocus />),
+"task-checklist":()=>(<TaskChecklist />),
+"habit-streak-matrix":()=>(<HabitStreakMatrix />),
+"quick-note-pad":()=>(<QuickNotePad />),
+"meeting-countdown":()=>(<MeetingCountdown />),
+"daily-goals-rings":()=>(<DailyGoalsRings />),
+"analog-stopwatch":()=>(<AnalogStopwatch />),
+"scroll-wheel-time-picker":()=>(<ScrollWheelTimePicker />),
+"minimal-analog-clock":()=>(<MinimalAnalogClock />),
+"classic-analog-clock":()=>(<ClassicAnalogClock />),
+"world-clock-strip":()=>(<WorldClockStrip />),
+"flip-digital-clock":()=>(<FlipDigitalClock />),
+"interval-timer":()=>(<IntervalTimer />),
+"event-countdown-tile":()=>(<EventCountdownTile />),
+"mini-month-calendar":()=>(<MiniMonthCalendar />),
+"week-strip-calendar":()=>(<WeekStripCalendar />),
+"date-range-widget":()=>(<DateRangeWidget />),
+"birthday-milestone-card":()=>(<BirthdayMilestoneCard />),
+"booking-slot-picker":()=>(<BookingSlotPicker />),
+"year-progress-grid":()=>(<YearProgressGrid />),
+"weather-current-tile":()=>(<WeatherCurrentTile />),
+"hourly-forecast-strip":()=>(<HourlyForecastStrip />),
+"air-quality-gauge":()=>(<AirQualityGauge />),
+"uv-sun-arc-widget":()=>(<UvSunArcWidget />),
+"wind-compass-dial":()=>(<WindCompassDial />),
+"moon-phase-card":()=>(<MoonPhaseCard />),
+"stock-ticker-spark":()=>(<StockTickerSpark />),
+"portfolio-allocation-donut":()=>(<PortfolioAllocationDonut />),
+"currency-pair-converter":()=>(<CurrencyPairConverter />),
+"spend-budget-meter":()=>(<SpendBudgetMeter />),
+"crypto-watchlist-tile":()=>(<CryptoWatchlistTile />),
+"subscription-renewal-tile":()=>(<SubscriptionRenewalTile />),
+"now-playing-turntable":()=>(<NowPlayingTurntable />),
+"audio-eq-visualizer":()=>(<AudioEqVisualizer />),
+"podcast-chapter-player":()=>(<PodcastChapterPlayer />),
+"ambient-sound-mixer":()=>(<AmbientSoundMixer />),
+"voice-memo-recorder":()=>(<VoiceMemoRecorder />),
+"video-clip-preview":()=>(<VideoClipPreview />),
+"cpu-ram-spark-tile":()=>(<CpuRamSparkTile />),
+"deploy-status-feed":()=>(<DeployStatusFeed />),
+"uptime-sla-heatmap":()=>(<UptimeSlaHeatmap />),
+"api-latency-gauge":()=>(<ApiLatencyGauge />),
+"github-commit-pulse":()=>(<GithubCommitPulse />),
+"docker-container-stats":()=>(<DockerContainerStats />),
+"ai-token-budget-tile":()=>(<AiTokenBudgetTile />),
+"ai-quick-prompt-widget":()=>(<AiQuickPromptWidget />),
+"mcp-server-health-tile":()=>(<McpServerHealthTile />),
+"model-benchmark-mini":()=>(<ModelBenchmarkMini />),
+"hydration-tracker-tile":()=>(<HydrationTrackerTile />),
+"sleep-stages-summary":()=>(<SleepStagesSummary />),
+"step-cadence-counter":()=>(<StepCadenceCounter />),
+"breathing-pacer-widget":()=>(<BreathingPacerWidget />),
+"smart-thermostat-dial":()=>(<SmartThermostatDial />),
+"battery-devices-stack":()=>(<BatteryDevicesStack />),
+"focus-mode-switches":()=>(<FocusModeSwitches />),
+"wifi-speed-meter":()=>(<WifiSpeedMeter />)
 }

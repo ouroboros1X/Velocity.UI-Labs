@@ -1,0 +1,165 @@
+{
+  "id": "day-agenda-compact",
+  "name": "Day Agenda Compact",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/day-agenda-compact",
+  "variants": [
+    {
+      "id": "day-agenda-compact",
+      "route": "#ui/day-agenda-compact",
+      "label": "Day Agenda Compact",
+      "description": "Compact 1x1 agenda tile with live date header, inline event quick-add, and video call shortcut.",
+      "source": "app/registry/day-agenda-compact/day-agenda-compact-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DayAgendaCompact"
+          ],
+          "file": "components/velocity/widgets/productivity/day-agenda-compact.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/day-agenda-compact.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/day-agenda-compact",
+        "usage": "<DayAgendaCompact />",
+        "version": "0.1.0",
+        "purpose": "Compact 1x1 agenda tile with live date header, inline event quick-add, and video call shortcut.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/day-agenda-compact/day-agenda-compact-demo.tsx",
+          "url": "/examples/files/app/registry/day-agenda-compact/day-agenda-compact-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/day-agenda-compact.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/day-agenda-compact.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/day-agenda-compact/day-agenda-compact-demo.tsx",
+          "exports": [
+            {
+              "name": "DayAgendaCompactDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/day-agenda-compact.tsx",
+          "exports": [
+            {
+              "name": "DayAgendaCompact",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", items = DEFAULT_ITEMS, className }: DayAgendaCompactProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "items",
+                  "type": "AgendaItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DayAgendaCompactProps",
+              "kind": "type",
+              "signature": "export interface DayAgendaCompactProps {\n  surface?: VelocityWidgetSurface\n  items?: AgendaItem[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "items",
+                  "type": "AgendaItem[]",
+                  "required": false,
+                  "default": "DEFAULT_ITEMS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DayAgendaCompact"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setAdding((v) => !v)}",
+        "form onSubmit={handleAdd}",
+        "input onChange={(e) => setDraft(e.target.value)}",
+        "VelocityWidgetAction onClick={() => setJoined((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/day-agenda-compact/day-agenda-compact-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

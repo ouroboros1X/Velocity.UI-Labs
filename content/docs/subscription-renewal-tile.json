@@ -1,0 +1,185 @@
+{
+  "id": "subscription-renewal-tile",
+  "name": "Subscription Renewal Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/subscription-renewal-tile",
+  "variants": [
+    {
+      "id": "subscription-renewal-tile",
+      "route": "#ui/subscription-renewal-tile",
+      "label": "Subscription Renewal Tile",
+      "description": "Billing renewal tile showing plan cost, card summary, and auto-renew toggle.",
+      "source": "app/registry/subscription-renewal-tile/subscription-renewal-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SubscriptionRenewalTile"
+          ],
+          "file": "components/velocity/widgets/finance/subscription-renewal-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/subscription-renewal-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/subscription-renewal-tile",
+        "usage": "<SubscriptionRenewalTile />",
+        "version": "0.1.0",
+        "purpose": "Billing renewal tile showing plan cost, card summary, and auto-renew toggle.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/subscription-renewal-tile/subscription-renewal-tile-demo.tsx",
+          "url": "/examples/files/app/registry/subscription-renewal-tile/subscription-renewal-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/subscription-renewal-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/subscription-renewal-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/subscription-renewal-tile/subscription-renewal-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "SubscriptionRenewalTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/subscription-renewal-tile.tsx",
+          "exports": [
+            {
+              "name": "SubscriptionRenewalTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  plan = \"Velocity Pro\",\n  amount = \"$24.00\",\n  daysUntil = 9,\n  className,\n}: SubscriptionRenewalTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "plan",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Pro\""
+                },
+                {
+                  "name": "amount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$24.00\""
+                },
+                {
+                  "name": "daysUntil",
+                  "type": "number",
+                  "required": false,
+                  "default": "9"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SubscriptionRenewalTileProps",
+              "kind": "type",
+              "signature": "export interface SubscriptionRenewalTileProps {\n  surface?: VelocityWidgetSurface\n  plan?: string\n  amount?: string\n  daysUntil?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "plan",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Pro\""
+                },
+                {
+                  "name": "amount",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"$24.00\""
+                },
+                {
+                  "name": "daysUntil",
+                  "type": "number",
+                  "required": false,
+                  "default": "9"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SubscriptionRenewalTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setAutoRenew((r) => !r)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/subscription-renewal-tile/subscription-renewal-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

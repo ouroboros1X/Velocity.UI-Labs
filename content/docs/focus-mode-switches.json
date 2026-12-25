@@ -1,0 +1,149 @@
+{
+  "id": "focus-mode-switches",
+  "name": "Focus Mode Switches",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/focus-mode-switches",
+  "variants": [
+    {
+      "id": "focus-mode-switches",
+      "route": "#ui/focus-mode-switches",
+      "label": "Focus Mode Switches",
+      "description": "2x2 environment toggle grid for Do Not Disturb, Dim Lights, Focus Lock, and Airplane Mode.",
+      "source": "app/registry/focus-mode-switches/focus-mode-switches-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "FocusModeSwitches"
+          ],
+          "file": "components/velocity/widgets/controls/focus-mode-switches.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/controls/focus-mode-switches.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/focus-mode-switches",
+        "usage": "<FocusModeSwitches />",
+        "version": "0.1.0",
+        "purpose": "2x2 environment toggle grid for Do Not Disturb, Dim Lights, Focus Lock, and Airplane Mode.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/focus-mode-switches/focus-mode-switches-demo.tsx",
+          "url": "/examples/files/app/registry/focus-mode-switches/focus-mode-switches-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/controls/focus-mode-switches.tsx",
+          "url": "/examples/files/components/velocity/widgets/controls/focus-mode-switches.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/focus-mode-switches/focus-mode-switches-demo.tsx",
+          "exports": [
+            {
+              "name": "FocusModeSwitchesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/controls/focus-mode-switches.tsx",
+          "exports": [
+            {
+              "name": "FocusModeSwitches",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: FocusModeSwitchesProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "FocusModeSwitchesProps",
+              "kind": "type",
+              "signature": "export interface FocusModeSwitchesProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "FocusModeSwitches"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setActive((prev) => ({ ...prev, [id]: !prev[id] }))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/focus-mode-switches/focus-mode-switches-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

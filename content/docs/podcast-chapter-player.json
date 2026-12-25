@@ -1,0 +1,168 @@
+{
+  "id": "podcast-chapter-player",
+  "name": "Podcast Chapter Player",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/podcast-chapter-player",
+  "variants": [
+    {
+      "id": "podcast-chapter-player",
+      "route": "#ui/podcast-chapter-player",
+      "label": "Podcast Chapter Player",
+      "description": "Segmented chapter podcast player with variable playback speed and +/-15s skip controls.",
+      "source": "app/registry/podcast-chapter-player/podcast-chapter-player-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PodcastChapterPlayer"
+          ],
+          "file": "components/velocity/widgets/media/podcast-chapter-player.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/media/podcast-chapter-player.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/podcast-chapter-player",
+        "usage": "<PodcastChapterPlayer />",
+        "version": "0.1.0",
+        "purpose": "Segmented chapter podcast player with variable playback speed and +/-15s skip controls.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/podcast-chapter-player/podcast-chapter-player-demo.tsx",
+          "url": "/examples/files/app/registry/podcast-chapter-player/podcast-chapter-player-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/media/podcast-chapter-player.tsx",
+          "url": "/examples/files/components/velocity/widgets/media/podcast-chapter-player.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/podcast-chapter-player/podcast-chapter-player-demo.tsx",
+          "exports": [
+            {
+              "name": "PodcastChapterPlayerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/media/podcast-chapter-player.tsx",
+          "exports": [
+            {
+              "name": "PodcastChapterPlayer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  showTitle = \"Velocity Systems Radio · Ep. 42\",\n  className,\n}: PodcastChapterPlayerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "showTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Systems Radio · Ep. 42\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PodcastChapterPlayerProps",
+              "kind": "type",
+              "signature": "export interface PodcastChapterPlayerProps {\n  surface?: VelocityWidgetSurface\n  showTitle?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "showTitle",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Systems Radio · Ep. 42\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PodcastChapterPlayer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setSpeedIdx((i) => (i + 1) % SPEEDS.length)}",
+        "button onClick={() => setSec(idx * 600)}",
+        "VelocityWidgetAction onClick={() => setSec((s) => Math.max(0, s - 15))}",
+        "VelocityWidgetAction onClick={() => setPlaying((p) => !p)}",
+        "VelocityWidgetAction onClick={() => setSec((s) => Math.min(duration, s + 15))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/podcast-chapter-player/podcast-chapter-player-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

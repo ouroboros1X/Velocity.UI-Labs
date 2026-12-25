@@ -1,0 +1,168 @@
+{
+  "id": "schedule-board",
+  "name": "Schedule Board",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/schedule-board",
+  "variants": [
+    {
+      "id": "schedule-board",
+      "route": "#ui/schedule-board",
+      "label": "Schedule Board",
+      "description": "Interactive 2x2 daily schedule board with category filters, inline event creation, and completion toggles.",
+      "source": "app/registry/schedule-board/schedule-board-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ScheduleBoard"
+          ],
+          "file": "components/velocity/widgets/productivity/schedule-board.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/schedule-board.tsx",
+          "facts": [
+            "Local React state",
+            "Form submission handler"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/schedule-board",
+        "usage": "<ScheduleBoard />",
+        "version": "0.1.0",
+        "purpose": "Interactive 2x2 daily schedule board with category filters, inline event creation, and completion toggles.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/schedule-board/schedule-board-demo.tsx",
+          "url": "/examples/files/app/registry/schedule-board/schedule-board-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/schedule-board.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/schedule-board.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/schedule-board/schedule-board-demo.tsx",
+          "exports": [
+            {
+              "name": "ScheduleBoardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/schedule-board.tsx",
+          "exports": [
+            {
+              "name": "ScheduleBoard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", initialEvents = DEFAULT_EVENTS, className }: ScheduleBoardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "initialEvents",
+                  "type": "ScheduleEvent[]",
+                  "required": false,
+                  "default": "DEFAULT_EVENTS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ScheduleBoardProps",
+              "kind": "type",
+              "signature": "export interface ScheduleBoardProps {\n  surface?: VelocityWidgetSurface\n  initialEvents?: ScheduleEvent[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "initialEvents",
+                  "type": "ScheduleEvent[]",
+                  "required": false,
+                  "default": "DEFAULT_EVENTS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ScheduleBoard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setAdding((v) => !v)}",
+        "button onClick={() => setFilter(cat)}",
+        "form onSubmit={handleAdd}",
+        "input onChange={(e) => setTitle(e.target.value)}",
+        "input onChange={(e) => setTime(e.target.value)}",
+        "select onChange={(e) => setCategory(e.target.value as ScheduleEvent[\"category\"])}",
+        "button onClick={() =>\n              setEvents((prev) => prev.map((x) => (x.id === ev.id ? { ...x, done: !x.done } : x)))\n            }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/schedule-board/schedule-board-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

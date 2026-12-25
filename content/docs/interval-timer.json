@@ -1,0 +1,190 @@
+{
+  "id": "interval-timer",
+  "name": "Interval Timer",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/interval-timer",
+  "variants": [
+    {
+      "id": "interval-timer",
+      "route": "#ui/interval-timer",
+      "label": "Interval Timer",
+      "description": "Configurable Work/Rest HIIT sprint timer with round tracker, skip phase, and reset controls.",
+      "source": "app/registry/interval-timer/interval-timer-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "IntervalTimer"
+          ],
+          "file": "components/velocity/widgets/clocks/interval-timer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/clocks/interval-timer.tsx",
+          "facts": [
+            "Local React state",
+            "React effects",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/interval-timer",
+        "usage": "<IntervalTimer />",
+        "version": "0.1.0",
+        "purpose": "Configurable Work/Rest HIIT sprint timer with round tracker, skip phase, and reset controls.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/interval-timer/interval-timer-demo.tsx",
+          "url": "/examples/files/app/registry/interval-timer/interval-timer-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/interval-timer.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/interval-timer.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/interval-timer/interval-timer-demo.tsx",
+          "exports": [
+            {
+              "name": "IntervalTimerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/interval-timer.tsx",
+          "exports": [
+            {
+              "name": "IntervalTimer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  workSeconds = 40,\n  restSeconds = 20,\n  rounds = 6,\n  className,\n}: IntervalTimerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "workSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "restSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "rounds",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "IntervalTimerProps",
+              "kind": "type",
+              "signature": "export interface IntervalTimerProps {\n  surface?: VelocityWidgetSurface\n  workSeconds?: number\n  restSeconds?: number\n  rounds?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "workSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "40"
+                },
+                {
+                  "name": "restSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "20"
+                },
+                {
+                  "name": "rounds",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "IntervalTimer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={reset}",
+        "VelocityWidgetAction onClick={advance}",
+        "VelocityWidgetAction onClick={() => setRunning((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/interval-timer/interval-timer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

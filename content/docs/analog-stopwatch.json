@@ -1,0 +1,143 @@
+{
+  "id": "analog-stopwatch",
+  "name": "Analog Stopwatch",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/analog-stopwatch",
+  "variants": [
+    {
+      "id": "analog-stopwatch",
+      "route": "#ui/analog-stopwatch",
+      "label": "Analog Stopwatch",
+      "description": "Precision 60-tick analog dial stopwatch with sweeping second hand and tabular decimal readout.",
+      "source": "app/registry/analog-stopwatch/analog-stopwatch-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "AnalogStopwatch"
+          ],
+          "file": "components/velocity/widgets/clocks/analog-stopwatch.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/analog-stopwatch",
+        "usage": "<AnalogStopwatch />",
+        "version": "0.1.0",
+        "purpose": "Precision 60-tick analog dial stopwatch with sweeping second hand and tabular decimal readout.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/analog-stopwatch/analog-stopwatch-demo.tsx",
+          "url": "/examples/files/app/registry/analog-stopwatch/analog-stopwatch-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/clocks/analog-stopwatch.tsx",
+          "url": "/examples/files/components/velocity/widgets/clocks/analog-stopwatch.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/analog-stopwatch/analog-stopwatch-demo.tsx",
+          "exports": [
+            {
+              "name": "AnalogStopwatchDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/clocks/analog-stopwatch.tsx",
+          "exports": [
+            {
+              "name": "AnalogStopwatch",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: AnalogStopwatchProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "AnalogStopwatchProps",
+              "kind": "type",
+              "signature": "export interface AnalogStopwatchProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "AnalogStopwatch"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={sw.reset}",
+        "VelocityWidgetAction onClick={sw.toggle}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/analog-stopwatch/analog-stopwatch-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

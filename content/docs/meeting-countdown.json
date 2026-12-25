@@ -1,0 +1,174 @@
+{
+  "id": "meeting-countdown",
+  "name": "Meeting Countdown",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/meeting-countdown",
+  "variants": [
+    {
+      "id": "meeting-countdown",
+      "route": "#ui/meeting-countdown",
+      "label": "Meeting Countdown",
+      "description": "Live standup countdown tile with participant avatar stack and instant room join CTA.",
+      "source": "app/registry/meeting-countdown/meeting-countdown-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MeetingCountdown"
+          ],
+          "file": "components/velocity/widgets/productivity/meeting-countdown.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/meeting-countdown.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/meeting-countdown",
+        "usage": "<MeetingCountdown />",
+        "version": "0.1.0",
+        "purpose": "Live standup countdown tile with participant avatar stack and instant room join CTA.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/meeting-countdown/meeting-countdown-demo.tsx",
+          "url": "/examples/files/app/registry/meeting-countdown/meeting-countdown-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/meeting-countdown.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/meeting-countdown.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/meeting-countdown/meeting-countdown-demo.tsx",
+          "exports": [
+            {
+              "name": "MeetingCountdownDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/meeting-countdown.tsx",
+          "exports": [
+            {
+              "name": "MeetingCountdown",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  title = \"Velocity Sprint Demo\",\n  initialSeconds = 14 * 60 + 22,\n  className,\n}: MeetingCountdownProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Sprint Demo\""
+                },
+                {
+                  "name": "initialSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "14 * 60 + 22"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MeetingCountdownProps",
+              "kind": "type",
+              "signature": "export interface MeetingCountdownProps {\n  surface?: VelocityWidgetSurface\n  title?: string\n  initialSeconds?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Sprint Demo\""
+                },
+                {
+                  "name": "initialSeconds",
+                  "type": "number",
+                  "required": false,
+                  "default": "14 * 60 + 22"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MeetingCountdown"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setJoined((j) => !j)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/meeting-countdown/meeting-countdown-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

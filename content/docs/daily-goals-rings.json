@@ -1,0 +1,161 @@
+{
+  "id": "daily-goals-rings",
+  "name": "Daily Goals Rings",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/daily-goals-rings",
+  "variants": [
+    {
+      "id": "daily-goals-rings",
+      "route": "#ui/daily-goals-rings",
+      "label": "Daily Goals Rings",
+      "description": "Concentric animated SVG activity rings for Deep Work, Commits, and Exercise metrics.",
+      "source": "app/registry/daily-goals-rings/daily-goals-rings-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DailyGoalsRings"
+          ],
+          "file": "components/velocity/widgets/productivity/daily-goals-rings.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/daily-goals-rings.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/daily-goals-rings",
+        "usage": "<DailyGoalsRings />",
+        "version": "0.1.0",
+        "purpose": "Concentric animated SVG activity rings for Deep Work, Commits, and Exercise metrics.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/daily-goals-rings/daily-goals-rings-demo.tsx",
+          "url": "/examples/files/app/registry/daily-goals-rings/daily-goals-rings-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/daily-goals-rings.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/daily-goals-rings.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/daily-goals-rings/daily-goals-rings-demo.tsx",
+          "exports": [
+            {
+              "name": "DailyGoalsRingsDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/daily-goals-rings.tsx",
+          "exports": [
+            {
+              "name": "DailyGoalsRings",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", metrics = DEFAULT_METRICS, className }: DailyGoalsRingsProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "metrics",
+                  "type": "GoalRingMetric[]",
+                  "required": false,
+                  "default": "DEFAULT_METRICS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DailyGoalsRingsProps",
+              "kind": "type",
+              "signature": "export interface DailyGoalsRingsProps {\n  surface?: VelocityWidgetSurface\n  metrics?: GoalRingMetric[]\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "metrics",
+                  "type": "GoalRingMetric[]",
+                  "required": false,
+                  "default": "DEFAULT_METRICS"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DailyGoalsRings"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "g onClick={() => setActiveIdx(idx)}",
+        "button onClick={() => setActiveIdx(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/daily-goals-rings/daily-goals-rings-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

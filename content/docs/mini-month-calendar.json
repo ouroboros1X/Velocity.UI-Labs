@@ -1,0 +1,145 @@
+{
+  "id": "mini-month-calendar",
+  "name": "Mini Month Calendar",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/mini-month-calendar",
+  "variants": [
+    {
+      "id": "mini-month-calendar",
+      "route": "#ui/mini-month-calendar",
+      "label": "Mini Month Calendar",
+      "description": "Compact 1x1 monthly calendar tile with month navigation, today indicator, and date selection.",
+      "source": "app/registry/mini-month-calendar/mini-month-calendar-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MiniMonthCalendar"
+          ],
+          "file": "components/velocity/widgets/calendars/mini-month-calendar.tsx"
+        }
+      ],
+      "sourceFacts": [],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/mini-month-calendar",
+        "usage": "<MiniMonthCalendar />",
+        "version": "0.1.0",
+        "purpose": "Compact 1x1 monthly calendar tile with month navigation, today indicator, and date selection.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/mini-month-calendar/mini-month-calendar-demo.tsx",
+          "url": "/examples/files/app/registry/mini-month-calendar/mini-month-calendar-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/calendars/mini-month-calendar.tsx",
+          "url": "/examples/files/components/velocity/widgets/calendars/mini-month-calendar.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mini-month-calendar/mini-month-calendar-demo.tsx",
+          "exports": [
+            {
+              "name": "MiniMonthCalendarDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/calendars/mini-month-calendar.tsx",
+          "exports": [
+            {
+              "name": "MiniMonthCalendar",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: MiniMonthCalendarProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MiniMonthCalendarProps",
+              "kind": "type",
+              "signature": "export interface MiniMonthCalendarProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MiniMonthCalendar"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={cal.goToday}",
+        "VelocityWidgetAction onClick={cal.prevMonth}",
+        "VelocityWidgetAction onClick={cal.nextMonth}",
+        "button onClick={() => cal.selectDate(c.date)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mini-month-calendar/mini-month-calendar-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

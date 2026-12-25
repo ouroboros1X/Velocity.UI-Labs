@@ -92,6 +92,7 @@ const icons: Record<string, LucideIcon> = {
   Effects: WandSparkles,
   Layout: LayoutDashboard,
   Messaging: AlignLeft,
+  Widgets: LayoutGrid,
   "3D": Box,
   "AI assistants": Sparkles,
   Tables: Table2,

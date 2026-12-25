@@ -1,0 +1,151 @@
+{
+  "id": "portfolio-allocation-donut",
+  "name": "Portfolio Allocation Donut",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/portfolio-allocation-donut",
+  "variants": [
+    {
+      "id": "portfolio-allocation-donut",
+      "route": "#ui/portfolio-allocation-donut",
+      "label": "Portfolio Allocation Donut",
+      "description": "Interactive SVG asset allocation donut chart with slice inspection and CSV export.",
+      "source": "app/registry/portfolio-allocation-donut/portfolio-allocation-donut-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "PortfolioAllocationDonut"
+          ],
+          "file": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/portfolio-allocation-donut",
+        "usage": "<PortfolioAllocationDonut />",
+        "version": "0.1.0",
+        "purpose": "Interactive SVG asset allocation donut chart with slice inspection and CSV export.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/portfolio-allocation-donut/portfolio-allocation-donut-demo.tsx",
+          "url": "/examples/files/app/registry/portfolio-allocation-donut/portfolio-allocation-donut-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx",
+          "url": "/examples/files/components/velocity/widgets/finance/portfolio-allocation-donut.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/portfolio-allocation-donut/portfolio-allocation-donut-demo.tsx",
+          "exports": [
+            {
+              "name": "PortfolioAllocationDonutDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/finance/portfolio-allocation-donut.tsx",
+          "exports": [
+            {
+              "name": "PortfolioAllocationDonut",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: PortfolioAllocationDonutProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "PortfolioAllocationDonutProps",
+              "kind": "type",
+              "signature": "export interface PortfolioAllocationDonutProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "PortfolioAllocationDonut"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() =>\n            exportCsv(\n              \"velocity-portfolio\",\n              SLICES.map((s) => ({ asset: s.name, share_pct: s.pct, value: s.amount })),\n            )\n          }",
+        "circle onClick={() => setActive(idx)}",
+        "button onClick={() => setActive(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/portfolio-allocation-donut/portfolio-allocation-donut-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

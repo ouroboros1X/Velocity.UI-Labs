@@ -1,0 +1,149 @@
+{
+  "id": "wind-compass-dial",
+  "name": "Wind Compass Dial",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/wind-compass-dial",
+  "variants": [
+    {
+      "id": "wind-compass-dial",
+      "route": "#ui/wind-compass-dial",
+      "label": "Wind Compass Dial",
+      "description": "Directional wind vector dial with live km/h or mph toggle and gust speed readout.",
+      "source": "app/registry/wind-compass-dial/wind-compass-dial-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WindCompassDial"
+          ],
+          "file": "components/velocity/widgets/weather/wind-compass-dial.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/weather/wind-compass-dial.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/wind-compass-dial",
+        "usage": "<WindCompassDial />",
+        "version": "0.1.0",
+        "purpose": "Directional wind vector dial with live km/h or mph toggle and gust speed readout.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/wind-compass-dial/wind-compass-dial-demo.tsx",
+          "url": "/examples/files/app/registry/wind-compass-dial/wind-compass-dial-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/weather/wind-compass-dial.tsx",
+          "url": "/examples/files/components/velocity/widgets/weather/wind-compass-dial.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/wind-compass-dial/wind-compass-dial-demo.tsx",
+          "exports": [
+            {
+              "name": "WindCompassDialDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/weather/wind-compass-dial.tsx",
+          "exports": [
+            {
+              "name": "WindCompassDial",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: WindCompassDialProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WindCompassDialProps",
+              "kind": "type",
+              "signature": "export interface WindCompassDialProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WindCompassDial"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setUnit((u) => (u === \"km/h\" ? \"mph\" : \"km/h\"))}",
+        "button onClick={() => setIdx((i) => (i + 1) % DIRECTIONS.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/wind-compass-dial/wind-compass-dial-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

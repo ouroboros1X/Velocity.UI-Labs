@@ -1,0 +1,177 @@
+{
+  "id": "quick-note-pad",
+  "name": "Quick Note Pad",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/quick-note-pad",
+  "variants": [
+    {
+      "id": "quick-note-pad",
+      "route": "#ui/quick-note-pad",
+      "label": "Quick Note Pad",
+      "description": "Editable scratchpad tile with pin toggle, live character counter, and one-click copy.",
+      "source": "app/registry/quick-note-pad/quick-note-pad-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QuickNotePad"
+          ],
+          "file": "components/velocity/widgets/productivity/quick-note-pad.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/productivity/quick-note-pad.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/quick-note-pad",
+        "usage": "<QuickNotePad />",
+        "version": "0.1.0",
+        "purpose": "Editable scratchpad tile with pin toggle, live character counter, and one-click copy.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/quick-note-pad/quick-note-pad-demo.tsx",
+          "url": "/examples/files/app/registry/quick-note-pad/quick-note-pad-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/productivity/quick-note-pad.tsx",
+          "url": "/examples/files/components/velocity/widgets/productivity/quick-note-pad.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/quick-note-pad/quick-note-pad-demo.tsx",
+          "exports": [
+            {
+              "name": "QuickNotePadDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/productivity/quick-note-pad.tsx",
+          "exports": [
+            {
+              "name": "QuickNotePad",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  size = \"sm\",\n  surface = \"obsidian\",\n  defaultNote = \"Velocity Widgets launch checklist:\\n• Verify tabular-nums\\n• Test light & dark borders\",\n  className,\n}: QuickNotePadProps)",
+              "fields": [
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"sm\""
+                },
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "defaultNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Widgets launch checklist:\\n• Verify tabular-nums\\n• Test light & dark borders\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "QuickNotePadProps",
+              "kind": "type",
+              "signature": "export interface QuickNotePadProps {\n  size?: \"sm\" | \"md\"\n  surface?: VelocityWidgetSurface\n  defaultNote?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\"",
+                  "required": false,
+                  "default": "\"sm\""
+                },
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "defaultNote",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Velocity Widgets launch checklist:\\n• Verify tabular-nums\\n• Test light & dark borders\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QuickNotePad"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setPinned((p) => !p)}",
+        "VelocityWidgetAction onClick={handleCopy}",
+        "textarea onChange={(e) => setNote(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/quick-note-pad/quick-note-pad-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
