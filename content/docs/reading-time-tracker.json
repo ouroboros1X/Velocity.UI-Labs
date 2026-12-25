@@ -1,0 +1,173 @@
+{
+  "id": "reading-time-tracker",
+  "name": "Reading Time Tracker",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/reading-time-tracker",
+  "variants": [
+    {
+      "id": "reading-time-tracker",
+      "route": "#ui/reading-time-tracker",
+      "label": "Reading Time Tracker",
+      "description": "Book reading tracker with page progress bar and quick +10 pages logger.",
+      "source": "app/registry/reading-time-tracker/reading-time-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ReadingTimeTracker"
+          ],
+          "file": "components/velocity/widgets/study/reading-time-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/study/reading-time-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/reading-time-tracker",
+        "usage": "<ReadingTimeTracker />",
+        "version": "0.1.0",
+        "purpose": "Book reading tracker with page progress bar and quick +10 pages logger.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/reading-time-tracker/reading-time-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/reading-time-tracker/reading-time-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/study/reading-time-tracker.tsx",
+          "url": "/examples/files/components/velocity/widgets/study/reading-time-tracker.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/reading-time-tracker/reading-time-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "ReadingTimeTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/study/reading-time-tracker.tsx",
+          "exports": [
+            {
+              "name": "ReadingTimeTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  title = \"Designing Data-Intensive Apps\",\n  totalPages = 320,\n  className,\n}: ReadingTimeTrackerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Designing Data-Intensive Apps\""
+                },
+                {
+                  "name": "totalPages",
+                  "type": "number",
+                  "required": false,
+                  "default": "320"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ReadingTimeTrackerProps",
+              "kind": "type",
+              "signature": "export interface ReadingTimeTrackerProps {\n  surface?: VelocityWidgetSurface\n  title?: string\n  totalPages?: number\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Designing Data-Intensive Apps\""
+                },
+                {
+                  "name": "totalPages",
+                  "type": "number",
+                  "required": false,
+                  "default": "320"
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ReadingTimeTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setPage((p) => Math.min(totalPages, p + 10))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/reading-time-tracker/reading-time-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

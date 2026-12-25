@@ -1,0 +1,164 @@
+{
+  "id": "qr-code-generator-tile",
+  "name": "QR Code Generator Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/qr-code-generator-tile",
+  "variants": [
+    {
+      "id": "qr-code-generator-tile",
+      "route": "#ui/qr-code-generator-tile",
+      "label": "QR Code Generator Tile",
+      "description": "Deterministic live QR matrix tile that regenerates as you type and copies target URLs.",
+      "source": "app/registry/qr-code-generator-tile/qr-code-generator-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "QrCodeGeneratorTile"
+          ],
+          "file": "components/velocity/widgets/utilities/qr-code-generator-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/utilities/qr-code-generator-tile.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/qr-code-generator-tile",
+        "usage": "<QrCodeGeneratorTile />",
+        "version": "0.1.0",
+        "purpose": "Deterministic live QR matrix tile that regenerates as you type and copies target URLs.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/qr-code-generator-tile/qr-code-generator-tile-demo.tsx",
+          "url": "/examples/files/app/registry/qr-code-generator-tile/qr-code-generator-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/utilities/qr-code-generator-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/utilities/qr-code-generator-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/qr-code-generator-tile/qr-code-generator-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "QrCodeGeneratorTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/utilities/qr-code-generator-tile.tsx",
+          "exports": [
+            {
+              "name": "QrCodeGeneratorTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  defaultUrl = \"velocityui.dev\",\n}: QrCodeGeneratorTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultUrl",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocityui.dev\""
+                }
+              ]
+            },
+            {
+              "name": "QrCodeGeneratorTileProps",
+              "kind": "type",
+              "signature": "export interface QrCodeGeneratorTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  defaultUrl?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "defaultUrl",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"velocityui.dev\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "QrCodeGeneratorTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={handleCopy}",
+        "input onChange={(e) => setUrl(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/qr-code-generator-tile/qr-code-generator-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

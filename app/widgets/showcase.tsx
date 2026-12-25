@@ -135,6 +135,64 @@ import {
   WebhookDeliveryLog,
   ActiveSessionsMap,
   ChangelogReleaseTile,
+  // 17. E-Commerce & Storefront (7)
+  FlashSaleCountdown,
+  CartSummaryMini,
+  ProductRatingBreakdown,
+  InventoryStockAlert,
+  LiveOrdersTicker,
+  ReturnRateGauge,
+  CouponRedemptionCard,
+  // 18. Study, Learning & Academic (6)
+  FlashcardFlipTile,
+  ExamCountdownCard,
+  CourseProgressTracker,
+  StudyStreakFlame,
+  ReadingTimeTracker,
+  GpaGradeCalculator,
+  // 19. Cybersecurity, Auth & Privacy (6)
+  Totp2faCodeTile,
+  PasswordStrengthLab,
+  VpnTunnelSwitch,
+  ActiveApiKeysCard,
+  ThreatShieldCounter,
+  SessionAuditLog,
+  // 20. Database, Cloud & DevOps (7)
+  DbQueryLatencyCard,
+  RedisCacheHitRing,
+  DockerContainersTile,
+  CloudSpendMeter,
+  CronJobScheduler,
+  EdgeRegionStatus,
+  LogStreamMini,
+  // 21. Content, Writing & Publishing (6)
+  WordCountGoalRing,
+  NewsletterGrowthCard,
+  SocialPostScheduler,
+  MarkdownLivePreview,
+  SeoHealthScore,
+  BookmarkVaultTile,
+  // 22. Mobility, EV & Automotive (6)
+  EvBatteryRangeCard,
+  TirePressureGrid,
+  TripOdometerTile,
+  VehicleClimateRemote,
+  ChargingCostSummary,
+  SpeedometerArcGauge,
+  // 23. Food, Coffee & Lifestyle (6)
+  CaffeineIntakeTracker,
+  MacroNutritionRings,
+  PourOverBrewTimer,
+  MoodJournalCheckin,
+  PlantWateringReminder,
+  FastingWindowRing,
+  // 24. Utilities, Calculators & Mini Apps (6)
+  MiniCalculatorTile,
+  UnitConverterMini,
+  DiceCoinRandomizer,
+  QrCodeGeneratorTile,
+  WhiteNoiseMixer,
+  KeyboardShortcutDeck,
 } from "@/components/velocity/widgets"
 import { cn } from "@/lib/utils"
 
@@ -164,6 +222,14 @@ const CATEGORIES = [
   "Design, Color & Creator Tools",
   "Sports, Gaming & Esports",
   "SaaS Operations & Support",
+  "E-Commerce & Storefront",
+  "Study, Learning & Academic",
+  "Cybersecurity, Auth & Privacy",
+  "Database, Cloud & DevOps",
+  "Content, Writing & Publishing",
+  "Mobility, EV & Automotive",
+  "Food, Coffee & Lifestyle",
+  "Utilities, Calculators & Mini Apps",
 ] as const
 
 const WIDGETS: WidgetEntry[] = [
@@ -298,6 +364,72 @@ const WIDGETS: WidgetEntry[] = [
   { slug: "webhook-delivery-log", name: "Webhook Delivery Log", catDir: "saas-ops", category: "SaaS Operations & Support", span: "md", render: (s) => <WebhookDeliveryLog surface={s} /> },
   { slug: "active-sessions-map", name: "Active Sessions Map", catDir: "saas-ops", category: "SaaS Operations & Support", span: "sm", render: (s) => <ActiveSessionsMap surface={s} /> },
   { slug: "changelog-release-tile", name: "Changelog Release Tile", catDir: "saas-ops", category: "SaaS Operations & Support", span: "md", render: (s) => <ChangelogReleaseTile surface={s} /> },
+
+  // 17. E-Commerce & Storefront (7)
+  { slug: "flash-sale-countdown", name: "Flash Sale Countdown", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "md", render: (s) => <FlashSaleCountdown surface={s} /> },
+  { slug: "cart-summary-mini", name: "Cart Summary Mini", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "sm", render: (s) => <CartSummaryMini surface={s} /> },
+  { slug: "product-rating-breakdown", name: "Product Rating Breakdown", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "md", render: (s) => <ProductRatingBreakdown surface={s} /> },
+  { slug: "inventory-stock-alert", name: "Inventory Stock Alert", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "sm", render: (s) => <InventoryStockAlert surface={s} /> },
+  { slug: "live-orders-ticker", name: "Live Orders Ticker", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "md", render: (s) => <LiveOrdersTicker surface={s} /> },
+  { slug: "return-rate-gauge", name: "Return Rate Gauge", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "sm", render: (s) => <ReturnRateGauge surface={s} /> },
+  { slug: "coupon-redemption-card", name: "Coupon Redemption Card", catDir: "ecommerce", category: "E-Commerce & Storefront", span: "md", render: (s) => <CouponRedemptionCard surface={s} /> },
+
+  // 18. Study, Learning & Academic (6)
+  { slug: "flashcard-flip-tile", name: "Flashcard Flip Tile", catDir: "study", category: "Study, Learning & Academic", span: "md", render: (s) => <FlashcardFlipTile surface={s} /> },
+  { slug: "exam-countdown-card", name: "Exam Countdown Card", catDir: "study", category: "Study, Learning & Academic", span: "sm", render: (s) => <ExamCountdownCard surface={s} /> },
+  { slug: "course-progress-tracker", name: "Course Progress Tracker", catDir: "study", category: "Study, Learning & Academic", span: "md", render: (s) => <CourseProgressTracker surface={s} /> },
+  { slug: "study-streak-flame", name: "Study Streak Flame", catDir: "study", category: "Study, Learning & Academic", span: "sm", render: (s) => <StudyStreakFlame surface={s} /> },
+  { slug: "reading-time-tracker", name: "Reading Time Tracker", catDir: "study", category: "Study, Learning & Academic", span: "md", render: (s) => <ReadingTimeTracker surface={s} /> },
+  { slug: "gpa-grade-calculator", name: "GPA Grade Calculator", catDir: "study", category: "Study, Learning & Academic", span: "sm", render: (s) => <GpaGradeCalculator surface={s} /> },
+
+  // 19. Cybersecurity, Auth & Privacy (6)
+  { slug: "totp-2fa-code-tile", name: "TOTP 2FA Code Tile", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "sm", render: (s) => <Totp2faCodeTile surface={s} /> },
+  { slug: "password-strength-lab", name: "Password Strength Lab", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "md", render: (s) => <PasswordStrengthLab surface={s} /> },
+  { slug: "vpn-tunnel-switch", name: "VPN Tunnel Switch", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "sm", render: (s) => <VpnTunnelSwitch surface={s} /> },
+  { slug: "active-api-keys-card", name: "Active API Keys Card", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "md", render: (s) => <ActiveApiKeysCard surface={s} /> },
+  { slug: "threat-shield-counter", name: "Threat Shield Counter", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "sm", render: (s) => <ThreatShieldCounter surface={s} /> },
+  { slug: "session-audit-log", name: "Session Audit Log", catDir: "security", category: "Cybersecurity, Auth & Privacy", span: "lg", render: (s) => <SessionAuditLog surface={s} /> },
+
+  // 20. Database, Cloud & DevOps (7)
+  { slug: "db-query-latency-card", name: "DB Query Latency Card", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "md", render: (s) => <DbQueryLatencyCard surface={s} /> },
+  { slug: "redis-cache-hit-ring", name: "Redis Cache Hit Ring", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "sm", render: (s) => <RedisCacheHitRing surface={s} /> },
+  { slug: "docker-containers-tile", name: "Docker Containers Tile", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "lg", render: (s) => <DockerContainersTile surface={s} /> },
+  { slug: "cloud-spend-meter", name: "Cloud Spend Meter", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "md", render: (s) => <CloudSpendMeter surface={s} /> },
+  { slug: "cron-job-scheduler", name: "Cron Job Scheduler", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "md", render: (s) => <CronJobScheduler surface={s} /> },
+  { slug: "edge-region-status", name: "Edge Region Status", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "sm", render: (s) => <EdgeRegionStatus surface={s} /> },
+  { slug: "log-stream-mini", name: "Log Stream Mini", catDir: "database-cloud", category: "Database, Cloud & DevOps", span: "lg", render: (s) => <LogStreamMini surface={s} /> },
+
+  // 21. Content, Writing & Publishing (6)
+  { slug: "word-count-goal-ring", name: "Word Count Goal Ring", catDir: "publishing", category: "Content, Writing & Publishing", span: "sm", render: (s) => <WordCountGoalRing surface={s} /> },
+  { slug: "newsletter-growth-card", name: "Newsletter Growth Card", catDir: "publishing", category: "Content, Writing & Publishing", span: "md", render: (s) => <NewsletterGrowthCard surface={s} /> },
+  { slug: "social-post-scheduler", name: "Social Post Scheduler", catDir: "publishing", category: "Content, Writing & Publishing", span: "lg", render: (s) => <SocialPostScheduler surface={s} /> },
+  { slug: "markdown-live-preview", name: "Markdown Live Preview", catDir: "publishing", category: "Content, Writing & Publishing", span: "md", render: (s) => <MarkdownLivePreview surface={s} /> },
+  { slug: "seo-health-score", name: "SEO Health Score", catDir: "publishing", category: "Content, Writing & Publishing", span: "sm", render: (s) => <SeoHealthScore surface={s} /> },
+  { slug: "bookmark-vault-tile", name: "Bookmark Vault Tile", catDir: "publishing", category: "Content, Writing & Publishing", span: "md", render: (s) => <BookmarkVaultTile surface={s} /> },
+
+  // 22. Mobility, EV & Automotive (6)
+  { slug: "ev-battery-range-card", name: "EV Battery Range Card", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "md", render: (s) => <EvBatteryRangeCard surface={s} /> },
+  { slug: "tire-pressure-grid", name: "Tire Pressure Grid", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "sm", render: (s) => <TirePressureGrid surface={s} /> },
+  { slug: "trip-odometer-tile", name: "Trip Odometer Tile", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "md", render: (s) => <TripOdometerTile surface={s} /> },
+  { slug: "vehicle-climate-remote", name: "Vehicle Climate Remote", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "sm", render: (s) => <VehicleClimateRemote surface={s} /> },
+  { slug: "charging-cost-summary", name: "Charging Cost Summary", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "sm", render: (s) => <ChargingCostSummary surface={s} /> },
+  { slug: "speedometer-arc-gauge", name: "Speedometer Arc Gauge", catDir: "mobility-ev", category: "Mobility, EV & Automotive", span: "sm", render: (s) => <SpeedometerArcGauge surface={s} /> },
+
+  // 23. Food, Coffee & Lifestyle (6)
+  { slug: "caffeine-intake-tracker", name: "Caffeine Intake Tracker", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "sm", render: (s) => <CaffeineIntakeTracker surface={s} /> },
+  { slug: "macro-nutrition-rings", name: "Macro Nutrition Rings", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "md", render: (s) => <MacroNutritionRings surface={s} /> },
+  { slug: "pour-over-brew-timer", name: "Pour Over Brew Timer", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "sm", render: (s) => <PourOverBrewTimer surface={s} /> },
+  { slug: "mood-journal-checkin", name: "Mood Journal Checkin", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "sm", render: (s) => <MoodJournalCheckin surface={s} /> },
+  { slug: "plant-watering-reminder", name: "Plant Watering Reminder", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "md", render: (s) => <PlantWateringReminder surface={s} /> },
+  { slug: "fasting-window-ring", name: "Fasting Window Ring", catDir: "food-lifestyle", category: "Food, Coffee & Lifestyle", span: "sm", render: (s) => <FastingWindowRing surface={s} /> },
+
+  // 24. Utilities, Calculators & Mini Apps (6)
+  { slug: "mini-calculator-tile", name: "Mini Calculator Tile", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "sm", render: (s) => <MiniCalculatorTile surface={s} /> },
+  { slug: "unit-converter-mini", name: "Unit Converter Mini", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "md", render: (s) => <UnitConverterMini surface={s} /> },
+  { slug: "dice-coin-randomizer", name: "Dice Coin Randomizer", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "sm", render: (s) => <DiceCoinRandomizer surface={s} /> },
+  { slug: "qr-code-generator-tile", name: "QR Code Generator Tile", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "sm", render: (s) => <QrCodeGeneratorTile surface={s} /> },
+  { slug: "white-noise-mixer", name: "White Noise Mixer", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "md", render: (s) => <WhiteNoiseMixer surface={s} /> },
+  { slug: "keyboard-shortcut-deck", name: "Keyboard Shortcut Deck", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "md", render: (s) => <KeyboardShortcutDeck surface={s} /> },
 ]
 
 function CopyLine({ command }: { command: string }) {
@@ -410,7 +542,7 @@ export function WidgetsShowcase() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 100 widgets..."
+                placeholder="Filter 150 widgets..."
                 className="h-8 w-48 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-zinc-100/80 dark:bg-white/[0.04] pl-8 pr-3 text-xs outline-none focus:border-emerald-500"
               />
             </div>
@@ -463,7 +595,7 @@ export function WidgetsShowcase() {
 
           <div className="space-y-1">
             <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              16 Widget Categories
+              24 Widget Categories
             </div>
             {CATEGORIES.map((cat) => {
               const count = WIDGETS.filter((w) => w.category === cat).length
@@ -492,7 +624,7 @@ export function WidgetsShowcase() {
             <div className="space-y-2 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-500">
                 <LayoutGrid className="h-3.5 w-3.5" />
-                Velocity Widgets · 100 Interactive Tiles
+                Velocity Widgets · 150 Interactive Tiles
               </span>
               <h1 className="text-3xl font-bold tracking-tight">
                 {showSavedOnly ? "Saved Widgets" : category === "All" ? "Bento Widgets Showcase" : category}

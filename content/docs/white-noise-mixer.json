@@ -1,0 +1,150 @@
+{
+  "id": "white-noise-mixer",
+  "name": "White Noise Mixer",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/white-noise-mixer",
+  "variants": [
+    {
+      "id": "white-noise-mixer",
+      "route": "#ui/white-noise-mixer",
+      "label": "White Noise Mixer",
+      "description": "Three-channel ambient sound mixer for Rain, Fireplace, and Ocean focus layers.",
+      "source": "app/registry/white-noise-mixer/white-noise-mixer-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WhiteNoiseMixer"
+          ],
+          "file": "components/velocity/widgets/utilities/white-noise-mixer.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/utilities/white-noise-mixer.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/white-noise-mixer",
+        "usage": "<WhiteNoiseMixer />",
+        "version": "0.1.0",
+        "purpose": "Three-channel ambient sound mixer for Rain, Fireplace, and Ocean focus layers.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/white-noise-mixer/white-noise-mixer-demo.tsx",
+          "url": "/examples/files/app/registry/white-noise-mixer/white-noise-mixer-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/utilities/white-noise-mixer.tsx",
+          "url": "/examples/files/components/velocity/widgets/utilities/white-noise-mixer.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/white-noise-mixer/white-noise-mixer-demo.tsx",
+          "exports": [
+            {
+              "name": "WhiteNoiseMixerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/utilities/white-noise-mixer.tsx",
+          "exports": [
+            {
+              "name": "WhiteNoiseMixer",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: WhiteNoiseMixerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "WhiteNoiseMixerProps",
+              "kind": "type",
+              "signature": "export interface WhiteNoiseMixerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WhiteNoiseMixer"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setPlaying((p) => !p)}",
+        "input onChange={(e) =>\n                  setLevels((prev) => ({\n                    ...prev,\n                    [ch.key]: Number(e.target.value),\n                  }))\n                }"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/white-noise-mixer/white-noise-mixer-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "session-audit-log",
+  "name": "Session Audit Log",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/session-audit-log",
+  "variants": [
+    {
+      "id": "session-audit-log",
+      "route": "#ui/session-audit-log",
+      "label": "Session Audit Log",
+      "description": "Active device session log with OS indicators and instant session revoke actions.",
+      "source": "app/registry/session-audit-log/session-audit-log-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SessionAuditLog"
+          ],
+          "file": "components/velocity/widgets/security/session-audit-log.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/security/session-audit-log.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/session-audit-log",
+        "usage": "<SessionAuditLog />",
+        "version": "0.1.0",
+        "purpose": "Active device session log with OS indicators and instant session revoke actions.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/session-audit-log/session-audit-log-demo.tsx",
+          "url": "/examples/files/app/registry/session-audit-log/session-audit-log-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/security/session-audit-log.tsx",
+          "url": "/examples/files/components/velocity/widgets/security/session-audit-log.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/session-audit-log/session-audit-log-demo.tsx",
+          "exports": [
+            {
+              "name": "SessionAuditLogDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/security/session-audit-log.tsx",
+          "exports": [
+            {
+              "name": "SessionAuditLog",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: SessionAuditLogProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SessionAuditLogProps",
+              "kind": "type",
+              "signature": "export interface SessionAuditLogProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SessionAuditLog"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setSessions((prev) => prev.filter((x) => x.id !== s.id))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/session-audit-log/session-audit-log-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

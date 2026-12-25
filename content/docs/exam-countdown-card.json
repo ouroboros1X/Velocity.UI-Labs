@@ -1,0 +1,185 @@
+{
+  "id": "exam-countdown-card",
+  "name": "Exam Countdown Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/exam-countdown-card",
+  "variants": [
+    {
+      "id": "exam-countdown-card",
+      "route": "#ui/exam-countdown-card",
+      "label": "Exam Countdown Card",
+      "description": "Exam countdown tile displaying days remaining, syllabus readiness ring, and target date.",
+      "source": "app/registry/exam-countdown-card/exam-countdown-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ExamCountdownCard"
+          ],
+          "file": "components/velocity/widgets/study/exam-countdown-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/study/exam-countdown-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/exam-countdown-card",
+        "usage": "<ExamCountdownCard />",
+        "version": "0.1.0",
+        "purpose": "Exam countdown tile displaying days remaining, syllabus readiness ring, and target date.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/exam-countdown-card/exam-countdown-card-demo.tsx",
+          "url": "/examples/files/app/registry/exam-countdown-card/exam-countdown-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/study/exam-countdown-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/study/exam-countdown-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/exam-countdown-card/exam-countdown-card-demo.tsx",
+          "exports": [
+            {
+              "name": "ExamCountdownCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/study/exam-countdown-card.tsx",
+          "exports": [
+            {
+              "name": "ExamCountdownCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  subject = \"Systems Design\",\n  daysLeft = 11,\n  targetDate = \"Jan 05, 2027\",\n  className,\n}: ExamCountdownCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "subject",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Systems Design\""
+                },
+                {
+                  "name": "daysLeft",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                },
+                {
+                  "name": "targetDate",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Jan 05, 2027\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ExamCountdownCardProps",
+              "kind": "type",
+              "signature": "export interface ExamCountdownCardProps {\n  surface?: VelocityWidgetSurface\n  subject?: string\n  daysLeft?: number\n  targetDate?: string\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "subject",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Systems Design\""
+                },
+                {
+                  "name": "daysLeft",
+                  "type": "number",
+                  "required": false,
+                  "default": "11"
+                },
+                {
+                  "name": "targetDate",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Jan 05, 2027\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ExamCountdownCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setReadiness((v) => (v >= 96 ? 68 : v + 8))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/exam-countdown-card/exam-countdown-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

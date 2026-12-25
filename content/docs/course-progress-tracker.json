@@ -1,0 +1,150 @@
+{
+  "id": "course-progress-tracker",
+  "name": "Course Progress Tracker",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/course-progress-tracker",
+  "variants": [
+    {
+      "id": "course-progress-tracker",
+      "route": "#ui/course-progress-tracker",
+      "label": "Course Progress Tracker",
+      "description": "Interactive curriculum module checklist tracking completion percentage and resume action.",
+      "source": "app/registry/course-progress-tracker/course-progress-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CourseProgressTracker"
+          ],
+          "file": "components/velocity/widgets/study/course-progress-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/study/course-progress-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/course-progress-tracker",
+        "usage": "<CourseProgressTracker />",
+        "version": "0.1.0",
+        "purpose": "Interactive curriculum module checklist tracking completion percentage and resume action.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/course-progress-tracker/course-progress-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/course-progress-tracker/course-progress-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/study/course-progress-tracker.tsx",
+          "url": "/examples/files/components/velocity/widgets/study/course-progress-tracker.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/course-progress-tracker/course-progress-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "CourseProgressTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/study/course-progress-tracker.tsx",
+          "exports": [
+            {
+              "name": "CourseProgressTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: CourseProgressTrackerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "CourseProgressTrackerProps",
+              "kind": "type",
+              "signature": "export interface CourseProgressTrackerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CourseProgressTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setMods((prev) => prev.map((m) => ({ ...m, done: true })))}",
+        "button onClick={() => setMods((prev) => prev.map((x) => (x.id === m.id ? { ...x, done: !x.done } : x)))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/course-progress-tracker/course-progress-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

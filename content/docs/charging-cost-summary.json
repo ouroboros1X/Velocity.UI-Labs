@@ -1,0 +1,149 @@
+{
+  "id": "charging-cost-summary",
+  "name": "Charging Cost Summary",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/charging-cost-summary",
+  "variants": [
+    {
+      "id": "charging-cost-summary",
+      "route": "#ui/charging-cost-summary",
+      "label": "Charging Cost Summary",
+      "description": "EV charging spend breakdown comparing home vs DC fast-charging energy share.",
+      "source": "app/registry/charging-cost-summary/charging-cost-summary-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ChargingCostSummary"
+          ],
+          "file": "components/velocity/widgets/mobility-ev/charging-cost-summary.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/mobility-ev/charging-cost-summary.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/charging-cost-summary",
+        "usage": "<ChargingCostSummary />",
+        "version": "0.1.0",
+        "purpose": "EV charging spend breakdown comparing home vs DC fast-charging energy share.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/charging-cost-summary/charging-cost-summary-demo.tsx",
+          "url": "/examples/files/app/registry/charging-cost-summary/charging-cost-summary-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/mobility-ev/charging-cost-summary.tsx",
+          "url": "/examples/files/components/velocity/widgets/mobility-ev/charging-cost-summary.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/charging-cost-summary/charging-cost-summary-demo.tsx",
+          "exports": [
+            {
+              "name": "ChargingCostSummaryDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/mobility-ev/charging-cost-summary.tsx",
+          "exports": [
+            {
+              "name": "ChargingCostSummary",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ChargingCostSummaryProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ChargingCostSummaryProps",
+              "kind": "type",
+              "signature": "export interface ChargingCostSummaryProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ChargingCostSummary"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setView((v) => (v === \"Monthly\" ? \"Session\" : \"Monthly\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/charging-cost-summary/charging-cost-summary-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "threat-shield-counter",
+  "name": "Threat Shield Counter",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/threat-shield-counter",
+  "variants": [
+    {
+      "id": "threat-shield-counter",
+      "route": "#ui/threat-shield-counter",
+      "label": "Threat Shield Counter",
+      "description": "Blocked threat counter with risk posture badge and mitigated spike sparkline.",
+      "source": "app/registry/threat-shield-counter/threat-shield-counter-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ThreatShieldCounter"
+          ],
+          "file": "components/velocity/widgets/security/threat-shield-counter.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/security/threat-shield-counter.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/threat-shield-counter",
+        "usage": "<ThreatShieldCounter />",
+        "version": "0.1.0",
+        "purpose": "Blocked threat counter with risk posture badge and mitigated spike sparkline.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/threat-shield-counter/threat-shield-counter-demo.tsx",
+          "url": "/examples/files/app/registry/threat-shield-counter/threat-shield-counter-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/security/threat-shield-counter.tsx",
+          "url": "/examples/files/components/velocity/widgets/security/threat-shield-counter.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/threat-shield-counter/threat-shield-counter-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreatShieldCounterDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/security/threat-shield-counter.tsx",
+          "exports": [
+            {
+              "name": "ThreatShieldCounter",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ThreatShieldCounterProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreatShieldCounterProps",
+              "kind": "type",
+              "signature": "export interface ThreatShieldCounterProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreatShieldCounter"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setBlocked((b) => b + 12)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/threat-shield-counter/threat-shield-counter-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

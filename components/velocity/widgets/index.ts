@@ -131,3 +131,69 @@ export * from "./saas-ops/feature-flag-toggles"
 export * from "./saas-ops/webhook-delivery-log"
 export * from "./saas-ops/active-sessions-map"
 export * from "./saas-ops/changelog-release-tile"
+
+// 17. E-Commerce & Storefront (7)
+export * from "./ecommerce/flash-sale-countdown"
+export * from "./ecommerce/cart-summary-mini"
+export * from "./ecommerce/product-rating-breakdown"
+export * from "./ecommerce/inventory-stock-alert"
+export * from "./ecommerce/live-orders-ticker"
+export * from "./ecommerce/return-rate-gauge"
+export * from "./ecommerce/coupon-redemption-card"
+
+// 18. Study, Learning & Academic (6)
+export * from "./study/flashcard-flip-tile"
+export * from "./study/exam-countdown-card"
+export * from "./study/course-progress-tracker"
+export * from "./study/study-streak-flame"
+export * from "./study/reading-time-tracker"
+export * from "./study/gpa-grade-calculator"
+
+// 19. Cybersecurity, Auth & Privacy (6)
+export * from "./security/totp-2fa-code-tile"
+export * from "./security/password-strength-lab"
+export * from "./security/vpn-tunnel-switch"
+export * from "./security/active-api-keys-card"
+export * from "./security/threat-shield-counter"
+export * from "./security/session-audit-log"
+
+// 20. Database, Cloud & DevOps (7)
+export * from "./database-cloud/db-query-latency-card"
+export * from "./database-cloud/redis-cache-hit-ring"
+export * from "./database-cloud/docker-containers-tile"
+export * from "./database-cloud/cloud-spend-meter"
+export * from "./database-cloud/cron-job-scheduler"
+export * from "./database-cloud/edge-region-status"
+export * from "./database-cloud/log-stream-mini"
+
+// 21. Content, Writing & Publishing (6)
+export * from "./publishing/word-count-goal-ring"
+export * from "./publishing/newsletter-growth-card"
+export * from "./publishing/social-post-scheduler"
+export * from "./publishing/markdown-live-preview"
+export * from "./publishing/seo-health-score"
+export * from "./publishing/bookmark-vault-tile"
+
+// 22. Mobility, EV & Automotive (6)
+export * from "./mobility-ev/ev-battery-range-card"
+export * from "./mobility-ev/tire-pressure-grid"
+export * from "./mobility-ev/trip-odometer-tile"
+export * from "./mobility-ev/vehicle-climate-remote"
+export * from "./mobility-ev/charging-cost-summary"
+export * from "./mobility-ev/speedometer-arc-gauge"
+
+// 23. Food, Coffee & Lifestyle (6)
+export * from "./food-lifestyle/caffeine-intake-tracker"
+export * from "./food-lifestyle/macro-nutrition-rings"
+export * from "./food-lifestyle/pour-over-brew-timer"
+export * from "./food-lifestyle/mood-journal-checkin"
+export * from "./food-lifestyle/plant-watering-reminder"
+export * from "./food-lifestyle/fasting-window-ring"
+
+// 24. Utilities, Calculators & Mini Apps (6)
+export * from "./utilities/mini-calculator-tile"
+export * from "./utilities/unit-converter-mini"
+export * from "./utilities/dice-coin-randomizer"
+export * from "./utilities/qr-code-generator-tile"
+export * from "./utilities/white-noise-mixer"
+export * from "./utilities/keyboard-shortcut-deck"

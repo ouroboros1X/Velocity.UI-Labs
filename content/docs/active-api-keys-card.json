@@ -1,0 +1,150 @@
+{
+  "id": "active-api-keys-card",
+  "name": "Active API Keys Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/active-api-keys-card",
+  "variants": [
+    {
+      "id": "active-api-keys-card",
+      "route": "#ui/active-api-keys-card",
+      "label": "Active API Keys Card",
+      "description": "Masked workspace API keys card with reveal toggle, last-used label, and key rotation.",
+      "source": "app/registry/active-api-keys-card/active-api-keys-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "ActiveApiKeysCard"
+          ],
+          "file": "components/velocity/widgets/security/active-api-keys-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/security/active-api-keys-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/active-api-keys-card",
+        "usage": "<ActiveApiKeysCard />",
+        "version": "0.1.0",
+        "purpose": "Masked workspace API keys card with reveal toggle, last-used label, and key rotation.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/active-api-keys-card/active-api-keys-card-demo.tsx",
+          "url": "/examples/files/app/registry/active-api-keys-card/active-api-keys-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/security/active-api-keys-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/security/active-api-keys-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/active-api-keys-card/active-api-keys-card-demo.tsx",
+          "exports": [
+            {
+              "name": "ActiveApiKeysCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/security/active-api-keys-card.tsx",
+          "exports": [
+            {
+              "name": "ActiveApiKeysCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: ActiveApiKeysCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ActiveApiKeysCardProps",
+              "kind": "type",
+              "signature": "export interface ActiveApiKeysCardProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ActiveApiKeysCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setRevealed(shown ? null : k.id)}",
+        "VelocityWidgetAction onClick={() => rotate(k.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/active-api-keys-card/active-api-keys-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "ev-battery-range-card",
+  "name": "EV Battery Range Card",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/ev-battery-range-card",
+  "variants": [
+    {
+      "id": "ev-battery-range-card",
+      "route": "#ui/ev-battery-range-card",
+      "label": "EV Battery Range Card",
+      "description": "EV charging status card with estimated km range, charge progress, and limit slider.",
+      "source": "app/registry/ev-battery-range-card/ev-battery-range-card-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "EvBatteryRangeCard"
+          ],
+          "file": "components/velocity/widgets/mobility-ev/ev-battery-range-card.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/mobility-ev/ev-battery-range-card.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/ev-battery-range-card",
+        "usage": "<EvBatteryRangeCard />",
+        "version": "0.1.0",
+        "purpose": "EV charging status card with estimated km range, charge progress, and limit slider.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/ev-battery-range-card/ev-battery-range-card-demo.tsx",
+          "url": "/examples/files/app/registry/ev-battery-range-card/ev-battery-range-card-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/mobility-ev/ev-battery-range-card.tsx",
+          "url": "/examples/files/components/velocity/widgets/mobility-ev/ev-battery-range-card.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/ev-battery-range-card/ev-battery-range-card-demo.tsx",
+          "exports": [
+            {
+              "name": "EvBatteryRangeCardDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/mobility-ev/ev-battery-range-card.tsx",
+          "exports": [
+            {
+              "name": "EvBatteryRangeCard",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  chargePercent = 84,\n  maxRangeKm = 490,\n}: EvBatteryRangeCardProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "chargePercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "84"
+                },
+                {
+                  "name": "maxRangeKm",
+                  "type": "number",
+                  "required": false,
+                  "default": "490"
+                }
+              ]
+            },
+            {
+              "name": "EvBatteryRangeCardProps",
+              "kind": "type",
+              "signature": "export interface EvBatteryRangeCardProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  chargePercent?: number\n  maxRangeKm?: number\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "chargePercent",
+                  "type": "number",
+                  "required": false,
+                  "default": "84"
+                },
+                {
+                  "name": "maxRangeKm",
+                  "type": "number",
+                  "required": false,
+                  "default": "490"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EvBatteryRangeCard"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => setLimit(Number(e.target.value))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/ev-battery-range-card/ev-battery-range-card-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

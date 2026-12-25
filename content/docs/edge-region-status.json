@@ -1,0 +1,149 @@
+{
+  "id": "edge-region-status",
+  "name": "Edge Region Status",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/edge-region-status",
+  "variants": [
+    {
+      "id": "edge-region-status",
+      "route": "#ui/edge-region-status",
+      "label": "Edge Region Status",
+      "description": "Global edge PoP health tile showing active nodes, fastest region, and average TTFB.",
+      "source": "app/registry/edge-region-status/edge-region-status-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "EdgeRegionStatus"
+          ],
+          "file": "components/velocity/widgets/database-cloud/edge-region-status.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/database-cloud/edge-region-status.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/edge-region-status",
+        "usage": "<EdgeRegionStatus />",
+        "version": "0.1.0",
+        "purpose": "Global edge PoP health tile showing active nodes, fastest region, and average TTFB.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/edge-region-status/edge-region-status-demo.tsx",
+          "url": "/examples/files/app/registry/edge-region-status/edge-region-status-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/database-cloud/edge-region-status.tsx",
+          "url": "/examples/files/components/velocity/widgets/database-cloud/edge-region-status.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/edge-region-status/edge-region-status-demo.tsx",
+          "exports": [
+            {
+              "name": "EdgeRegionStatusDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/database-cloud/edge-region-status.tsx",
+          "exports": [
+            {
+              "name": "EdgeRegionStatus",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: EdgeRegionStatusProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "EdgeRegionStatusProps",
+              "kind": "type",
+              "signature": "export interface EdgeRegionStatusProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "EdgeRegionStatus"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setRegion((r) => (r === \"iad1\" ? \"bom1\" : r === \"bom1\" ? \"fra1\" : \"iad1\"))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/edge-region-status/edge-region-status-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

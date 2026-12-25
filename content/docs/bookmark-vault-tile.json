@@ -1,0 +1,150 @@
+{
+  "id": "bookmark-vault-tile",
+  "name": "Bookmark Vault Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/bookmark-vault-tile",
+  "variants": [
+    {
+      "id": "bookmark-vault-tile",
+      "route": "#ui/bookmark-vault-tile",
+      "label": "Bookmark Vault Tile",
+      "description": "Saved reading vault with unread indicators, tag badges, and archive/restore actions.",
+      "source": "app/registry/bookmark-vault-tile/bookmark-vault-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "BookmarkVaultTile"
+          ],
+          "file": "components/velocity/widgets/publishing/bookmark-vault-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/publishing/bookmark-vault-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/bookmark-vault-tile",
+        "usage": "<BookmarkVaultTile />",
+        "version": "0.1.0",
+        "purpose": "Saved reading vault with unread indicators, tag badges, and archive/restore actions.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/bookmark-vault-tile/bookmark-vault-tile-demo.tsx",
+          "url": "/examples/files/app/registry/bookmark-vault-tile/bookmark-vault-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/publishing/bookmark-vault-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/publishing/bookmark-vault-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/bookmark-vault-tile/bookmark-vault-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "BookmarkVaultTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/publishing/bookmark-vault-tile.tsx",
+          "exports": [
+            {
+              "name": "BookmarkVaultTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: BookmarkVaultTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "BookmarkVaultTileProps",
+              "kind": "type",
+              "signature": "export interface BookmarkVaultTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "BookmarkVaultTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={restoreAll}",
+        "button onClick={() => toggleArchive(item.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/bookmark-vault-tile/bookmark-vault-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

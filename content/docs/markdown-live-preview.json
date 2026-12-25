@@ -1,0 +1,163 @@
+{
+  "id": "markdown-live-preview",
+  "name": "Markdown Live Preview",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/markdown-live-preview",
+  "variants": [
+    {
+      "id": "markdown-live-preview",
+      "route": "#ui/markdown-live-preview",
+      "label": "Markdown Live Preview",
+      "description": "Compact Write/Preview markdown micro-editor supporting headings, code, and checklists.",
+      "source": "app/registry/markdown-live-preview/markdown-live-preview-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MarkdownLivePreview"
+          ],
+          "file": "components/velocity/widgets/publishing/markdown-live-preview.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/publishing/markdown-live-preview.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/markdown-live-preview",
+        "usage": "<MarkdownLivePreview />",
+        "version": "0.1.0",
+        "purpose": "Compact Write/Preview markdown micro-editor supporting headings, code, and checklists.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/markdown-live-preview/markdown-live-preview-demo.tsx",
+          "url": "/examples/files/app/registry/markdown-live-preview/markdown-live-preview-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/publishing/markdown-live-preview.tsx",
+          "url": "/examples/files/components/velocity/widgets/publishing/markdown-live-preview.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/markdown-live-preview/markdown-live-preview-demo.tsx",
+          "exports": [
+            {
+              "name": "MarkdownLivePreviewDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/publishing/markdown-live-preview.tsx",
+          "exports": [
+            {
+              "name": "MarkdownLivePreview",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  initialMarkdown = DEFAULT_MD,\n}: MarkdownLivePreviewProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialMarkdown",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_MD"
+                }
+              ]
+            },
+            {
+              "name": "MarkdownLivePreviewProps",
+              "kind": "type",
+              "signature": "export interface MarkdownLivePreviewProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  initialMarkdown?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialMarkdown",
+                  "type": "string",
+                  "required": false,
+                  "default": "DEFAULT_MD"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MarkdownLivePreview"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setMode(\"write\")}",
+        "button onClick={() => setMode(\"preview\")}",
+        "textarea onChange={(e) => setText(e.target.value)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/markdown-live-preview/markdown-live-preview-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "speedometer-arc-gauge",
+  "name": "Speedometer Arc Gauge",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/speedometer-arc-gauge",
+  "variants": [
+    {
+      "id": "speedometer-arc-gauge",
+      "route": "#ui/speedometer-arc-gauge",
+      "label": "Speedometer Arc Gauge",
+      "description": "Semi-circular digital speedometer switching across Eco, Sport, and Track drive modes.",
+      "source": "app/registry/speedometer-arc-gauge/speedometer-arc-gauge-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SpeedometerArcGauge"
+          ],
+          "file": "components/velocity/widgets/mobility-ev/speedometer-arc-gauge.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/mobility-ev/speedometer-arc-gauge.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/speedometer-arc-gauge",
+        "usage": "<SpeedometerArcGauge />",
+        "version": "0.1.0",
+        "purpose": "Semi-circular digital speedometer switching across Eco, Sport, and Track drive modes.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/speedometer-arc-gauge/speedometer-arc-gauge-demo.tsx",
+          "url": "/examples/files/app/registry/speedometer-arc-gauge/speedometer-arc-gauge-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/mobility-ev/speedometer-arc-gauge.tsx",
+          "url": "/examples/files/components/velocity/widgets/mobility-ev/speedometer-arc-gauge.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/speedometer-arc-gauge/speedometer-arc-gauge-demo.tsx",
+          "exports": [
+            {
+              "name": "SpeedometerArcGaugeDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/mobility-ev/speedometer-arc-gauge.tsx",
+          "exports": [
+            {
+              "name": "SpeedometerArcGauge",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: SpeedometerArcGaugeProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SpeedometerArcGaugeProps",
+              "kind": "type",
+              "signature": "export interface SpeedometerArcGaugeProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SpeedometerArcGauge"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setIdx((i) => (i + 1) % MODES.length)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/speedometer-arc-gauge/speedometer-arc-gauge-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "mini-calculator-tile",
+  "name": "Mini Calculator Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/mini-calculator-tile",
+  "variants": [
+    {
+      "id": "mini-calculator-tile",
+      "route": "#ui/mini-calculator-tile",
+      "label": "Mini Calculator Tile",
+      "description": "Responsive four-function pocket calculator tile with tabular numeric display.",
+      "source": "app/registry/mini-calculator-tile/mini-calculator-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "MiniCalculatorTile"
+          ],
+          "file": "components/velocity/widgets/utilities/mini-calculator-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/utilities/mini-calculator-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/mini-calculator-tile",
+        "usage": "<MiniCalculatorTile />",
+        "version": "0.1.0",
+        "purpose": "Responsive four-function pocket calculator tile with tabular numeric display.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/mini-calculator-tile/mini-calculator-tile-demo.tsx",
+          "url": "/examples/files/app/registry/mini-calculator-tile/mini-calculator-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/utilities/mini-calculator-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/utilities/mini-calculator-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/mini-calculator-tile/mini-calculator-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "MiniCalculatorTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/utilities/mini-calculator-tile.tsx",
+          "exports": [
+            {
+              "name": "MiniCalculatorTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: MiniCalculatorTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "MiniCalculatorTileProps",
+              "kind": "type",
+              "signature": "export interface MiniCalculatorTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "MiniCalculatorTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => {\n                if (isClear) pressClear()\n                else if (isEq) pressEq()\n                else if (isOp) pressOp(k)\n                else pressDigit(k)\n              }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/mini-calculator-tile/mini-calculator-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "word-count-goal-ring",
+  "name": "Word Count Goal Ring",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/word-count-goal-ring",
+  "variants": [
+    {
+      "id": "word-count-goal-ring",
+      "route": "#ui/word-count-goal-ring",
+      "label": "Word Count Goal Ring",
+      "description": "Daily writing word-count ring with reading time estimate and +100 words increment.",
+      "source": "app/registry/word-count-goal-ring/word-count-goal-ring-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "WordCountGoalRing"
+          ],
+          "file": "components/velocity/widgets/publishing/word-count-goal-ring.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/publishing/word-count-goal-ring.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/word-count-goal-ring",
+        "usage": "<WordCountGoalRing />",
+        "version": "0.1.0",
+        "purpose": "Daily writing word-count ring with reading time estimate and +100 words increment.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/word-count-goal-ring/word-count-goal-ring-demo.tsx",
+          "url": "/examples/files/app/registry/word-count-goal-ring/word-count-goal-ring-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/publishing/word-count-goal-ring.tsx",
+          "url": "/examples/files/components/velocity/widgets/publishing/word-count-goal-ring.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/word-count-goal-ring/word-count-goal-ring-demo.tsx",
+          "exports": [
+            {
+              "name": "WordCountGoalRingDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/publishing/word-count-goal-ring.tsx",
+          "exports": [
+            {
+              "name": "WordCountGoalRing",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  initialWords = 1420,\n  goalWords = 2000,\n}: WordCountGoalRingProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialWords",
+                  "type": "number",
+                  "required": false,
+                  "default": "1420"
+                },
+                {
+                  "name": "goalWords",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                }
+              ]
+            },
+            {
+              "name": "WordCountGoalRingProps",
+              "kind": "type",
+              "signature": "export interface WordCountGoalRingProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  initialWords?: number\n  goalWords?: number\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialWords",
+                  "type": "number",
+                  "required": false,
+                  "default": "1420"
+                },
+                {
+                  "name": "goalWords",
+                  "type": "number",
+                  "required": false,
+                  "default": "2000"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "WordCountGoalRing"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setWords(initialWords)}",
+        "VelocityWidgetAction onClick={() => setWords((w) => w + 100)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/word-count-goal-ring/word-count-goal-ring-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "docker-containers-tile",
+  "name": "Docker Containers Tile",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/docker-containers-tile",
+  "variants": [
+    {
+      "id": "docker-containers-tile",
+      "route": "#ui/docker-containers-tile",
+      "label": "Docker Containers Tile",
+      "description": "Container fleet tile with running status badges, CPU/RAM bars, and restart controls.",
+      "source": "app/registry/docker-containers-tile/docker-containers-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "DockerContainersTile"
+          ],
+          "file": "components/velocity/widgets/database-cloud/docker-containers-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/database-cloud/docker-containers-tile.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/docker-containers-tile",
+        "usage": "<DockerContainersTile />",
+        "version": "0.1.0",
+        "purpose": "Container fleet tile with running status badges, CPU/RAM bars, and restart controls.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/docker-containers-tile/docker-containers-tile-demo.tsx",
+          "url": "/examples/files/app/registry/docker-containers-tile/docker-containers-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/database-cloud/docker-containers-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/database-cloud/docker-containers-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/docker-containers-tile/docker-containers-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "DockerContainersTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/database-cloud/docker-containers-tile.tsx",
+          "exports": [
+            {
+              "name": "DockerContainersTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ surface = \"obsidian\", className }: DockerContainersTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "DockerContainersTileProps",
+              "kind": "type",
+              "signature": "export interface DockerContainersTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "DockerContainersTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => toggle(r.name)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/docker-containers-tile/docker-containers-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

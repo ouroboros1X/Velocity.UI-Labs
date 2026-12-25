@@ -1,0 +1,150 @@
+{
+  "id": "social-post-scheduler",
+  "name": "Social Post Scheduler",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/social-post-scheduler",
+  "variants": [
+    {
+      "id": "social-post-scheduler",
+      "route": "#ui/social-post-scheduler",
+      "label": "Social Post Scheduler",
+      "description": "Multi-channel publishing queue with status filters and instant Publish Now action.",
+      "source": "app/registry/social-post-scheduler/social-post-scheduler-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "SocialPostScheduler"
+          ],
+          "file": "components/velocity/widgets/publishing/social-post-scheduler.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/publishing/social-post-scheduler.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/social-post-scheduler",
+        "usage": "<SocialPostScheduler />",
+        "version": "0.1.0",
+        "purpose": "Multi-channel publishing queue with status filters and instant Publish Now action.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/social-post-scheduler/social-post-scheduler-demo.tsx",
+          "url": "/examples/files/app/registry/social-post-scheduler/social-post-scheduler-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/publishing/social-post-scheduler.tsx",
+          "url": "/examples/files/components/velocity/widgets/publishing/social-post-scheduler.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/social-post-scheduler/social-post-scheduler-demo.tsx",
+          "exports": [
+            {
+              "name": "SocialPostSchedulerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/publishing/social-post-scheduler.tsx",
+          "exports": [
+            {
+              "name": "SocialPostScheduler",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: SocialPostSchedulerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "SocialPostSchedulerProps",
+              "kind": "type",
+              "signature": "export interface SocialPostSchedulerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "SocialPostScheduler"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFilter(tab)}",
+        "button onClick={() => togglePublish(post.id)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/social-post-scheduler/social-post-scheduler-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

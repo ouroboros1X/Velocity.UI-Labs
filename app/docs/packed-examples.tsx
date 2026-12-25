@@ -709,6 +709,56 @@ import { FeatureFlagToggles } from "../../packages/velocity-ui-labs/dist/widget-
 import { WebhookDeliveryLog } from "../../packages/velocity-ui-labs/dist/widget-webhook-delivery-log.js"
 import { ActiveSessionsMap } from "../../packages/velocity-ui-labs/dist/widget-active-sessions-map.js"
 import { ChangelogReleaseTile } from "../../packages/velocity-ui-labs/dist/widget-changelog-release-tile.js"
+import { FlashSaleCountdown } from "../../packages/velocity-ui-labs/dist/widget-flash-sale-countdown.js"
+import { CartSummaryMini } from "../../packages/velocity-ui-labs/dist/widget-cart-summary-mini.js"
+import { ProductRatingBreakdown } from "../../packages/velocity-ui-labs/dist/widget-product-rating-breakdown.js"
+import { InventoryStockAlert } from "../../packages/velocity-ui-labs/dist/widget-inventory-stock-alert.js"
+import { LiveOrdersTicker } from "../../packages/velocity-ui-labs/dist/widget-live-orders-ticker.js"
+import { ReturnRateGauge } from "../../packages/velocity-ui-labs/dist/widget-return-rate-gauge.js"
+import { CouponRedemptionCard } from "../../packages/velocity-ui-labs/dist/widget-coupon-redemption-card.js"
+import { FlashcardFlipTile } from "../../packages/velocity-ui-labs/dist/widget-flashcard-flip-tile.js"
+import { ExamCountdownCard } from "../../packages/velocity-ui-labs/dist/widget-exam-countdown-card.js"
+import { CourseProgressTracker } from "../../packages/velocity-ui-labs/dist/widget-course-progress-tracker.js"
+import { StudyStreakFlame } from "../../packages/velocity-ui-labs/dist/widget-study-streak-flame.js"
+import { ReadingTimeTracker } from "../../packages/velocity-ui-labs/dist/widget-reading-time-tracker.js"
+import { GpaGradeCalculator } from "../../packages/velocity-ui-labs/dist/widget-gpa-grade-calculator.js"
+import { Totp2faCodeTile } from "../../packages/velocity-ui-labs/dist/widget-totp-2fa-code-tile.js"
+import { PasswordStrengthLab } from "../../packages/velocity-ui-labs/dist/widget-password-strength-lab.js"
+import { VpnTunnelSwitch } from "../../packages/velocity-ui-labs/dist/widget-vpn-tunnel-switch.js"
+import { ActiveApiKeysCard } from "../../packages/velocity-ui-labs/dist/widget-active-api-keys-card.js"
+import { ThreatShieldCounter } from "../../packages/velocity-ui-labs/dist/widget-threat-shield-counter.js"
+import { SessionAuditLog } from "../../packages/velocity-ui-labs/dist/widget-session-audit-log.js"
+import { DbQueryLatencyCard } from "../../packages/velocity-ui-labs/dist/widget-db-query-latency-card.js"
+import { RedisCacheHitRing } from "../../packages/velocity-ui-labs/dist/widget-redis-cache-hit-ring.js"
+import { DockerContainersTile } from "../../packages/velocity-ui-labs/dist/widget-docker-containers-tile.js"
+import { CloudSpendMeter } from "../../packages/velocity-ui-labs/dist/widget-cloud-spend-meter.js"
+import { CronJobScheduler } from "../../packages/velocity-ui-labs/dist/widget-cron-job-scheduler.js"
+import { EdgeRegionStatus } from "../../packages/velocity-ui-labs/dist/widget-edge-region-status.js"
+import { LogStreamMini } from "../../packages/velocity-ui-labs/dist/widget-log-stream-mini.js"
+import { WordCountGoalRing } from "../../packages/velocity-ui-labs/dist/widget-word-count-goal-ring.js"
+import { NewsletterGrowthCard } from "../../packages/velocity-ui-labs/dist/widget-newsletter-growth-card.js"
+import { SocialPostScheduler } from "../../packages/velocity-ui-labs/dist/widget-social-post-scheduler.js"
+import { MarkdownLivePreview } from "../../packages/velocity-ui-labs/dist/widget-markdown-live-preview.js"
+import { SeoHealthScore } from "../../packages/velocity-ui-labs/dist/widget-seo-health-score.js"
+import { BookmarkVaultTile } from "../../packages/velocity-ui-labs/dist/widget-bookmark-vault-tile.js"
+import { EvBatteryRangeCard } from "../../packages/velocity-ui-labs/dist/widget-ev-battery-range-card.js"
+import { TirePressureGrid } from "../../packages/velocity-ui-labs/dist/widget-tire-pressure-grid.js"
+import { TripOdometerTile } from "../../packages/velocity-ui-labs/dist/widget-trip-odometer-tile.js"
+import { VehicleClimateRemote } from "../../packages/velocity-ui-labs/dist/widget-vehicle-climate-remote.js"
+import { ChargingCostSummary } from "../../packages/velocity-ui-labs/dist/widget-charging-cost-summary.js"
+import { SpeedometerArcGauge } from "../../packages/velocity-ui-labs/dist/widget-speedometer-arc-gauge.js"
+import { CaffeineIntakeTracker } from "../../packages/velocity-ui-labs/dist/widget-caffeine-intake-tracker.js"
+import { MacroNutritionRings } from "../../packages/velocity-ui-labs/dist/widget-macro-nutrition-rings.js"
+import { PourOverBrewTimer } from "../../packages/velocity-ui-labs/dist/widget-pour-over-brew-timer.js"
+import { MoodJournalCheckin } from "../../packages/velocity-ui-labs/dist/widget-mood-journal-checkin.js"
+import { PlantWateringReminder } from "../../packages/velocity-ui-labs/dist/widget-plant-watering-reminder.js"
+import { FastingWindowRing } from "../../packages/velocity-ui-labs/dist/widget-fasting-window-ring.js"
+import { MiniCalculatorTile } from "../../packages/velocity-ui-labs/dist/widget-mini-calculator-tile.js"
+import { UnitConverterMini } from "../../packages/velocity-ui-labs/dist/widget-unit-converter-mini.js"
+import { DiceCoinRandomizer } from "../../packages/velocity-ui-labs/dist/widget-dice-coin-randomizer.js"
+import { QrCodeGeneratorTile } from "../../packages/velocity-ui-labs/dist/widget-qr-code-generator-tile.js"
+import { WhiteNoiseMixer } from "../../packages/velocity-ui-labs/dist/widget-white-noise-mixer.js"
+import { KeyboardShortcutDeck } from "../../packages/velocity-ui-labs/dist/widget-keyboard-shortcut-deck.js"
 export const packedExamples:Record<string,()=>ReactNode>={
 "3d-letter-swap":()=>(<ThreeDLetterSwap text="Turn each letter" direction="top" />),
 "3d-text-reveal":()=>(<ThreeDTextReveal items={["Explore", "The Future"]} scrollDistance="300vh" />),
@@ -1418,5 +1468,55 @@ export const packedExamples:Record<string,()=>ReactNode>={
 "feature-flag-toggles":()=>(<FeatureFlagToggles />),
 "webhook-delivery-log":()=>(<WebhookDeliveryLog />),
 "active-sessions-map":()=>(<ActiveSessionsMap />),
-"changelog-release-tile":()=>(<ChangelogReleaseTile />)
+"changelog-release-tile":()=>(<ChangelogReleaseTile />),
+"flash-sale-countdown":()=>(<FlashSaleCountdown />),
+"cart-summary-mini":()=>(<CartSummaryMini />),
+"product-rating-breakdown":()=>(<ProductRatingBreakdown />),
+"inventory-stock-alert":()=>(<InventoryStockAlert />),
+"live-orders-ticker":()=>(<LiveOrdersTicker />),
+"return-rate-gauge":()=>(<ReturnRateGauge />),
+"coupon-redemption-card":()=>(<CouponRedemptionCard />),
+"flashcard-flip-tile":()=>(<FlashcardFlipTile />),
+"exam-countdown-card":()=>(<ExamCountdownCard />),
+"course-progress-tracker":()=>(<CourseProgressTracker />),
+"study-streak-flame":()=>(<StudyStreakFlame />),
+"reading-time-tracker":()=>(<ReadingTimeTracker />),
+"gpa-grade-calculator":()=>(<GpaGradeCalculator />),
+"totp-2fa-code-tile":()=>(<Totp2faCodeTile />),
+"password-strength-lab":()=>(<PasswordStrengthLab />),
+"vpn-tunnel-switch":()=>(<VpnTunnelSwitch />),
+"active-api-keys-card":()=>(<ActiveApiKeysCard />),
+"threat-shield-counter":()=>(<ThreatShieldCounter />),
+"session-audit-log":()=>(<SessionAuditLog />),
+"db-query-latency-card":()=>(<DbQueryLatencyCard />),
+"redis-cache-hit-ring":()=>(<RedisCacheHitRing />),
+"docker-containers-tile":()=>(<DockerContainersTile />),
+"cloud-spend-meter":()=>(<CloudSpendMeter />),
+"cron-job-scheduler":()=>(<CronJobScheduler />),
+"edge-region-status":()=>(<EdgeRegionStatus />),
+"log-stream-mini":()=>(<LogStreamMini />),
+"word-count-goal-ring":()=>(<WordCountGoalRing />),
+"newsletter-growth-card":()=>(<NewsletterGrowthCard />),
+"social-post-scheduler":()=>(<SocialPostScheduler />),
+"markdown-live-preview":()=>(<MarkdownLivePreview />),
+"seo-health-score":()=>(<SeoHealthScore />),
+"bookmark-vault-tile":()=>(<BookmarkVaultTile />),
+"ev-battery-range-card":()=>(<EvBatteryRangeCard />),
+"tire-pressure-grid":()=>(<TirePressureGrid />),
+"trip-odometer-tile":()=>(<TripOdometerTile />),
+"vehicle-climate-remote":()=>(<VehicleClimateRemote />),
+"charging-cost-summary":()=>(<ChargingCostSummary />),
+"speedometer-arc-gauge":()=>(<SpeedometerArcGauge />),
+"caffeine-intake-tracker":()=>(<CaffeineIntakeTracker />),
+"macro-nutrition-rings":()=>(<MacroNutritionRings />),
+"pour-over-brew-timer":()=>(<PourOverBrewTimer />),
+"mood-journal-checkin":()=>(<MoodJournalCheckin />),
+"plant-watering-reminder":()=>(<PlantWateringReminder />),
+"fasting-window-ring":()=>(<FastingWindowRing />),
+"mini-calculator-tile":()=>(<MiniCalculatorTile />),
+"unit-converter-mini":()=>(<UnitConverterMini />),
+"dice-coin-randomizer":()=>(<DiceCoinRandomizer />),
+"qr-code-generator-tile":()=>(<QrCodeGeneratorTile />),
+"white-noise-mixer":()=>(<WhiteNoiseMixer />),
+"keyboard-shortcut-deck":()=>(<KeyboardShortcutDeck />)
 }

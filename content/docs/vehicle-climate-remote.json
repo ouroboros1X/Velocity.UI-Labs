@@ -1,0 +1,165 @@
+{
+  "id": "vehicle-climate-remote",
+  "name": "Vehicle Climate Remote",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/vehicle-climate-remote",
+  "variants": [
+    {
+      "id": "vehicle-climate-remote",
+      "route": "#ui/vehicle-climate-remote",
+      "label": "Vehicle Climate Remote",
+      "description": "Cabin climate control tile with temperature stepper, defrost, and heated seat toggles.",
+      "source": "app/registry/vehicle-climate-remote/vehicle-climate-remote-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "VehicleClimateRemote"
+          ],
+          "file": "components/velocity/widgets/mobility-ev/vehicle-climate-remote.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/mobility-ev/vehicle-climate-remote.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/vehicle-climate-remote",
+        "usage": "<VehicleClimateRemote />",
+        "version": "0.1.0",
+        "purpose": "Cabin climate control tile with temperature stepper, defrost, and heated seat toggles.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/vehicle-climate-remote/vehicle-climate-remote-demo.tsx",
+          "url": "/examples/files/app/registry/vehicle-climate-remote/vehicle-climate-remote-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/mobility-ev/vehicle-climate-remote.tsx",
+          "url": "/examples/files/components/velocity/widgets/mobility-ev/vehicle-climate-remote.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/vehicle-climate-remote/vehicle-climate-remote-demo.tsx",
+          "exports": [
+            {
+              "name": "VehicleClimateRemoteDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/mobility-ev/vehicle-climate-remote.tsx",
+          "exports": [
+            {
+              "name": "VehicleClimateRemote",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  initialTemp = 21,\n}: VehicleClimateRemoteProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialTemp",
+                  "type": "number",
+                  "required": false,
+                  "default": "21"
+                }
+              ]
+            },
+            {
+              "name": "VehicleClimateRemoteProps",
+              "kind": "type",
+              "signature": "export interface VehicleClimateRemoteProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  initialTemp?: number\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialTemp",
+                  "type": "number",
+                  "required": false,
+                  "default": "21"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "VehicleClimateRemote"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "button onClick={() => setFanActive((f) => !f)}",
+        "VelocityWidgetAction onClick={() => setTemp((t) => Math.max(16, t - 1))}",
+        "VelocityWidgetAction onClick={() => setTemp((t) => Math.min(28, t + 1))}",
+        "button onClick={() => setDefrost((d) => !d)}",
+        "button onClick={() => setSeatHeat((s) => !s)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/vehicle-climate-remote/vehicle-climate-remote-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

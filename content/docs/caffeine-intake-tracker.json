@@ -1,0 +1,174 @@
+{
+  "id": "caffeine-intake-tracker",
+  "name": "Caffeine Intake Tracker",
+  "category": "Widgets",
+  "block": false,
+  "route": "#ui/caffeine-intake-tracker",
+  "variants": [
+    {
+      "id": "caffeine-intake-tracker",
+      "route": "#ui/caffeine-intake-tracker",
+      "label": "Caffeine Intake Tracker",
+      "description": "Daily caffeine intake bar tracking espresso shots against recommended daily limits.",
+      "source": "app/registry/caffeine-intake-tracker/caffeine-intake-tracker-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "install": "npm install class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0",
+      "parts": [
+        {
+          "names": [
+            "CaffeineIntakeTracker"
+          ],
+          "file": "components/velocity/widgets/food-lifestyle/caffeine-intake-tracker.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/food-lifestyle/caffeine-intake-tracker.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets/caffeine-intake-tracker",
+        "usage": "<CaffeineIntakeTracker />",
+        "version": "0.1.0",
+        "purpose": "Daily caffeine intake bar tracking espresso shots against recommended daily limits.",
+        "guidance": [
+          "Uses tabular-nums typography so live metrics, clocks, and counters never jitter.",
+          "Supports obsidian, glass, and elevated surfaces in both dark and light themes."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/caffeine-intake-tracker/caffeine-intake-tracker-demo.tsx",
+          "url": "/examples/files/app/registry/caffeine-intake-tracker/caffeine-intake-tracker-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/food-lifestyle/caffeine-intake-tracker.tsx",
+          "url": "/examples/files/components/velocity/widgets/food-lifestyle/caffeine-intake-tracker.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/caffeine-intake-tracker/caffeine-intake-tracker-demo.tsx",
+          "exports": [
+            {
+              "name": "CaffeineIntakeTrackerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/food-lifestyle/caffeine-intake-tracker.tsx",
+          "exports": [
+            {
+              "name": "CaffeineIntakeTracker",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n  initialMg = 180,\n  limitMg = 400,\n}: CaffeineIntakeTrackerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialMg",
+                  "type": "number",
+                  "required": false,
+                  "default": "180"
+                },
+                {
+                  "name": "limitMg",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                }
+              ]
+            },
+            {
+              "name": "CaffeineIntakeTrackerProps",
+              "kind": "type",
+              "signature": "export interface CaffeineIntakeTrackerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n  initialMg?: number\n  limitMg?: number\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                },
+                {
+                  "name": "initialMg",
+                  "type": "number",
+                  "required": false,
+                  "default": "180"
+                },
+                {
+                  "name": "limitMg",
+                  "type": "number",
+                  "required": false,
+                  "default": "400"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "CaffeineIntakeTracker"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidgetAction onClick={() => setMg(0)}",
+        "VelocityWidgetAction onClick={() => setMg((m) => Math.min(limitMg + 100, m + 90))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/caffeine-intake-tracker/caffeine-intake-tracker-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
