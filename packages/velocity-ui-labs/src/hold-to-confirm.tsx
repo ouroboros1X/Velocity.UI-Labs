@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — HoldToConfirmButton
+ * Velocity UI — HoldToConfirmButton
  *
  * A press-and-hold confirmation button for destructive actions. Holding the
  * button (pointer, Space or Enter) fills a circular progress ring around the

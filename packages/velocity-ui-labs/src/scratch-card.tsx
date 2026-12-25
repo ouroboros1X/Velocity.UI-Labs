@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — ScratchCard
+ * Velocity UI — ScratchCard
  *
  * A scratch-to-reveal card. An HTML5 canvas foil covers the content and is
  * erased on pointer drag, emitting dust particles while scratching. Once the

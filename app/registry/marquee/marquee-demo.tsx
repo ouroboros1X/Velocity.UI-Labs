@@ -2,7 +2,7 @@
 
 import { Marquee } from "@/components/spectrumui/marquee"
 
-const ITEMS = ["HeroUI", "shadcn/ui", "Magic UI", "Aceternity", "Mantine", "Ant Design", "MUI X"]
+const ITEMS = ["Velocity UI", "Velocity Labs", "Velocity MCP", "Velocity CLI", "Velocity 3D", "Velocity Blocks", "Velocity Kit"]
 
 export default function MarqueeDemo() {
   return (

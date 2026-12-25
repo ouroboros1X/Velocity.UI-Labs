@@ -1,5 +1,5 @@
 /**
- * Spectrum UI — SkeletonReveal
+ * Velocity UI — SkeletonReveal
  *
  * A placeholder that pulses while loading, then cross-fades and un-blurs into
  * the real content. The motion is the "Skeleton loader and reveal" recipe from

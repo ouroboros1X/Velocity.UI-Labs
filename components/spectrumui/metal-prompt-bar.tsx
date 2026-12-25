@@ -1,5 +1,5 @@
 /**
- * Spectrum UI — MetalPromptBar
+ * Velocity UI — MetalPromptBar
  *
  * An AI prompt bar whose send button wears a live liquid-metal ring painted by
  * `metal-fx` (Jakub Antalík, MIT, https://metal.jakubantalik.com). The chips

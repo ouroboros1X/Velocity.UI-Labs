@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — SwipeToDelete
+ * Velocity UI — SwipeToDelete
  *
  * A swipeable list-item wrapper that reveals a delete action, iOS style. Drag
  * the row left to uncover a rose action zone; the trash icon pops the moment

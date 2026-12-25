@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — MorphButton
+ * Velocity UI — MorphButton
  *
  * A multi-state async action button. Clicking runs your action while the pill
  * morphs its width to fit each state's content: a rotating arc spinner while

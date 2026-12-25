@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — KbdKey & KbdCombo
+ * Velocity UI — KbdKey & KbdCombo
  *
  * A semantic <kbd> element rendered as a 3D keycap that physically depresses
  * when the real key is pressed — via a global keydown listener or a pointer

@@ -30,7 +30,7 @@ const GROUP_OPTIONS: Option[] = [
   { label: "Vue", value: "vue", group: "Vue" },
   { label: "Quasar", value: "quasar", group: "Vue" },
   { label: "Angular", value: "angular", group: "Angular" },
-  { label: "Material UI", value: "material-ui", group: "Angular" },
+  { label: "Velocity 3D", value: "velocity-3d", group: "React" },
   { label: "Ng-zorro", value: "ng-zorro", group: "Angular" },
 ];
 

@@ -71,7 +71,7 @@ export default function WalletProfile() {
                     alt="Profile Picture"
                     width={40}
                     height={40}
-                    src="/arihanticon.jpg"
+                    src="/velocity-nav.svg"
                   />
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function WalletProfile() {
             <div className="flex-1">
               <div className="flex items-center">
                 <h2 className="text-xl font-bold text-neutral-900 dark:text-white">
-                  Arihant Jain
+                  Vinayak Dhemare
                 </h2>
                 <motion.div
                   className="ml-2 flex items-center justify-center w-5 h-5 bg-blue-500 rounded-full"
@@ -166,7 +166,7 @@ export default function WalletProfile() {
                     <div
                       className={`font-mono ${theme === "light" ? "text-neutral-800" : "text-white"}`}
                     >
-                      Arihant Jain
+                      Vinayak Dhemare
                     </div>
                     <div
                       className={`ml-auto font-mono ${theme === "light" ? "text-neutral-800" : "text-white"}`}

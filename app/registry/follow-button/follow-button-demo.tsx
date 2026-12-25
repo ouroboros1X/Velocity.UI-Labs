@@ -27,7 +27,7 @@ export default function FollowButtonDemo() {
         />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-            Arihant Jain
+            Vinayak Dhemare
           </p>
           <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">@velocityui</p>
           <p className="mt-0.5 flex items-baseline gap-1 text-xs text-neutral-500 dark:text-neutral-400">

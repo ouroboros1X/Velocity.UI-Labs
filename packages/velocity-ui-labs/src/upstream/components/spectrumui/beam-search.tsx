@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — BeamSearch
+ * Velocity UI — BeamSearch
  *
  * A search bar whose bottom edge lights up with a traveling beam while it has
  * focus, using the `line` preset of `border-beam` (Jakub Antalík, MIT,

@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — TextStates
+ * Velocity UI — TextStates
  *
  * A status label that swaps its text in place: the old text exits up with a
  * touch of blur, the new one enters from below. The motion is the

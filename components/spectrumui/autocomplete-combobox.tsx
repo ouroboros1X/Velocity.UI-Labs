@@ -12,11 +12,11 @@ const DEFAULT_OPTIONS = [
   "HeroUI",
   "shadcn/ui",
   "Aceternity UI",
-  "Magic UI",
-  "React Bits",
-  "Material UI",
-  "Ant Design",
-  "Mantine",
+  "Velocity Core",
+  "Velocity 3D",
+  "Velocity Blocks",
+  "Velocity Motion",
+  "Velocity MCP",
 ];
 
 export function AutocompleteCombobox({

@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — MetalButton
+ * Velocity UI — MetalButton
  *
  * A pill button framed by a real-time liquid-metal ring. The ring is painted by
  * `metal-fx` (Jakub Antalík, MIT, https://metal.jakubantalik.com): one shared

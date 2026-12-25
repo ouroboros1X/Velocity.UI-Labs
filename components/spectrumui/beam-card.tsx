@@ -1,5 +1,5 @@
 /**
- * Spectrum UI — BeamCard
+ * Velocity UI — BeamCard
  *
  * A card wrapped in an animated border beam from `border-beam` (Jakub Antalík,
  * MIT, https://libraries.dev/beam). The beam either travels around the edge

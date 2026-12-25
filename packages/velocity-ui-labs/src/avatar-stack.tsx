@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — AvatarStack
+ * Velocity UI — AvatarStack
  *
  * An overlapping avatar row that fans apart on hover. Hovering or focusing a
  * single avatar lifts it and springs a name tooltip in above it; a "+N" pill

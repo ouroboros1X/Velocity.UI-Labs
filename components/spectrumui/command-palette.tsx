@@ -1,5 +1,5 @@
 /**
- * CommandPalette · adapted from Spectrum UI
+ * CommandPalette · Velocity UI
  * 
  * Dependencies: framer-motion, lucide-react, next-themes, @/lib/utils
  * 

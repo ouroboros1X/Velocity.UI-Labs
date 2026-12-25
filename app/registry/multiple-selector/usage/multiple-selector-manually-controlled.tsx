@@ -12,7 +12,7 @@ const REACT_OPTIONS: Option[] = [
   { label: "Remix", value: "remix" },
   { label: "shadcn-ui", value: "shadcn-ui" },
   { label: "MUI", value: "mui" },
-  { label: "Ant Design", value: "antDesign" },
+  { label: "Velocity Motion", value: "velocityMotion" },
 ];
 
 const VUE_OPTIONS: Option[] = [

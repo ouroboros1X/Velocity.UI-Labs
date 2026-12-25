@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — TaskCheckbox
+ * Velocity UI — TaskCheckbox
  *
  * A deeply satisfying todo checkbox row. Checking fills the box with a snappy
  * spring, draws the check in, pops the box and fires a tiny confetti burst

@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — AnimatedSwitch
+ * Velocity UI — AnimatedSwitch
  *
  * An iOS-quality toggle switch. Pressing stretches the knob toward the far
  * side (anchored to the side it currently sits on) and releasing springs it

@@ -1,5 +1,5 @@
 /**
- * Spectrum UI — useSurfaceTheme
+ * Velocity UI — useSurfaceTheme
  *
  * Resolves "auto" to "dark" or "light" by reading a `.dark`/`.light` class on
  * <html> first (shadcn / next-themes convention) and falling back to the OS

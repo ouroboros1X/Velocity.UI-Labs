@@ -1,6 +1,6 @@
 // Adapted from Spectrum UI, Apache-2.0. See licenses/NOTICE.txt.
 /**
- * Spectrum UI — UndoPill
+ * Velocity UI — UndoPill
  *
  * An inline undo pill with a draining countdown ring. When opened it springs
  * in from below, drains an SVG ring over the given duration while counting
