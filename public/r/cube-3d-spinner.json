@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cube-3d-spinner",
+  "type": "registry:component",
+  "title": "Cube 3D Spinner",
+  "description": "Interactive CSS 3D perspective cube that rotates on click.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/cube-3d-spinner/cube-3d-spinner.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/cube-3d-spinner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function Cube3DSpinner() {\n  const [angle, setAngle] = React.useState(25)\n\n  return (\n    <div className=\"flex flex-col items-center gap-4 p-4\">\n      <div style={{ perspective: \"500px\" }}>\n        <button\n          type=\"button\"\n          onClick={() => setAngle((a) => a + 45)}\n          aria-label=\"Rotate 3D cube\"\n          style={{ transform: `rotateX(20deg) rotateY(${angle}deg)`, transformStyle: \"preserve-3d\" }}\n          className=\"h-16 w-16 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-xs font-bold text-emerald-600 dark:text-emerald-400 transition-transform duration-300 shadow-lg\"\n        >\n          3D\n        </button>\n      </div>\n      <span className=\"text-[11px] text-zinc-500\">Click cube to rotate ({angle}°)</span>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/cube-3d-spinner/cube-3d-spinner-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/cube-3d-spinner-demo.tsx",
+      "content": "\"use client\"\nimport { Cube3DSpinner } from \"./cube-3d-spinner\"\nexport default function Cube3DSpinnerDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><Cube3DSpinner /></div>\n}\n"
+    }
+  ]
+}

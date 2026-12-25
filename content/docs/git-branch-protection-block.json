@@ -1,0 +1,82 @@
+{
+  "id": "git-branch-protection-block",
+  "name": "Git Branch Protection Block",
+  "category": "Workspace",
+  "block": true,
+  "route": "#block/git-branch-protection-block",
+  "variants": [
+    {
+      "id": "git-branch-protection-block",
+      "route": "#block/git-branch-protection-block",
+      "label": "Git Branch Protection Block",
+      "description": "Main branch protection rules with PR and check toggles.",
+      "source": "components/blocks/examples/git-branch-protection-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/git-branch-protection-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/git-branch-protection-block.tsx",
+          "url": "/examples/files/components/blocks/examples/git-branch-protection-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/git-branch-protection-block.tsx",
+          "exports": [
+            {
+              "name": "GitBranchProtectionBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Branch Protection (`main`)",
+        "Require pull request reviews",
+        "Require passing typecheck & build"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setRequirePr((v) => !v)}",
+        "button type=\"button\"",
+        "button onClick={() => setRequireChecks((v) => !v)}"
+      ],
+      "events": [
+        "button onClick={() => setRequirePr((v) => !v)}",
+        "button onClick={() => setRequireChecks((v) => !v)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/git-branch-protection-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

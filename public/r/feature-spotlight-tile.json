@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-spotlight-tile",
+  "type": "registry:component",
+  "title": "Feature Spotlight Tile",
+  "description": "Interactive feature card with badge and active border state.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/feature-spotlight-tile/feature-spotlight-tile.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/feature-spotlight-tile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Zap } from \"lucide-react\"\n\nexport function FeatureSpotlightTile() {\n  const [active, setActive] = React.useState(false)\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setActive((a) => !a)}\n      className={`w-full max-w-xs rounded-2xl border p-5 text-left transition ${\n        active ? \"border-emerald-500 bg-emerald-500/5\" : \"border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950\"\n      }`}\n    >\n      <div className=\"flex items-center justify-between\">\n        <Zap className=\"h-4 w-4 text-emerald-500\" />\n        <span className=\"rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-500\">New</span>\n      </div>\n      <div className=\"mt-3 text-sm font-semibold text-zinc-950 dark:text-zinc-50\">Instant Edge Sync</div>\n      <p className=\"mt-1 text-xs text-zinc-500\">Zero-downtime registry updates across 30+ regions.</p>\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/feature-spotlight-tile/feature-spotlight-tile-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/feature-spotlight-tile-demo.tsx",
+      "content": "\"use client\"\nimport { FeatureSpotlightTile } from \"./feature-spotlight-tile\"\nexport default function FeatureSpotlightTileDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><FeatureSpotlightTile /></div>\n}\n"
+    }
+  ]
+}

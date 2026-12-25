@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-pin-stepper",
+  "type": "registry:component",
+  "title": "OTP Pin Stepper",
+  "description": "6-digit verification input with auto-advance and backspace focus.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/otp-pin-stepper/otp-pin-stepper.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/otp-pin-stepper.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function OtpPinStepper({ length = 6 }: { length?: number }) {\n  const [digits, setDigits] = React.useState<string[]>(Array(length).fill(\"\"))\n  const refs = React.useRef<Array<HTMLInputElement | null>>([])\n\n  const update = (idx: number, val: string) => {\n    const char = val.replace(/\\D/g, \"\").slice(-1)\n    setDigits((prev) => prev.map((d, i) => (i === idx ? char : d)))\n    if (char && idx < length - 1) refs.current[idx + 1]?.focus()\n  }\n\n  const filled = digits.every(Boolean)\n\n  return (\n    <div className=\"w-full max-w-xs space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-center text-zinc-950 dark:text-zinc-50\">\n      <div className=\"text-xs font-semibold\">Enter Verification Code</div>\n      <div className=\"flex justify-center gap-1.5\">\n        {digits.map((d, idx) => (\n          <input\n            key={idx}\n            ref={(el) => { refs.current[idx] = el }}\n            type=\"text\"\n            inputMode=\"numeric\"\n            maxLength={1}\n            value={d}\n            aria-label={`Digit ${idx + 1}`}\n            onChange={(e) => update(idx, e.target.value)}\n            onKeyDown={(e) => {\n              if (e.key === \"Backspace\" && !d && idx > 0) refs.current[idx - 1]?.focus()\n            }}\n            className=\"h-9 w-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-center font-mono text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500\"\n          />\n        ))}\n      </div>\n      <div className=\"text-[11px] text-zinc-500\">{filled ? \"Code ready to verify\" : \"6-digit security code\"}</div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/otp-pin-stepper/otp-pin-stepper-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/otp-pin-stepper-demo.tsx",
+      "content": "\"use client\"\nimport { OtpPinStepper } from \"./otp-pin-stepper\"\nexport default function OtpPinStepperDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><OtpPinStepper /></div>\n}\n"
+    }
+  ]
+}

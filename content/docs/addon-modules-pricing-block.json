@@ -1,0 +1,80 @@
+{
+  "id": "addon-modules-pricing-block",
+  "name": "Addon Modules Pricing Block",
+  "category": "Pricing",
+  "block": true,
+  "route": "#block/addon-modules-pricing-block",
+  "variants": [
+    {
+      "id": "addon-modules-pricing-block",
+      "route": "#block/addon-modules-pricing-block",
+      "label": "Addon Modules Pricing Block",
+      "description": "Interactive add-on module selector with live monthly total.",
+      "source": "components/blocks/examples/addon-modules-pricing-block.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [],
+      "sourceFacts": [
+        {
+          "file": "components/blocks/examples/addon-modules-pricing-block.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "components/blocks/examples/addon-modules-pricing-block.tsx",
+          "url": "/examples/files/components/blocks/examples/addon-modules-pricing-block.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "components/blocks/examples/addon-modules-pricing-block.tsx",
+          "exports": [
+            {
+              "name": "AddonModulesPricingBlock",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "({ variant = \"Default\" }: { variant?: string })",
+              "fields": [
+                {
+                  "name": "variant",
+                  "type": "string",
+                  "required": false,
+                  "default": "\"Default\""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [],
+      "sampleText": [
+        "Optional Add-ons",
+        "+$",
+        "/mo",
+        "$"
+      ],
+      "attributes": [
+        "button type=\"button\"",
+        "button onClick={() => setPicked((p) => (p.includes(m.id) ? p.filter((x) => x !== m.id) : [...p, m.id]))}"
+      ],
+      "events": [
+        "button onClick={() => setPicked((p) => (p.includes(m.id) ? p.filter((x) => x !== m.id) : [...p, m.id]))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/components/blocks/examples/addon-modules-pricing-block\"\n\nexport default function Example() {\n  return <Demo variant={\"Default\"} />\n}",
+      "url": null,
+      "external": false,
+      "options": [
+        "Default",
+        "Compact"
+      ],
+      "control": null
+    }
+  ]
+}

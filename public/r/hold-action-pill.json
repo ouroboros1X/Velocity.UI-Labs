@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-action-pill",
+  "type": "registry:component",
+  "title": "Hold Action Pill",
+  "description": "Action pill button with loading spinner feedback.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/hold-action-pill/hold-action-pill.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/hold-action-pill.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Loader2 } from \"lucide-react\"\n\nexport function HoldActionPill() {\n  const [loading, setLoading] = React.useState(false)\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => {\n        setLoading(true)\n        setTimeout(() => setLoading(false), 900)\n      }}\n      className=\"inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900\"\n    >\n      {loading && <Loader2 className=\"h-3.5 w-3.5 animate-spin\" />}\n      {loading ? \"Syncing...\" : \"Sync Registry\"}\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/hold-action-pill/hold-action-pill-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/hold-action-pill-demo.tsx",
+      "content": "\"use client\"\nimport { HoldActionPill } from \"./hold-action-pill\"\nexport default function HoldActionPillDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><HoldActionPill /></div>\n}\n"
+    }
+  ]
+}

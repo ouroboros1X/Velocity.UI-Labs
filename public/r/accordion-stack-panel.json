@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-stack-panel",
+  "type": "registry:component",
+  "title": "Accordion Stack Panel",
+  "description": "Collapsible stack with expand-all and collapse-all controls.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/accordion-stack-panel/accordion-stack-panel.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/accordion-stack-panel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nconst ITEMS = [\n  { id: \"a\", title: \"Zero-Lock Registry\", body: \"Copy clean TSX directly into your codebase.\" },\n  { id: \"b\", title: \"Velocity MCP\", body: \"Expose 1,400+ items to any AI coding assistant.\" },\n]\n\nexport function AccordionStackPanel() {\n  const [open, setOpen] = React.useState<string[]>([\"a\"])\n  const toggle = (id: string) => setOpen((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))\n\n  return (\n    <div className=\"w-full max-w-sm space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex justify-end gap-2 text-[11px] text-zinc-500\">\n        <button type=\"button\" onClick={() => setOpen(ITEMS.map((i) => i.id))} className=\"hover:underline\">Expand all</button>\n        <button type=\"button\" onClick={() => setOpen([])} className=\"hover:underline\">Collapse all</button>\n      </div>\n      {ITEMS.map((item) => (\n        <div key={item.id} className=\"rounded-xl border border-zinc-200 dark:border-zinc-800\">\n          <button type=\"button\" onClick={() => toggle(item.id)} className=\"flex w-full items-center justify-between px-3 py-2 font-semibold\">\n            {item.title}\n            <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open.includes(item.id) ? \"rotate-180\" : \"\"}`} />\n          </button>\n          {open.includes(item.id) && <div className=\"border-t border-zinc-200 dark:border-zinc-800 px-3 py-2 text-zinc-500\">{item.body}</div>}\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/accordion-stack-panel/accordion-stack-panel-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/accordion-stack-panel-demo.tsx",
+      "content": "\"use client\"\nimport { AccordionStackPanel } from \"./accordion-stack-panel\"\nexport default function AccordionStackPanelDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AccordionStackPanel /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "bento-capabilities-block",
+  "title": "Bento Capabilities Block",
+  "description": "4-card capability bento grid with interactive selection.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/bento-capabilities-block.tsx",
+      "target": "components/blocks/examples/bento-capabilities-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport { Cpu, Globe, Layers, ShieldCheck } from \"lucide-react\"\n\nconst ITEMS = [\n  { title: \"950+ Components\", desc: \"Accessible React + TSX primitives.\", icon: Layers },\n  { title: \"530+ Blocks\", desc: \"Full sections ready to drop in.\", icon: Globe },\n  { title: \"Velocity MCP\", desc: \"5-tool stdio server for agents.\", icon: Cpu },\n  { title: \"Token Parity\", desc: \"Crisp light and dark themes.\", icon: ShieldCheck },\n]\n\nexport default function BentoCapabilitiesBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [selected, setSelected] = React.useState(0)\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-5xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"mb-5 flex items-center justify-between\">\n        <h2 className=\"text-xl font-bold\">Core Capabilities</h2>\n        <span className=\"text-xs text-zinc-500\">{ITEMS[selected].title}</span>\n      </div>\n      <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-4\">\n        {ITEMS.map((it, i) => {\n          const Icon = it.icon\n          return (\n            <button key={it.title} type=\"button\" onClick={() => setSelected(i)} className={`rounded-2xl border p-4 text-left transition ${selected === i ? \"border-emerald-500 bg-emerald-500/5\" : \"border-zinc-200 dark:border-zinc-800\"}`}>\n              <Icon className=\"h-4 w-4 text-emerald-500 mb-2\" />\n              <div className=\"text-sm font-semibold\">{it.title}</div>\n              <div className=\"mt-1 text-xs text-zinc-500\">{it.desc}</div>\n            </button>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-kbd-hint",
+  "type": "registry:component",
+  "title": "Command Kbd Hint",
+  "description": "Interactive keyboard shortcut pill with pressed state feedback.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/command-kbd-hint/command-kbd-hint.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/command-kbd-hint.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function CommandKbdHint() {\n  const [pressed, setPressed] = React.useState(false)\n\n  return (\n    <button\n      type=\"button\"\n      onClick={() => setPressed((p) => !p)}\n      className=\"inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3.5 py-2 text-xs text-zinc-950 dark:text-zinc-50\"\n    >\n      <span>{pressed ? \"Palette Open\" : \"Open Search\"}</span>\n      <span className=\"flex gap-1 font-mono text-[11px]\">\n        <kbd className=\"rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-1.5 py-0.5\">⌘</kbd>\n        <kbd className=\"rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-1.5 py-0.5\">K</kbd>\n      </span>\n    </button>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/command-kbd-hint/command-kbd-hint-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/command-kbd-hint-demo.tsx",
+      "content": "\"use client\"\nimport { CommandKbdHint } from \"./command-kbd-hint\"\nexport default function CommandKbdHintDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><CommandKbdHint /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "empty-audit-trail-block",
+  "title": "Empty Audit Trail Block",
+  "description": "Empty state to activate immutable SOC2 audit logging.",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/empty-audit-trail-block.tsx",
+      "target": "components/blocks/examples/empty-audit-trail-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport { Shield } from \"lucide-react\"\n\nexport default function EmptyAuditTrailBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [enabled, setEnabled] = React.useState(false)\n  return (\n    <section data-variant={variant} className=\"mx-auto flex w-full max-w-lg flex-col items-center rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-8 text-center text-zinc-950 dark:text-zinc-50\">\n      <Shield className=\"h-7 w-7 text-zinc-400 mb-3\" />\n      <h2 className=\"text-base font-semibold\">Audit trail is empty</h2>\n      <p className=\"mt-1 text-xs text-zinc-500\">Enable immutable workspace logging for SOC2 compliance.</p>\n      <button type=\"button\" onClick={() => setEnabled(true)} className=\"mt-4 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900\">\n        {enabled ? \"Audit Logging Active\" : \"Enable Audit Trail\"}\n      </button>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

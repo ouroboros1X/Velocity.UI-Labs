@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-progress-pill",
+  "type": "registry:component",
+  "title": "Toast Progress Pill",
+  "description": "Toast notification pill with progress bar and undo action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/toast-progress-pill/toast-progress-pill.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/toast-progress-pill.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function ToastProgressPill() {\n  const [undone, setUndone] = React.useState(false)\n\n  return (\n    <div className=\"w-full max-w-xs overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-zinc-950 dark:text-zinc-50 shadow-sm\">\n      <div className=\"flex items-center justify-between px-3.5 py-2.5\">\n        <span>{undone ? \"Restored item\" : \"Archived deployment\"}</span>\n        <button type=\"button\" onClick={() => setUndone((u) => !u)} className=\"font-semibold text-emerald-500 hover:underline\">\n          {undone ? \"Reset\" : \"Undo\"}\n        </button>\n      </div>\n      <div className=\"h-1 w-full bg-zinc-200 dark:bg-zinc-800\">\n        <div className=\"h-full w-2/3 bg-emerald-500\" />\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/toast-progress-pill/toast-progress-pill-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/toast-progress-pill-demo.tsx",
+      "content": "\"use client\"\nimport { ToastProgressPill } from \"./toast-progress-pill\"\nexport default function ToastProgressPillDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><ToastProgressPill /></div>\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "otp-pin-stepper",
+  "name": "OTP Pin Stepper",
+  "category": "Forms & inputs",
+  "block": false,
+  "route": "#ui/otp-pin-stepper",
+  "variants": [
+    {
+      "id": "otp-pin-stepper",
+      "route": "#ui/otp-pin-stepper",
+      "label": "OTP Pin Stepper",
+      "description": "6-digit verification input with auto-advance and backspace focus.",
+      "source": "app/registry/otp-pin-stepper/otp-pin-stepper-demo.tsx",
+      "entry": "default",
+      "dependencies": [],
+      "install": "",
+      "parts": [
+        {
+          "names": [
+            "OtpPinStepper"
+          ],
+          "file": "app/registry/otp-pin-stepper/otp-pin-stepper.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "app/registry/otp-pin-stepper/otp-pin-stepper.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": null,
+      "files": [
+        {
+          "path": "app/registry/otp-pin-stepper/otp-pin-stepper-demo.tsx",
+          "url": "/examples/files/app/registry/otp-pin-stepper/otp-pin-stepper-demo.tsx.txt"
+        },
+        {
+          "path": "app/registry/otp-pin-stepper/otp-pin-stepper.tsx",
+          "url": "/examples/files/app/registry/otp-pin-stepper/otp-pin-stepper.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/otp-pin-stepper/otp-pin-stepper-demo.tsx",
+          "exports": [
+            {
+              "name": "OtpPinStepperDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "app/registry/otp-pin-stepper/otp-pin-stepper.tsx",
+          "exports": [
+            {
+              "name": "OtpPinStepper",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({ length = 6 }: { length?: number })",
+              "fields": [
+                {
+                  "name": "length",
+                  "type": "number",
+                  "required": false,
+                  "default": "6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "OtpPinStepper"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "input onChange={(e) => update(idx, e.target.value)}",
+        "input onKeyDown={(e) => {\n              if (e.key === \"Backspace\" && !d && idx > 0) refs.current[idx - 1]?.focus()\n            }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/otp-pin-stepper/otp-pin-stepper-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-citations-tray",
+  "type": "registry:component",
+  "title": "AI Citations Tray",
+  "description": "Expandable AI source citations tray with numbered pills.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/ai-citations-tray/ai-citations-tray.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/ai-citations-tray.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst SOURCES = [\n  { id: 1, title: \"Velocity MCP Guide\", path: \"/docs/guide/velocity-mcp\" },\n  { id: 2, title: \"3D & WebGL Gallery\", path: \"/#components/3d\" },\n]\n\nexport function AiCitationsTray() {\n  const [selected, setSelected] = React.useState(SOURCES[0])\n\n  return (\n    <div className=\"w-full max-w-sm space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex gap-1.5\">\n        {SOURCES.map((s) => (\n          <button\n            key={s.id}\n            type=\"button\"\n            onClick={() => setSelected(s)}\n            className={`rounded-full px-2.5 py-1 font-mono text-[11px] ${selected.id === s.id ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"border border-zinc-200 dark:border-zinc-800 text-zinc-500\"}`}\n          >\n            [{s.id}] {s.title}\n          </button>\n        ))}\n      </div>\n      <div className=\"rounded-xl bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-[11px] text-zinc-500\">\n        {selected.path}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/ai-citations-tray/ai-citations-tray-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/ai-citations-tray-demo.tsx",
+      "content": "\"use client\"\nimport { AiCitationsTray } from \"./ai-citations-tray\"\nexport default function AiCitationsTrayDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><AiCitationsTray /></div>\n}\n"
+    }
+  ]
+}

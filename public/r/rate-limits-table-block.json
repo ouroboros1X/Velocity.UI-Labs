@@ -1,0 +1,16 @@
+{
+  "name": "rate-limits-table-block",
+  "title": "Rate Limits Table Block",
+  "description": "API route rate-limit quotas and live utilization table.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/rate-limits-table-block.tsx",
+      "target": "components/blocks/examples/rate-limits-table-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nconst LIMITS = [\n  { route: \"/api/r/*\", limit: \"1,000 req/min\", used: \"14%\" },\n  { route: \"/api/mcp/*\", limit: \"300 req/min\", used: \"42%\" },\n]\n\nexport default function RateLimitsTableBlock({ variant = \"Default\" }: { variant?: string }) {\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-3xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <h2 className=\"text-base font-semibold\">API Rate Limits</h2>\n      <div className=\"divide-y divide-zinc-200 dark:divide-zinc-800 text-xs font-mono\">\n        {LIMITS.map((l) => (\n          <div key={l.route} className=\"flex items-center justify-between py-3\">\n            <span>{l.route}</span>\n            <span className=\"text-zinc-500\">{l.limit} · {l.used} used</span>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

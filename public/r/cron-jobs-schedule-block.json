@@ -1,0 +1,16 @@
+{
+  "name": "cron-jobs-schedule-block",
+  "title": "Cron Jobs Schedule Block",
+  "description": "Scheduled cron job table with active/paused toggles.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/cron-jobs-schedule-block.tsx",
+      "target": "components/blocks/examples/cron-jobs-schedule-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nconst JOBS = [\n  { name: \"sync-registry-index\", cron: \"0 */6 * * *\", status: \"Active\" },\n  { name: \"prune-preview-cache\", cron: \"0 2 * * *\", status: \"Active\" },\n]\n\nexport default function CronJobsScheduleBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [jobs, setJobs] = React.useState(JOBS)\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-3xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <h2 className=\"text-base font-semibold\">Scheduled Cron Jobs</h2>\n      <div className=\"divide-y divide-zinc-200 dark:divide-zinc-800 text-xs font-mono\">\n        {jobs.map((j, i) => (\n          <div key={j.name} className=\"flex items-center justify-between py-3\">\n            <span>{j.name} <span className=\"text-zinc-500\">({j.cron})</span></span>\n            <button type=\"button\" onClick={() => setJobs((p) => p.map((x, idx) => idx === i ? { ...x, status: x.status === \"Active\" ? \"Paused\" : \"Active\" } : x))} className=\"rounded-full border border-zinc-200 dark:border-zinc-800 px-2.5 py-0.5\">\n              {j.status}\n            </button>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

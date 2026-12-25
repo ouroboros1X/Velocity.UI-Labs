@@ -1,0 +1,16 @@
+{
+  "name": "edge-redirects-rules-block",
+  "title": "Edge Redirects Rules Block",
+  "description": "HTTP redirect rules table with status codes.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/edge-redirects-rules-block.tsx",
+      "target": "components/blocks/examples/edge-redirects-rules-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nconst RULES = [\n  { from: \"/reference\", to: \"/docs/guide/introduction\", code: 308 },\n  { from: \"/components\", to: \"/#components\", code: 307 },\n]\n\nexport default function EdgeRedirectsRulesBlock({ variant = \"Default\" }: { variant?: string }) {\n  return (\n    <section data-variant={variant} className=\"mx-auto w-full max-w-2xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50 space-y-3\">\n      <h2 className=\"text-base font-semibold\">Edge Redirect Rules</h2>\n      <div className=\"divide-y divide-zinc-200 dark:divide-zinc-800 font-mono text-xs\">\n        {RULES.map((r) => (\n          <div key={r.from} className=\"flex justify-between py-2.5\">\n            <span>{r.from} → {r.to}</span>\n            <span className=\"text-emerald-500\">{r.code}</span>\n          </div>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

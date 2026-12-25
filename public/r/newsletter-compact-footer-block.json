@@ -1,0 +1,16 @@
+{
+  "name": "newsletter-compact-footer-block",
+  "title": "Newsletter Compact Footer Block",
+  "description": "Single-bar footer with inline newsletter subscription.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/newsletter-compact-footer-block.tsx",
+      "target": "components/blocks/examples/newsletter-compact-footer-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nexport default function NewsletterCompactFooterBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [done, setDone] = React.useState(false)\n  return (\n    <footer data-variant={variant} className=\"mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-xs text-zinc-950 dark:text-zinc-50\">\n      <span>© 2026 Velocity UI. Designed and developed by Vinayak Dhemare.</span>\n      <div className=\"flex gap-2\">\n        <input placeholder=\"you@velocityui.dev\" aria-label=\"Email\" className=\"rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-1.5 outline-none\" />\n        <button type=\"button\" onClick={() => setDone(true)} className=\"rounded-xl bg-zinc-900 dark:bg-zinc-100 px-3.5 py-1.5 font-semibold text-white dark:text-zinc-900\">\n          {done ? \"Subscribed\" : \"Subscribe\"}\n        </button>\n      </div>\n    </footer>\n  )\n}\n"
+    }
+  ]
+}

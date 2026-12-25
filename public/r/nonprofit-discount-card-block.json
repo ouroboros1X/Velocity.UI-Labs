@@ -1,0 +1,16 @@
+{
+  "name": "nonprofit-discount-card-block",
+  "title": "Nonprofit Discount Card Block",
+  "description": "Open-source and education discount verification banner.",
+  "type": "registry:block",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/blocks/examples/nonprofit-discount-card-block.tsx",
+      "target": "components/blocks/examples/nonprofit-discount-card-block.tsx",
+      "type": "registry:block",
+      "content": "\"use client\"\nimport * as React from \"react\"\n\nexport default function NonprofitDiscountCardBlock({ variant = \"Default\" }: { variant?: string }) {\n  const [requested, setRequested] = React.useState(false)\n  return (\n    <section data-variant={variant} className=\"mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 text-zinc-950 dark:text-zinc-50\">\n      <div>\n        <h2 className=\"text-base font-bold\">Open-Source & Education</h2>\n        <p className=\"text-xs text-zinc-500\">50% off Velocity Pro for verified nonprofits and universities.</p>\n      </div>\n      <button type=\"button\" onClick={() => setRequested(true)} className=\"rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900\">\n        {requested ? \"Verification Sent\" : \"Verify Eligibility\"}\n      </button>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

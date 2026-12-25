@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "semver-bump-toggle",
+  "type": "registry:component",
+  "title": "Semver Bump Toggle",
+  "description": "Semantic version bumper for patch, minor, and major releases.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/semver-bump-toggle/semver-bump-toggle.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/semver-bump-toggle.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport function SemverBumpToggle() {\n  const [bump, setBump] = React.useState<\"patch\" | \"minor\" | \"major\">(\"minor\")\n  const preview = bump === \"major\" ? \"v3.0.0\" : bump === \"minor\" ? \"v2.5.0\" : \"v2.4.2\"\n\n  return (\n    <div className=\"w-full max-w-xs space-y-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between text-xs\">\n        <span className=\"text-zinc-500\">Next Release</span>\n        <span className=\"font-mono font-bold text-emerald-500\">{preview}</span>\n      </div>\n      <div className=\"grid grid-cols-3 gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 p-1 text-xs\">\n        {([\"patch\", \"minor\", \"major\"] as const).map((b) => (\n          <button\n            key={b}\n            type=\"button\"\n            onClick={() => setBump(b)}\n            className={`rounded-lg py-1 capitalize font-medium ${bump === b ? \"bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900\" : \"text-zinc-500\"}`}\n          >\n            {b}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/semver-bump-toggle/semver-bump-toggle-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/semver-bump-toggle-demo.tsx",
+      "content": "\"use client\"\nimport { SemverBumpToggle } from \"./semver-bump-toggle\"\nexport default function SemverBumpToggleDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><SemverBumpToggle /></div>\n}\n"
+    }
+  ]
+}

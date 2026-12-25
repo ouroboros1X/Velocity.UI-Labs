@@ -1,5 +1,21 @@
 # Progress Log
 
+## Batch 17 — 15 Bespoke Components + 30 Bespoke Blocks (Complete & Verified)
+
+- **Components (15)**: `otp-pin-stepper`, `floating-toc-rail`, `uptime-bars-strip`, `semver-bump-toggle`, `command-kbd-hint`, `drawer-confirm-sheet`, `feature-spotlight-tile`, `toast-progress-pill`, `hold-action-pill`, `gradient-border-badge`, `cube-3d-spinner`, `accordion-stack-panel`, `ai-citations-tray`, `token-palette-row`, `video-chapter-bar`
+- **Blocks (30)**:
+  - **Marketing**: `bento-capabilities-block`, `cta-gradient-banner-block`, `integrations-grid-block`
+  - **Pricing**: `seat-volume-tiers-block`, `addon-modules-pricing-block`, `nonprofit-discount-card-block`
+  - **Tables**: `rate-limits-table-block`, `storage-buckets-table-block`, `cron-jobs-schedule-block`
+  - **Charts**: `token-spend-breakdown-block`, `cache-hit-ratio-chart-block`, `signup-funnel-bars-block`
+  - **AI assistants**: `ai-guardrails-policy-block`, `agent-memory-viewer-block`, `prompt-diff-compare-block`
+  - **Workspace**: `git-branch-protection-block`, `edge-redirects-rules-block`, `log-drains-config-block`
+  - **Accounts**: `mfa-recovery-codes-block`, `billing-address-form-block`, `oauth-connected-apps-block`
+  - **Empty states**: `empty-alerts-rules-block`, `empty-team-members-block`, `empty-audit-trail-block`
+  - **Commerce**: `wishlist-items-grid-block`, `gift-card-redeem-block`, `shipping-methods-picker-block`
+  - **Footers**: `newsletter-compact-footer-block`, `status-uptime-footer-block`, `enterprise-legal-footer-block`
+- **Verified Totals**: `954` website components (`797` catalog components), `538` website blocks (`512` catalog blocks), `1512` registry entries, `1581` JSON resources.
+
 ## Batch 16 — 15 Bespoke Components + 30 Bespoke Blocks (Complete & Verified — 500+ Blocks Milestone!)
 
 - **Components (15)**: `range-slider-marks`, `action-command-bar`, `status-timeline-rail`, `password-visibility-input`, `copy-code-snippet`, `popover-quick-actions`, `hover-metric-card`, `pulse-status-pill`, `magnetic-pill-button`, `blur-reveal-badge`, `tilt-3d-badge`, `split-panel-resizer`, `ai-streaming-bubble`, `swatch-contrast-chip`, `avatar-presence-stack`

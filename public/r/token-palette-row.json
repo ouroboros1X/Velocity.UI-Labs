@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-palette-row",
+  "type": "registry:component",
+  "title": "Token Palette Row",
+  "description": "Color token swatch row with click-to-copy hex values.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/token-palette-row/token-palette-row.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/token-palette-row.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst TOKENS = [\n  { name: \"--vel-emerald\", hex: \"#10b981\" },\n  { name: \"--vel-sky\", hex: \"#0ea5e9\" },\n  { name: \"--vel-amber\", hex: \"#f59e0b\" },\n  { name: \"--vel-rose\", hex: \"#f43f5e\" },\n]\n\nexport function TokenPaletteRow() {\n  const [copied, setCopied] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"w-full max-w-sm space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-xs text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex gap-2\">\n        {TOKENS.map((t) => (\n          <button\n            key={t.name}\n            type=\"button\"\n            onClick={() => {\n              navigator.clipboard?.writeText(t.hex)\n              setCopied(t.hex)\n            }}\n            aria-label={`Copy ${t.name}`}\n            style={{ backgroundColor: t.hex }}\n            className=\"h-9 flex-1 rounded-xl shadow-sm transition hover:scale-105\"\n          />\n        ))}\n      </div>\n      <div className=\"text-center font-mono text-[11px] text-zinc-500\">\n        {copied ? `Copied ${copied}` : \"Click any token swatch to copy hex\"}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/token-palette-row/token-palette-row-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/token-palette-row-demo.tsx",
+      "content": "\"use client\"\nimport { TokenPaletteRow } from \"./token-palette-row\"\nexport default function TokenPaletteRowDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><TokenPaletteRow /></div>\n}\n"
+    }
+  ]
+}

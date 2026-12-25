@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "uptime-bars-strip",
+  "type": "registry:component",
+  "title": "Uptime Bars Strip",
+  "description": "24-day service uptime bar strip with hover status readout.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "app/registry/uptime-bars-strip/uptime-bars-strip.tsx",
+      "type": "registry:component",
+      "target": "components/velocity/uptime-bars-strip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nconst DAYS = Array.from({ length: 24 }, (_, i) => ({\n  day: `Dec ${i + 1}`,\n  ok: i !== 14,\n}))\n\nexport function UptimeBarsStrip() {\n  const [hovered, setHovered] = React.useState<(typeof DAYS)[number] | null>(null)\n\n  return (\n    <div className=\"w-full max-w-sm space-y-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 text-zinc-950 dark:text-zinc-50\">\n      <div className=\"flex items-center justify-between text-xs\">\n        <span className=\"font-semibold\">Registry API</span>\n        <span className=\"font-mono text-[11px] text-emerald-500\">\n          {hovered ? `${hovered.day}: ${hovered.ok ? \"100%\" : \"99.4%\"}` : \"99.98% uptime\"}\n        </span>\n      </div>\n      <div className=\"flex h-7 items-center gap-1\">\n        {DAYS.map((d) => (\n          <button\n            key={d.day}\n            type=\"button\"\n            aria-label={`${d.day} status`}\n            onMouseEnter={() => setHovered(d)}\n            onMouseLeave={() => setHovered(null)}\n            className={`h-full flex-1 rounded-sm transition hover:scale-y-110 ${d.ok ? \"bg-emerald-500\" : \"bg-amber-500\"}`}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "app/registry/uptime-bars-strip/uptime-bars-strip-demo.tsx",
+      "type": "registry:example",
+      "target": "components/velocity/uptime-bars-strip-demo.tsx",
+      "content": "\"use client\"\nimport { UptimeBarsStrip } from \"./uptime-bars-strip\"\nexport default function UptimeBarsStripDemo() {\n  return <div className=\"flex w-full items-center justify-center p-4\"><UptimeBarsStrip /></div>\n}\n"
+    }
+  ]
+}
