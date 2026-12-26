@@ -1,0 +1,155 @@
+{
+  "id": "3d-compass-gyro-sphere",
+  "name": "3D Compass Gyro Sphere",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-compass-gyro-sphere",
+  "variants": [
+    {
+      "id": "3d-compass-gyro-sphere",
+      "route": "#ui/3d-compass-gyro-sphere",
+      "label": "3D Compass Gyro Sphere",
+      "description": "Floating metallic 3D gimbal compass rings orienting smoothly toward pointer heading degrees.",
+      "source": "app/registry/3d-compass-gyro-sphere/3d-compass-gyro-sphere-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDCompassGyroSphere"
+          ],
+          "file": "components/velocity/widgets/3d/spatial/3d-compass-gyro-sphere.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/spatial/3d-compass-gyro-sphere.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-compass-gyro-sphere",
+        "usage": "<ThreeDCompassGyroSphere />",
+        "version": "0.1.0",
+        "purpose": "Floating metallic 3D gimbal compass rings orienting smoothly toward pointer heading degrees.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-compass-gyro-sphere/3d-compass-gyro-sphere-demo.tsx",
+          "url": "/examples/files/app/registry/3d-compass-gyro-sphere/3d-compass-gyro-sphere-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/spatial/3d-compass-gyro-sphere.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/spatial/3d-compass-gyro-sphere.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-compass-gyro-sphere/3d-compass-gyro-sphere-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDCompassGyroSphereDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/spatial/3d-compass-gyro-sphere.tsx",
+          "exports": [
+            {
+              "name": "ThreeDCompassGyroSphere",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDCompassGyroSphereProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDCompassGyroSphereProps",
+              "kind": "type",
+              "signature": "export interface ThreeDCompassGyroSphereProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDCompassGyroSphere"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const cx = r.left + r.width / 2\n        const cy = r.top + r.height / 2\n        const angle = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI\n        setDeg(Math.round((angle + 360) % 360))\n      }}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-compass-gyro-sphere/3d-compass-gyro-sphere-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

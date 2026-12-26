@@ -25,7 +25,21 @@
   "peerDependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.0.0"
+    "tailwindcss": "^4.0.0",
+    "three": "^0.185.0",
+    "@react-three/fiber": "^9.0.0",
+    "@react-three/drei": "^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "@react-three/drei": {
+      "optional": true
+    }
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -75,6 +89,10 @@
     "./blocks": {
       "types": "./dist/blocks.d.ts",
       "import": "./dist/blocks.js"
+    },
+    "./widgets-3d": {
+      "types": "./dist/widgets-3d.d.ts",
+      "import": "./dist/widgets-3d.js"
     },
     "./utils": {
       "types": "./dist/utils.d.ts",
@@ -3115,6 +3133,246 @@
     "./widgets/keyboard-shortcut-deck": {
       "types": "./dist/widget-keyboard-shortcut-deck.d.ts",
       "import": "./dist/widget-keyboard-shortcut-deck.js"
+    },
+    "./widgets-3d/interactive-3d-globe": {
+      "types": "./dist/widget-interactive-3d-globe.d.ts",
+      "import": "./dist/widget-interactive-3d-globe.js"
+    },
+    "./widgets-3d/3d-server-rack-tower": {
+      "types": "./dist/widget-3d-server-rack-tower.d.ts",
+      "import": "./dist/widget-3d-server-rack-tower.js"
+    },
+    "./widgets-3d/3d-edge-latency-radar": {
+      "types": "./dist/widget-3d-edge-latency-radar.d.ts",
+      "import": "./dist/widget-3d-edge-latency-radar.js"
+    },
+    "./widgets-3d/3d-flight-path-globe": {
+      "types": "./dist/widget-3d-flight-path-globe.d.ts",
+      "import": "./dist/widget-3d-flight-path-globe.js"
+    },
+    "./widgets-3d/3d-terrain-elevation-tile": {
+      "types": "./dist/widget-3d-terrain-elevation-tile.d.ts",
+      "import": "./dist/widget-3d-terrain-elevation-tile.js"
+    },
+    "./widgets-3d/3d-compass-gyro-sphere": {
+      "types": "./dist/widget-3d-compass-gyro-sphere.d.ts",
+      "import": "./dist/widget-3d-compass-gyro-sphere.js"
+    },
+    "./widgets-3d/3d-bar-chart-bento": {
+      "types": "./dist/widget-3d-bar-chart-bento.d.ts",
+      "import": "./dist/widget-3d-bar-chart-bento.js"
+    },
+    "./widgets-3d/3d-donut-allocation": {
+      "types": "./dist/widget-3d-donut-allocation.d.ts",
+      "import": "./dist/widget-3d-donut-allocation.js"
+    },
+    "./widgets-3d/3d-crypto-coin-vault": {
+      "types": "./dist/widget-3d-crypto-coin-vault.d.ts",
+      "import": "./dist/widget-3d-crypto-coin-vault.js"
+    },
+    "./widgets-3d/3d-credit-card-tilt": {
+      "types": "./dist/widget-3d-credit-card-tilt.d.ts",
+      "import": "./dist/widget-3d-credit-card-tilt.js"
+    },
+    "./widgets-3d/3d-wave-revenue-ribbon": {
+      "types": "./dist/widget-3d-wave-revenue-ribbon.d.ts",
+      "import": "./dist/widget-3d-wave-revenue-ribbon.js"
+    },
+    "./widgets-3d/3d-portfolio-cubes": {
+      "types": "./dist/widget-3d-portfolio-cubes.d.ts",
+      "import": "./dist/widget-3d-portfolio-cubes.js"
+    },
+    "./widgets-3d/3d-glass-analog-clock": {
+      "types": "./dist/widget-3d-glass-analog-clock.d.ts",
+      "import": "./dist/widget-3d-glass-analog-clock.js"
+    },
+    "./widgets-3d/3d-weather-sun-cloud": {
+      "types": "./dist/widget-3d-weather-sun-cloud.d.ts",
+      "import": "./dist/widget-3d-weather-sun-cloud.js"
+    },
+    "./widgets-3d/3d-hourglass-timer": {
+      "types": "./dist/widget-3d-hourglass-timer.d.ts",
+      "import": "./dist/widget-3d-hourglass-timer.js"
+    },
+    "./widgets-3d/3d-lunar-phase-orb": {
+      "types": "./dist/widget-3d-lunar-phase-orb.d.ts",
+      "import": "./dist/widget-3d-lunar-phase-orb.js"
+    },
+    "./widgets-3d/3d-solar-system-mini": {
+      "types": "./dist/widget-3d-solar-system-mini.d.ts",
+      "import": "./dist/widget-3d-solar-system-mini.js"
+    },
+    "./widgets-3d/3d-floating-calendar-block": {
+      "types": "./dist/widget-3d-floating-calendar-block.d.ts",
+      "import": "./dist/widget-3d-floating-calendar-block.js"
+    },
+    "./widgets-3d/3d-ai-voice-orb": {
+      "types": "./dist/widget-3d-ai-voice-orb.d.ts",
+      "import": "./dist/widget-3d-ai-voice-orb.js"
+    },
+    "./widgets-3d/3d-audio-spectrum-ring": {
+      "types": "./dist/widget-3d-audio-spectrum-ring.d.ts",
+      "import": "./dist/widget-3d-audio-spectrum-ring.js"
+    },
+    "./widgets-3d/3d-neural-node-cluster": {
+      "types": "./dist/widget-3d-neural-node-cluster.d.ts",
+      "import": "./dist/widget-3d-neural-node-cluster.js"
+    },
+    "./widgets-3d/3d-vinyl-record-player": {
+      "types": "./dist/widget-3d-vinyl-record-player.d.ts",
+      "import": "./dist/widget-3d-vinyl-record-player.js"
+    },
+    "./widgets-3d/3d-liquid-metal-blob": {
+      "types": "./dist/widget-3d-liquid-metal-blob.d.ts",
+      "import": "./dist/widget-3d-liquid-metal-blob.js"
+    },
+    "./widgets-3d/3d-hologram-assistant-badge": {
+      "types": "./dist/widget-3d-hologram-assistant-badge.d.ts",
+      "import": "./dist/widget-3d-hologram-assistant-badge.js"
+    },
+    "./widgets-3d/3d-mechanical-keycap": {
+      "types": "./dist/widget-3d-mechanical-keycap.d.ts",
+      "import": "./dist/widget-3d-mechanical-keycap.js"
+    },
+    "./widgets-3d/3d-physics-dice-roller": {
+      "types": "./dist/widget-3d-physics-dice-roller.d.ts",
+      "import": "./dist/widget-3d-physics-dice-roller.js"
+    },
+    "./widgets-3d/3d-rubiks-mini-cube": {
+      "types": "./dist/widget-3d-rubiks-mini-cube.d.ts",
+      "import": "./dist/widget-3d-rubiks-mini-cube.js"
+    },
+    "./widgets-3d/3d-battery-capsule": {
+      "types": "./dist/widget-3d-battery-capsule.d.ts",
+      "import": "./dist/widget-3d-battery-capsule.js"
+    },
+    "./widgets-3d/3d-cpu-chip-die": {
+      "types": "./dist/widget-3d-cpu-chip-die.d.ts",
+      "import": "./dist/widget-3d-cpu-chip-die.js"
+    },
+    "./widgets-3d/3d-joystick-controller": {
+      "types": "./dist/widget-3d-joystick-controller.d.ts",
+      "import": "./dist/widget-3d-joystick-controller.js"
+    },
+    "./widgets-3d/3d-sneaker-turntable": {
+      "types": "./dist/widget-3d-sneaker-turntable.d.ts",
+      "import": "./dist/widget-3d-sneaker-turntable.js"
+    },
+    "./widgets-3d/3d-product-box-unbox": {
+      "types": "./dist/widget-3d-product-box-unbox.d.ts",
+      "import": "./dist/widget-3d-product-box-unbox.js"
+    },
+    "./widgets-3d/3d-perfume-glass-bottle": {
+      "types": "./dist/widget-3d-perfume-glass-bottle.d.ts",
+      "import": "./dist/widget-3d-perfume-glass-bottle.js"
+    },
+    "./widgets-3d/3d-smartwatch-showcase": {
+      "types": "./dist/widget-3d-smartwatch-showcase.d.ts",
+      "import": "./dist/widget-3d-smartwatch-showcase.js"
+    },
+    "./widgets-3d/3d-gift-card-prism": {
+      "types": "./dist/widget-3d-gift-card-prism.d.ts",
+      "import": "./dist/widget-3d-gift-card-prism.js"
+    },
+    "./widgets-3d/3d-badge-pass-lanyard": {
+      "types": "./dist/widget-3d-badge-pass-lanyard.d.ts",
+      "import": "./dist/widget-3d-badge-pass-lanyard.js"
+    },
+    "./widgets-3d/3d-dna-double-helix": {
+      "types": "./dist/widget-3d-dna-double-helix.d.ts",
+      "import": "./dist/widget-3d-dna-double-helix.js"
+    },
+    "./widgets-3d/3d-atom-orbital-model": {
+      "types": "./dist/widget-3d-atom-orbital-model.d.ts",
+      "import": "./dist/widget-3d-atom-orbital-model.js"
+    },
+    "./widgets-3d/3d-black-hole-accretion": {
+      "types": "./dist/widget-3d-black-hole-accretion.d.ts",
+      "import": "./dist/widget-3d-black-hole-accretion.js"
+    },
+    "./widgets-3d/3d-satellite-orbit-tracker": {
+      "types": "./dist/widget-3d-satellite-orbit-tracker.d.ts",
+      "import": "./dist/widget-3d-satellite-orbit-tracker.js"
+    },
+    "./widgets-3d/3d-molecule-viewer": {
+      "types": "./dist/widget-3d-molecule-viewer.d.ts",
+      "import": "./dist/widget-3d-molecule-viewer.js"
+    },
+    "./widgets-3d/3d-heart-pulse-mesh": {
+      "types": "./dist/widget-3d-heart-pulse-mesh.d.ts",
+      "import": "./dist/widget-3d-heart-pulse-mesh.js"
+    },
+    "./widgets-3d/3d-isometric-room-cutaway": {
+      "types": "./dist/widget-3d-isometric-room-cutaway.d.ts",
+      "import": "./dist/widget-3d-isometric-room-cutaway.js"
+    },
+    "./widgets-3d/3d-floorplan-heatmap": {
+      "types": "./dist/widget-3d-floorplan-heatmap.d.ts",
+      "import": "./dist/widget-3d-floorplan-heatmap.js"
+    },
+    "./widgets-3d/3d-solar-roof-panel": {
+      "types": "./dist/widget-3d-solar-roof-panel.d.ts",
+      "import": "./dist/widget-3d-solar-roof-panel.js"
+    },
+    "./widgets-3d/3d-smart-thermostat-puck": {
+      "types": "./dist/widget-3d-smart-thermostat-puck.d.ts",
+      "import": "./dist/widget-3d-smart-thermostat-puck.js"
+    },
+    "./widgets-3d/3d-wind-turbine-tile": {
+      "types": "./dist/widget-3d-wind-turbine-tile.d.ts",
+      "import": "./dist/widget-3d-wind-turbine-tile.js"
+    },
+    "./widgets-3d/3d-ev-charging-pillar": {
+      "types": "./dist/widget-3d-ev-charging-pillar.d.ts",
+      "import": "./dist/widget-3d-ev-charging-pillar.js"
+    },
+    "./widgets-3d/3d-git-branch-tree": {
+      "types": "./dist/widget-3d-git-branch-tree.d.ts",
+      "import": "./dist/widget-3d-git-branch-tree.js"
+    },
+    "./widgets-3d/3d-encryption-padlock": {
+      "types": "./dist/widget-3d-encryption-padlock.d.ts",
+      "import": "./dist/widget-3d-encryption-padlock.js"
+    },
+    "./widgets-3d/3d-database-cylinder-stack": {
+      "types": "./dist/widget-3d-database-cylinder-stack.d.ts",
+      "import": "./dist/widget-3d-database-cylinder-stack.js"
+    },
+    "./widgets-3d/3d-api-packet-pipeline": {
+      "types": "./dist/widget-3d-api-packet-pipeline.d.ts",
+      "import": "./dist/widget-3d-api-packet-pipeline.js"
+    },
+    "./widgets-3d/3d-docker-container-cubes": {
+      "types": "./dist/widget-3d-docker-container-cubes.d.ts",
+      "import": "./dist/widget-3d-docker-container-cubes.js"
+    },
+    "./widgets-3d/3d-terminal-hologram-cube": {
+      "types": "./dist/widget-3d-terminal-hologram-cube.d.ts",
+      "import": "./dist/widget-3d-terminal-hologram-cube.js"
+    },
+    "./widgets-3d/3d-kinetic-newton-cradle": {
+      "types": "./dist/widget-3d-kinetic-newton-cradle.d.ts",
+      "import": "./dist/widget-3d-kinetic-newton-cradle.js"
+    },
+    "./widgets-3d/3d-kaleidoscope-crystal": {
+      "types": "./dist/widget-3d-kaleidoscope-crystal.d.ts",
+      "import": "./dist/widget-3d-kaleidoscope-crystal.js"
+    },
+    "./widgets-3d/3d-magnetic-pin-board": {
+      "types": "./dist/widget-3d-magnetic-pin-board.d.ts",
+      "import": "./dist/widget-3d-magnetic-pin-board.js"
+    },
+    "./widgets-3d/3d-origami-paper-plane": {
+      "types": "./dist/widget-3d-origami-paper-plane.d.ts",
+      "import": "./dist/widget-3d-origami-paper-plane.js"
+    },
+    "./widgets-3d/3d-fidget-spinner-bearing": {
+      "types": "./dist/widget-3d-fidget-spinner-bearing.d.ts",
+      "import": "./dist/widget-3d-fidget-spinner-bearing.js"
+    },
+    "./widgets-3d/3d-lava-lamp-capsule": {
+      "types": "./dist/widget-3d-lava-lamp-capsule.d.ts",
+      "import": "./dist/widget-3d-lava-lamp-capsule.js"
     },
     "./styles.css": "./dist/styles.css",
     "./registry.json": "./registry.json",

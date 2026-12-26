@@ -1,18 +1,23 @@
+import { Clock3, Timer, ChartPie, Droplet, SlidersHorizontal, CodeXml, AudioLines, PanelsTopLeft, Orbit } from "lucide-react"
+import { VolumeEqControl } from "@/components/velocity/widgets/media/volume-eq-control"
+import { HabitStreakMatrix } from "@/components/velocity/widgets/productivity/habit-streak-matrix"
+import { ServerUptimeBars } from "@/components/velocity/widgets/analytics/server-uptime-bars"
+import { WaterIntakeTracker } from "@/components/velocity/widgets/wellness/water-intake-tracker"
+import { ApiLatencyMonitor } from "@/components/velocity/widgets/developer/api-latency-monitor"
+import { AnalogStopwatch } from "@/components/velocity/widgets/clocks/analog-stopwatch"
+import { CurrentWeatherTile } from "@/components/velocity/widgets/weather/current-weather-tile"
+import { MonthlyBudgetDonut } from "@/components/velocity/widgets/finance/monthly-budget-donut"
+import { GithubContributionMini } from "@/components/velocity/widgets/developer/github-contribution-mini"
+import { MinimalAnalogClock } from "@/components/velocity/widgets/clocks/minimal-analog-clock"
+import { StockTickerCard } from "@/components/velocity/widgets/finance/stock-ticker-card"
+import { MiniMonthCalendar } from "@/components/velocity/widgets/calendars/mini-month-calendar"
 import { useRef, useState, useEffect, type CSSProperties, type ReactNode } from "react"
 import { motion, MotionConfig, useInView, useReducedMotion } from "framer-motion"
 import { Github, Linkedin, ArrowRight, ArrowUpRight, RotateCcw, Pause, Play, Check, ArrowUp, Cable, Boxes, Terminal, Sparkles } from "lucide-react"
 import { AnimatedSwitch } from "@/components/spectrumui/animated-switch"
-import { AvatarStack } from "@/components/spectrumui/avatar-stack"
-import { TiltCard } from "@/components/spectrumui/tilt-card"
-import { MetalButton } from "@/components/spectrumui/metal-button"
+
 import { SparklineTrend } from "@/components/spectrumui/sparkline-trend"
-import { Ticket } from "@/components/velocity/pass"
-import { Lights } from "@/components/velocity/aurora"
-import { TextStates } from "@/components/spectrumui/text-states"
 import dynamic from "next/dynamic"
-import { useTheme } from "next-themes"
-import { Button } from "@/components/shadcn/button"
-import { Card } from "@/components/shadcn/card"
 import { CodePanel } from "./code-panel"
 import { HoverLetters } from "@/components/velocity/hover-letters"
 import { Logo } from "./brand"
@@ -21,85 +26,54 @@ import { RecordPlayer } from "./record"
 import { BlockShelf } from "./collection"
 import { Assembly } from "./assembly"
 
-const NotificationBell = dynamic(
-  () => import("@/components/spectrumui/notification-bell").then((m) => m.NotificationBell),
-  { ssr: false },
-)
+import { FlipDigitalClock } from "@/components/velocity/widgets/clocks/flip-digital-clock"
+import { DailyGoalsRings } from "@/components/velocity/widgets/productivity/daily-goals-rings"
+import { AudioVisualizerTile } from "@/components/velocity/widgets/media/audio-visualizer-tile"
+import { SunArcTracker } from "@/components/velocity/widgets/weather/sun-arc-tracker"
+import { ColorPaletteWidget } from "@/components/velocity/widgets/design-creator/color-palette-widget"
+import { ThermostatDial } from "@/components/velocity/widgets/smart-home/thermostat-dial"
+
 const MorphButton = dynamic(() => import("@/components/spectrumui/morph-button").then((m) => m.MorphButton), {
   ssr: false,
 })
-const BeamSearch = dynamic(() => import("@/components/spectrumui/beam-search").then((m) => m.BeamSearch), {
-  ssr: false,
-})
-const people = ["Alex", "Jo", "Ari", "Sam", "Lena"].map((name, i) => ({
-  name,
-  src: "/avatars/people/0" + (i + 1) + ".jpg",
-}))
 type Save = (family: Family) => ReactNode
-function Wall({ save, search }: { save: Save; search: (q: string) => void }) {
-  const [guest, choose] = useState("Alex")
-  const [unread, set] = useState(3)
-  const [color, setColor] = useState(0)
-  const [active, activate] = useState(false)
-  function exhibit(slug: string, content: ReactNode) {
-    const family = familyFor(slug)!
-    return (
-      <article className={"show-piece show-" + slug}>
-        <div className="show-surface">{content}</div>
-        <footer>
-          <a href={hrefFor(slug)}>
-            {family.name}
-            <ArrowUpRight size={15} />
-          </a>
-          {save(family)}
-        </footer>
-      </article>
-    )
-  }
+const widgetRows = [
+  [MiniMonthCalendar, FlipDigitalClock, DailyGoalsRings, StockTickerCard, SunArcTracker, MinimalAnalogClock],
+  [ColorPaletteWidget, CurrentWeatherTile, GithubContributionMini, ThermostatDial, AudioVisualizerTile, MonthlyBudgetDonut],
+  [AnalogStopwatch, HabitStreakMatrix, VolumeEqControl, WaterIntakeTracker, ServerUptimeBars, ApiLatencyMonitor],
+]
+
+function Wall() {
+  const wall = useRef<HTMLElement>(null)
+  const [copies, setCopies] = useState(2)
+  useEffect(() => {
+    const root = wall.current
+    const set = root?.querySelector(".widget-set")
+    if (!root || !set) return
+    const observer = new ResizeObserver(() => {
+      const width = Math.min(...Array.from(root.querySelectorAll(".widget-set:first-child"), row => row.clientWidth))
+      if (width) setCopies(Math.ceil(root.clientWidth / width) + 1)
+    })
+    observer.observe(root)
+    observer.observe(set)
+    return () => observer.disconnect()
+  }, [])
+  const visible = useInView(wall, { margin: "100px" })
   return (
-    <section className="showroom">
-      <div className="show-heading">
-        <h2>Featured components</h2>
-        <a href="#components">View all <ArrowRight size={16} /></a>
-      </div>
-      <div className="show-grid">
-        {exhibit("aurora",
-          <button className="show-lights" aria-label="Change aurora colors" onClick={() => setColor((color + 1) % 3)}>
-            <Lights color={color} />
-          </button>,
-        )}
-        {exhibit("metal-button",
-          <MetalButton size="lg" theme="dark" preset={active ? "gold" : "chromatic"} aria-pressed={active} onClick={() => activate(!active)}>
-            {active ? <Check size={19} /> : <Sparkles size={19} />}
-            {active ? "Gold finish" : "Try gold"}
-          </MetalButton>,
-        )}
-        {exhibit("tilt-card",
-          <div className="show-pass"><TiltCard glare={false} maxTilt={22}><Ticket /></TiltCard></div>,
-        )}
-        {exhibit(
-          "avatar-stack",
-          <div className="guests">
-            <AvatarStack items={people} max={4} onAvatarClick={(p) => choose(p.name)} />
-            <TextStates text={guest + " · Studio team"} />
-          </div>,
-        )}
-        {exhibit(
-          "beam-search",
-          <BeamSearch
-            theme="dark"
-            colorVariant="mono"
-            placeholder="Search components…"
-            onSubmit={(q) => search(q.trim())}
-            trailing={<span aria-hidden>↵</span>}
-          />,
-        )}
-        {exhibit("notification-bell",
-          <div className="notice">
-            <NotificationBell count={unread} size="lg" onClick={() => set(unread ? 0 : 3)} />
-            <TextStates text={unread ? "3 new releases" : "All caught up"} />
-          </div>,
-        )}
+    <section ref={wall} className="widget-wall" aria-label="Live widgets" data-paused={!visible}>
+      {widgetRows.map((row, i) => (
+        <div className="widget-lane" key={i}>
+          <div className="widget-track" style={{ "--step": -100 / copies + "%" } as CSSProperties}>
+            {Array.from({length: copies}, (_, copy) => (
+              <div className="widget-set" key={copy}>
+                {row.map((Widget, j) => <Widget key={j} />)}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div className="widget-bar">
+        <a href="/widgets">Explore widgets <ArrowRight size={16} /></a>
       </div>
     </section>
   )
@@ -203,77 +177,58 @@ function Choices({
     </div>
   )
 }
-const inks = ["#2758ce", "#067653", "#bf3242", "#49494c"]
+const zones = ["Europe/London", "Asia/Tokyo", "America/New_York"]
+const studioWidgets = [
+  ["Flip clock", "flip-digital-clock", "City", ["London", "Tokyo", "New York"], Timer],
+  ["Analog clock", "minimal-analog-clock", "City", ["London", "Tokyo", "New York"], Clock3],
+  ["Monthly budget", "monthly-budget-donut", "Limit", ["$2,500", "$3,500", "$5,000"], ChartPie],
+  ["Water tracker", "water-intake-tracker", "Daily goal", ["6 cups", "8 cups", "10 cups"], Droplet],
+] as const
+
 function Studio() {
-  const { resolvedTheme } = useTheme()
-  const [override, set] = useState<number>()
-  const [mounted, markMounted] = useState(false)
-  useEffect(() => markMounted(true), [])
-  const mode = override ?? Number(mounted && resolvedTheme === "dark")
-  const [accent, paint] = useState(1),
-    [radius, round] = useState(1),
-    [density, space] = useState(1),
-    [surface, fill] = useState(0)
-  const [active, toggle] = useState(true),
-    [host, invite] = useState("Alex"),
-    [joined, join] = useState(false)
+  const [index, select] = useState(0)
+  const [choice, choose] = useState(0)
+  const [revision, reset] = useState(0)
+  const [finish, setFinish] = useState(0)
+  const [light, theme] = useState(0)
+  const [title, slug, label, values] = studioWidgets[index]
+  const surface = (["obsidian", "glass", "elevated"] as const)[finish]
   return (
-    <section aria-label="Customize an invitation">
-      <div className="studio">
-        <div className="inspector">
-          <Choices items={["Light", "Dark"]} index={mode} change={set} label="Theme" />
-          <div className="swatches">
-            Accent
-            <div>
-              {inks.map((ink, i) => (
-                <button
-                  key={ink}
-                  aria-pressed={i === accent}
-                  aria-label={["Cobalt", "Emerald", "Crimson", "Graphite"][i]}
-                  style={{ background: ink }}
-                  onClick={() => paint(i)}
-                >
-                  {accent === i && <Check size={16} />}
-                </button>
-              ))}
-            </div>
+    <section className="clock-lab" aria-label="Customize a widget">
+      <div className="studio-preview">
+        <div className="clock-stage" data-light={!!light}>
+          <svg aria-hidden="true" viewBox="0 0 900 400" preserveAspectRatio="none">
+            {Array.from({length: 48}, (_, n) => (
+              <path key={n} d={`M-5 ${84+n*7} C240 ${-75+n*11} 420 ${600-n*4} 905 ${90+n*5}`} />
+            ))}
+          </svg>
+          <span className="studio-live">Live preview</span>
+          <div className="studio-object" key={slug + revision}>
+            {index === 0 && <FlipDigitalClock timezone={zones[choice]} surface={surface} />}
+            {index === 1 && <MinimalAnalogClock timezone={zones[choice]} surface={surface} />}
+            {index === 2 && <MonthlyBudgetDonut budgetCap={[2500,3500,5000][choice]} surface={surface} />}
+            {index === 3 && <WaterIntakeTracker key={choice} goalGlasses={[6,8,10][choice]} surface={surface} />}
           </div>
-          <Choices items={["Sharp", "Soft", "Round"]} index={radius} change={round} label="Radius" />
-          <Choices items={["Compact", "Roomy"]} index={density} change={space} label="Density" />
-          <Choices items={["Paper", "Tinted"]} index={surface} change={fill} label="Surface" />
         </div>
-        <div
-          className="lab"
-          data-night={!!mode}
-          data-tint={!!surface}
-          style={
-            {
-              "--sample": inks[accent],
-              "--curve": [0, 12, 28][radius] + "px",
-              "--pad": density ? "18px" : "10px",
-            } as CSSProperties
-          }
-        >
-          <Card className="invite">
-            <AvatarStack
-              onAvatarClick={(person) => invite(person.name)}
-              items={people.slice(0, 5)}
-              max={3}
-              size="sm"
-            />
-            <h3>{joined ? "You’re on the team" : "Join Design Studio"}</h3>
-            <p>
-              {joined
-                ? "You share 4 projects with " + host + "."
-                : host + " invited you to collaborate on 4 projects."}
-            </p>
-            <div className="updates">
-              Weekly updates{" "}
-              <AnimatedSwitch label="Weekly updates" checked={active} onCheckedChange={toggle} />
-            </div>
-            <Button onClick={() => join(!joined)}>{joined ? "Leave team" : "Accept invitation"}</Button>
-          </Card>
+        <div className="studio-picker" role="group" aria-label="Choose a widget">
+          {studioWidgets.map(([name, id, , , Icon], i) => (
+            <button key={id} aria-pressed={index === i} onClick={() => {select(i); choose(0)}}>
+              <Icon size={17} aria-hidden />{name}
+            </button>
+          ))}
         </div>
+      </div>
+      <div className="studio-controls">
+        <div className="studio-title">
+          <h3>{title}</h3>
+          <button aria-label="Reset widget" title="Reset widget" onClick={() => {
+            choose(0); setFinish(0); theme(0); reset(n => n + 1)
+          }}><RotateCcw size={16}/></button>
+        </div>
+        <Choices label={label} items={[...values]} index={choice} change={choose} />
+        <Choices label="Finish" items={["Obsidian", "Glass", "Raised"]} index={finish} change={setFinish} />
+        <Choices label="Backdrop" items={["Dark", "Light"]} index={light} change={theme} />
+        <a href={"/widgets?widget=" + slug}>Inspect widget <ArrowUpRight size={16}/></a>
       </div>
     </section>
   )
@@ -398,7 +353,6 @@ function Finale() {
         <div className="footer-info">
           <div className="footer-credit">
             <span>© 2026 Velocity UI. All rights reserved.</span>
-            <span>Designed and developed by Vinayak D.</span>
           </div>
           <div className="footer-actions">
             <a href="https://github.com/ouroboros1X" target="_blank" rel="noopener noreferrer" aria-label="Vinayak D. on GitHub"><Github size={18} /></a>
@@ -423,10 +377,10 @@ function HeroStage() {
             <HoverLetters>React components</HoverLetters><br />
             <span><HoverLetters>with a human touch.</HoverLetters></span>
           </h1>
-          <p>Try live components and complete layouts, customize the details, and copy the code into your project.</p>
+          <p>Interactive widgets, components and layouts for React. Try them here, then take the code.</p>
           <div className="lead-links">
             <a href="#components">Explore components <ArrowRight size={17} /></a>
-            <a href="#blocks"><Boxes size={17} /> Browse blocks</a>
+            <a href="/widgets"><Boxes size={17} /> Browse widgets</a>
           </div>
         </div>
       </div>
@@ -479,11 +433,11 @@ function EcosystemPulse() {
 }
 
 const demos = [
-  ["Customize", Studio],
-  ["Code", Workflow],
-  ["Motion", Movement],
-  ["Audio", Player],
-  ["Dashboard", Assembly],
+  ["Customize", Studio, SlidersHorizontal],
+  ["Code", Workflow, CodeXml],
+  ["Motion", Movement, Orbit],
+  ["Audio", Player, AudioLines],
+  ["Dashboard", Assembly, PanelsTopLeft],
 ] as const
 
 function Playground() {
@@ -492,10 +446,10 @@ function Playground() {
   return (
     <section className="home-section playground">
       <div className="show-heading">
-        <h2>Playground</h2>
+        <h2>Interaction studio</h2>
         <div className="home-tabs" role="group" aria-label="Choose a demo">
-          {demos.map(([label], i) => (
-            <button key={label} aria-pressed={active === i} onClick={() => select(i)}>{label}</button>
+          {demos.map(([label, , Icon], i) => (
+            <button key={label} aria-pressed={active === i} onClick={() => select(i)}><Icon size={16} aria-hidden />{label}</button>
           ))}
         </div>
       </div>
@@ -516,9 +470,9 @@ function CategoryExplorer() {
   const list = Array.from(map.entries()).sort((a, b) => b[1] - a[1])
 
   return (
-    <section className="home-section category-index" aria-label="Browse by category">
+    <section className="home-section category-index" aria-label="Library index">
       <div className="show-heading">
-        <h2>Browse by category</h2>
+        <h2>Library index</h2>
         <div className="home-tabs" role="group" aria-label="Library kind">
           <button type="button" aria-pressed={kind === "components"} onClick={() => setKind("components")}>
             Components
@@ -540,14 +494,14 @@ function CategoryExplorer() {
   )
 }
 
-export function Home({ save, search }: { save: Save; search: (q: string) => void }) {
+export function Home(_props: { save: Save; search: (q: string) => void }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="landing">
         <HeroStage />
-        <Wall save={save} search={search} />
+        <Wall />
         <BlockShelf />
-        <Playground />
+        <EcosystemPulse />
         <CategoryExplorer />
         <Finale />
       </div>

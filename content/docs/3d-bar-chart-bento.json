@@ -1,0 +1,157 @@
+{
+  "id": "3d-bar-chart-bento",
+  "name": "3D Bar Chart Bento",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-bar-chart-bento",
+  "variants": [
+    {
+      "id": "3d-bar-chart-bento",
+      "route": "#ui/3d-bar-chart-bento",
+      "label": "3D Bar Chart Bento",
+      "description": "Interactive extruded 3D weekly volume bar chart with hover elevation and KPI pill.",
+      "source": "app/registry/3d-bar-chart-bento/3d-bar-chart-bento-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDBarChartBento"
+          ],
+          "file": "components/velocity/widgets/3d/analytics/3d-bar-chart-bento.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/analytics/3d-bar-chart-bento.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-bar-chart-bento",
+        "usage": "<ThreeDBarChartBento />",
+        "version": "0.1.0",
+        "purpose": "Interactive extruded 3D weekly volume bar chart with hover elevation and KPI pill.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-bar-chart-bento/3d-bar-chart-bento-demo.tsx",
+          "url": "/examples/files/app/registry/3d-bar-chart-bento/3d-bar-chart-bento-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/analytics/3d-bar-chart-bento.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/analytics/3d-bar-chart-bento.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-bar-chart-bento/3d-bar-chart-bento-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDBarChartBentoDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/analytics/3d-bar-chart-bento.tsx",
+          "exports": [
+            {
+              "name": "ThreeDBarChartBento",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDBarChartBentoProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDBarChartBentoProps",
+              "kind": "type",
+              "signature": "export interface ThreeDBarChartBentoProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDBarChartBento"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "mesh onPointerOver={(e) => {\n        e.stopPropagation()\n        onHover()\n      }}",
+        "AnimatedBar onHover={() => setActiveIdx(i)}",
+        "button onClick={() => setActiveIdx(i)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-bar-chart-bento/3d-bar-chart-bento-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

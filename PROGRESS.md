@@ -1,5 +1,12 @@
 # Progress Log
 
+## Velocity 3D Bento Widgets Suite (210 Total Widgets Across 34 Categories — 60 Interactive 3D Widgets) (Complete & Verified)
+
+- **3D Engine (`Velocity3DCanvas`)**: Added SSR-safe, `IntersectionObserver`-managed R3F `<Canvas>` wrapper (`components/velocity/widgets/_core/velocity-3d-canvas.tsx`) with `WEBGL_lose_context` disposal when offscreen, CSS fallback when WebGL is unavailable, and `<VelocityStudioLights />` rig.
+- **60 Procedural 3D Widgets (`components/velocity/widgets/3d/`)**: Added 60 clean-room procedural Three.js / GLSL widgets across 10 3D categories (`3D Globes, Maps & Spatial Telemetry` 6, `3D Analytics, Charts & Finance` 6, `3D Clocks, Weather & Ambient Objects` 6, `3D AI, Audio & Interactive Orbs` 6, `3D Hardware, Gaming & Micro-Toys` 6, `3D Product, E-Commerce & Packaging` 6, `3D Science, Space & Biotech` 6, `3D Architecture, Smart Home & Spatial UI` 6, `3D Developer, Code & Cryptography` 6, `3D Creative, Shaders & Playful Micro-Toys` 6).
+- **Dense Bento Showcase & Exports**: Upgraded `/widgets` to a dense CSS Bento grid with `All 210` / `2D · 150` / `3D · 60` filters, `34 Widget Categories` sidebar, and floating hover controls; generated all 60 `public/r/<slug>.json` + `public/r/velocity-3d-canvas.json` resources and exported `velocity-ui-labs/widgets-3d` (`819` package entries).
+- **Verified Totals**: `1179` website components (`1022` catalog components), `538` legitimate website blocks (`512` catalog blocks), `1739` registry entries, `1808` JSON resources, `1803` MCP entries (`54` categories).
+
 ## Velocity Widgets Suite (150 Clean-Room Bento Widgets Across 24 Categories) (Complete & Verified)
 
 - **Widgets (150)**: Expanded from 100 to 150 clean-room widgets across 8 new categories (`E-Commerce & Storefront` 7, `Study, Learning & Academic` 6, `Cybersecurity, Auth & Privacy` 6, `Database, Cloud & DevOps` 7, `Content, Writing & Publishing` 6, `Mobility, EV & Automotive` 6, `Food, Coffee & Lifestyle` 6, `Utilities, Calculators & Mini Apps` 6) for 150 interactive Bento tiles across all 24 categories.

@@ -1,0 +1,157 @@
+{
+  "id": "3d-terrain-elevation-tile",
+  "name": "3D Terrain Elevation Tile",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-terrain-elevation-tile",
+  "variants": [
+    {
+      "id": "3d-terrain-elevation-tile",
+      "route": "#ui/3d-terrain-elevation-tile",
+      "label": "3D Terrain Elevation Tile",
+      "description": "Procedural 3D topographic wireframe terrain mesh tilting smoothly with cursor movement.",
+      "source": "app/registry/3d-terrain-elevation-tile/3d-terrain-elevation-tile-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDTerrainElevationTile"
+          ],
+          "file": "components/velocity/widgets/3d/spatial/3d-terrain-elevation-tile.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/spatial/3d-terrain-elevation-tile.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-terrain-elevation-tile",
+        "usage": "<ThreeDTerrainElevationTile />",
+        "version": "0.1.0",
+        "purpose": "Procedural 3D topographic wireframe terrain mesh tilting smoothly with cursor movement.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-terrain-elevation-tile/3d-terrain-elevation-tile-demo.tsx",
+          "url": "/examples/files/app/registry/3d-terrain-elevation-tile/3d-terrain-elevation-tile-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/spatial/3d-terrain-elevation-tile.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/spatial/3d-terrain-elevation-tile.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-terrain-elevation-tile/3d-terrain-elevation-tile-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDTerrainElevationTileDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/spatial/3d-terrain-elevation-tile.tsx",
+          "exports": [
+            {
+              "name": "ThreeDTerrainElevationTile",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDTerrainElevationTileProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDTerrainElevationTileProps",
+              "kind": "type",
+              "signature": "export interface ThreeDTerrainElevationTileProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDTerrainElevationTile"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        const x = ((e.clientX - r.left) / r.width) * 2 - 1\n        const y = ((e.clientY - r.top) / r.height) * 2 - 1\n        setTilt({ x, y })\n      }}",
+        "VelocityWidget onPointerLeave={() => setTilt({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-terrain-elevation-tile/3d-terrain-elevation-tile-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -759,6 +759,66 @@ import { DiceCoinRandomizer } from "../../packages/velocity-ui-labs/dist/widget-
 import { QrCodeGeneratorTile } from "../../packages/velocity-ui-labs/dist/widget-qr-code-generator-tile.js"
 import { WhiteNoiseMixer } from "../../packages/velocity-ui-labs/dist/widget-white-noise-mixer.js"
 import { KeyboardShortcutDeck } from "../../packages/velocity-ui-labs/dist/widget-keyboard-shortcut-deck.js"
+import { Interactive3DGlobe } from "../../packages/velocity-ui-labs/dist/widget-interactive-3d-globe.js"
+import { ThreeDServerRackTower } from "../../packages/velocity-ui-labs/dist/widget-3d-server-rack-tower.js"
+import { ThreeDEdgeLatencyRadar } from "../../packages/velocity-ui-labs/dist/widget-3d-edge-latency-radar.js"
+import { ThreeDFlightPathGlobe } from "../../packages/velocity-ui-labs/dist/widget-3d-flight-path-globe.js"
+import { ThreeDTerrainElevationTile } from "../../packages/velocity-ui-labs/dist/widget-3d-terrain-elevation-tile.js"
+import { ThreeDCompassGyroSphere } from "../../packages/velocity-ui-labs/dist/widget-3d-compass-gyro-sphere.js"
+import { ThreeDBarChartBento } from "../../packages/velocity-ui-labs/dist/widget-3d-bar-chart-bento.js"
+import { ThreeDDonutAllocation } from "../../packages/velocity-ui-labs/dist/widget-3d-donut-allocation.js"
+import { ThreeDCryptoCoinVault } from "../../packages/velocity-ui-labs/dist/widget-3d-crypto-coin-vault.js"
+import { ThreeDCreditCardTilt } from "../../packages/velocity-ui-labs/dist/widget-3d-credit-card-tilt.js"
+import { ThreeDWaveRevenueRibbon } from "../../packages/velocity-ui-labs/dist/widget-3d-wave-revenue-ribbon.js"
+import { ThreeDPortfolioCubes } from "../../packages/velocity-ui-labs/dist/widget-3d-portfolio-cubes.js"
+import { ThreeDGlassAnalogClock } from "../../packages/velocity-ui-labs/dist/widget-3d-glass-analog-clock.js"
+import { ThreeDWeatherSunCloud } from "../../packages/velocity-ui-labs/dist/widget-3d-weather-sun-cloud.js"
+import { ThreeDHourglassTimer } from "../../packages/velocity-ui-labs/dist/widget-3d-hourglass-timer.js"
+import { ThreeDLunarPhaseOrb } from "../../packages/velocity-ui-labs/dist/widget-3d-lunar-phase-orb.js"
+import { ThreeDSolarSystemMini } from "../../packages/velocity-ui-labs/dist/widget-3d-solar-system-mini.js"
+import { ThreeDFloatingCalendarBlock } from "../../packages/velocity-ui-labs/dist/widget-3d-floating-calendar-block.js"
+import { ThreeDAiVoiceOrb } from "../../packages/velocity-ui-labs/dist/widget-3d-ai-voice-orb.js"
+import { ThreeDAudioSpectrumRing } from "../../packages/velocity-ui-labs/dist/widget-3d-audio-spectrum-ring.js"
+import { ThreeDNeuralNodeCluster } from "../../packages/velocity-ui-labs/dist/widget-3d-neural-node-cluster.js"
+import { ThreeDVinylRecordPlayer } from "../../packages/velocity-ui-labs/dist/widget-3d-vinyl-record-player.js"
+import { ThreeDLiquidMetalBlob } from "../../packages/velocity-ui-labs/dist/widget-3d-liquid-metal-blob.js"
+import { ThreeDHologramAssistantBadge } from "../../packages/velocity-ui-labs/dist/widget-3d-hologram-assistant-badge.js"
+import { ThreeDMechanicalKeycap } from "../../packages/velocity-ui-labs/dist/widget-3d-mechanical-keycap.js"
+import { ThreeDPhysicsDiceRoller } from "../../packages/velocity-ui-labs/dist/widget-3d-physics-dice-roller.js"
+import { ThreeDRubiksMiniCube } from "../../packages/velocity-ui-labs/dist/widget-3d-rubiks-mini-cube.js"
+import { ThreeDBatteryCapsule } from "../../packages/velocity-ui-labs/dist/widget-3d-battery-capsule.js"
+import { ThreeDCpuChipDie } from "../../packages/velocity-ui-labs/dist/widget-3d-cpu-chip-die.js"
+import { ThreeDJoystickController } from "../../packages/velocity-ui-labs/dist/widget-3d-joystick-controller.js"
+import { ThreeDSneakerTurntable } from "../../packages/velocity-ui-labs/dist/widget-3d-sneaker-turntable.js"
+import { ThreeDProductBoxUnbox } from "../../packages/velocity-ui-labs/dist/widget-3d-product-box-unbox.js"
+import { ThreeDPerfumeGlassBottle } from "../../packages/velocity-ui-labs/dist/widget-3d-perfume-glass-bottle.js"
+import { ThreeDSmartwatchShowcase } from "../../packages/velocity-ui-labs/dist/widget-3d-smartwatch-showcase.js"
+import { ThreeDGiftCardPrism } from "../../packages/velocity-ui-labs/dist/widget-3d-gift-card-prism.js"
+import { ThreeDBadgePassLanyard } from "../../packages/velocity-ui-labs/dist/widget-3d-badge-pass-lanyard.js"
+import { ThreeDDnaDoubleHelix } from "../../packages/velocity-ui-labs/dist/widget-3d-dna-double-helix.js"
+import { ThreeDAtomOrbitalModel } from "../../packages/velocity-ui-labs/dist/widget-3d-atom-orbital-model.js"
+import { ThreeDBlackHoleAccretion } from "../../packages/velocity-ui-labs/dist/widget-3d-black-hole-accretion.js"
+import { ThreeDSatelliteOrbitTracker } from "../../packages/velocity-ui-labs/dist/widget-3d-satellite-orbit-tracker.js"
+import { ThreeDMoleculeViewer } from "../../packages/velocity-ui-labs/dist/widget-3d-molecule-viewer.js"
+import { ThreeDHeartPulseMesh } from "../../packages/velocity-ui-labs/dist/widget-3d-heart-pulse-mesh.js"
+import { ThreeDIsometricRoomCutaway } from "../../packages/velocity-ui-labs/dist/widget-3d-isometric-room-cutaway.js"
+import { ThreeDFloorplanHeatmap } from "../../packages/velocity-ui-labs/dist/widget-3d-floorplan-heatmap.js"
+import { ThreeDSolarRoofPanel } from "../../packages/velocity-ui-labs/dist/widget-3d-solar-roof-panel.js"
+import { ThreeDSmartThermostatPuck } from "../../packages/velocity-ui-labs/dist/widget-3d-smart-thermostat-puck.js"
+import { ThreeDWindTurbineTile } from "../../packages/velocity-ui-labs/dist/widget-3d-wind-turbine-tile.js"
+import { ThreeDEvChargingPillar } from "../../packages/velocity-ui-labs/dist/widget-3d-ev-charging-pillar.js"
+import { ThreeDGitBranchTree } from "../../packages/velocity-ui-labs/dist/widget-3d-git-branch-tree.js"
+import { ThreeDEncryptionPadlock } from "../../packages/velocity-ui-labs/dist/widget-3d-encryption-padlock.js"
+import { ThreeDDatabaseCylinderStack } from "../../packages/velocity-ui-labs/dist/widget-3d-database-cylinder-stack.js"
+import { ThreeDApiPacketPipeline } from "../../packages/velocity-ui-labs/dist/widget-3d-api-packet-pipeline.js"
+import { ThreeDDockerContainerCubes } from "../../packages/velocity-ui-labs/dist/widget-3d-docker-container-cubes.js"
+import { ThreeDTerminalHologramCube } from "../../packages/velocity-ui-labs/dist/widget-3d-terminal-hologram-cube.js"
+import { ThreeDKineticNewtonCradle } from "../../packages/velocity-ui-labs/dist/widget-3d-kinetic-newton-cradle.js"
+import { ThreeDKaleidoscopeCrystal } from "../../packages/velocity-ui-labs/dist/widget-3d-kaleidoscope-crystal.js"
+import { ThreeDMagneticPinBoard } from "../../packages/velocity-ui-labs/dist/widget-3d-magnetic-pin-board.js"
+import { ThreeDOrigamiPaperPlane } from "../../packages/velocity-ui-labs/dist/widget-3d-origami-paper-plane.js"
+import { ThreeDFidgetSpinnerBearing } from "../../packages/velocity-ui-labs/dist/widget-3d-fidget-spinner-bearing.js"
+import { ThreeDLavaLampCapsule } from "../../packages/velocity-ui-labs/dist/widget-3d-lava-lamp-capsule.js"
 export const packedExamples:Record<string,()=>ReactNode>={
 "3d-letter-swap":()=>(<ThreeDLetterSwap text="Turn each letter" direction="top" />),
 "3d-text-reveal":()=>(<ThreeDTextReveal items={["Explore", "The Future"]} scrollDistance="300vh" />),
@@ -1518,5 +1578,65 @@ export const packedExamples:Record<string,()=>ReactNode>={
 "dice-coin-randomizer":()=>(<DiceCoinRandomizer />),
 "qr-code-generator-tile":()=>(<QrCodeGeneratorTile />),
 "white-noise-mixer":()=>(<WhiteNoiseMixer />),
-"keyboard-shortcut-deck":()=>(<KeyboardShortcutDeck />)
+"keyboard-shortcut-deck":()=>(<KeyboardShortcutDeck />),
+"interactive-3d-globe":()=>(<Interactive3DGlobe />),
+"3d-server-rack-tower":()=>(<ThreeDServerRackTower />),
+"3d-edge-latency-radar":()=>(<ThreeDEdgeLatencyRadar />),
+"3d-flight-path-globe":()=>(<ThreeDFlightPathGlobe />),
+"3d-terrain-elevation-tile":()=>(<ThreeDTerrainElevationTile />),
+"3d-compass-gyro-sphere":()=>(<ThreeDCompassGyroSphere />),
+"3d-bar-chart-bento":()=>(<ThreeDBarChartBento />),
+"3d-donut-allocation":()=>(<ThreeDDonutAllocation />),
+"3d-crypto-coin-vault":()=>(<ThreeDCryptoCoinVault />),
+"3d-credit-card-tilt":()=>(<ThreeDCreditCardTilt />),
+"3d-wave-revenue-ribbon":()=>(<ThreeDWaveRevenueRibbon />),
+"3d-portfolio-cubes":()=>(<ThreeDPortfolioCubes />),
+"3d-glass-analog-clock":()=>(<ThreeDGlassAnalogClock />),
+"3d-weather-sun-cloud":()=>(<ThreeDWeatherSunCloud />),
+"3d-hourglass-timer":()=>(<ThreeDHourglassTimer />),
+"3d-lunar-phase-orb":()=>(<ThreeDLunarPhaseOrb />),
+"3d-solar-system-mini":()=>(<ThreeDSolarSystemMini />),
+"3d-floating-calendar-block":()=>(<ThreeDFloatingCalendarBlock />),
+"3d-ai-voice-orb":()=>(<ThreeDAiVoiceOrb />),
+"3d-audio-spectrum-ring":()=>(<ThreeDAudioSpectrumRing />),
+"3d-neural-node-cluster":()=>(<ThreeDNeuralNodeCluster />),
+"3d-vinyl-record-player":()=>(<ThreeDVinylRecordPlayer />),
+"3d-liquid-metal-blob":()=>(<ThreeDLiquidMetalBlob />),
+"3d-hologram-assistant-badge":()=>(<ThreeDHologramAssistantBadge />),
+"3d-mechanical-keycap":()=>(<ThreeDMechanicalKeycap />),
+"3d-physics-dice-roller":()=>(<ThreeDPhysicsDiceRoller />),
+"3d-rubiks-mini-cube":()=>(<ThreeDRubiksMiniCube />),
+"3d-battery-capsule":()=>(<ThreeDBatteryCapsule />),
+"3d-cpu-chip-die":()=>(<ThreeDCpuChipDie />),
+"3d-joystick-controller":()=>(<ThreeDJoystickController />),
+"3d-sneaker-turntable":()=>(<ThreeDSneakerTurntable />),
+"3d-product-box-unbox":()=>(<ThreeDProductBoxUnbox />),
+"3d-perfume-glass-bottle":()=>(<ThreeDPerfumeGlassBottle />),
+"3d-smartwatch-showcase":()=>(<ThreeDSmartwatchShowcase />),
+"3d-gift-card-prism":()=>(<ThreeDGiftCardPrism />),
+"3d-badge-pass-lanyard":()=>(<ThreeDBadgePassLanyard />),
+"3d-dna-double-helix":()=>(<ThreeDDnaDoubleHelix />),
+"3d-atom-orbital-model":()=>(<ThreeDAtomOrbitalModel />),
+"3d-black-hole-accretion":()=>(<ThreeDBlackHoleAccretion />),
+"3d-satellite-orbit-tracker":()=>(<ThreeDSatelliteOrbitTracker />),
+"3d-molecule-viewer":()=>(<ThreeDMoleculeViewer />),
+"3d-heart-pulse-mesh":()=>(<ThreeDHeartPulseMesh />),
+"3d-isometric-room-cutaway":()=>(<ThreeDIsometricRoomCutaway />),
+"3d-floorplan-heatmap":()=>(<ThreeDFloorplanHeatmap />),
+"3d-solar-roof-panel":()=>(<ThreeDSolarRoofPanel />),
+"3d-smart-thermostat-puck":()=>(<ThreeDSmartThermostatPuck />),
+"3d-wind-turbine-tile":()=>(<ThreeDWindTurbineTile />),
+"3d-ev-charging-pillar":()=>(<ThreeDEvChargingPillar />),
+"3d-git-branch-tree":()=>(<ThreeDGitBranchTree />),
+"3d-encryption-padlock":()=>(<ThreeDEncryptionPadlock />),
+"3d-database-cylinder-stack":()=>(<ThreeDDatabaseCylinderStack />),
+"3d-api-packet-pipeline":()=>(<ThreeDApiPacketPipeline />),
+"3d-docker-container-cubes":()=>(<ThreeDDockerContainerCubes />),
+"3d-terminal-hologram-cube":()=>(<ThreeDTerminalHologramCube />),
+"3d-kinetic-newton-cradle":()=>(<ThreeDKineticNewtonCradle />),
+"3d-kaleidoscope-crystal":()=>(<ThreeDKaleidoscopeCrystal />),
+"3d-magnetic-pin-board":()=>(<ThreeDMagneticPinBoard />),
+"3d-origami-paper-plane":()=>(<ThreeDOrigamiPaperPlane />),
+"3d-fidget-spinner-bearing":()=>(<ThreeDFidgetSpinnerBearing />),
+"3d-lava-lamp-capsule":()=>(<ThreeDLavaLampCapsule />)
 }

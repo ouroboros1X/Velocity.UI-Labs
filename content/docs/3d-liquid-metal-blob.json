@@ -1,0 +1,157 @@
+{
+  "id": "3d-liquid-metal-blob",
+  "name": "3D Liquid Metal Blob",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-liquid-metal-blob",
+  "variants": [
+    {
+      "id": "3d-liquid-metal-blob",
+      "route": "#ui/3d-liquid-metal-blob",
+      "label": "3D Liquid Metal Blob",
+      "description": "Chrome mercury procedural metaball surface reacting smoothly to pointer movement.",
+      "source": "app/registry/3d-liquid-metal-blob/3d-liquid-metal-blob-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDLiquidMetalBlob"
+          ],
+          "file": "components/velocity/widgets/3d/ai-audio/3d-liquid-metal-blob.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/ai-audio/3d-liquid-metal-blob.tsx",
+          "facts": [
+            "Local React state",
+            "React effects"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-liquid-metal-blob",
+        "usage": "<ThreeDLiquidMetalBlob />",
+        "version": "0.1.0",
+        "purpose": "Chrome mercury procedural metaball surface reacting smoothly to pointer movement.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-liquid-metal-blob/3d-liquid-metal-blob-demo.tsx",
+          "url": "/examples/files/app/registry/3d-liquid-metal-blob/3d-liquid-metal-blob-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/ai-audio/3d-liquid-metal-blob.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/ai-audio/3d-liquid-metal-blob.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-liquid-metal-blob/3d-liquid-metal-blob-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDLiquidMetalBlobDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/ai-audio/3d-liquid-metal-blob.tsx",
+          "exports": [
+            {
+              "name": "ThreeDLiquidMetalBlob",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDLiquidMetalBlobProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDLiquidMetalBlobProps",
+              "kind": "type",
+              "signature": "export interface ThreeDLiquidMetalBlobProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDLiquidMetalBlob"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setPointer({\n          x: ((e.clientX - r.left) / r.width) * 2 - 1,\n          y: ((e.clientY - r.top) / r.height) * 2 - 1,\n        })\n      }}",
+        "VelocityWidget onPointerLeave={() => setPointer({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-liquid-metal-blob/3d-liquid-metal-blob-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

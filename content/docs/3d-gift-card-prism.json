@@ -1,0 +1,157 @@
+{
+  "id": "3d-gift-card-prism",
+  "name": "3D Gift Card Prism",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-gift-card-prism",
+  "variants": [
+    {
+      "id": "3d-gift-card-prism",
+      "route": "#ui/3d-gift-card-prism",
+      "label": "3D Gift Card Prism",
+      "description": "Iridescent 3D Velocity credit card reacting to pointer tilt with interactive Redeem toggle.",
+      "source": "app/registry/3d-gift-card-prism/3d-gift-card-prism-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDGiftCardPrism"
+          ],
+          "file": "components/velocity/widgets/3d/commerce-3d/3d-gift-card-prism.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/commerce-3d/3d-gift-card-prism.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-gift-card-prism",
+        "usage": "<ThreeDGiftCardPrism />",
+        "version": "0.1.0",
+        "purpose": "Iridescent 3D Velocity credit card reacting to pointer tilt with interactive Redeem toggle.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-gift-card-prism/3d-gift-card-prism-demo.tsx",
+          "url": "/examples/files/app/registry/3d-gift-card-prism/3d-gift-card-prism-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/commerce-3d/3d-gift-card-prism.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/commerce-3d/3d-gift-card-prism.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-gift-card-prism/3d-gift-card-prism-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDGiftCardPrismDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/commerce-3d/3d-gift-card-prism.tsx",
+          "exports": [
+            {
+              "name": "ThreeDGiftCardPrism",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDGiftCardPrismProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDGiftCardPrismProps",
+              "kind": "type",
+              "signature": "export interface ThreeDGiftCardPrismProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDGiftCardPrism"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setTilt({\n          x: ((e.clientX - r.left) / r.width) * 2 - 1,\n          y: ((e.clientY - r.top) / r.height) * 2 - 1,\n        })\n      }}",
+        "VelocityWidget onPointerLeave={() => setTilt({ x: 0, y: 0 })}",
+        "button onClick={() => setRedeemed((r) => !r)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-gift-card-prism/3d-gift-card-prism-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

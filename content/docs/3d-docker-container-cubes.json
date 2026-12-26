@@ -1,0 +1,158 @@
+{
+  "id": "3d-docker-container-cubes",
+  "name": "3D Docker Container Cubes",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-docker-container-cubes",
+  "variants": [
+    {
+      "id": "3d-docker-container-cubes",
+      "route": "#ui/3d-docker-container-cubes",
+      "label": "3D Docker Container Cubes",
+      "description": "Cluster of 6 floating microservice container cubes with interactive click-to-restart spin.",
+      "source": "app/registry/3d-docker-container-cubes/3d-docker-container-cubes-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDDockerContainerCubes"
+          ],
+          "file": "components/velocity/widgets/3d/developer-3d/3d-docker-container-cubes.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/developer-3d/3d-docker-container-cubes.tsx",
+          "facts": [
+            "Local React state",
+            "Browser APIs",
+            "Timers"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-docker-container-cubes",
+        "usage": "<ThreeDDockerContainerCubes />",
+        "version": "0.1.0",
+        "purpose": "Cluster of 6 floating microservice container cubes with interactive click-to-restart spin.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-docker-container-cubes/3d-docker-container-cubes-demo.tsx",
+          "url": "/examples/files/app/registry/3d-docker-container-cubes/3d-docker-container-cubes-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/developer-3d/3d-docker-container-cubes.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/developer-3d/3d-docker-container-cubes.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-docker-container-cubes/3d-docker-container-cubes-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDDockerContainerCubesDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/developer-3d/3d-docker-container-cubes.tsx",
+          "exports": [
+            {
+              "name": "ThreeDDockerContainerCubes",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDDockerContainerCubesProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDDockerContainerCubesProps",
+              "kind": "type",
+              "signature": "export interface ThreeDDockerContainerCubesProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDDockerContainerCubes"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "mesh onClick={(e) => {\n        e.stopPropagation()\n        onRestart()\n      }}",
+        "PodCube onRestart={() => triggerRestart(idx)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-docker-container-cubes/3d-docker-container-cubes-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

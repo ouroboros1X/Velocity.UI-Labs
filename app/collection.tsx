@@ -1,5 +1,29 @@
+import AudioTrimPreview from "@/components/blocks/examples/audio-trim"
+import ExhibitPosterPreview from "@/components/blocks/examples/exhibit-poster"
+import PathCurveStudioPreview from "@/components/blocks/examples/path-curve-studio"
+import TrainBoardingTicketPreview from "@/components/blocks/examples/train-boarding-ticket"
+import PaletteLockerPreview from "@/components/blocks/examples/palette-locker"
+import TaskRowsPreview from "@/components/blocks/examples/task-rows"
+import PricePreview from "@/components/blocks/examples/price"
+import FontSpecimenPreview from "@/components/blocks/examples/font-specimen"
+import PlaylistOrderPreview from "@/components/blocks/examples/playlist-order"
+import TimeZonePlannerPreview from "@/components/blocks/examples/time-zone-planner"
+import GradientFiltersPreview from "@/components/blocks/examples/gradient-filters"
+import RailDepartureBoardPreview from "@/components/blocks/examples/rail-departure-board"
+import SneakerColorStudioPreview from "@/components/blocks/examples/sneaker-color-studio"
+import HabitWeekPreview from "@/components/blocks/examples/habit-week"
+import BrandPalettePreview from "@/components/blocks/examples/brand-palette"
+import RadialPreview from "@/components/blocks/examples/radial"
+import CafeLoyaltyStampsPreview from "@/components/blocks/examples/cafe-loyalty-stamps"
+import ContactSheetPreview from "@/components/blocks/examples/contact-sheet"
+import RecipeYieldPreview from "@/components/blocks/examples/recipe-yield"
+import PatternTileMakerPreview from "@/components/blocks/examples/pattern-tile-maker"
+import TravelCurrencyDeskPreview from "@/components/blocks/examples/travel-currency-desk"
+import MagazineIndexPreview from "@/components/blocks/examples/magazine-index"
+import CandlestickPreview from "@/components/blocks/examples/candlestick"
+import PixelStampPreview from "@/components/blocks/examples/pixel-stamp"
 import { HoverLetters } from "@/components/velocity/hover-letters"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { motion, useInView } from "framer-motion"
 import { ArrowRight, ArrowUpRight, Check, CalendarDays, Minus, Plus, PanelsTopLeft, ShoppingBag, MessagesSquare, ChartNoAxesCombined, Fingerprint, ChevronRight } from "lucide-react"
 import { AnimatedSwitch } from "@/components/spectrumui/animated-switch"
@@ -7,7 +31,7 @@ import { TiltCard } from "@/components/spectrumui/tilt-card"
 import { TextStates } from "@/components/spectrumui/text-states"
 import { AvatarStack } from "@/components/spectrumui/avatar-stack"
 import { hrefFor, bySlug } from "./catalog"
-import { Viewport } from "./viewport"
+
 
 const finishes = ["#b8e4c5", "#fba884", "#c8c4fa", "#f9da7b"]
 const names = ["Mint", "Apricot", "Iris", "Honey"]
@@ -207,41 +231,82 @@ export function CollectionHero() {
     </section>
   )
 }
-const picks = [
-  { slug: "vx-dashboard", icon: ChartNoAxesCombined },
-  { slug: "kanban-sprint-board", icon: PanelsTopLeft },
-  { slug: "bento-feature-showcase-block", icon: MessagesSquare },
-  { slug: "billing-plan-switcher-block", icon: Fingerprint },
-  { slug: "checkout-payment-block", icon: ShoppingBag },
-].map(({ slug, icon }) => ({ item: bySlug.get(slug)!, icon }))
+const columns = [
+  [
+    { slug: "audio-trim", Preview: AudioTrimPreview },
+    { slug: "exhibit-poster", Preview: ExhibitPosterPreview },
+    { slug: "path-curve-studio", Preview: PathCurveStudioPreview },
+    { slug: "train-boarding-ticket", Preview: TrainBoardingTicketPreview },
+    { slug: "palette-locker", Preview: PaletteLockerPreview },
+    { slug: "task-rows", Preview: TaskRowsPreview },
+    { slug: "price", Preview: PricePreview },
+    { slug: "font-specimen", Preview: FontSpecimenPreview },
+  ],
+  [
+    { slug: "playlist-order", Preview: PlaylistOrderPreview },
+    { slug: "time-zone-planner", Preview: TimeZonePlannerPreview },
+    { slug: "gradient-filters", Preview: GradientFiltersPreview },
+    { slug: "rail-departure-board", Preview: RailDepartureBoardPreview },
+    { slug: "sneaker-color-studio", Preview: SneakerColorStudioPreview },
+    { slug: "habit-week", Preview: HabitWeekPreview },
+    { slug: "brand-palette", Preview: BrandPalettePreview },
+    { slug: "radial", Preview: RadialPreview },
+  ],
+  [
+    { slug: "cafe-loyalty-stamps", Preview: CafeLoyaltyStampsPreview },
+    { slug: "contact-sheet", Preview: ContactSheetPreview },
+    { slug: "recipe-yield", Preview: RecipeYieldPreview },
+    { slug: "pattern-tile-maker", Preview: PatternTileMakerPreview },
+    { slug: "travel-currency-desk", Preview: TravelCurrencyDeskPreview },
+    { slug: "magazine-index", Preview: MagazineIndexPreview },
+    { slug: "candlestick", Preview: CandlestickPreview },
+    { slug: "pixel-stamp", Preview: PixelStampPreview },
+  ],
+]
 
 export function BlockShelf() {
   const host = useRef<HTMLElement>(null)
-  const visible = useInView(host, { once: true, margin: "300px" })
-  const [index, select] = useState(0)
-  const { item } = picks[index]
+  const visible = useInView(host, { margin: "150px" })
+  const visited = useInView(host, { once: true, margin: "350px" })
+
+  useEffect(() => {
+    const reel = host.current?.querySelector<HTMLElement>(".layout-reel")
+    if (!visited || !reel) return
+    // One complete repeat must cover the viewport even on tall displays.
+    const groups = Array.from(reel.querySelectorAll<HTMLElement>(".layout-group:first-child"))
+    const observer = new ResizeObserver(() => {
+      const shortest = Math.min(...groups.map(group => group.offsetHeight))
+      reel.style.setProperty("--loop-height", shortest + "px")
+    })
+    groups.forEach(group => observer.observe(group))
+    return () => observer.disconnect()
+  }, [visited])
+
   return (
     <section className="layout-gallery" ref={host} aria-labelledby="layouts-heading">
       <div className="show-heading">
-        <h2 id="layouts-heading">Featured blocks</h2>
+        <h2 id="layouts-heading">Selected layouts</h2>
         <a href="#blocks">View all <ArrowRight size={16} /></a>
       </div>
-      <div className="layout-browser">
-        <div className="layout-options" role="group" aria-label="Choose a block preview">
-          {picks.map(({ item: block, icon: Icon }, i) => (
-            <button key={block.slug} aria-pressed={index === i} onClick={() => select(i)}>
-              <Icon size={18} />
-              <span>{block.category}<small>{block.name.replace(/ Block$/, "")}</small></span>
-              <ChevronRight size={16} />
-            </button>
-          ))}
-        </div>
-        <div className="layout-preview">
-          <div className="layout-stage">
-            {visible && <Viewport item={item} key={item.slug} />}
+      <div className="layout-reel" data-running={visible}>
+        {visited && columns.map((column, i) => (
+          <div className="layout-lane" key={i}>
+            <div className="layout-track">
+              {[0,1].map(copy => (
+                <div className="layout-group" key={copy}>
+                  {column.map(({slug, Preview}) => (
+                    <div className="layout-sample" key={slug}>
+                      <div inert className="layout-content"><Preview /></div>
+                      <a href={hrefFor(slug)} tabIndex={copy ? -1 : 0} aria-hidden={!!copy}>
+                        {bySlug.get(slug)?.name.replace(/ Block$/, "")}<ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-          <a href={hrefFor(item.slug)}>{item.name.replace(/ Block$/, "")}<ArrowUpRight size={16} /></a>
-        </div>
+        ))}
       </div>
     </section>
   )

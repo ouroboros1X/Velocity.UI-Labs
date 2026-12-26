@@ -1,0 +1,156 @@
+{
+  "id": "3d-floorplan-heatmap",
+  "name": "3D Floorplan Heatmap",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-floorplan-heatmap",
+  "variants": [
+    {
+      "id": "3d-floorplan-heatmap",
+      "route": "#ui/3d-floorplan-heatmap",
+      "label": "3D Floorplan Heatmap",
+      "description": "Extruded 3D architectural floorplan highlighting interactive room temperature and occupancy zones.",
+      "source": "app/registry/3d-floorplan-heatmap/3d-floorplan-heatmap-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDFloorplanHeatmap"
+          ],
+          "file": "components/velocity/widgets/3d/architecture-3d/3d-floorplan-heatmap.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/architecture-3d/3d-floorplan-heatmap.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-floorplan-heatmap",
+        "usage": "<ThreeDFloorplanHeatmap />",
+        "version": "0.1.0",
+        "purpose": "Extruded 3D architectural floorplan highlighting interactive room temperature and occupancy zones.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-floorplan-heatmap/3d-floorplan-heatmap-demo.tsx",
+          "url": "/examples/files/app/registry/3d-floorplan-heatmap/3d-floorplan-heatmap-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/architecture-3d/3d-floorplan-heatmap.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/architecture-3d/3d-floorplan-heatmap.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-floorplan-heatmap/3d-floorplan-heatmap-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDFloorplanHeatmapDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/architecture-3d/3d-floorplan-heatmap.tsx",
+          "exports": [
+            {
+              "name": "ThreeDFloorplanHeatmap",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDFloorplanHeatmapProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDFloorplanHeatmapProps",
+              "kind": "type",
+              "signature": "export interface ThreeDFloorplanHeatmapProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDFloorplanHeatmap"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "mesh onClick={(e) => {\n            e.stopPropagation()\n            setSelected(i)\n          }}",
+        "button onClick={() => setSelected(i)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-floorplan-heatmap/3d-floorplan-heatmap-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

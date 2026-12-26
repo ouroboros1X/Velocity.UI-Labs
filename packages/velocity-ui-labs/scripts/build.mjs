@@ -30,7 +30,7 @@ for(const entry of entries){
  if(!/^[a-z0-9][a-z0-9-]*$/.test(entry.id)||ids.has(entry.id))throw Error("Invalid or duplicate ID "+entry.id)
  if(!/^[a-z0-9][a-z0-9-]*$/.test(entry.path)||paths.has(entry.path))throw Error("Invalid or duplicate path "+entry.path)
  const publicPath=entry.publicPath??entry.path
- if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(publicPath)||publicPaths.has(publicPath)||["blocks","utils","styles.css","registry.json"].includes(publicPath))throw Error("Invalid public path "+publicPath)
+ if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(publicPath)||publicPaths.has(publicPath)||["blocks","utils","widgets-3d","styles.css","registry.json"].includes(publicPath))throw Error("Invalid public path "+publicPath)
  if(!Array.isArray(entry.exports)||!entry.exports.length||!entry.usage||!entry.purpose||!entry.limits||!entry.customization)throw Error("Incomplete entry "+entry.id)
  for(const name of entry.exports){
   if(!/^[A-Za-z_$][\w$]*$/.test(name)||namesSeen.has(name))throw Error("Invalid or duplicate export "+name)
@@ -113,8 +113,9 @@ for(const [file,target] of support){
 const typeExport='export type * from "./pricing-types.js"\n'
 write(path.join(pkg,"src/index.ts"),entries.map(e=>'export * from "./'+e.path+'.js"').join("\n")+"\n"+typeExport)
 write(path.join(pkg,"src/blocks.ts"),entries.filter(e=>e.kind==="block").map(e=>'export * from "./'+e.path+'.js"').join("\n")+"\n"+typeExport)
+write(path.join(pkg,"src/widgets-3d.ts"),entries.filter(e=>e.publicPath?.startsWith("widgets-3d/")).map(e=>'export * from "./'+e.path+'.js"').join("\n")+"\n")
 const manifest=JSON.parse(read(path.join(pkg,"package.json")))
-manifest.exports={".":{types:"./dist/index.d.ts",import:"./dist/index.js"},"./blocks":{types:"./dist/blocks.d.ts",import:"./dist/blocks.js"},"./utils":{types:"./dist/utils.d.ts",import:"./dist/utils.js"},...Object.fromEntries(entries.map(e=>["./"+(e.publicPath??e.path),{types:"./dist/"+e.path+".d.ts",import:"./dist/"+e.path+".js"}])),"./styles.css":"./dist/styles.css","./registry.json":"./registry.json","./registry.schema.json":"./registry.schema.json"}
+manifest.exports={".":{types:"./dist/index.d.ts",import:"./dist/index.js"},"./blocks":{types:"./dist/blocks.d.ts",import:"./dist/blocks.js"},"./widgets-3d":{types:"./dist/widgets-3d.d.ts",import:"./dist/widgets-3d.js"},"./utils":{types:"./dist/utils.d.ts",import:"./dist/utils.js"},...Object.fromEntries(entries.map(e=>["./"+(e.publicPath??e.path),{types:"./dist/"+e.path+".d.ts",import:"./dist/"+e.path+".js"}])),"./styles.css":"./dist/styles.css","./registry.json":"./registry.json","./registry.schema.json":"./registry.schema.json"}
 write(path.join(pkg,"package.json"),JSON.stringify(manifest,null,2)+"\n")
 // Remove only files recorded as generated and unchanged since the last build.
 for(const file of Object.keys(previous))if(!written.has(file)){

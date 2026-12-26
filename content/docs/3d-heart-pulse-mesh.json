@@ -1,0 +1,155 @@
+{
+  "id": "3d-heart-pulse-mesh",
+  "name": "3D Heart Pulse Mesh",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-heart-pulse-mesh",
+  "variants": [
+    {
+      "id": "3d-heart-pulse-mesh",
+      "route": "#ui/3d-heart-pulse-mesh",
+      "label": "3D Heart Pulse Mesh",
+      "description": "Wireframe glowing 3D heart beating in sync with a live configurable BPM readout.",
+      "source": "app/registry/3d-heart-pulse-mesh/3d-heart-pulse-mesh-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDHeartPulseMesh"
+          ],
+          "file": "components/velocity/widgets/3d/science/3d-heart-pulse-mesh.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/science/3d-heart-pulse-mesh.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-heart-pulse-mesh",
+        "usage": "<ThreeDHeartPulseMesh />",
+        "version": "0.1.0",
+        "purpose": "Wireframe glowing 3D heart beating in sync with a live configurable BPM readout.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-heart-pulse-mesh/3d-heart-pulse-mesh-demo.tsx",
+          "url": "/examples/files/app/registry/3d-heart-pulse-mesh/3d-heart-pulse-mesh-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/science/3d-heart-pulse-mesh.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/science/3d-heart-pulse-mesh.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-heart-pulse-mesh/3d-heart-pulse-mesh-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDHeartPulseMeshDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/science/3d-heart-pulse-mesh.tsx",
+          "exports": [
+            {
+              "name": "ThreeDHeartPulseMesh",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDHeartPulseMeshProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDHeartPulseMeshProps",
+              "kind": "type",
+              "signature": "export interface ThreeDHeartPulseMeshProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDHeartPulseMesh"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onClick={() => setBpm((b) => (b >= 132 ? 64 : b + 18))}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-heart-pulse-mesh/3d-heart-pulse-mesh-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

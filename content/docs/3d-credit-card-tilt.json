@@ -1,0 +1,157 @@
+{
+  "id": "3d-credit-card-tilt",
+  "name": "3D Credit Card Tilt",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-credit-card-tilt",
+  "variants": [
+    {
+      "id": "3d-credit-card-tilt",
+      "route": "#ui/3d-credit-card-tilt",
+      "label": "3D Credit Card Tilt",
+      "description": "Metallic 3D Velocity Pro card with pointer tilt, holographic foil strip, and tap-to-flip back view.",
+      "source": "app/registry/3d-credit-card-tilt/3d-credit-card-tilt-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDCreditCardTilt"
+          ],
+          "file": "components/velocity/widgets/3d/analytics/3d-credit-card-tilt.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/analytics/3d-credit-card-tilt.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-credit-card-tilt",
+        "usage": "<ThreeDCreditCardTilt />",
+        "version": "0.1.0",
+        "purpose": "Metallic 3D Velocity Pro card with pointer tilt, holographic foil strip, and tap-to-flip back view.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-credit-card-tilt/3d-credit-card-tilt-demo.tsx",
+          "url": "/examples/files/app/registry/3d-credit-card-tilt/3d-credit-card-tilt-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/analytics/3d-credit-card-tilt.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/analytics/3d-credit-card-tilt.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-credit-card-tilt/3d-credit-card-tilt-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDCreditCardTiltDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/analytics/3d-credit-card-tilt.tsx",
+          "exports": [
+            {
+              "name": "ThreeDCreditCardTilt",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDCreditCardTiltProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDCreditCardTiltProps",
+              "kind": "type",
+              "signature": "export interface ThreeDCreditCardTiltProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDCreditCardTilt"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onClick={() => setBack((b) => !b)}",
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setTilt({\n          x: ((e.clientX - r.left) / r.width) * 2 - 1,\n          y: ((e.clientY - r.top) / r.height) * 2 - 1,\n        })\n      }}",
+        "VelocityWidget onPointerLeave={() => setTilt({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-credit-card-tilt/3d-credit-card-tilt-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

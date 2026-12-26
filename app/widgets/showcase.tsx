@@ -5,18 +5,20 @@ import { useTheme } from "next-themes"
 import {
   Bookmark,
   BookOpen,
+  Box,
   Check,
   Code2,
   Copy,
   Eye,
-  LayoutGrid,
+  SlidersHorizontal,
   Moon,
   Search,
   Sun,
   Terminal,
   X,
 } from "lucide-react"
-import { Logo } from "../brand"
+import "../brand.css"
+import "./gallery.css"
 import {
   type VelocityWidgetSurface,
   // 1. Productivity (10)
@@ -194,6 +196,78 @@ import {
   WhiteNoiseMixer,
   KeyboardShortcutDeck,
 } from "@/components/velocity/widgets"
+import {
+  // 25. 3D Globes, Maps & Spatial Telemetry (6)
+  Interactive3DGlobe,
+  ThreeDServerRackTower,
+  ThreeDEdgeLatencyRadar,
+  ThreeDFlightPathGlobe,
+  ThreeDTerrainElevationTile,
+  ThreeDCompassGyroSphere,
+  // 26. 3D Analytics, Charts & Finance (6)
+  ThreeDBarChartBento,
+  ThreeDDonutAllocation,
+  ThreeDCryptoCoinVault,
+  ThreeDCreditCardTilt,
+  ThreeDWaveRevenueRibbon,
+  ThreeDPortfolioCubes,
+  // 27. 3D Clocks, Weather & Ambient Objects (6)
+  ThreeDGlassAnalogClock,
+  ThreeDWeatherSunCloud,
+  ThreeDHourglassTimer,
+  ThreeDLunarPhaseOrb,
+  ThreeDSolarSystemMini,
+  ThreeDFloatingCalendarBlock,
+  // 28. 3D AI, Audio & Interactive Orbs (6)
+  ThreeDAiVoiceOrb,
+  ThreeDAudioSpectrumRing,
+  ThreeDNeuralNodeCluster,
+  ThreeDVinylRecordPlayer,
+  ThreeDLiquidMetalBlob,
+  ThreeDHologramAssistantBadge,
+  // 29. 3D Hardware, Gaming & Micro-Toys (6)
+  ThreeDMechanicalKeycap,
+  ThreeDPhysicsDiceRoller,
+  ThreeDRubiksMiniCube,
+  ThreeDBatteryCapsule,
+  ThreeDCpuChipDie,
+  ThreeDJoystickController,
+  // 30. 3D Product, E-Commerce & Packaging (6)
+  ThreeDSneakerTurntable,
+  ThreeDProductBoxUnbox,
+  ThreeDPerfumeGlassBottle,
+  ThreeDSmartwatchShowcase,
+  ThreeDGiftCardPrism,
+  ThreeDBadgePassLanyard,
+  // 31. 3D Science, Space & Biotech (6)
+  ThreeDDnaDoubleHelix,
+  ThreeDAtomOrbitalModel,
+  ThreeDBlackHoleAccretion,
+  ThreeDSatelliteOrbitTracker,
+  ThreeDMoleculeViewer,
+  ThreeDHeartPulseMesh,
+  // 32. 3D Architecture, Smart Home & Spatial UI (6)
+  ThreeDIsometricRoomCutaway,
+  ThreeDFloorplanHeatmap,
+  ThreeDSolarRoofPanel,
+  ThreeDSmartThermostatPuck,
+  ThreeDWindTurbineTile,
+  ThreeDEvChargingPillar,
+  // 33. 3D Developer, Code & Cryptography (6)
+  ThreeDGitBranchTree,
+  ThreeDEncryptionPadlock,
+  ThreeDDatabaseCylinderStack,
+  ThreeDApiPacketPipeline,
+  ThreeDDockerContainerCubes,
+  ThreeDTerminalHologramCube,
+  // 34. 3D Creative, Shaders & Playful Micro-Toys (6)
+  ThreeDKineticNewtonCradle,
+  ThreeDKaleidoscopeCrystal,
+  ThreeDMagneticPinBoard,
+  ThreeDOrigamiPaperPlane,
+  ThreeDFidgetSpinnerBearing,
+  ThreeDLavaLampCapsule,
+} from "@/components/velocity/widgets/3d"
 import { cn } from "@/lib/utils"
 
 interface WidgetEntry {
@@ -202,6 +276,7 @@ interface WidgetEntry {
   catDir: string
   category: string
   span: "sm" | "md" | "lg"
+  is3d?: boolean
   render: (surface: VelocityWidgetSurface) => React.ReactNode
 }
 
@@ -230,6 +305,16 @@ const CATEGORIES = [
   "Mobility, EV & Automotive",
   "Food, Coffee & Lifestyle",
   "Utilities, Calculators & Mini Apps",
+  "3D Globes, Maps & Spatial Telemetry",
+  "3D Analytics, Charts & Finance",
+  "3D Clocks, Weather & Ambient Objects",
+  "3D AI, Audio & Interactive Orbs",
+  "3D Hardware, Gaming & Micro-Toys",
+  "3D Product, E-Commerce & Packaging",
+  "3D Science, Space & Biotech",
+  "3D Architecture, Smart Home & Spatial UI",
+  "3D Developer, Code & Cryptography",
+  "3D Creative, Shaders & Playful Micro-Toys",
 ] as const
 
 const WIDGETS: WidgetEntry[] = [
@@ -430,6 +515,86 @@ const WIDGETS: WidgetEntry[] = [
   { slug: "qr-code-generator-tile", name: "QR Code Generator Tile", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "sm", render: (s) => <QrCodeGeneratorTile surface={s} /> },
   { slug: "white-noise-mixer", name: "White Noise Mixer", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "md", render: (s) => <WhiteNoiseMixer surface={s} /> },
   { slug: "keyboard-shortcut-deck", name: "Keyboard Shortcut Deck", catDir: "utilities", category: "Utilities, Calculators & Mini Apps", span: "md", render: (s) => <KeyboardShortcutDeck surface={s} /> },
+
+  // 25. 3D Globes, Maps & Spatial Telemetry (6)
+  { slug: "interactive-3d-globe", name: "Interactive 3D Globe", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "lg", is3d: true, render: (s) => <Interactive3DGlobe surface={s} /> },
+  { slug: "3d-server-rack-tower", name: "3D Server Rack Tower", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "sm", is3d: true, render: (s) => <ThreeDServerRackTower surface={s} /> },
+  { slug: "3d-edge-latency-radar", name: "3D Edge Latency Radar", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "md", is3d: true, render: (s) => <ThreeDEdgeLatencyRadar surface={s} /> },
+  { slug: "3d-flight-path-globe", name: "3D Flight Path Globe", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "md", is3d: true, render: (s) => <ThreeDFlightPathGlobe surface={s} /> },
+  { slug: "3d-terrain-elevation-tile", name: "3D Terrain Elevation Tile", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "md", is3d: true, render: (s) => <ThreeDTerrainElevationTile surface={s} /> },
+  { slug: "3d-compass-gyro-sphere", name: "3D Compass Gyro Sphere", catDir: "3d/spatial", category: "3D Globes, Maps & Spatial Telemetry", span: "sm", is3d: true, render: (s) => <ThreeDCompassGyroSphere surface={s} /> },
+
+  // 26. 3D Analytics, Charts & Finance (6)
+  { slug: "3d-bar-chart-bento", name: "3D Bar Chart Bento", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "md", is3d: true, render: (s) => <ThreeDBarChartBento surface={s} /> },
+  { slug: "3d-donut-allocation", name: "3D Donut Allocation", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "sm", is3d: true, render: (s) => <ThreeDDonutAllocation surface={s} /> },
+  { slug: "3d-crypto-coin-vault", name: "3D Crypto Coin Vault", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "sm", is3d: true, render: (s) => <ThreeDCryptoCoinVault surface={s} /> },
+  { slug: "3d-credit-card-tilt", name: "3D Credit Card Tilt", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "md", is3d: true, render: (s) => <ThreeDCreditCardTilt surface={s} /> },
+  { slug: "3d-wave-revenue-ribbon", name: "3D Wave Revenue Ribbon", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "md", is3d: true, render: (s) => <ThreeDWaveRevenueRibbon surface={s} /> },
+  { slug: "3d-portfolio-cubes", name: "3D Portfolio Cubes", catDir: "3d/analytics", category: "3D Analytics, Charts & Finance", span: "lg", is3d: true, render: (s) => <ThreeDPortfolioCubes surface={s} /> },
+
+  // 27. 3D Clocks, Weather & Ambient Objects (6)
+  { slug: "3d-glass-analog-clock", name: "3D Glass Analog Clock", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "sm", is3d: true, render: (s) => <ThreeDGlassAnalogClock surface={s} /> },
+  { slug: "3d-weather-sun-cloud", name: "3D Weather Sun Cloud", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "sm", is3d: true, render: (s) => <ThreeDWeatherSunCloud surface={s} /> },
+  { slug: "3d-hourglass-timer", name: "3D Hourglass Timer", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "sm", is3d: true, render: (s) => <ThreeDHourglassTimer surface={s} /> },
+  { slug: "3d-lunar-phase-orb", name: "3D Lunar Phase Orb", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "sm", is3d: true, render: (s) => <ThreeDLunarPhaseOrb surface={s} /> },
+  { slug: "3d-solar-system-mini", name: "3D Solar System Mini", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "md", is3d: true, render: (s) => <ThreeDSolarSystemMini surface={s} /> },
+  { slug: "3d-floating-calendar-block", name: "3D Floating Calendar Block", catDir: "3d/ambient", category: "3D Clocks, Weather & Ambient Objects", span: "sm", is3d: true, render: (s) => <ThreeDFloatingCalendarBlock surface={s} /> },
+
+  // 28. 3D AI, Audio & Interactive Orbs (6)
+  { slug: "3d-ai-voice-orb", name: "3D AI Voice Orb", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "sm", is3d: true, render: (s) => <ThreeDAiVoiceOrb surface={s} /> },
+  { slug: "3d-audio-spectrum-ring", name: "3D Audio Spectrum Ring", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "md", is3d: true, render: (s) => <ThreeDAudioSpectrumRing surface={s} /> },
+  { slug: "3d-neural-node-cluster", name: "3D Neural Node Cluster", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "lg", is3d: true, render: (s) => <ThreeDNeuralNodeCluster surface={s} /> },
+  { slug: "3d-vinyl-record-player", name: "3D Vinyl Record Player", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "md", is3d: true, render: (s) => <ThreeDVinylRecordPlayer surface={s} /> },
+  { slug: "3d-liquid-metal-blob", name: "3D Liquid Metal Blob", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "sm", is3d: true, render: (s) => <ThreeDLiquidMetalBlob surface={s} /> },
+  { slug: "3d-hologram-assistant-badge", name: "3D Hologram Assistant Badge", catDir: "3d/ai-audio", category: "3D AI, Audio & Interactive Orbs", span: "md", is3d: true, render: (s) => <ThreeDHologramAssistantBadge surface={s} /> },
+
+  // 29. 3D Hardware, Gaming & Micro-Toys (6)
+  { slug: "3d-mechanical-keycap", name: "3D Mechanical Keycap", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDMechanicalKeycap surface={s} /> },
+  { slug: "3d-physics-dice-roller", name: "3D Physics Dice Roller", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDPhysicsDiceRoller surface={s} /> },
+  { slug: "3d-rubiks-mini-cube", name: "3D Rubiks Mini Cube", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDRubiksMiniCube surface={s} /> },
+  { slug: "3d-battery-capsule", name: "3D Battery Capsule", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDBatteryCapsule surface={s} /> },
+  { slug: "3d-cpu-chip-die", name: "3D CPU Chip Die", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "md", is3d: true, render: (s) => <ThreeDCpuChipDie surface={s} /> },
+  { slug: "3d-joystick-controller", name: "3D Joystick Controller", catDir: "3d/hardware", category: "3D Hardware, Gaming & Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDJoystickController surface={s} /> },
+
+  // 30. 3D Product, E-Commerce & Packaging (6)
+  { slug: "3d-sneaker-turntable", name: "3D Sneaker Turntable", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "lg", is3d: true, render: (s) => <ThreeDSneakerTurntable surface={s} /> },
+  { slug: "3d-product-box-unbox", name: "3D Product Box Unbox", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "sm", is3d: true, render: (s) => <ThreeDProductBoxUnbox surface={s} /> },
+  { slug: "3d-perfume-glass-bottle", name: "3D Perfume Glass Bottle", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "sm", is3d: true, render: (s) => <ThreeDPerfumeGlassBottle surface={s} /> },
+  { slug: "3d-smartwatch-showcase", name: "3D Smartwatch Showcase", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "md", is3d: true, render: (s) => <ThreeDSmartwatchShowcase surface={s} /> },
+  { slug: "3d-gift-card-prism", name: "3D Gift Card Prism", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "md", is3d: true, render: (s) => <ThreeDGiftCardPrism surface={s} /> },
+  { slug: "3d-badge-pass-lanyard", name: "3D Badge Pass Lanyard", catDir: "3d/commerce-3d", category: "3D Product, E-Commerce & Packaging", span: "sm", is3d: true, render: (s) => <ThreeDBadgePassLanyard surface={s} /> },
+
+  // 31. 3D Science, Space & Biotech (6)
+  { slug: "3d-dna-double-helix", name: "3D DNA Double Helix", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "sm", is3d: true, render: (s) => <ThreeDDnaDoubleHelix surface={s} /> },
+  { slug: "3d-atom-orbital-model", name: "3D Atom Orbital Model", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "sm", is3d: true, render: (s) => <ThreeDAtomOrbitalModel surface={s} /> },
+  { slug: "3d-black-hole-accretion", name: "3D Black Hole Accretion", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "md", is3d: true, render: (s) => <ThreeDBlackHoleAccretion surface={s} /> },
+  { slug: "3d-satellite-orbit-tracker", name: "3D Satellite Orbit Tracker", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "md", is3d: true, render: (s) => <ThreeDSatelliteOrbitTracker surface={s} /> },
+  { slug: "3d-molecule-viewer", name: "3D Molecule Viewer", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "sm", is3d: true, render: (s) => <ThreeDMoleculeViewer surface={s} /> },
+  { slug: "3d-heart-pulse-mesh", name: "3D Heart Pulse Mesh", catDir: "3d/science", category: "3D Science, Space & Biotech", span: "sm", is3d: true, render: (s) => <ThreeDHeartPulseMesh surface={s} /> },
+
+  // 32. 3D Architecture, Smart Home & Spatial UI (6)
+  { slug: "3d-isometric-room-cutaway", name: "3D Isometric Room Cutaway", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "lg", is3d: true, render: (s) => <ThreeDIsometricRoomCutaway surface={s} /> },
+  { slug: "3d-floorplan-heatmap", name: "3D Floorplan Heatmap", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "md", is3d: true, render: (s) => <ThreeDFloorplanHeatmap surface={s} /> },
+  { slug: "3d-solar-roof-panel", name: "3D Solar Roof Panel", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "md", is3d: true, render: (s) => <ThreeDSolarRoofPanel surface={s} /> },
+  { slug: "3d-smart-thermostat-puck", name: "3D Smart Thermostat Puck", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "sm", is3d: true, render: (s) => <ThreeDSmartThermostatPuck surface={s} /> },
+  { slug: "3d-wind-turbine-tile", name: "3D Wind Turbine Tile", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "sm", is3d: true, render: (s) => <ThreeDWindTurbineTile surface={s} /> },
+  { slug: "3d-ev-charging-pillar", name: "3D EV Charging Pillar", catDir: "3d/architecture-3d", category: "3D Architecture, Smart Home & Spatial UI", span: "sm", is3d: true, render: (s) => <ThreeDEvChargingPillar surface={s} /> },
+
+  // 33. 3D Developer, Code & Cryptography (6)
+  { slug: "3d-git-branch-tree", name: "3D Git Branch Tree", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "md", is3d: true, render: (s) => <ThreeDGitBranchTree surface={s} /> },
+  { slug: "3d-encryption-padlock", name: "3D Encryption Padlock", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "sm", is3d: true, render: (s) => <ThreeDEncryptionPadlock surface={s} /> },
+  { slug: "3d-database-cylinder-stack", name: "3D Database Cylinder Stack", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "sm", is3d: true, render: (s) => <ThreeDDatabaseCylinderStack surface={s} /> },
+  { slug: "3d-api-packet-pipeline", name: "3D API Packet Pipeline", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "md", is3d: true, render: (s) => <ThreeDApiPacketPipeline surface={s} /> },
+  { slug: "3d-docker-container-cubes", name: "3D Docker Container Cubes", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "md", is3d: true, render: (s) => <ThreeDDockerContainerCubes surface={s} /> },
+  { slug: "3d-terminal-hologram-cube", name: "3D Terminal Hologram Cube", catDir: "3d/developer-3d", category: "3D Developer, Code & Cryptography", span: "sm", is3d: true, render: (s) => <ThreeDTerminalHologramCube surface={s} /> },
+
+  // 34. 3D Creative, Shaders & Playful Micro-Toys (6)
+  { slug: "3d-kinetic-newton-cradle", name: "3D Kinetic Newton Cradle", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "md", is3d: true, render: (s) => <ThreeDKineticNewtonCradle surface={s} /> },
+  { slug: "3d-kaleidoscope-crystal", name: "3D Kaleidoscope Crystal", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDKaleidoscopeCrystal surface={s} /> },
+  { slug: "3d-magnetic-pin-board", name: "3D Magnetic Pin Board", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "md", is3d: true, render: (s) => <ThreeDMagneticPinBoard surface={s} /> },
+  { slug: "3d-origami-paper-plane", name: "3D Origami Paper Plane", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDOrigamiPaperPlane surface={s} /> },
+  { slug: "3d-fidget-spinner-bearing", name: "3D Fidget Spinner Bearing", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDFidgetSpinnerBearing surface={s} /> },
+  { slug: "3d-lava-lamp-capsule", name: "3D Lava Lamp Capsule", catDir: "3d/creative-3d", category: "3D Creative, Shaders & Playful Micro-Toys", span: "sm", is3d: true, render: (s) => <ThreeDLavaLampCapsule surface={s} /> },
 ]
 
 function CopyLine({ command }: { command: string }) {
@@ -449,11 +614,23 @@ function CopyLine({ command }: { command: string }) {
   )
 }
 
+const featured = [
+  "mini-month-calendar", "flip-digital-clock", "daily-goals-rings",
+  "sun-arc-tracker", "stock-ticker-card", "audio-visualizer-tile",
+  "thermostat-dial", "github-contribution-mini", "minimal-analog-clock",
+  "color-palette-widget", "monthly-budget-donut", "current-weather-tile",
+]
+const gallery = [
+  ...featured.flatMap(slug => WIDGETS.filter(w => w.slug === slug)),
+  ...WIDGETS.filter(w => !featured.includes(w.slug)),
+]
+
 export function WidgetsShowcase() {
   const { resolvedTheme, setTheme } = useTheme()
   const [surface, setSurface] = React.useState<VelocityWidgetSurface>("obsidian")
   const [category, setCategory] = React.useState<string>("All")
   const [sizeFilter, setSizeFilter] = React.useState<"all" | "sm" | "md" | "lg">("all")
+  const [dimFilter, setDimFilter] = React.useState<"all" | "2d" | "3d">("all")
   const [query, setQuery] = React.useState("")
   const [savedSlugs, setSavedSlugs] = React.useState<string[]>([])
   const [showSavedOnly, setShowSavedOnly] = React.useState(false)
@@ -465,6 +642,8 @@ export function WidgetsShowcase() {
 
   React.useEffect(() => {
     try {
+      const slug = new URLSearchParams(window.location.search).get("widget")
+      if (slug) setActiveWidget(WIDGETS.find(w => w.slug === slug) ?? null)
       const raw = window.localStorage.getItem("velocity-widgets-saved")
       if (raw) setSavedSlugs(JSON.parse(raw))
     } catch {
@@ -501,9 +680,11 @@ export function WidgetsShowcase() {
     })
   }
 
-  const filtered = WIDGETS.filter((w) => {
+  const filtered = gallery.filter((w) => {
     if (showSavedOnly && !savedSlugs.includes(w.slug)) return false
     if (category !== "All" && w.category !== category) return false
+    if (dimFilter === "3d" && !w.is3d) return false
+    if (dimFilter === "2d" && w.is3d) return false
     if (sizeFilter !== "all" && w.span !== sizeFilter) return false
     if (query.trim()) {
       const q = query.trim().toLowerCase()
@@ -521,200 +702,89 @@ export function WidgetsShowcase() {
       }
     : null
 
+  const [options, setOptions] = React.useState(false)
+  const [limit, setLimit] = React.useState(12)
+  React.useEffect(() => setLimit(12), [category, query, dimFilter, sizeFilter, showSavedOnly])
+  React.useEffect(() => {
+    if (!activeWidget) return
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setActiveWidget(null) }
+    window.addEventListener("keydown", close)
+    return () => window.removeEventListener("keydown", close)
+  }, [activeWidget])
+  function reset() {
+    setQuery("")
+    setCategory("All")
+    setShowSavedOnly(false)
+    setDimFilter("all")
+    setSizeFilter("all")
+    setSurface("obsidian")
+  }
+
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#050507] text-zinc-950 dark:text-zinc-50">
-      <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.08] bg-white/80 dark:bg-[#050507]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 h-14">
-          <div className="flex items-center gap-6">
-            <Logo />
-            <nav className="hidden md:flex items-center gap-5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-              <a href="/#home" className="hover:text-zinc-950 dark:hover:text-white transition">Home</a>
-              <a href="/#components" className="hover:text-zinc-950 dark:hover:text-white transition">Components</a>
-              <a href="/#blocks" className="hover:text-zinc-950 dark:hover:text-white transition">Blocks</a>
-              <a href="/widgets" className="text-zinc-950 dark:text-white font-semibold">Widgets</a>
-              <a href="/docs/guide/introduction" className="hover:text-zinc-950 dark:hover:text-white transition">Documentation</a>
-              <a href="/mcp" className="hover:text-zinc-950 dark:hover:text-white transition">MCP</a>
-            </nav>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="relative hidden sm:block">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-zinc-400" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 150 widgets..."
-                className="h-8 w-48 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-zinc-100/80 dark:bg-white/[0.04] pl-8 pr-3 text-xs outline-none focus:border-emerald-500"
-              />
-            </div>
-            <button
-              type="button"
-              aria-label="Toggle theme"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] dark:border-white/[0.1] hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition"
-            >
-              <Sun className="hidden dark:block h-4 w-4" />
-              <Moon className="dark:hidden h-4 w-4" />
-            </button>
-          </div>
+    <div className="widget-library">
+      <header className="wg-nav">
+        <div>
+          <a className="velocity-nav-brand" href="/" aria-label="Velocity UI home" />
+          <nav>
+            <a href="/">Home</a><a href="/#components">Components</a><a href="/#blocks">Blocks</a>
+            <a href="/widgets" aria-current="page">Widgets</a>
+            <a href="/docs/guide/introduction">Documentation</a><a href="/mcp">MCP</a>
+          </nav>
+          <button aria-label="Toggle theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <Sun className="hidden dark:block" size={18}/><Moon className="dark:hidden" size={18}/>
+          </button>
+          <a href="/docs/guide/installation">Get started</a>
         </div>
       </header>
-
-      <div className="mx-auto flex max-w-7xl flex-col lg:flex-row gap-8 px-4 sm:px-6 py-8">
-        <aside className="w-full lg:w-64 shrink-0 space-y-5">
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={() => { setCategory("All"); setShowSavedOnly(false) }}
-              className={cn(
-                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition",
-                category === "All" && !showSavedOnly
-                  ? "bg-emerald-500/15 text-emerald-500 font-semibold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
-              )}
-            >
-              <span>All Widgets</span>
-              <span className="font-mono text-[10px]">{WIDGETS.length}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowSavedOnly((s) => !s)}
-              className={cn(
-                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition",
-                showSavedOnly
-                  ? "bg-amber-500/15 text-amber-500 font-semibold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
-              )}
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Bookmark className="h-3.5 w-3.5" />
-                Saved
-              </span>
-              <span className="font-mono text-[10px]">{savedSlugs.length}</span>
-            </button>
+      <main className="wg-main">
+        <div className="wg-intro">
+          <h1>Widgets</h1>
+          <p>Try a widget, change its finish, and take the React code.</p>
+          <label>
+            <Search size={18}/>
+            <input type="search" aria-label="Search widgets" placeholder="Search clocks, charts, weather…" value={query} onChange={e => setQuery(e.target.value)} />
+          </label>
+        </div>
+        <div className="wg-controls">
+          <div role="group" aria-label="Widget type">
+            {(["all","2d","3d"] as const).map(id =>
+              <button key={id} aria-pressed={!showSavedOnly && dimFilter === id} onClick={() => {setDimFilter(id); setShowSavedOnly(false)}}>
+                {id === "all" ? "All widgets" : id.toUpperCase()}
+              </button>)}
+            <button aria-pressed={showSavedOnly} onClick={() => {setDimFilter("all"); setShowSavedOnly(!showSavedOnly)}}><Bookmark size={15}/>Saved</button>
           </div>
-
-          <div className="space-y-1">
-            <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-              24 Widget Categories
-            </div>
-            {CATEGORIES.map((cat) => {
-              const count = WIDGETS.filter((w) => w.category === cat).length
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => { setCategory(cat); setShowSavedOnly(false) }}
-                  className={cn(
-                    "flex w-full items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-left text-xs transition",
-                    category === cat && !showSavedOnly
-                      ? "bg-emerald-500/15 text-emerald-500 font-semibold"
-                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-white/[0.04]",
-                  )}
-                >
-                  <span className="truncate">{cat}</span>
-                  <span className="font-mono text-[10px] opacity-70">{count}</span>
-                </button>
-              )
-            })}
-          </div>
-        </aside>
-
-        <main className="min-w-0 flex-1 space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-500">
-                <LayoutGrid className="h-3.5 w-3.5" />
-                Velocity Widgets · 150 Interactive Tiles
-              </span>
-              <h1 className="text-3xl font-bold tracking-tight">
-                {showSavedOnly ? "Saved Widgets" : category === "All" ? "Bento Widgets Showcase" : category}
-              </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Clean-room React &amp; Tailwind widgets featuring multi-size Bento geometry (1×1, 2×1, 2×2), live interactive controls, and tabular numerals.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0B0B0D] p-1 text-[11px]">
-                {([
-                  { id: "all", label: "All" },
-                  { id: "sm", label: "Small 1×1" },
-                  { id: "md", label: "Medium 2×1" },
-                  { id: "lg", label: "Large 2×2" },
-                ] as const).map((sz) => (
-                  <button
-                    key={sz.id}
-                    type="button"
-                    onClick={() => setSizeFilter(sz.id)}
-                    className={cn(
-                      "rounded-full px-2.5 py-1 font-medium transition",
-                      sizeFilter === sz.id ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold" : "text-zinc-500",
-                    )}
-                  >
-                    {sz.label}
-                  </button>
-                ))}
+          <select aria-label="Category" value={category} onChange={e => setCategory(e.target.value)}>
+            <option value="All">All categories</option>
+            {CATEGORIES.map(cat => <option key={cat}>{cat}</option>)}
+          </select>
+          <button aria-expanded={options} onClick={() => setOptions(!options)}><SlidersHorizontal size={15}/>Filters{sizeFilter !== "all" || surface !== "obsidian" ? " •" : ""}</button>
+        </div>
+        {options && <div className="wg-filters">
+          <label>Size <select value={sizeFilter} onChange={e => setSizeFilter(e.target.value as typeof sizeFilter)}>
+            <option value="all">Any size</option><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option>
+          </select></label>
+          <label>Finish <select value={surface} onChange={e => setSurface(e.target.value as VelocityWidgetSurface)}>
+            <option value="obsidian">Obsidian</option><option value="glass">Glass</option><option value="elevated">Elevated</option>
+          </select></label>
+          <button onClick={reset}>Reset all</button>
+        </div>}
+        <div className="wg-grid">
+          {filtered.slice(0,limit).map(w => {
+            const saved = savedSlugs.includes(w.slug)
+            return <article key={w.slug} data-widget-slug={w.slug} data-format={w.span}>
+              <div className="wg-stage">{w.render(surface)}</div>
+              <div className="wg-caption">
+                <button onClick={() => {setActiveWidget(w); setModalTab("preview")}}>{w.name}</button>
+                <button aria-label={"Bookmark " + w.name} aria-pressed={saved} onClick={() => toggleSave(w.slug)}><Bookmark size={16} fill={saved ? "currentColor" : "none"}/></button>
+                <button aria-label={"View code for " + w.name} onClick={() => {setActiveWidget(w); setModalTab("code")}}><Code2 size={17}/></button>
+                <a href={"/docs/" + w.slug} aria-label={"Docs for " + w.name}><BookOpen size={16}/></a>
               </div>
-
-              <div className="flex items-center rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0B0B0D] p-1 text-[11px]">
-                {(["obsidian", "glass", "elevated"] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setSurface(s)}
-                    className={cn(
-                      "rounded-full px-2.5 py-1 font-medium capitalize transition",
-                      surface === s ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500",
-                    )}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-start gap-4">
-            {filtered.map((w) => {
-              const isSaved = savedSlugs.includes(w.slug)
-              return (
-                <div key={w.slug} className="group flex flex-col gap-2">
-                  {w.render(surface)}
-                  <div className="flex items-center justify-between px-2 text-[11px] text-zinc-500">
-                    <button
-                      type="button"
-                      onClick={() => { setActiveWidget(w); setModalTab("preview") }}
-                      className="font-medium text-zinc-800 dark:text-zinc-200 hover:text-emerald-500 transition text-left"
-                    >
-                      {w.name}
-                    </button>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        aria-label={`Bookmark ${w.name}`}
-                        onClick={() => toggleSave(w.slug)}
-                        className={cn("hover:text-amber-500 transition", isSaved && "text-amber-500")}
-                      >
-                        <Bookmark className={cn("h-3.5 w-3.5", isSaved && "fill-current")} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { setActiveWidget(w); setModalTab("code") }}
-                        className="inline-flex items-center gap-1 hover:text-emerald-500 transition"
-                      >
-                        <Code2 className="h-3.5 w-3.5" /> Code
-                      </button>
-                      <a href={`/docs/${w.slug}`} className="inline-flex items-center gap-1 hover:text-emerald-500 transition">
-                        <BookOpen className="h-3.5 w-3.5" /> Docs
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </main>
-      </div>
+            </article>
+          })}
+        </div>
+        {!filtered.length && <div className="wg-empty"><p>{showSavedOnly && !savedSlugs.length ? "Bookmark a widget to save it here." : "No matching widgets."}</p><button onClick={reset}>Show all widgets</button></div>}
+        {limit < filtered.length && <button className="wg-more" onClick={() => setLimit(limit + 12)}>Show more widgets</button>}
+      </main>
 
       {activeWidget && (
         <div
@@ -754,7 +824,7 @@ export function WidgetsShowcase() {
                     onClick={() => setModalTab(id)}
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition",
-                      modalTab === id ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white",
+                      modalTab === id ? "bg-zinc-900 text-white dark:bg-white dark:text-black" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -778,7 +848,7 @@ export function WidgetsShowcase() {
                           key={t}
                           type="button"
                           onClick={() => setModalTheme(t)}
-                          className={cn("rounded-full px-2.5 py-0.5 capitalize font-medium", modalTheme === t ? "bg-emerald-500 text-zinc-950 font-semibold" : "text-zinc-500")}
+                          className={cn("rounded-full px-2.5 py-0.5 capitalize font-medium", modalTheme === t ? "bg-zinc-900 text-white dark:bg-white dark:text-black" : "text-zinc-500")}
                         >
                           {t}
                         </button>

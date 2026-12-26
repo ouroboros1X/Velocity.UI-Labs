@@ -1109,7 +1109,7 @@ export default function Gallery() {
                 <div className="library-header">
                   <div className="v-heading">
                     <h1>{term ? "Search results" : category || group}</h1>
-                    <sup>{(term ? catalog : pool).length}</sup>
+                    {(term || category) && <sup>{(term ? catalog : pool).length}</sup>}
                   </div>
                   <p className="v-sub">
                     {term ? "Matching components and blocks across the library." : isSaved

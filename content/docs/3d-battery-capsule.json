@@ -1,0 +1,157 @@
+{
+  "id": "3d-battery-capsule",
+  "name": "3D Battery Capsule",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-battery-capsule",
+  "variants": [
+    {
+      "id": "3d-battery-capsule",
+      "route": "#ui/3d-battery-capsule",
+      "label": "3D Battery Capsule",
+      "description": "Translucent 3D glass power capsule filled with glowing emerald liquid sloshing on pointer tilt.",
+      "source": "app/registry/3d-battery-capsule/3d-battery-capsule-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDBatteryCapsule"
+          ],
+          "file": "components/velocity/widgets/3d/hardware/3d-battery-capsule.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/hardware/3d-battery-capsule.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-battery-capsule",
+        "usage": "<ThreeDBatteryCapsule />",
+        "version": "0.1.0",
+        "purpose": "Translucent 3D glass power capsule filled with glowing emerald liquid sloshing on pointer tilt.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-battery-capsule/3d-battery-capsule-demo.tsx",
+          "url": "/examples/files/app/registry/3d-battery-capsule/3d-battery-capsule-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/hardware/3d-battery-capsule.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/hardware/3d-battery-capsule.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-battery-capsule/3d-battery-capsule-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDBatteryCapsuleDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/hardware/3d-battery-capsule.tsx",
+          "exports": [
+            {
+              "name": "ThreeDBatteryCapsule",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDBatteryCapsuleProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDBatteryCapsuleProps",
+              "kind": "type",
+              "signature": "export interface ThreeDBatteryCapsuleProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDBatteryCapsule"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onClick={() => setLevel((l) => (l >= 96 ? 25 : Math.min(100, l + 15)))}",
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setTiltX(((e.clientX - r.left) / r.width) * 2 - 1)\n      }}",
+        "VelocityWidget onPointerLeave={() => setTiltX(0)}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-battery-capsule/3d-battery-capsule-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "3d-joystick-controller",
+  "name": "3D Joystick Controller",
+  "category": "3D Widgets",
+  "block": false,
+  "route": "#ui/3d-joystick-controller",
+  "variants": [
+    {
+      "id": "3d-joystick-controller",
+      "route": "#ui/3d-joystick-controller",
+      "label": "3D Joystick Controller",
+      "description": "Interactive 3D analog thumbstick tracking pointer drag with live X/Y normalized vector readout.",
+      "source": "app/registry/3d-joystick-controller/3d-joystick-controller-demo.tsx",
+      "entry": "default",
+      "dependencies": [
+        "@react-three/fiber",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge",
+        "three"
+      ],
+      "install": "npm install @react-three/fiber@^9.7.0 class-variance-authority@^0.7.1 clsx@^2.1.0 lucide-react@^0.511.0 tailwind-merge@^2.3.0 three@^0.185.1",
+      "parts": [
+        {
+          "names": [
+            "ThreeDJoystickController"
+          ],
+          "file": "components/velocity/widgets/3d/hardware/3d-joystick-controller.tsx"
+        }
+      ],
+      "sourceFacts": [
+        {
+          "file": "components/velocity/widgets/3d/hardware/3d-joystick-controller.tsx",
+          "facts": [
+            "Local React state"
+          ]
+        }
+      ],
+      "packageInfo": {
+        "importPath": "velocity-ui-labs/widgets-3d/3d-joystick-controller",
+        "usage": "<ThreeDJoystickController />",
+        "version": "0.1.0",
+        "purpose": "Interactive 3D analog thumbstick tracking pointer drag with live X/Y normalized vector readout.",
+        "guidance": [
+          "Uses procedural Three.js geometries and shaders with zero external .glb fetches.",
+          "Viewport-managed via Velocity3DCanvas to respect browser WebGL context limits."
+        ]
+      },
+      "files": [
+        {
+          "path": "app/registry/3d-joystick-controller/3d-joystick-controller-demo.tsx",
+          "url": "/examples/files/app/registry/3d-joystick-controller/3d-joystick-controller-demo.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/3d/hardware/3d-joystick-controller.tsx",
+          "url": "/examples/files/components/velocity/widgets/3d/hardware/3d-joystick-controller.tsx.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/index.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/index.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/widget-shell.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/widget-shell.tsx.txt"
+        },
+        {
+          "path": "lib/utils.ts",
+          "url": "/examples/files/lib/utils.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/hooks.ts",
+          "url": "/examples/files/components/velocity/widgets/_core/hooks.ts.txt"
+        },
+        {
+          "path": "components/velocity/widgets/_core/velocity-3d-canvas.tsx",
+          "url": "/examples/files/components/velocity/widgets/_core/velocity-3d-canvas.tsx.txt"
+        }
+      ],
+      "interfaces": [
+        {
+          "file": "app/registry/3d-joystick-controller/3d-joystick-controller-demo.tsx",
+          "exports": [
+            {
+              "name": "ThreeDJoystickControllerDemo",
+              "defaultExport": true,
+              "kind": "function",
+              "signature": "()",
+              "fields": []
+            }
+          ]
+        },
+        {
+          "file": "components/velocity/widgets/3d/hardware/3d-joystick-controller.tsx",
+          "exports": [
+            {
+              "name": "ThreeDJoystickController",
+              "defaultExport": false,
+              "kind": "function",
+              "signature": "({\n  surface = \"obsidian\",\n  className,\n}: ThreeDJoystickControllerProps)",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            },
+            {
+              "name": "ThreeDJoystickControllerProps",
+              "kind": "type",
+              "signature": "export interface ThreeDJoystickControllerProps {\n  surface?: VelocityWidgetSurface\n  className?: string\n}",
+              "fields": [
+                {
+                  "name": "surface",
+                  "type": "VelocityWidgetSurface",
+                  "required": false,
+                  "default": "\"obsidian\""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "default": "—"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "elements": [
+        "ThreeDJoystickController"
+      ],
+      "sampleText": [],
+      "attributes": [],
+      "events": [
+        "VelocityWidget onPointerMove={(e) => {\n        const r = e.currentTarget.getBoundingClientRect()\n        setVec({\n          x: Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)),\n          y: Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)),\n        })\n      }}",
+        "VelocityWidget onPointerLeave={() => setVec({ x: 0, y: 0 })}"
+      ],
+      "responsive": [],
+      "tokens": [],
+      "usage": "\"use client\"\n\nimport Demo from \"@/app/registry/3d-joystick-controller/3d-joystick-controller-demo\"\n\nexport default function Example() {\n  return <Demo />\n}",
+      "url": null,
+      "external": false,
+      "options": [],
+      "control": null
+    }
+  ]
+}
